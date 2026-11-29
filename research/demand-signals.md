@@ -37,7 +37,7 @@ Sources: [wealthmanagement.com](https://www.wealthmanagement.com/real-estate/ret
 
 Sources: [avalara.com](https://www.avalara.com/us/en/blog/how-to-request-tariff-refunds.html) ·
 [ayarlaw.com](https://ayarlaw.com/tariff-refund-resources/ieepa-tariff-refund-deadline) ·
-[centsiq.com](https://centsiq.com/news/ieepa-tariffs-refunds-cape-small-importers-deadline/) ·
+[centsiq.com](https://centsiq.com/news/ieepa-tariff-refunds-cape-small-importers-deadline/) ·
 [mirabilys.com](https://mirabilys.com/en/insights/ieepa-tariff-refunds-small-importers) ·
 [gingercontrol.com](https://gingercontrol.com/blog/ieepa-tariff-refund-guide)
 
