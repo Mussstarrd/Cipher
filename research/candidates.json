@@ -1,0 +1,60 @@
+{
+  "_note": "Scores are founder estimates until replaced by validation data. Rubrics live in scripts/score_opportunities.py --rubric. reach/conv fields are ASSUMPTIONS and must be overwritten with measured numbers after each validation test.",
+  "candidates": [
+    {
+      "id": "cam-audit",
+      "name": "CAM reconciliation overcharge audit for small commercial tenants",
+      "buyer": "Small retail/restaurant/dental/franchise tenants who just received a landlord CAM true-up bill",
+      "offer": "Upload lease + reconciliation statement -> free overcharge scan -> $199 unlocks clause-cited findings report + dispute letter",
+      "channels": ["Search: 'dispute CAM charges', 'CAM reconciliation audit'", "Multi-unit franchisee groups", "r/smallbusiness, r/restaurateur, r/Dentistry", "Tenant-rep brokers as referrers"],
+      "price_usd": 199, "gross_margin_pct": 96,
+      "mvp_hours": 36, "channel_clarity": 7, "willingness_to_pay": 9, "ai_leverage_pct": 90,
+      "competition": 3, "maintenance": 2, "regulatory_risk": 3,
+      "weekly_qualified_reach": 120, "conv_pct": 1.5
+    },
+    {
+      "id": "ieepa-refund",
+      "name": "IEEPA tariff refund deadline + claim-prep kit for small importers",
+      "buyer": "Small importers of record (Shopify/Amazon brands) with unliquidated or recently liquidated 2025-26 entries",
+      "offer": "Upload ACE entry report or 7501 PDFs -> per-entry refund estimate, liquidation/deadline calendar, self-file CAPE prep sheet, $149",
+      "channels": ["r/ecommerce, r/FulfillmentByAmazon", "Search: 'IEEPA tariff refund how to claim'", "Public bill-of-lading importer lists for outbound"],
+      "price_usd": 149, "gross_margin_pct": 95,
+      "mvp_hours": 40, "channel_clarity": 8, "willingness_to_pay": 9, "ai_leverage_pct": 75,
+      "competition": 8, "maintenance": 6, "regulatory_risk": 8,
+      "weekly_qualified_reach": 300, "conv_pct": 0.8
+    },
+    {
+      "id": "bid-pack",
+      "name": "Solicitation-to-bid-pack for small government contractors",
+      "buyer": "Sub-20-person firms bidding federal/state RFPs without a proposal manager",
+      "offer": "Paste a solicitation -> compliance matrix, go/no-go, required-forms checklist, proposal outline. $99 per pack",
+      "channels": ["r/govcontracting", "APEX Accelerator counselors", "Search: 'RFP compliance matrix template'"],
+      "price_usd": 99, "gross_margin_pct": 94,
+      "mvp_hours": 30, "channel_clarity": 7, "willingness_to_pay": 7, "ai_leverage_pct": 90,
+      "competition": 6, "maintenance": 2, "regulatory_risk": 2,
+      "weekly_qualified_reach": 150, "conv_pct": 1.0
+    },
+    {
+      "id": "coi-check",
+      "name": "Certificate-of-insurance compliance checker for small GCs / property managers",
+      "buyer": "General contractors and property managers with 20-200 subs/vendors, tracking COIs in a spreadsheet",
+      "offer": "Forward COI PDFs to an inbox -> pass/fail vs your requirements + deficiency email to the sub. $49/mo",
+      "channels": ["r/Construction, r/PropertyManagement", "Search: 'COI tracking spreadsheet template'", "Insurance agents as referrers"],
+      "price_usd": 49, "gross_margin_pct": 92,
+      "mvp_hours": 40, "channel_clarity": 6, "willingness_to_pay": 7, "ai_leverage_pct": 90,
+      "competition": 7, "maintenance": 3, "regulatory_risk": 3,
+      "weekly_qualified_reach": 150, "conv_pct": 1.0
+    },
+    {
+      "id": "lease-abstract",
+      "name": "Pay-per-document commercial lease abstract",
+      "buyer": "CRE brokers, small landlords, acquisition analysts",
+      "offer": "Upload lease PDF -> page-cited abstract (PDF + XLSX), $29, no account",
+      "channels": ["Search: 'lease abstract template', 'lease abstraction service'", "r/CommercialRealEstate", "LinkedIn CRE"],
+      "price_usd": 29, "gross_margin_pct": 93,
+      "mvp_hours": 24, "channel_clarity": 7, "willingness_to_pay": 6, "ai_leverage_pct": 95,
+      "competition": 9, "maintenance": 2, "regulatory_risk": 3,
+      "weekly_qualified_reach": 200, "conv_pct": 1.5
+    }
+  ]
+}
