@@ -1,0 +1,1724 @@
+<title>Suno Forge</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one column shaped like a drum machine. A row of pads on top, the screen under it
+     showing the take, then the three fields in Suno's order, then the rating keys. */
+  :root {
+    --bg: #d8d5cd;          /* putty chassis */
+    --panel: #e7e4dd;       /* raised plate */
+    --well: #f4f2ed;        /* where copyable text sits */
+    --ink: #1c1b19;
+    --muted: #5d5a53;
+    --line: #b7b3a9;
+    --pad: #2a2927;         /* rubber pad */
+    --pad-ink: #f0ede6;
+    --pad-sub: #b9b5ab;
+    --accent: #e09a2b;      /* a lit pad */
+    --accent-ink: #1c1407;
+    --lcd: #24302a;         /* the screen */
+    --lcd-ink: #d2ebbd;
+    --lcd-dim: #8fae86;
+    --good: #1c7442;
+    --good-ink: #f1fff6;
+    --bad: #ad2f1c;
+    --bad-ink: #fff4f1;
+    --shade: rgba(0, 0, 0, 0.28);
+    --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --body: "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17181b; --panel: #202226; --well: #111214; --ink: #ecebe6; --muted: #9c9a92; --line: #383a41;
+      --pad: #2e3138; --pad-ink: #f2f0ea; --pad-sub: #a2a39f; --accent: #f0a63a; --accent-ink: #1c1407;
+      --lcd: #0e1411; --lcd-ink: #c3e6a8; --lcd-dim: #7d9c74;
+      --good: #2f9d62; --good-ink: #f1fff6; --bad: #d24c37; --bad-ink: #fff4f1; --shade: rgba(0, 0, 0, 0.5);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17181b; --panel: #202226; --well: #111214; --ink: #ecebe6; --muted: #9c9a92; --line: #383a41;
+    --pad: #2e3138; --pad-ink: #f2f0ea; --pad-sub: #a2a39f; --accent: #f0a63a; --accent-ink: #1c1407;
+    --lcd: #0e1411; --lcd-ink: #c3e6a8; --lcd-dim: #7d9c74;
+    --good: #2f9d62; --good-ink: #f1fff6; --bad: #d24c37; --bad-ink: #fff4f1; --shade: rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; }
+  .wrap {
+    max-width: 880px; margin: 0 auto; padding-block: 28px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex; flex-direction: column; gap: 28px;
+  }
+  h1, h2, .label, .pad-name, .key { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; }
+  h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); font-weight: 700; line-height: 0.95; margin: 0; }
+  h2 { font-size: 1.25rem; font-weight: 700; margin: 0; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.875rem; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .top { display: flex; flex-direction: column; gap: 8px; }
+  .top p { max-width: 60ch; }
+
+  /* Pads */
+  .deck { display: flex; flex-direction: column; gap: 12px; }
+  .pads { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .pad {
+    min-width: 0; min-height: 96px; padding: 12px; border: 0; border-radius: 8px; text-align: left;
+    background: var(--pad); color: var(--pad-ink); box-shadow: inset 0 -4px 0 var(--shade);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  }
+  .pad:active { transform: translateY(2px); box-shadow: inset 0 -2px 0 var(--shade); }
+  .pad-name { font-size: 1.35rem; font-weight: 700; line-height: 1; }
+  .pad-sub { font-size: 0.8125rem; line-height: 1.25; color: var(--pad-sub); }
+  .pad[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .pad[aria-pressed="true"] .pad-sub { color: var(--accent-ink); }
+  .options { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+  .option { display: flex; align-items: center; gap: 8px; }
+  .option input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .seg button { border: 0; background: transparent; padding: 6px 12px; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--pad); color: var(--pad-ink); }
+
+  /* The screen */
+  .lcd {
+    background: var(--lcd); color: var(--lcd-ink); border-radius: 6px; padding: 16px 18px; font-family: var(--mono);
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px;
+    box-shadow: inset 0 2px 6px var(--shade);
+  }
+  .lcd-title { font-size: clamp(1.25rem, 4.5vw, 1.75rem); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; min-width: 0; overflow-wrap: anywhere; }
+  .lcd-meta { color: var(--lcd-dim); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+  .lcd-row { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+  .lcd button { border: 1px solid var(--lcd-dim); background: transparent; color: var(--lcd-ink); border-radius: 4px; padding: 3px 10px; font-family: var(--body); font-size: 0.8125rem; }
+
+  .take { display: flex; flex-direction: column; gap: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+  .chips li { border: 1px solid var(--line); border-radius: 4px; padding: 3px 9px; font-size: 0.875rem; background: var(--panel); font-variant-numeric: tabular-nums; }
+  .chips b { font-weight: 600; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .label { font-size: 1.05rem; font-weight: 700; }
+  .count { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .copy {
+    margin-left: auto; border: 0; border-radius: 6px; padding: 7px 16px; font-weight: 600;
+    background: var(--pad); color: var(--pad-ink); box-shadow: inset 0 -3px 0 var(--shade);
+  }
+  .copy[data-done="true"] { background: var(--good); color: var(--good-ink); }
+  .well {
+    margin: 0; padding: 14px 16px; background: var(--well); border: 1px solid var(--line); border-radius: 6px;
+    font-family: var(--mono); font-size: 0.9375rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all;
+  }
+  .alert { border: 2px solid var(--bad); border-radius: 6px; padding: 10px 14px; }
+
+  /* Rating keys */
+  .rate { background: var(--panel); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .key {
+    min-width: 0; padding: 16px 8px; border-radius: 8px; font-size: 1.35rem; font-weight: 700; background: transparent;
+    border: 2px solid var(--line); color: var(--ink);
+  }
+  .key[data-verdict="banger"] { border-color: var(--good); color: var(--good); }
+  .key[data-verdict="trash"] { border-color: var(--bad); color: var(--bad); }
+  .key[aria-pressed="true"] { background: var(--pad); color: var(--pad-ink); border-color: var(--pad); }
+  .key[data-verdict="banger"][aria-pressed="true"] { background: var(--good); color: var(--good-ink); border-color: var(--good); }
+  .key[data-verdict="trash"][aria-pressed="true"] { background: var(--bad); color: var(--bad-ink); border-color: var(--bad); }
+  .reasons { display: flex; flex-direction: column; gap: 10px; }
+  .reason-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .reason { border: 1px solid var(--line); background: var(--well); border-radius: 999px; padding: 7px 14px; }
+  .reason[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: var(--bad-ink); }
+  .note { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--well); }
+
+  /* What it has learned */
+  .learned { display: flex; flex-direction: column; gap: 14px; }
+  .tally { display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .tally b { font-weight: 500; font-size: 1.5rem; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .col { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .col h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; font-size: 1rem; margin: 0; }
+  .rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .rows li { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); min-width: 0; }
+  .rows .what { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .rows .slot { color: var(--muted); font-size: 0.8125rem; }
+  .rows .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.875rem; white-space: nowrap; }
+  .pill { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; font-size: 0.8125rem; border-radius: 4px; padding: 1px 7px; border: 1px solid var(--line); white-space: nowrap; }
+  .pill[data-verdict="banger"] { background: var(--good); border-color: var(--good); color: var(--good-ink); }
+  .pill[data-verdict="trash"] { background: var(--bad); border-color: var(--bad); color: var(--bad-ink); }
+  .plain { border: 1px solid var(--line); background: transparent; border-radius: 6px; padding: 6px 12px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .sync { display: flex; gap: 8px; align-items: baseline; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; transform: translateY(-1px); }
+  .dot[data-state="synced"] { background: var(--good); }
+  .dot[data-state="readonly"], .dot[data-state="slow"] { background: var(--bad); }
+
+  @media (max-width: 640px) {
+    .pads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pad[data-sound="any"] { grid-column: 1 / -1; min-height: 64px; }
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    .key { font-size: 1.15rem; padding: 14px 4px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pad, .copy, .key { transition: background-color 120ms ease, transform 60ms ease; }
+    .lcd[data-fresh="true"] .lcd-title { animation: wake 260ms ease-out; }
+    @keyframes wake { from { opacity: 0.35; } to { opacity: 1; } }
+  }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Suno Forge</h1>
+    <p class="muted">Hip hop instrumental prompts for Suno. Hit a pad, paste three fields, then tell it what you heard. It rolls more of what you call a banger.</p>
+  </header>
+
+  <section class="deck" aria-label="Sounds">
+    <div class="pads" id="pads"></div>
+    <div class="options">
+      <label class="option" for="vocal-chops"><input type="checkbox" id="vocal-chops" checked> Vocal chops and choir hits</label>
+      <div class="option"><span id="space-label">Space</span>
+        <div class="seg" id="density" role="group" aria-labelledby="space-label">
+          <button type="button" data-density="auto" aria-pressed="true">Mixed</button>
+          <button type="button" data-density="sparse" aria-pressed="false">Sparse</button>
+          <button type="button" data-density="full" aria-pressed="false">Full</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="take" id="take" aria-live="polite">
+    <div class="lcd" id="lcd">
+      <div class="lcd-row"><span class="lcd-title" id="title"></span><button type="button" id="copy-title" data-copy="title">Copy title</button></div>
+      <span class="lcd-meta" id="meta"></span>
+    </div>
+    <div class="alert" id="qa" hidden></div>
+    <div class="field">
+      <div class="field-head"><span class="label">Set in Suno</span></div>
+      <ul class="chips" id="settings"></ul>
+    </div>
+    <div class="field">
+      <div class="field-head"><span class="label">Lyrics</span><span class="count" id="count-lyrics"></span><button type="button" class="copy" data-copy="lyrics">Copy</button></div>
+      <pre class="well" id="lyrics"></pre>
+    </div>
+    <div class="field">
+      <div class="field-head"><span class="label">Styles</span><span class="count" id="count-style"></span><button type="button" class="copy" data-copy="style">Copy</button></div>
+      <pre class="well" id="style"></pre>
+    </div>
+    <div class="field">
+      <div class="field-head"><span class="label">Exclude Styles</span><span class="count" id="count-exclude"></span><button type="button" class="copy" data-copy="exclude">Copy</button></div>
+      <pre class="well" id="exclude"></pre>
+    </div>
+  </main>
+
+  <section class="rate" aria-labelledby="rate-title">
+    <div>
+      <h2 id="rate-title">What did you hear?</h2>
+      <p class="muted small">Suno's takes differ more than prompts do. Make two takes before you judge one prompt.</p>
+    </div>
+    <div class="keys" id="keys">
+      <button type="button" class="key" data-verdict="banger" aria-pressed="false">Banger</button>
+      <button type="button" class="key" data-verdict="ok" aria-pressed="false">OK</button>
+      <button type="button" class="key" data-verdict="trash" aria-pressed="false">Trash</button>
+    </div>
+    <div class="reasons" id="reasons" hidden>
+      <p class="small">What was wrong with it? Tap every one that fits.</p>
+      <div class="reason-chips" id="reason-chips"></div>
+    </div>
+    <div id="note-row" hidden>
+      <label class="small muted" for="note">Anything else you heard (optional)</label>
+      <input class="note" type="text" id="note" maxlength="240" autocomplete="off">
+    </div>
+    <p class="small muted" id="rate-status" role="status"></p>
+  </section>
+
+  <section class="learned" aria-labelledby="learned-title">
+    <h2 id="learned-title">What it has learned</h2>
+    <p class="muted" id="learned-empty">Nothing rated yet. Rate a take and the pads start leaning toward your bangers and away from what you threw out.</p>
+    <div class="tally" id="tally" hidden></div>
+    <div class="cols" id="learned-cols" hidden>
+      <div class="col"><h3>Rolling more of</h3><ul class="rows" id="best"></ul></div>
+      <div class="col"><h3>Rolling less of</h3><ul class="rows" id="worst"></ul></div>
+    </div>
+    <div class="col" id="reason-tally-col" hidden><h3>Why takes were thrown out</h3><ul class="rows" id="reason-tally"></ul></div>
+  </section>
+
+  <section class="learned" aria-labelledby="history-title" id="history-section" hidden>
+    <h2 id="history-title">Rated takes</h2>
+    <ul class="rows" id="history"></ul>
+  </section>
+
+  <footer class="learned">
+    <div class="sync small"><span class="dot" id="sync-dot" data-state="local"></span><span id="sync-text">Ratings are kept in this browser.</span></div>
+    <div class="tools">
+      <button type="button" class="plain" id="copy-report">Copy ratings report</button>
+      <button type="button" class="plain" id="forget">Forget all ratings</button>
+      <span class="small muted" id="tool-status" role="status"></span>
+    </div>
+    <pre class="well small" id="report" hidden></pre>
+  </footer>
+</div>
+
+<script>
+(function () {
+var definitions = {
+'src/index.js': function (module, exports, require) {
+'use strict';
+/**
+ * suno-forge: public API. `generate()` rolls a recipe, renders it and checks it.
+ * Everything else (the page, the CLI) is a thin shell around this function.
+ */
+const { roll } = require('src/domain/roll.js');
+const { render } = require('src/domain/render.js');
+const { check } = require('src/domain/qa.js');
+const learn = require('src/domain/learn.js');
+const catalogue = require('src/domain/catalogue.js');
+const format = require('src/domain/format.js');
+const { SOUNDS } = require('src/data/sounds.js');
+const { SUNO } = require('src/data/suno.js');
+
+/**
+ * @param {import('./domain/roll').RollOptions & {ratings?: object[]}} [options]
+ *   ratings: the owner's past verdicts; the roll leans toward what they called a banger
+ */
+function generate(options = {}) {
+  const weight = options.weight || (options.ratings && options.ratings.length ? learn.weightsFrom(options.ratings) : undefined);
+  const recipe = roll({ ...options, weight });
+  const fields = render(recipe);
+  const block = {
+    id: `${recipe.sound.id}-${recipe.seed.toString(36)}`,
+    seed: recipe.seed,
+    sound: { id: recipe.sound.id, name: recipe.sound.name },
+    bpm: recipe.bpm,
+    halfTime: recipe.halfTime,
+    density: recipe.density,
+    hook: { id: recipe.parts.hook.id, name: recipe.parts.hook.name, vocal: !!recipe.parts.hook.vocal },
+    picks: recipe.picks,
+    ...fields,
+    settings: { model: SUNO.models.default, ...SUNO.settings },
+  };
+  block.qa = check(block);
+  return block;
+}
+
+module.exports = { generate, SOUNDS, SUNO, learn, catalogue, format };
+
+},
+'src/domain/roll.js': function (module, exports, require) {
+'use strict';
+/**
+ * Rolling a recipe: choosing one entry per slot for a sound. Deterministic for a given seed,
+ * options and learned weights. A recipe is data; src/domain/render.js turns it into Suno's fields.
+ */
+const { createRng, toSeed, randomSeed } = require('src/core/rng.js');
+const { SOUNDS } = require('src/data/sounds.js');
+const shared = require('src/data/shared.js');
+
+const SOUND_BY_ID = new Map(SOUNDS.map((s) => [s.id, s]));
+const DEFAULT_SPARSE_SHARE = 0.4;
+
+/**
+ * @typedef {Object} RollOptions
+ * @property {string} [sound] a sound id, or 'any' (default)
+ * @property {number|string} [seed] random when omitted
+ * @property {boolean} [vocalChops=true] allow sampled-voice hooks (chopped vocals, choir hits)
+ * @property {'sparse'|'full'} [density] force a density; rolled when omitted
+ * @property {(slot: string, id: string) => number} [weight] learned multiplier per ingredient (default: 1)
+ */
+
+/**
+ * @param {RollOptions} [options]
+ * @returns {{seed: number, sound: object, bpm: number, halfTime: boolean, density: 'sparse'|'full',
+ *   parts: Record<string, {id: string, text: string}>, picks: Record<string, string>}}
+ */
+function roll(options = {}) {
+  const seed = options.seed === undefined || options.seed === null || options.seed === '' ? randomSeed() : toSeed(options.seed);
+  const rng = createRng(seed);
+  const learned = options.weight || (() => 1);
+  const vocalChops = options.vocalChops !== false;
+
+  const choose = (slot, pool, bias = {}) => {
+    if (!pool.length) throw new Error(`roll: the pool for "${slot}" is empty`);
+    return rng.weighted(pool.map((item) => [item, (item.weight || 1) * (bias[item.id] || 1) * learned(slot, item.id)]));
+  };
+
+  const sound = pickSound(options.sound, choose);
+  const hooks = sound.hooks.filter((h) => vocalChops || !h.vocal);
+  const sparseShare = sound.sparseBias === undefined ? DEFAULT_SPARSE_SHARE : sound.sparseBias;
+  const density = options.density || choose('density', [{ id: 'sparse', weight: sparseShare }, { id: 'full', weight: 1 - sparseShare }]).id;
+
+  // The hook comes first: everything else is chosen to leave it alone.
+  const hook = choose('hook', hooks);
+  const besideHook = (pool) => pool.filter((item) => !(item.avoidWith || []).some((tag) => (hook.tags || []).includes(tag)));
+  const tempo = choose('tempo', sound.tempos);
+  const parts = {
+    scene: choose('scene', sound.scenes),
+    tempo,
+    colour: choose('colour', sound.colours),
+    mood: choose('mood', sound.moods),
+    hook,
+    bass: choose('bass', besideHook(shared.BASS)),
+    kick: choose('kick', besideHook(shared.KICKS)),
+    snare: choose('snare', besideHook(shared.SNARES)),
+    feel: choose('feel', besideHook(shared.FEELS)),
+    space: choose('space', shared.SPACES[density]),
+    mix: choose('mix', shared.MIXES),
+    structure: choose('structure', shared.STRUCTURES, sound.structureBias),
+  };
+  // A hook whose text already says how it is processed takes no treatment.
+  if (!hook.treated) parts.treatment = choose('treatment', shared.TREATMENTS.filter((t) => t.fits.includes(hook.kind)));
+  // A sparse roll is few sounds: it carries no hats and no second idea.
+  if (density === 'full') {
+    parts.hats = choose('hats', shared.HATS);
+    parts.signature = choose('signature', sound.signatures);
+  }
+
+  const picks = { sound: sound.id, density };
+  for (const [slot, item] of Object.entries(parts)) picks[slot] = item.id;
+
+  return { seed, sound, bpm: rng.int(tempo.bpm[0], tempo.bpm[1]), halfTime: tempo.halfTime, density, parts, picks, titleSeed: rng.int(0, 1e9) };
+}
+
+function pickSound(requested, choose) {
+  if (requested && requested !== 'any') {
+    const sound = SOUND_BY_ID.get(requested);
+    if (!sound) throw new Error(`Unknown sound "${requested}". Available: any, ${SOUNDS.map((s) => s.id).join(', ')}`);
+    return sound;
+  }
+  return choose('sound', SOUNDS);
+}
+
+module.exports = { roll, SOUND_BY_ID };
+
+},
+'src/core/rng.js': function (module, exports, require) {
+'use strict';
+/**
+ * Seeded randomness. Every roll is a pure function of its seed and its inputs, so a prompt can be
+ * reproduced, compared against a variant, and tested.
+ */
+
+/** mulberry32: small, fast, good enough for sampling vocabulary. */
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function next() {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Turn a number or a string into a 32-bit seed (FNV-1a for strings). */
+function toSeed(value) {
+  if (typeof value === 'number' && Number.isFinite(value)) return value >>> 0;
+  let h = 2166136261;
+  for (const ch of String(value)) {
+    h ^= ch.codePointAt(0);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function randomSeed() {
+  return Math.floor(Math.random() * 4294967296) >>> 0;
+}
+
+/**
+ * @param {number|string} seed
+ * @returns {{next: () => number, int: (lo: number, hi: number) => number, chance: (p: number) => boolean,
+ *   pick: <T>(items: T[]) => T, weighted: <T>(entries: Array<[T, number]>) => T}}
+ */
+function createRng(seed) {
+  const next = mulberry32(toSeed(seed));
+  return {
+    next,
+    int: (lo, hi) => lo + Math.floor(next() * (hi - lo + 1)),
+    chance: (p) => next() < p,
+    pick(items) {
+      if (!items.length) throw new Error('pick: empty list');
+      return items[Math.floor(next() * items.length)];
+    },
+    /** Pick by weight. Entries with a weight of zero or less are never picked unless every weight is. */
+    weighted(entries) {
+      if (!entries.length) throw new Error('weighted: empty list');
+      const live = entries.filter(([, w]) => w > 0);
+      const pool = live.length ? live : entries.map(([v]) => [v, 1]);
+      const total = pool.reduce((sum, [, w]) => sum + w, 0);
+      let x = next() * total;
+      for (const [value, w] of pool) {
+        x -= w;
+        if (x < 0) return value;
+      }
+      return pool[pool.length - 1][0];
+    },
+  };
+}
+
+module.exports = { createRng, toSeed, randomSeed };
+
+},
+'src/data/sounds.js': function (module, exports, require) {
+'use strict';
+/**
+ * The four sounds: one pad each. A sound is a production recipe distilled from hit records
+ * (research/10-hit-anatomy.md, twelve archetypes) and written in the words Suno has seen next to
+ * trap and hard hip hop (research/11-suno-lexicon.md). The records and artists are named only in
+ * research and docs, never in a prompt.
+ *
+ * Every pool entry is `{ id, text }` (see src/data/shared.js for the rules). An id means one thing:
+ * where two sounds share an id they share the text, and ratings for it are pooled.
+ *
+ * Hooks carry more:
+ *   name     the short name the Lyrics tags use for the hook sound
+ *   kind     what the hook physically is (hit, line, sample, sped = a pitched-up sample, pad), so
+ *            that only treatments that make sense on it are rolled
+ *   vocal    a sampled voice used as an instrument (a vocal chop, a choir hit): it changes the
+ *            Exclude list and the owner can switch these hooks off
+ *   treated  the text already says how the sound is processed, so no treatment is rolled
+ *   tags     what the hook brings with it; shared entries with a matching `avoidWith` are not
+ *            rolled beside it (a military snare beside brass reads as a marching band)
+ *
+ * `exclude` is the one bare noun a sound adds to the Exclude list: its nearest wrong genre.
+ *
+ * Watched words (kept on purpose, flagged by the lexicon research as pop-leaning; the ratings will
+ * decide): "triumphant" and "major key", both only in the Triumph sound.
+ */
+const SHARED_HOOKS = {
+  synthBrassChords: { id: 'synth-brass-chords', kind: 'line', name: 'the synth brass', text: 'slow regal synth brass chords', tags: ['brass'] },
+  lowChoirHits: { id: 'low-choir-hits', kind: 'hit', name: 'the choir hits', text: 'deep low male choir hits', vocal: true },
+  oneWordVox: { id: 'one-word-vox', kind: 'sample', name: 'the vocal chop', text: 'a one-word vocal sample', vocal: true },
+  soulLowMids: { id: 'soul-low-mids', kind: 'sample', name: 'the soul sample', text: 'an old soul sample with thick low mids' },
+};
+
+const SHARED_SIGNATURES = {
+  answerLow: { id: 'answer-low', text: 'the hook answers itself an octave lower' },
+  oneLoop: { id: 'one-loop', text: 'one short loop repeated until it sticks' },
+  fullStop: { id: 'full-stop', text: 'one full stop of dead silence inside the hook' },
+};
+
+const SOUNDS = [
+  {
+    id: 'boss',
+    name: 'Boss',
+    tagline: 'Southern boss trap: big hits, booming 808, swagger',
+    weight: 1,
+    scenes: [
+      { id: 'southern-slow', text: 'slow heavy southern trap' },
+      { id: 'atl-2000s', text: 'mid-2000s Atlanta trap' },
+      { id: 'southern-dark', text: 'dark southern trap' },
+      { id: 'texas-hard', text: 'hard Texas trap' },
+      { id: 'southern-minimal', text: 'hard minimal southern trap' },
+    ],
+    tempos: [
+      { id: 'boss-slow-half', bpm: [124, 144], halfTime: true, text: 'slow half-time knock' },
+      { id: 'boss-up-half', bpm: [146, 158], halfTime: true, text: 'heavy half-time knock' },
+      { id: 'boss-straight', bpm: [90, 104], halfTime: false, text: 'steady and hard' },
+    ],
+    colours: [
+      { id: 'minor-dark', text: 'dark minor key' },
+      { id: 'minor-proud', text: 'proud minor key' },
+      { id: 'minor-regal', text: 'regal minor key' },
+    ],
+    moods: [
+      { id: 'menacing-confident', text: 'menacing and confident' },
+      { id: 'unbothered', text: 'confident and unbothered' },
+      { id: 'raw-proud', text: 'raw and proud' },
+      { id: 'gritty-victorious', text: 'gritty and victorious' },
+    ],
+    hooks: [
+      SHARED_HOOKS.synthBrassChords,
+      { id: 'synth-brass-stabs', kind: 'hit', name: 'the brass stabs', text: 'low synth brass stabs', tags: ['brass'] },
+      { id: 'orch-hit', kind: 'hit', name: 'the orchestral hit', text: 'one huge orchestral hit' },
+      { id: 'string-hits', kind: 'hit', name: 'the string hits', text: 'orchestral string hits' },
+      SHARED_HOOKS.lowChoirHits,
+      SHARED_HOOKS.oneWordVox,
+      { id: 'shout-hit', kind: 'hit', name: 'the shout', text: 'a two-word shout sample hit like a drum', vocal: true },
+      { id: 'eerie-low-piano', kind: 'line', name: 'the piano loop', text: 'an eerie low piano loop of three notes' },
+      { id: 'organ-climb', kind: 'line', name: 'the organ line', text: 'an eerie minor organ line climbing five notes' },
+      { id: 'dark-bells', kind: 'line', name: 'the bell melody', text: 'a dark bell melody of four notes' },
+      SHARED_HOOKS.soulLowMids,
+    ],
+    signatures: [
+      { id: 'slow-over-fast', text: 'a slow melody of long notes over fast tense hats' },
+      SHARED_SIGNATURES.answerLow,
+      { id: 'hit-then-air', text: 'a huge hit followed by empty air' },
+      { id: 'hook-808-turns', text: 'the hook and the 808 take turns' },
+      SHARED_SIGNATURES.oneLoop,
+      SHARED_SIGNATURES.fullStop,
+    ],
+    exclude: ['brass band'],
+    sliders: { weirdness: [40, 52], styleInfluence: [72, 82] },
+  },
+  {
+    id: 'triumph',
+    name: 'Triumph',
+    tagline: 'Soul-chop triumph: pitched-up soul over hard drums, victory with grit',
+    weight: 1,
+    scenes: [
+      { id: 'sample-hard', text: 'hard sample-based hip hop' },
+      { id: 'chipmunk-soul', text: 'mid-2000s chipmunk soul hip hop' },
+      { id: 'southern-sample', text: 'southern sample trap' },
+      { id: 'hardcore-raw', text: 'raw hardcore hip hop' },
+      { id: 'street-gritty', text: 'gritty street hip hop' },
+    ],
+    tempos: [
+      { id: 'triumph-straight', bpm: [86, 100], halfTime: false, text: 'steady and heavy' },
+      { id: 'triumph-half', bpm: [126, 150], halfTime: true, text: 'slow half-time knock' },
+    ],
+    colours: [
+      { id: 'minor-bittersweet', text: 'bittersweet minor key' },
+      { id: 'minor-proud', text: 'proud minor key' },
+      { id: 'major-hardwon', text: 'hard-won major key', weight: 0.5 },
+    ],
+    moods: [
+      { id: 'gritty-triumphant', text: 'gritty and triumphant' },
+      { id: 'hungry-proud', text: 'hungry and proud' },
+      { id: 'raw-victorious', text: 'raw and victorious' },
+      { id: 'hardwon-proud', text: 'hard-won and proud' },
+    ],
+    hooks: [
+      { id: 'soul-vox-up', kind: 'sped', name: 'the soul chop', text: 'a pitched-up soul vocal sample', vocal: true },
+      { id: 'soul-strings-up', kind: 'sped', name: 'the string sample', text: 'a pitched-up soul string sample' },
+      { id: 'soul-strings-keys', kind: 'sample', name: 'the soul sample', text: 'a 1970s soul sample of strings and keys' },
+      { id: 'soul-choir', kind: 'sample', name: 'the choir chop', text: 'a soul choir sample', vocal: true },
+      { id: 'soul-piano', kind: 'sample', name: 'the piano chop', text: 'a soul piano sample' },
+      { id: 'soul-last-bar', kind: 'sample', name: 'the soul loop', text: 'the last bar of an old soul song looped so it hangs' },
+      SHARED_HOOKS.lowChoirHits,
+      SHARED_HOOKS.soulLowMids,
+      { id: 'string-climb', kind: 'line', name: 'the string line', text: 'a climbing string melody of four notes' },
+      SHARED_HOOKS.synthBrassChords,
+    ],
+    signatures: [
+      { id: 'drums-cut-sample', text: 'the drums cut the sample down each time they hit' },
+      { id: 'drums-alone', text: 'the loop goes silent and the drums carry alone' },
+      { id: 'climb-hold', text: 'a melody that climbs and holds' },
+      SHARED_SIGNATURES.answerLow,
+      SHARED_SIGNATURES.oneLoop,
+    ],
+    exclude: ['neo-soul'],
+    sliders: { weirdness: [38, 50], styleInfluence: [72, 82] },
+  },
+  {
+    id: 'dark',
+    name: 'Dark technical',
+    tagline: 'Dark technical: tense samples, syncopated drums, a hard cut',
+    weight: 1,
+    scenes: [
+      { id: 'dark-trap', text: 'dark trap' },
+      { id: 'dark-atl', text: 'dark Atlanta trap' },
+      { id: 'minimal-hard', text: 'hard minimal trap' },
+      { id: 'cold-menacing', text: 'cold menacing trap' },
+      { id: 'hardcore-dark', text: 'dark hardcore hip hop' },
+    ],
+    tempos: [
+      { id: 'dark-half', bpm: [130, 150], halfTime: true, text: 'tense half-time knock' },
+      { id: 'dark-fast-half', bpm: [152, 168], halfTime: true, text: 'slow pulse with a restless top' },
+      { id: 'dark-straight', bpm: [88, 100], halfTime: false, text: 'steady and tense' },
+    ],
+    colours: [
+      { id: 'minor-dark', text: 'dark minor key' },
+      { id: 'minor-flat2', text: 'minor key with a tense flat second' },
+      { id: 'minor-cold', text: 'cold minor key' },
+    ],
+    moods: [
+      { id: 'tense-hungry', text: 'tense and hungry' },
+      { id: 'cold-menacing', text: 'cold and menacing' },
+      { id: 'ominous-coiled', text: 'ominous and coiled' },
+      { id: 'sinister-sharp', text: 'sinister and sharp' },
+    ],
+    hooks: [
+      { id: 'chant', kind: 'sample', name: 'the chant', text: 'a wordless male chant sample', vocal: true },
+      { id: 'old-choir', kind: 'sample', name: 'the choir sample', text: 'an old choir sample', vocal: true },
+      { id: 'eerie-choir-hits', kind: 'hit', name: 'the choir hits', text: 'low eerie choir hits', vocal: true },
+      SHARED_HOOKS.oneWordVox,
+      { id: 'cold-bell', kind: 'line', name: 'the bell', text: 'a single cold bell note with a long dark tail' },
+      { id: 'detuned-piano', kind: 'line', name: 'the piano figure', text: 'a detuned low piano figure of two notes' },
+      { id: 'eerie-piano', kind: 'line', name: 'the piano loop', text: 'an eerie dark piano loop' },
+      { id: 'low-strings', kind: 'hit', name: 'the low strings', text: 'low strings sawing one note in short strokes' },
+      { id: 'string-stabs', kind: 'hit', name: 'the string stabs', text: 'tense staccato string stabs' },
+      { id: 'soul-dark', kind: 'sample', name: 'the soul chop', text: 'a darkened soul sample' },
+      { id: 'piano-stab', kind: 'hit', name: 'the piano stab', text: 'a choked low piano stab of two notes' },
+    ],
+    signatures: [
+      { id: '808-own-rhythm', text: 'the 808 plays its own rhythm against the kick' },
+      { id: 'one-wrong-note', text: 'one deliberately wrong note in the loop' },
+      { id: 'hook-in-gaps', text: 'the hook sits in the gaps of the kick' },
+      SHARED_SIGNATURES.answerLow,
+      SHARED_SIGNATURES.fullStop,
+    ],
+    structureBias: { 'switch-half': 2.5, 'switch-key': 2.5 },
+    exclude: ['dubstep'],
+    sliders: { weirdness: [45, 58], styleInfluence: [70, 80] },
+  },
+  {
+    id: 'moody',
+    name: 'Moody 808',
+    tagline: 'Moody sparse 808: few sounds, long bass, cold confidence',
+    weight: 1,
+    scenes: [
+      { id: 'moody-minimal', text: 'moody minimal trap' },
+      { id: 'late-night-cold', text: 'cold late-night trap' },
+      { id: 'dark-atmospheric', text: 'dark atmospheric trap' },
+      { id: 'sparse-minimal', text: 'sparse minimal trap' },
+      { id: 'late-night-hiphop', text: 'moody late-night hip hop' },
+    ],
+    tempos: [
+      { id: 'moody-half', bpm: [138, 154], halfTime: true, text: 'slow and floating' },
+      { id: 'moody-up-half', bpm: [156, 170], halfTime: true, text: 'a slow pulse that hovers' },
+      { id: 'moody-straight', bpm: [88, 100], halfTime: false, text: 'unhurried' },
+    ],
+    colours: [
+      { id: 'minor-dark', text: 'dark minor key' },
+      { id: 'minor-cold', text: 'cold minor key' },
+      { id: 'minor-unresolved', text: 'minor key that hangs unresolved' },
+    ],
+    moods: [
+      { id: 'cold-confident', text: 'cold and confident' },
+      { id: 'brooding-sure', text: 'brooding and sure of itself' },
+      { id: 'quiet-menace', text: 'quiet menace' },
+      { id: 'wounded-proud', text: 'wounded but proud' },
+    ],
+    hooks: [
+      { id: 'muffled-piano', kind: 'line', name: 'the piano loop', text: 'a muffled piano loop heard from the next room', treated: true },
+      { id: 'piano-note', kind: 'hit', name: 'the piano note', text: 'one low piano note with a long tail' },
+      { id: 'dark-pad', kind: 'pad', name: 'the pad', text: 'a muffled dark pad holding two chords', treated: true },
+      { id: 'choir-wall', kind: 'pad', name: 'the choir', text: 'a pitched-down choir pad heard through a wall', vocal: true, treated: true },
+      { id: 'vox-smear', kind: 'pad', name: 'the vocal sample', text: 'a pitched-down vocal sample smeared into a pad', vocal: true, treated: true },
+      { id: 'lonely-bell', kind: 'line', name: 'the bell', text: 'a lonely bell melody of few notes' },
+      { id: 'buzz-synth', kind: 'line', name: 'the synth line', text: 'a thin buzzing synth line stepping down three notes' },
+      { id: 'soul-murmur', kind: 'pad', name: 'the soul sample', text: 'an old soul sample filtered down to a murmur', treated: true },
+    ],
+    signatures: [
+      { id: 'hook-far', text: 'the hook far away and the drums close' },
+      { id: '808-leads', text: 'the 808 says more than the melody' },
+      { id: 'bass-leaves', text: 'the bass leaves and the kick carries alone' },
+      SHARED_SIGNATURES.oneLoop,
+    ],
+    sparseBias: 0.7,
+    exclude: ['lo-fi'],
+    sliders: { weirdness: [40, 52], styleInfluence: [70, 80] },
+  },
+];
+
+module.exports = { SOUNDS };
+
+},
+'src/data/shared.js': function (module, exports, require) {
+'use strict';
+/**
+ * Vocabulary every sound shares. Each entry is one decision in a prompt: `{ id, text }`.
+ * `id` is stable (ratings are stored against it), `text` is what Suno reads.
+ *
+ * Rules for a text (enforced by test/vocabulary.test.js):
+ *   - passes the guard (src/domain/guard.js): no jazz, funk, EDM, pop, reggae, rock or transition words
+ *   - one decision: a single phrase with no comma, at most ~70 characters, no trailing punctuation
+ *   - says what is there, never what is absent ("no X" plants X)
+ */
+
+/**
+ * How the hook sound is treated. Chops and slurs are the owner's signatures; "slurred" is said the
+ * way Suno has heard it (slowed and pitched down, chopped and screwed: research/11).
+ * `fits` lists the hook kinds a treatment makes sense on (see `kind` in src/data/sounds.js):
+ * a pad cannot be "dry and loud up front", a pitched-up sample cannot be slowed down.
+ */
+const TREATMENTS = [
+  { id: 'chopped', text: 'chopped and rearranged', fits: ['sample', 'sped', 'line'] },
+  { id: 'chop-stabs', text: 'chopped into short stabs', fits: ['sample', 'sped', 'pad'] },
+  { id: 'screwed', text: 'slowed and pitched down until it slurs', fits: ['sample', 'hit', 'line', 'pad'] },
+  { id: 'retrigger', text: 'retriggered so its first note stutters', fits: ['sample', 'sped', 'hit', 'line'] },
+  { id: 'filtered', text: 'low-pass filtered and distant', fits: ['sample', 'sped', 'line', 'pad'] },
+  { id: 'splice', text: 'looped with the splice left audible', fits: ['sample', 'sped'] },
+  { id: 'choked', text: 'every note choked short', fits: ['hit', 'line'] },
+  { id: 'dry', text: 'dry and loud up front', fits: ['sped', 'hit', 'line'] },
+];
+
+const KICKS = [
+  { id: 'knock', text: 'hard knocking kick' },
+  { id: 'punch', text: 'hard punchy kick' },
+  { id: 'boom', text: 'booming 808 kick' },
+  { id: 'dry-short', text: 'short dry kick with its tail cut' },
+];
+
+/**
+ * The snare. Military snares are the owner's sound and are rolled more often; beside brass the word
+ * reads as a marching band (research/11), so they sit out when the hook is brass. The twitch is a
+ * quiet second tap beside every hit: a property of the drum, in every bar, never a lead-in.
+ */
+const SNARES = [
+  { id: 'military', text: 'snappy military snare tuned high', weight: 1.5, avoidWith: ['brass'] },
+  { id: 'military-twitch', text: 'snappy military snare with a ghost tap beside each hit', weight: 1.5, avoidWith: ['brass'] },
+  { id: 'twitch', text: 'tight snare with a quiet second tap right beside each hit' },
+  { id: 'snappy', text: 'crisp snappy snare' },
+  { id: 'crack', text: 'tight hard snare crack' },
+  { id: 'clap-snare', text: 'sharp clap layered with a tight snare' },
+  { id: 'dry-clap', text: 'one loud bone-dry clap' },
+  { id: 'cavernous', text: 'big cavernous snare' },
+];
+
+/**
+ * One rhythmic idea per roll: where the syncopation and the human feel come from. On the hit
+ * records the drums are steady and one voice moves (research/10 section 4): a missing kick, a late
+ * 808, a hook that lands between the kicks.
+ */
+const FEELS = [
+  { id: 'syncopated-kick', text: 'syncopated kick pattern' },
+  { id: 'kick-pairs', text: 'kicks in tight pairs then a beat of nothing' },
+  { id: 'empty-strong-beat', text: 'one strong beat of every bar left empty' },
+  { id: 'late-808', text: 'the 808 lands late and holds' },
+  { id: 'hook-kick-turns', text: 'the hook and the kick take turns' },
+  { id: 'hook-between', text: 'the hook lands between the kicks' },
+  { id: 'off-grid', text: 'off-grid broken kick placement' },
+  { id: 'late-snare', text: 'the snare always a hair late' },
+  { id: 'stutter-step', text: 'stutter-step drum pattern' },
+  { id: 'straight-hard', text: 'hard straight drums dead on the grid' },
+];
+
+const HATS = [
+  { id: 'sparse', text: 'sparse ticking hi-hats' },
+  { id: 'tight16', text: 'tight 16th hi-hats' },
+  { id: 'triplet', text: 'hi-hats in quick triplet bursts' },
+  { id: 'quiet', text: 'quiet steady hi-hats' },
+  { id: 'skitter', text: 'skittering hi-hats' },
+];
+
+const BASS = [
+  { id: 'long-808', text: 'booming long 808' },
+  { id: 'glide-808', text: 'distorted 808 that glides between notes' },
+  { id: 'punch-808', text: 'short punchy 808 locked to the kick' },
+  { id: 'sub', text: 'deep sub bass holding long notes' },
+  { id: 'two-note-808', text: 'tuned 808 moving between two notes' },
+  { id: 'dying-808', text: 'long 808 notes that die away before the next hit' },
+];
+
+/**
+ * Density. A sparse roll leaves out the hats and the signature and says its space out loud. On the
+ * hit records space is made by leaving hits out, never by turning them down.
+ */
+const SPACES = {
+  sparse: [
+    { id: 'empty', text: 'lots of empty space' },
+    { id: 'pockets', text: 'sparse with pockets of silence' },
+    { id: 'negative', text: 'minimal with negative space' },
+    { id: 'three-elements', text: 'only three elements with air between them' },
+    { id: 'hook-rests', text: 'the hook rests for half of every bar' },
+  ],
+  full: [
+    { id: 'bass-heavy', text: 'bass-heavy and loud' },
+    { id: 'hard-full', text: 'hard-hitting and full' },
+    { id: 'big-drums', text: 'big hard-hitting drums' },
+  ],
+};
+
+/** The drums are the loudest, driest thing on these records; the hook is distant, thin or chopped. */
+const MIXES = [
+  { id: 'dry-punch', text: 'dry punchy mix' },
+  { id: 'drums-top', text: 'loud dry mix with the drums on top' },
+  { id: 'raw', text: 'gritty raw mix' },
+  { id: 'clean-low', text: 'huge clean low end' },
+  { id: 'low-crisp', text: 'heavy low end and a crisp top' },
+  { id: 'dry-drums-far-hook', text: 'bone-dry drums and a distant hook' },
+];
+
+/**
+ * Lyrics-field structures. `name` is for people (the page and reports); `lines` are bracket tags;
+ * {HOOK} is the hook sound's short name. `styleNote` is an extra Style decision for structures
+ * that change state halfway.
+ *
+ * The hit records arrange by muting (the hook sits out, the 808 leaves), never by building, and a
+ * beat switch is a hard cut into a second finished beat (research/10). Fewer sections mean fewer
+ * boundaries for Suno to decorate, so every structure is short, the drums never drop out (a drum
+ * re-entry invites a lead-in), and the two switches are rolled half as often as the rest unless a
+ * sound raises them with `structureBias`.
+ */
+const STRUCTURES = [
+  { id: 'hook-verse', name: 'hook, verse, hook', lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Hook | full beat, {HOOK} up front]'] },
+  { id: 'verse-hook', name: 'verse first, then the hook', lines: ['[Verse | drums and 808, {HOOK} muted]', '[Hook | same drums, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Hook | same drums, {HOOK} up front]'] },
+  { id: 'one-loop', name: 'one loop all song', lines: ['[Hook | the same loop all song, {HOOK} up front]'] },
+  { id: 'bass-out', name: 'the 808 leaves for the verse', lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, the 808 muted, {HOOK} quieter]', '[Hook | full beat, the 808 back, {HOOK} up front]'] },
+  { id: 'switch-half', name: 'hard cut into a slower second beat', weight: 0.5, lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Beat Switch | hard cut to slower heavier drums, {HOOK} pitched down]', '[Hook | slower heavier drums, {HOOK} pitched down]'], styleNote: 'a hard cut halfway into a second slower heavier beat' },
+  { id: 'switch-key', name: 'hard cut into a second beat a minor third lower', weight: 0.5, lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Beat Switch | hard cut, everything a minor third lower]', '[Hook | a minor third lower, {HOOK} up front]'], styleNote: 'a hard cut halfway into a second beat a minor third lower' },
+];
+
+/**
+ * Always in the Exclude Styles field: bare nouns, the genres and devices the owner named. A sound
+ * adds the one nearest wrong genre of its own (`exclude` in src/data/sounds.js). Short lists work best (research/07).
+ */
+const EXCLUDE_BASE = ['drum fills', 'toms', 'DJ scratches', 'jazz', 'funk', 'EDM', 'pop', 'guitar'];
+/** Which vocal terms to exclude: a chopped vocal or choir hook must survive, sung and rapped lines must not. */
+const EXCLUDE_VOCALS = { instrumental: ['vocals'], vocalHook: ['lead vocals', 'rapping', 'singing'] };
+
+/** Title words: neutral, short, never a genre. */
+const TITLE_A = ['Cold', 'Iron', 'Heavy', 'Last', 'Late', 'Black', 'Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Hard', 'Bare', 'Slow', 'Blood', 'Burnt', 'Steel', 'Dead', 'High', 'Low'];
+const TITLE_B = ['Crown', 'Verdict', 'Ledger', 'Altar', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Curfew', 'Oath', 'Furnace', 'Marble', 'Hunger', 'Rival', 'Sentence', 'Pulpit', 'Vault', 'Warning', 'Throne', 'Proof'];
+
+module.exports = { TREATMENTS, KICKS, SNARES, FEELS, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
+
+},
+'src/domain/render.js': function (module, exports, require) {
+'use strict';
+/**
+ * Rendering a recipe into the three Suno fields. Pure: recipe in, text out.
+ *
+ * The Style field is a list of decisions, most important first (research/07: the model listens to
+ * the genre, mood and era words and a few named sounds; long descriptions get averaged away):
+ *   scene, tempo and feel, key colour, mood, "instrumental", the hook and its treatment,
+ *   the signature, the bass, kick, snare, rhythmic feel, hats, space, mix.
+ */
+const { createRng } = require('src/core/rng.js');
+const shared = require('src/data/shared.js');
+const { SUNO } = require('src/data/suno.js');
+
+const joinDecisions = (decisions) => decisions.filter(Boolean).join(', ');
+
+function renderStyle(recipe) {
+  const p = recipe.parts;
+  return joinDecisions([
+    p.scene.text,
+    `${recipe.bpm} BPM${recipe.halfTime ? ' half-time' : ''}`,
+    p.tempo.text,
+    p.colour.text,
+    p.mood.text,
+    'instrumental',
+    `${p.hook.text} as the hook`,
+    p.treatment && p.treatment.text,
+    p.signature && p.signature.text,
+    p.structure.styleNote,
+    p.bass.text,
+    p.kick.text,
+    p.snare.text,
+    p.feel.text,
+    p.hats && p.hats.text,
+    p.space.text,
+    p.mix.text,
+  ]);
+}
+
+function renderLyrics(recipe) {
+  const lines = recipe.parts.structure.lines.map((line) => line.replace(/\{HOOK\}/g, recipe.parts.hook.name));
+  return ['[Instrumental]', ...lines, '[End]'].join('\n\n');
+}
+
+function renderExclude(recipe) {
+  const vocals = recipe.parts.hook.vocal ? shared.EXCLUDE_VOCALS.vocalHook : shared.EXCLUDE_VOCALS.instrumental;
+  return [...vocals, ...shared.EXCLUDE_BASE, ...(recipe.sound.exclude || [])].join(', ');
+}
+
+function renderTitle(recipe) {
+  const rng = createRng(recipe.titleSeed);
+  return `${rng.pick(shared.TITLE_A)} ${rng.pick(shared.TITLE_B)}`.slice(0, SUNO.limits.title);
+}
+
+function renderSliders(recipe) {
+  const rng = createRng(recipe.titleSeed + 1);
+  const { weirdness, styleInfluence } = recipe.sound.sliders;
+  return { weirdness: rng.int(weirdness[0], weirdness[1]), styleInfluence: rng.int(styleInfluence[0], styleInfluence[1]) };
+}
+
+/** @returns {{style: string, lyrics: string, exclude: string, title: string, sliders: {weirdness: number, styleInfluence: number}}} */
+function render(recipe) {
+  return { style: renderStyle(recipe), lyrics: renderLyrics(recipe), exclude: renderExclude(recipe), title: renderTitle(recipe), sliders: renderSliders(recipe) };
+}
+
+module.exports = { render };
+
+},
+'src/data/suno.js': function (module, exports, require) {
+'use strict';
+/**
+ * What this project believes about Suno, in one place. Sources: research/01-suno-platform.md and
+ * research/07-suno-practice-2026-11.md (community-grade evidence; see the grades there).
+ * Change a value only with a source, and note the date.
+ *
+ * Deliberately unused: uploads, Audio Influence, Cover, and MIDI in Create (launched 2026-11-04;
+ * Simple mode and v6-wild only, with no Styles, Lyrics, Exclude or sliders: research/11 section on
+ * MIDI). The owner's rule is that all steering is text and sliders.
+ */
+const SUNO = {
+  verifiedOn: '2026-11-23',
+  models: { default: 'v6', wild: 'v6-wild' },
+  limits: { style: 1000, lyrics: 5000, exclude: 1000, title: 80 },
+  /** A Style field is a list of decisions. Nobody recommends filling the 1000 characters. */
+  styleTarget: { minChars: 260, maxChars: 640, minDecisions: 10, maxDecisions: 18 },
+  settings: {
+    mode: 'Custom',
+    instrumental: true,
+    variety: 'Off',
+    maxMode: true,
+    duration: 'Custom, about 3:00',
+  },
+};
+
+module.exports = { SUNO };
+
+},
+'src/domain/qa.js': function (module, exports, require) {
+'use strict';
+/**
+ * Checks a finished block before it is shown: the invariants a prompt must hold whatever was rolled.
+ * Returns errors (never ship) and warnings (worth a look).
+ */
+const { findDrift } = require('src/domain/guard.js');
+const { SUNO } = require('src/data/suno.js');
+
+function check(block) {
+  const errors = [];
+  const warnings = [];
+  const { style, lyrics, exclude, title } = block;
+  const { limits, styleTarget } = SUNO;
+
+  if (style.length > limits.style) errors.push(`Style is ${style.length} characters; the limit is ${limits.style}.`);
+  if (lyrics.length > limits.lyrics) errors.push(`Lyrics is ${lyrics.length} characters; the limit is ${limits.lyrics}.`);
+  if (exclude.length > limits.exclude) errors.push(`Exclude is ${exclude.length} characters; the limit is ${limits.exclude}.`);
+  if (title.length > limits.title) errors.push(`Title is ${title.length} characters; the limit is ${limits.title}.`);
+
+  for (const [field, text] of [['Style', style], ['Lyrics', lyrics], ['Title', title]]) {
+    for (const hit of findDrift(text)) errors.push(`${field} carries "${hit.word}" (${hit.family}).`);
+  }
+  if (/\b(no|without)\s+[a-z]/i.test(style)) errors.push('Style contains a negation; naming a thing to forbid it plants it.');
+
+  if (!/\binstrumental\b/.test(style)) errors.push('Style must say "instrumental".');
+  if (!/\b\d{2,3} BPM\b/.test(style)) errors.push('Style must state the tempo.');
+  const lines = lyrics.split('\n').filter((l) => l.trim());
+  if (lines[0] !== '[Instrumental]') errors.push('Lyrics must begin with [Instrumental].');
+  if (lines[lines.length - 1] !== '[End]') errors.push('Lyrics must end with [End].');
+  if (lines.some((l) => !/^\[[^\]]+\]$/.test(l))) errors.push('Every Lyrics line must be one bracket tag; bare text gets sung.');
+  if (/[()]/.test(lyrics)) errors.push('Lyrics must not contain parentheses; Suno sings them.');
+  if (!/\bvocals\b/.test(exclude)) errors.push('Exclude must ban vocals (or lead vocals when the hook is a sampled voice).');
+
+  const decisions = style.split(', ').length;
+  if (style.length > styleTarget.maxChars) warnings.push(`Style is ${style.length} characters; the target is under ${styleTarget.maxChars}.`);
+  if (style.length < styleTarget.minChars) warnings.push(`Style is only ${style.length} characters.`);
+  if (decisions > styleTarget.maxDecisions + 6) warnings.push(`Style makes ${decisions} decisions; fewer land harder.`);
+
+  return { ok: errors.length === 0, errors, warnings };
+}
+
+module.exports = { check };
+
+},
+'src/domain/guard.js': function (module, exports, require) {
+'use strict';
+/**
+ * The guard: finds words that pull a prompt somewhere the owner does not want it to go.
+ * Pure functions over text; the vocabulary tests and the QA step both call it.
+ */
+const { DRIFT, NAMES } = require('src/data/banned.js');
+
+const compile = (words) => new RegExp(`\\b(${words.join('|')})\\b`, 'i');
+const FAMILIES = Object.entries(DRIFT).map(([family, words]) => ({ family, pattern: compile(words) }));
+const NAME_PATTERN = compile(NAMES);
+const COMPARISON = /\b(type beat|in the style of|sounds? like [A-Z])/;
+
+/**
+ * @param {string} text
+ * @param {{allow?: RegExp}} [options] allow: words to ignore (a caller that needs one banned word says so explicitly)
+ * @returns {Array<{family: string, word: string}>} every drift word, artist name or comparison found
+ */
+function findDrift(text, { allow } = {}) {
+  if (!text) return [];
+  const scrubbed = allow ? text.replace(new RegExp(allow.source, 'gi'), ' ') : text;
+  const hits = [];
+  for (const { family, pattern } of FAMILIES) {
+    const match = scrubbed.match(pattern);
+    if (match) hits.push({ family, word: match[0] });
+  }
+  const name = scrubbed.match(NAME_PATTERN);
+  if (name) hits.push({ family: 'names', word: name[0] });
+  const comparison = scrubbed.match(COMPARISON);
+  if (comparison) hits.push({ family: 'names', word: comparison[0] });
+  return hits;
+}
+
+const isClean = (text, options) => findDrift(text, options).length === 0;
+
+module.exports = { findDrift, isClean };
+
+},
+'src/data/banned.js': function (module, exports, require) {
+'use strict';
+/**
+ * Words that may never appear in a generated prompt, grouped by where they pull the music.
+ * Each family is something the owner has heard go wrong in a rendered take and named. The guard
+ * (src/domain/guard.js) checks every vocabulary string and every finished prompt against these.
+ *
+ * Two sources: the owner's ear, and research/11-suno-lexicon.md, which counted the company each
+ * word keeps in published Suno prompts. That is how some of the owner's own words got here:
+ * "swagger" lives in g-funk and funk-brass prompts, "defiant" only in rock prompts, "tuba" and
+ * "trombone" in brass-band and banda prompts, "marching" snares in drumline prompts, "riff" in rock,
+ * and "baritone" is always a singer.
+ * The feeling stays; the prompt says it in words Suno has seen next to trap (docs/DESIGN.md).
+ *
+ * Add a word here when the ear finds a new one. Never remove one without a listening test.
+ */
+const DRIFT = {
+  jazz: ['jazz\\w*', 'swing\\w*', 'swung', 'bebop', 'sax\\w*', 'rhodes', 'wurlitzer', 'vibraphone', 'upright bass', 'walking bass', 'brushed', 'brushes', 'lounge', 'smooth', 'neo-?soul', 'fusion', 'big band', 'dixieland', 'ragtime', 'scat', 'trumpets?', 'flutes?', 'clarinet', 'elevator', 'mellow', 'chill\\w*', 'lo-?fi', 'electric piano', 'soulful', 'warm\\w*', 'laid-back', 'behind the beat', 'live', 'gospel', 'dusty', 'boom bap', 'underground', 'east coast', 'trap soul', 'soul trap', 'conscious', 'head-nod'],
+  funk: ['funk\\w*', 'disco', 'boogie', 'wah', 'slap bass', 'clav\\w*', 'groov\\w*', 'strut\\w*', 'bounc\\w*', 'brass band', 'second-line', 'festive', 'parade', 'carnival', 'tambourines?', 'congas?', 'bongos?', 'cowbell', 'tubas?', 'sousaphone', 'trombones?', 'marching', 'drumline', 'fanfare', 'horn section', 'horn stabs?', 'celebratory', 'handclaps?', 'danceable', 'breakbeats?', 'old school', 'west coast', 'dirty south', 'crunk', 'hyphy', 'talkbox', 'swagger\\w*'],
+  edm: ['edm', 'house', 'techno', 'trance', 'dubstep', 'rave', 'electro', 'hardstyle', 'drum and bass', 'dnb', 'future bass', 'synthwave', 'supersaw', 'sidechain\\w*', 'festival', 'club', 'dancefloor', 'four on the floor', 'risers?', 'build-?ups?', 'drops?', 'glitch\\w*', 'arpeggi\\w*', 'synth stabs?', 'euphoric', 'futuristic', 'electronic', 'pumping', 'wobble', 'rage', 'hyperpop'],
+  pop: ['pop', 'bubblegum', 'disney', 'kids', 'cartoon', 'playful', 'cheerful', 'happy', 'sunny', 'bright', 'cute', 'sweet', 'sparkl\\w*', 'whistl\\w*', 'ukulele', 'glockenspiel', 'xylophone', 'marimba', 'music box', 'toy', 'party', 'feel-good', 'uplifting', 'tropical', 'k-pop', 'catchy', 'upbeat', 'anthem\\w*', 'glossy', 'polished', 'pluck\\w*', 'radio', 'lush', 'fun', 'snaps?'],
+  reggae: ['reggae', 'dancehall', 'ska', 'dub', 'calypso', 'island', 'skank\\w*', 'afrobeats?', 'off-?beat', 'riddim', 'dembow', 'afro'],
+  rock: ['guitars?', 'banjo', 'dobro', 'mandolin', 'harmonica', 'fiddle', 'rock', 'metal', 'punk', 'country', 'bluegrass', 'zydeco', 'riffs?', 'stadium', 'arena', 'stomp\\w*', 'defiant', 'band', 'drum kit', 'power chords'],
+  transitions: ['fills?', 'roll(s|ing|ed)?', 'sweeps?', 'transitions?', 'toms?', 'tom-toms?', 'crash(es)?', 'scratch\\w*', 'turntabl\\w*', 'dj', 'vinyl', 'tape stop', 'reverse\\w*', 'breakdowns?', 'intro', 'outro', 'bridge', 'interlude', 'pickup', 'lead-in', 'turnaround'],
+  score: ['cinematic', 'epic', 'film score', 'soundtrack', 'trailer', 'orchestra', 'symphon\\w*', 'ambient', 'ethereal', 'new age', 'low brass', 'timpani', 'swells?'],
+  singing: ['rap', 'rapper', 'rapping', 'sing', 'sings', 'singing', 'singer', 'sung', 'lyrics?', 'verse about', 'ad-?libs?', 'spoken', 'talking', 'baritone', 'tenor', 'falsetto'],
+};
+
+/**
+ * Artists, producers and labels. Suno rewrites a prompt that carries a name, and the point of this
+ * project is to describe a sound, never to borrow one.
+ */
+const NAMES = [
+  'lil wayne', 'weezy', 'j\\.? ?cole', 'bigxthaplug', 'big x tha plug', 'big x the plug', 'jid', 'j\\.i\\.d', 'connor price', 't\\.i\\.', 'tip harris',
+  'ludacris', 'jadakiss', 'usher', 'drake', 'kanye', 'jay-?z', 'just blaze', 'timbaland', 'pharrell', 'neptunes', 'mannie fresh', 'swizz beatz',
+  'dj toomp', 'lil jon', 'metro boomin', 'zaytoven', 'bangladesh', 'boi-?1da', 'alchemist', 'dj premier', 'dr\\.? dre', 'kendrick', 'travis scott',
+  'future', 'young thug', 'gucci mane', 'jeezy', 'rick ross', 'three 6 mafia', 'dj screw', 'j dilla', 'madlib', 'tay keith', 'mike will', 'southside',
+  'pi\'erre', 'wheezy', 'cash money', 'roc-?a-?fella', 'dreamville', 'ovo',
+];
+
+module.exports = { DRIFT, NAMES };
+
+},
+'src/domain/learn.js': function (module, exports, require) {
+'use strict';
+/**
+ * Learning from the owner's ear. A rating is a verdict on one roll plus, for a rejected take, the
+ * reasons. Every roll is a set of picks (slot -> vocabulary id), so a verdict can be credited to the
+ * ingredients that plausibly caused it. The roller multiplies each ingredient's base weight by
+ * `multiplier()`: bangers are rolled more, rejected ingredients less, and nothing is ever removed
+ * outright (the floor keeps exploring).
+ *
+ * Pure functions: ratings in, numbers out. Storage belongs to the caller.
+ */
+
+/** Why a take was rejected, and which slots of the recipe that reason points at. */
+const REASONS = {
+  jazzy: { label: 'Jazzy or funky', blames: ['hook', 'scene', 'signature', 'colour'] },
+  edm: { label: 'EDM or techno', blames: ['hook', 'scene', 'hats', 'mix'] },
+  pop: { label: 'Pop or Disney', blames: ['hook', 'scene', 'colour', 'mood'] },
+  fills: { label: 'Fills, lead-ins, scratches', blames: ['structure', 'hats', 'feel', 'snare'] },
+  generic: { label: 'Generic, heard it before', blames: ['hook', 'treatment', 'signature', 'feel'] },
+  busy: { label: 'Too busy, no space', blames: ['density', 'space', 'hats', 'signature'] },
+  drums: { label: 'Weak drums', blames: ['kick', 'snare', 'mix', 'feel'] },
+  vocals: { label: 'Singing or rapping', blames: ['hook'] },
+  vibe: { label: 'Wrong vibe', blames: ['sound', 'mood', 'scene', 'tempo'] },
+};
+
+const VERDICTS = ['banger', 'ok', 'trash'];
+const key = (slot, id) => `${slot}:${id}`;
+
+/**
+ * @param {Array<{verdict: string, reasons?: string[], picks: Record<string, string>}>} ratings
+ * @returns {Map<string, {up: number, down: number}>} evidence per ingredient key ("slot:id")
+ */
+function tally(ratings) {
+  const stats = new Map();
+  const bump = (k, field, amount) => {
+    const s = stats.get(k) || { up: 0, down: 0 };
+    s[field] += amount;
+    stats.set(k, s);
+  };
+  for (const rating of ratings || []) {
+    if (!rating || !rating.picks || !VERDICTS.includes(rating.verdict)) continue;
+    const slots = Object.entries(rating.picks);
+    if (rating.verdict === 'banger') {
+      for (const [slot, id] of slots) bump(key(slot, id), 'up', 1);
+    } else if (rating.verdict === 'trash') {
+      const blamed = new Set((rating.reasons || []).flatMap((r) => (REASONS[r] ? REASONS[r].blames : [])));
+      // With no reason given the whole recipe shares the blame, lightly.
+      for (const [slot, id] of slots) {
+        if (blamed.size === 0) bump(key(slot, id), 'down', 0.5);
+        else if (blamed.has(slot)) bump(key(slot, id), 'down', 1);
+      }
+    }
+  }
+  return stats;
+}
+
+const MIN_MULTIPLIER = 0.12;
+const MAX_MULTIPLIER = 4;
+
+/**
+ * Weight multiplier from evidence: the posterior mean of a Beta(1,1) prior, scaled so that no
+ * evidence gives 1, then sharpened. Three bangers and no rejections give about 2; three rejections
+ * and no bangers about 0.25.
+ */
+function multiplier(stat) {
+  if (!stat) return 1;
+  const mean = (stat.up + 1) / (stat.up + stat.down + 2);
+  return Math.min(MAX_MULTIPLIER, Math.max(MIN_MULTIPLIER, Math.pow(2 * mean, 1.5)));
+}
+
+/** @returns {(slot: string, id: string) => number} */
+function weightsFrom(ratings) {
+  const stats = tally(ratings);
+  return (slot, id) => multiplier(stats.get(key(slot, id)));
+}
+
+/** A readable summary for the page and for a report the owner can send back. */
+function summarize(ratings) {
+  const valid = (ratings || []).filter((r) => r && VERDICTS.includes(r.verdict));
+  const count = (verdict) => valid.filter((r) => r.verdict === verdict).length;
+  const reasons = {};
+  for (const r of valid) for (const reason of r.reasons || []) if (REASONS[reason]) reasons[reason] = (reasons[reason] || 0) + 1;
+  const ranked = [...tally(valid).entries()]
+    .map(([k, s]) => ({ key: k, up: s.up, down: s.down, multiplier: multiplier(s) }))
+    .filter((x) => x.up + x.down >= 1);
+  const best = ranked.filter((x) => x.multiplier > 1).sort((a, b) => b.multiplier - a.multiplier).slice(0, 8);
+  const worst = ranked.filter((x) => x.multiplier < 1).sort((a, b) => a.multiplier - b.multiplier).slice(0, 8);
+  return { total: valid.length, bangers: count('banger'), ok: count('ok'), trash: count('trash'), reasons, best, worst };
+}
+
+module.exports = { REASONS, VERDICTS, tally, multiplier, weightsFrom, summarize, MIN_MULTIPLIER, MAX_MULTIPLIER };
+
+},
+'src/domain/catalogue.js': function (module, exports, require) {
+'use strict';
+/**
+ * The catalogue: every ingredient a roll can pick, addressable by the same "slot:id" key that
+ * ratings are credited to (src/domain/learn.js). Lets the page and reports say "Hook: baritone
+ * choir hits" instead of "hook:choir-hit".
+ */
+const { SOUNDS } = require('src/data/sounds.js');
+const shared = require('src/data/shared.js');
+
+const SLOT_LABELS = {
+  sound: 'Sound', density: 'Density', scene: 'Scene', tempo: 'Tempo', colour: 'Key colour', mood: 'Mood',
+  hook: 'Hook', treatment: 'Treatment', signature: 'Signature', structure: 'Structure', bass: 'Bass',
+  kick: 'Kick', snare: 'Snare', feel: 'Rhythm', hats: 'Hi-hats', space: 'Space', mix: 'Mix',
+};
+
+/** Slots a sound owns, mapped to the pool name on the sound. */
+const SOUND_POOLS = { scene: 'scenes', tempo: 'tempos', colour: 'colours', mood: 'moods', hook: 'hooks', signature: 'signatures' };
+/** Slots every sound shares. */
+const SHARED_POOLS = {
+  treatment: shared.TREATMENTS, bass: shared.BASS, kick: shared.KICKS, snare: shared.SNARES, feel: shared.FEELS,
+  hats: shared.HATS, mix: shared.MIXES, space: [...shared.SPACES.sparse, ...shared.SPACES.full],
+  structure: shared.STRUCTURES.map((s) => ({ id: s.id, text: s.name })),
+  density: [{ id: 'sparse', text: 'sparse, with empty space' }, { id: 'full', text: 'full' }],
+};
+
+/** @returns {Array<{slot: string, id: string, text: string, sound?: string}>} every ingredient, one row per place it appears */
+function entries() {
+  const rows = SOUNDS.map((s) => ({ slot: 'sound', id: s.id, text: s.name }));
+  for (const sound of SOUNDS) {
+    for (const [slot, pool] of Object.entries(SOUND_POOLS)) {
+      for (const item of sound[pool]) rows.push({ slot, id: item.id, text: item.text, sound: sound.id });
+    }
+  }
+  for (const [slot, pool] of Object.entries(SHARED_POOLS)) for (const item of pool) rows.push({ slot, id: item.id, text: item.text });
+  return rows;
+}
+
+const BY_KEY = new Map(entries().map((row) => [`${row.slot}:${row.id}`, row]));
+
+/**
+ * @param {string} key "slot:id"
+ * @returns {{slot: string, id: string, slotLabel: string, text: string}} a readable name; unknown keys
+ *   (vocabulary that has since been removed) fall back to the raw id
+ */
+function describe(key) {
+  const at = String(key).indexOf(':');
+  const slot = at < 0 ? String(key) : key.slice(0, at);
+  const id = at < 0 ? '' : key.slice(at + 1);
+  const row = BY_KEY.get(key);
+  return { slot, id, slotLabel: SLOT_LABELS[slot] || slot, text: row ? row.text : id };
+}
+
+module.exports = { SLOT_LABELS, entries, describe };
+
+},
+'src/domain/format.js': function (module, exports, require) {
+'use strict';
+/**
+ * Plain-text views of a block and of the rating summary, for the terminal and for anything that
+ * is pasted or sent. Pure: data in, text out. The fields come in Suno's own order.
+ */
+const { describe } = require('src/domain/catalogue.js');
+const { REASONS } = require('src/domain/learn.js');
+
+const fence = (text) => ['```', text, '```'].join('\n');
+const onOff = (value) => (value ? 'On' : 'Off');
+
+/** One line of everything to set in Suno outside the three text fields. */
+function settingsLine(block) {
+  const s = block.settings;
+  return [
+    `Model ${s.model}`, `${s.mode} mode`, `Instrumental ${onOff(s.instrumental)}`, `Variety ${s.variety}`, `Max Mode ${onOff(s.maxMode)}`,
+    `Weirdness ${block.sliders.weirdness}`, `Style Influence ${block.sliders.styleInfluence}`, `Duration ${s.duration}`,
+  ].join(' | ');
+}
+
+/** A copy-ready block: title, settings, then Lyrics, Styles and Exclude Styles each in its own fence. */
+function formatBlock(block) {
+  const lines = [
+    `# ${block.title}`,
+    `${block.sound.name} | ${block.bpm} BPM${block.halfTime ? ' half-time' : ''} | ${block.density} | seed ${block.seed}`,
+    '',
+    `SETTINGS: ${settingsLine(block)}`,
+    '',
+    'LYRICS', fence(block.lyrics), '',
+    `STYLES (${block.style.length} characters)`, fence(block.style), '',
+    'EXCLUDE STYLES', fence(block.exclude),
+  ];
+  if (!block.qa.ok) lines.push('', 'QA ERRORS', ...block.qa.errors.map((e) => `- ${e}`));
+  if (block.qa.warnings.length) lines.push('', 'QA WARNINGS', ...block.qa.warnings.map((w) => `- ${w}`));
+  return lines.join('\n');
+}
+
+const ingredientLine = (x) => {
+  const d = describe(x.key);
+  return `- ${d.slotLabel}: ${d.text} (x${x.multiplier.toFixed(2)}; ${x.up} up, ${x.down} down)`;
+};
+
+/** @param {ReturnType<import('./learn').summarize>} summary */
+function formatSummary(summary) {
+  const lines = [`${summary.total} rated: ${summary.bangers} bangers, ${summary.ok} ok, ${summary.trash} trash`];
+  const reasons = Object.entries(summary.reasons).sort((a, b) => b[1] - a[1]);
+  if (reasons.length) lines.push('', 'Why takes were rejected', ...reasons.map(([id, n]) => `- ${REASONS[id].label}: ${n}`));
+  if (summary.best.length) lines.push('', 'Rolling more of', ...summary.best.map(ingredientLine));
+  if (summary.worst.length) lines.push('', 'Rolling less of', ...summary.worst.map(ingredientLine));
+  return lines.join('\n');
+}
+
+module.exports = { formatBlock, formatSummary, settingsLine };
+
+}
+};
+var cache = {};
+function load(id) {
+  if (cache[id]) return cache[id].exports;
+  var module = (cache[id] = { exports: {} });
+  definitions[id](module, module.exports, load);
+  return module.exports;
+}
+window.SunoForge = load('src/index.js');
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  const Forge = window.SunoForge;
+  const PREFS_KEY = 'sunoForge.v3.prefs';
+  const RATINGS_KEY = 'sunoForge.v3.ratings';
+  const RATINGS_COLLECTION = 'ratings';
+  const HISTORY_LIMIT = 40;
+  const $ = (id) => document.getElementById(id);
+
+  const state = {
+    block: null,
+    sound: 'any',
+    prefs: { vocalChops: true, density: 'auto' },
+    /** id -> rating. A rating with `deleted: true` is a tombstone waiting for the shared store. */
+    ratings: new Map(),
+    db: null,
+  };
+
+  /* ---------- small helpers ---------- */
+
+  function el(tag, props, children) {
+    const node = document.createElement(tag);
+    for (const [name, value] of Object.entries(props || {})) {
+      if (name === 'text') node.textContent = value;
+      else if (name === 'class') node.className = value;
+      else node.setAttribute(name, value);
+    }
+    for (const child of children || []) node.append(child);
+    return node;
+  }
+  function readJson(key, fallback) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+  }
+  function writeJson(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* the page works without storage */ }
+  }
+  const text = (value, max) => (typeof value === 'string' ? value.slice(0, max) : '');
+
+  async function copyText(value, button, sourceNode) {
+    let copied = false;
+    try { await navigator.clipboard.writeText(value); copied = true; } catch (e) {
+      const area = el('textarea', { 'aria-hidden': 'true', style: 'position:fixed;top:0;left:0;opacity:0' });
+      area.value = value;
+      document.body.append(area);
+      area.select();
+      try { copied = document.execCommand('copy'); } catch (e2) { copied = false; }
+      area.remove();
+    }
+    if (!copied && sourceNode) {
+      const range = document.createRange();
+      range.selectNodeContents(sourceNode);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+    const label = button.dataset.label || (button.dataset.label = button.textContent);
+    button.textContent = copied ? 'Copied' : 'Selected: press copy';
+    button.dataset.done = String(copied);
+    setTimeout(() => { button.textContent = label; delete button.dataset.done; }, 1600);
+    return copied;
+  }
+
+  /* ---------- ratings: one record per take ---------- */
+
+  const liveRatings = () => [...state.ratings.values()].filter((r) => !r.deleted);
+  const persistLocal = () => writeJson(RATINGS_KEY, [...state.ratings.values()]);
+
+  /** Anything read from storage or the shared store is data, never markup: coerce it to the known shape. */
+  function cleanRating(id, raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    if (raw.deleted) return { id, deleted: true, at: text(raw.at, 40), synced: !!raw.synced };
+    if (!Forge.learn.VERDICTS.includes(raw.verdict) || !raw.picks || typeof raw.picks !== 'object') return null;
+    const picks = {};
+    for (const [slot, pick] of Object.entries(raw.picks).slice(0, 40)) if (typeof pick === 'string') picks[text(slot, 40)] = text(pick, 80);
+    const take = raw.take && typeof raw.take === 'object' ? raw.take : {};
+    const sliders = take.sliders && typeof take.sliders === 'object' ? take.sliders : {};
+    return {
+      id,
+      at: text(raw.at, 40),
+      verdict: raw.verdict,
+      reasons: Array.isArray(raw.reasons) ? raw.reasons.filter((r) => Object.prototype.hasOwnProperty.call(Forge.learn.REASONS, r)) : [],
+      note: text(raw.note, 240),
+      picks,
+      take: {
+        title: text(take.title, 80), soundName: text(take.soundName, 40), seed: Number(take.seed) || 0, bpm: Number(take.bpm) || 0,
+        halfTime: !!take.halfTime, density: text(take.density, 12), hookVocal: !!take.hookVocal,
+        style: text(take.style, 1000), lyrics: text(take.lyrics, 5000), exclude: text(take.exclude, 1000),
+        sliders: { weirdness: Number(sliders.weirdness) || 0, styleInfluence: Number(sliders.styleInfluence) || 0 },
+      },
+      synced: !!raw.synced,
+    };
+  }
+  const toDocument = (rating) => ({ at: rating.at, verdict: rating.verdict, reasons: rating.reasons, note: rating.note, picks: rating.picks, take: rating.take, v: 3 });
+
+  function ratingFor(block, verdict, previous) {
+    return {
+      id: block.id,
+      at: new Date().toISOString(),
+      verdict,
+      reasons: verdict === 'trash' && previous ? previous.reasons : [],
+      note: previous ? previous.note : '',
+      picks: block.picks,
+      take: {
+        title: block.title, soundName: block.sound.name, seed: block.seed, bpm: block.bpm, halfTime: block.halfTime, density: block.density,
+        hookVocal: block.hook.vocal, style: block.style, lyrics: block.lyrics, exclude: block.exclude, sliders: block.sliders,
+      },
+      synced: false,
+    };
+  }
+  const blockFromRating = (rating) => ({
+    id: rating.id, seed: rating.take.seed, sound: { id: rating.picks.sound, name: rating.take.soundName }, bpm: rating.take.bpm,
+    halfTime: rating.take.halfTime, density: rating.take.density, hook: { id: rating.picks.hook, vocal: rating.take.hookVocal },
+    picks: rating.picks, style: rating.take.style, lyrics: rating.take.lyrics, exclude: rating.take.exclude, title: rating.take.title,
+    sliders: rating.take.sliders, settings: Object.assign({ model: Forge.SUNO.models.default }, Forge.SUNO.settings), qa: { ok: true, errors: [], warnings: [] },
+  });
+
+  function putRating(rating) {
+    state.ratings.set(rating.id, rating);
+    persistLocal();
+    queuePush(rating.id);
+    renderRate();
+    renderLearned();
+  }
+  function removeRating(id) {
+    const existing = state.ratings.get(id);
+    if (!existing) return;
+    if (existing.synced || state.db) state.ratings.set(id, { id, deleted: true, at: new Date().toISOString(), synced: existing.synced });
+    else state.ratings.delete(id);
+    persistLocal();
+    queuePush(id);
+    renderRate();
+    renderLearned();
+  }
+
+  /* ---------- the shared store: a mirror of the ratings, so they follow the owner across devices ---------- */
+
+  const pending = new Set();
+  const retried = new Set();
+  let flushTimer = null;
+  let flushing = false;
+
+  function setSync(mode) {
+    const messages = {
+      local: 'Ratings are kept in this browser.',
+      connecting: 'Looking for your saved ratings.',
+      synced: 'Ratings are saved with this page in your Claude account.',
+      slow: 'Saved ratings could not be reached yet. Showing this browser’s copy.',
+      readonly: 'This view cannot save ratings to the page. They are kept in this browser.',
+    };
+    $('sync-dot').dataset.state = mode;
+    $('sync-text').textContent = messages[mode];
+  }
+  function queuePush(id) {
+    if (!state.db) return;
+    pending.add(id);
+    retried.delete(id);
+    clearTimeout(flushTimer);
+    flushTimer = setTimeout(flush, 700); // one write per pause, not one per tap
+  }
+  async function flush() {
+    if (flushing || !state.db) return;
+    flushing = true;
+    try {
+      while (pending.size && state.db) {
+        const id = pending.values().next().value;
+        pending.delete(id);
+        const rating = state.ratings.get(id);
+        const ref = state.db.collection(RATINGS_COLLECTION).doc(id);
+        try {
+          if (!rating || rating.deleted) {
+            await ref.delete();
+            if (state.ratings.get(id) === rating) state.ratings.delete(id);
+          } else {
+            await ref.set(toDocument(rating));
+            if (state.ratings.get(id) === rating) state.ratings.set(id, Object.assign({}, rating, { synced: true }));
+          }
+        } catch (error) {
+          const code = error && error.code;
+          if (code === 'invalid_argument' || code === 'transform_error') { state.db = null; setSync('readonly'); }
+          else if (code === 'quota_exceeded') { state.db = null; setSync('readonly'); $('tool-status').textContent = 'The page’s storage is full. Forget old ratings to save new ones.'; }
+          else if (code === 'revoked' || code === 'not_granted' || code === 'capability_disabled' || code === 'capability_removed') { state.db = null; setSync('local'); }
+          else if (!retried.has(id)) {
+            retried.add(id);
+            setTimeout(() => { pending.add(id); flush(); }, 2500 + Math.random() * 2500);
+          }
+        }
+      }
+    } finally {
+      flushing = false;
+      persistLocal();
+    }
+  }
+  function mergeRemote(snapshot) {
+    const remoteIds = new Set();
+    for (const doc of snapshot.docs) {
+      remoteIds.add(doc.id);
+      const remote = cleanRating(doc.id, doc.data());
+      const local = state.ratings.get(doc.id);
+      if (!remote || pending.has(doc.id)) continue;
+      if (local && local.deleted) { pending.add(doc.id); continue; }
+      if (!local || remote.at >= local.at) state.ratings.set(doc.id, Object.assign(remote, { synced: true }));
+    }
+    if (!snapshot.metadata.fromCache) {
+      for (const [id, local] of state.ratings) {
+        if (remoteIds.has(id) || pending.has(id)) continue;
+        if (local.deleted || local.synced) state.ratings.delete(id); // gone from the store: erased here or elsewhere
+        else pending.add(id); // rated while offline: send it up
+      }
+      setSync('synced');
+    }
+    persistLocal();
+    if (pending.size) { clearTimeout(flushTimer); flushTimer = setTimeout(flush, 300); }
+    renderRate();
+    renderLearned();
+  }
+  async function connectStore() {
+    if (!window.claude || typeof window.claude.use !== 'function') return;
+    setSync('connecting');
+    let db = null;
+    try { db = await window.claude.use('db'); } catch (e) { db = null; }
+    if (!db) return setSync('local');
+    state.db = db;
+    const slow = setTimeout(() => setSync('slow'), 10000);
+    db.collection(RATINGS_COLLECTION).onSnapshot(
+      (snapshot) => { if (!snapshot.metadata.fromCache) clearTimeout(slow); mergeRemote(snapshot); },
+      () => { clearTimeout(slow); state.db = null; setSync('local'); }
+    );
+  }
+
+  /* ---------- rendering ---------- */
+
+  function renderPads() {
+    const pads = Forge.SOUNDS.map((s) => ({ id: s.id, name: s.name, sub: s.tagline.split(': ')[1] || s.tagline }));
+    pads.push({ id: 'any', name: 'Surprise me', sub: 'any of the four' });
+    $('pads').replaceChildren(...pads.map((p) => el('button', { type: 'button', class: 'pad', 'data-sound': p.id, 'aria-pressed': 'false' }, [
+      el('span', { class: 'pad-name', text: p.name }), el('span', { class: 'pad-sub', text: p.sub }),
+    ])));
+  }
+  function renderOptions() {
+    $('vocal-chops').checked = state.prefs.vocalChops;
+    for (const button of $('density').children) button.setAttribute('aria-pressed', String(button.dataset.density === state.prefs.density));
+    for (const pad of $('pads').children) pad.setAttribute('aria-pressed', String(pad.dataset.sound === state.sound));
+  }
+  function renderTake() {
+    const b = state.block;
+    $('title').textContent = b.title;
+    $('meta').textContent = [b.sound.name, b.bpm + ' BPM' + (b.halfTime ? ' half-time' : ''), b.density, 'seed ' + b.seed].join('  /  ');
+    const s = b.settings;
+    const chips = [
+      ['Model', s.model], ['Mode', s.mode], ['Instrumental', s.instrumental ? 'On' : 'Off'], ['Variety', s.variety], ['Max Mode', s.maxMode ? 'On' : 'Off'],
+      ['Weirdness', b.sliders.weirdness], ['Style Influence', b.sliders.styleInfluence], ['Duration', s.duration],
+    ];
+    $('settings').replaceChildren(...chips.map(([name, value]) => el('li', {}, [name + ' ', el('b', { text: String(value) })])));
+    for (const field of ['lyrics', 'style', 'exclude']) {
+      $(field).textContent = b[field];
+      $('count-' + field).textContent = b[field].length + ' / ' + Forge.SUNO.limits[field];
+    }
+    $('qa').hidden = b.qa.ok;
+    $('qa').textContent = b.qa.ok ? '' : 'This roll failed its own checks; hit the pad again. ' + b.qa.errors.join(' ');
+    $('lcd').dataset.fresh = 'true';
+    setTimeout(() => { delete $('lcd').dataset.fresh; }, 300);
+  }
+  function renderRate() {
+    const rating = state.block ? state.ratings.get(state.block.id) : null;
+    const live = rating && !rating.deleted ? rating : null;
+    for (const key of $('keys').children) key.setAttribute('aria-pressed', String(!!live && live.verdict === key.dataset.verdict));
+    $('reasons').hidden = !live || live.verdict !== 'trash';
+    $('note-row').hidden = !live;
+    for (const chip of $('reason-chips').children) chip.setAttribute('aria-pressed', String(!!live && live.reasons.includes(chip.dataset.reason)));
+    if (document.activeElement !== $('note')) $('note').value = live ? live.note : '';
+    $('rate-status').textContent = live
+      ? { banger: 'Saved. The pads now lean toward every part of this one.', ok: 'Saved. An OK does not change the rolls.', trash: live.reasons.length ? 'Saved. The parts behind those problems get rolled less.' : 'Saved. Tap a reason so it knows which parts to blame.' }[live.verdict] + ' Tap the lit key again to undo.'
+      : '';
+  }
+  function ingredientRow(item) {
+    const d = Forge.catalogue.describe(item.key);
+    return el('li', {}, [
+      el('span', { class: 'what' }, [el('span', { class: 'slot', text: d.slotLabel + '  ' }), d.text]),
+      el('span', { class: 'num', text: '×' + item.multiplier.toFixed(2) }),
+    ]);
+  }
+  function renderLearned() {
+    const ratings = liveRatings();
+    const summary = Forge.learn.summarize(ratings);
+    const any = summary.total > 0;
+    $('learned-empty').hidden = any;
+    $('tally').hidden = !any;
+    $('learned-cols').hidden = !(summary.best.length || summary.worst.length);
+    $('tally').replaceChildren(...[['rated', summary.total], ['bangers', summary.bangers], ['ok', summary.ok], ['trash', summary.trash]]
+      .map(([name, n]) => el('span', {}, [el('b', { text: String(n).padStart(2, '0') }), ' ' + name])));
+    $('best').replaceChildren(...(summary.best.length ? summary.best.map(ingredientRow) : [el('li', { class: 'muted', text: 'No bangers yet.' })]));
+    $('worst').replaceChildren(...(summary.worst.length ? summary.worst.map(ingredientRow) : [el('li', { class: 'muted', text: 'Nothing thrown out with a reason yet.' })]));
+    const reasons = Object.entries(summary.reasons).sort((a, b) => b[1] - a[1]);
+    $('reason-tally-col').hidden = reasons.length === 0;
+    $('reason-tally').replaceChildren(...reasons.map(([id, n]) => el('li', {}, [el('span', { class: 'what', text: Forge.learn.REASONS[id].label }), el('span', { class: 'num', text: String(n) })])));
+
+    const recent = ratings.sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, HISTORY_LIMIT);
+    $('history-section').hidden = recent.length === 0;
+    $('history').replaceChildren(...recent.map((r) => el('li', {}, [
+      el('span', { class: 'pill', 'data-verdict': r.verdict, text: r.verdict }),
+      el('span', { class: 'what' }, [r.take.title + '  ', el('span', { class: 'slot', text: [r.take.soundName, r.take.bpm + ' BPM', r.reasons.map((x) => Forge.learn.REASONS[x].label).join(', '), r.note].filter(Boolean).join(' / ') })]),
+      el('button', { type: 'button', class: 'plain', 'data-open': r.id, text: 'Open' }),
+    ])));
+  }
+
+  /* ---------- actions ---------- */
+
+  function rollTake(sound) {
+    state.sound = sound;
+    state.block = Forge.generate({
+      sound, vocalChops: state.prefs.vocalChops, density: state.prefs.density === 'auto' ? undefined : state.prefs.density, ratings: liveRatings(),
+    });
+    renderOptions();
+    renderTake();
+    renderRate();
+  }
+  function buildReport() {
+    const ratings = liveRatings().sort((a, b) => (a.at < b.at ? -1 : 1));
+    const compact = ratings.map((r) => ({ id: r.id, at: r.at, verdict: r.verdict, reasons: r.reasons, note: r.note, picks: r.picks, style: r.take.style }));
+    return 'suno-forge ratings report\n\n' + Forge.format.formatSummary(Forge.learn.summarize(ratings)) + '\n\n' + JSON.stringify({ ratings: compact });
+  }
+
+  function wire() {
+    $('pads').addEventListener('click', (event) => {
+      const pad = event.target.closest('.pad');
+      if (pad) rollTake(pad.dataset.sound);
+    });
+    $('vocal-chops').addEventListener('change', (event) => {
+      state.prefs.vocalChops = event.target.checked;
+      writeJson(PREFS_KEY, state.prefs);
+      rollTake(state.sound);
+    });
+    $('density').addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      state.prefs.density = button.dataset.density;
+      writeJson(PREFS_KEY, state.prefs);
+      rollTake(state.sound);
+    });
+    document.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-copy]');
+      if (!button || !state.block) return;
+      const field = button.dataset.copy;
+      copyText(state.block[field], button, $(field));
+    });
+    $('keys').addEventListener('click', (event) => {
+      const key = event.target.closest('.key');
+      if (!key || !state.block) return;
+      const existing = state.ratings.get(state.block.id);
+      const live = existing && !existing.deleted ? existing : null;
+      if (live && live.verdict === key.dataset.verdict) removeRating(state.block.id);
+      else putRating(ratingFor(state.block, key.dataset.verdict, live));
+    });
+    $('reason-chips').addEventListener('click', (event) => {
+      const chip = event.target.closest('.reason');
+      const rating = state.block && state.ratings.get(state.block.id);
+      if (!chip || !rating || rating.deleted) return;
+      const reason = chip.dataset.reason;
+      const reasons = rating.reasons.includes(reason) ? rating.reasons.filter((r) => r !== reason) : rating.reasons.concat(reason);
+      putRating(Object.assign({}, rating, { reasons, at: new Date().toISOString(), synced: false }));
+    });
+    $('note').addEventListener('change', (event) => {
+      const rating = state.block && state.ratings.get(state.block.id);
+      if (!rating || rating.deleted || rating.note === event.target.value) return;
+      putRating(Object.assign({}, rating, { note: text(event.target.value, 240), at: new Date().toISOString(), synced: false }));
+    });
+    $('history').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-open]');
+      const rating = button && state.ratings.get(button.dataset.open);
+      if (!rating || rating.deleted) return;
+      state.block = blockFromRating(rating);
+      state.sound = '';
+      renderOptions();
+      renderTake();
+      renderRate();
+      $('take').scrollIntoView({ block: 'start' });
+    });
+    $('copy-report').addEventListener('click', async (event) => {
+      const report = buildReport();
+      $('report').textContent = report;
+      $('report').hidden = false; // visible while copying so a refused clipboard can still select it
+      const copied = await copyText(report, event.currentTarget, $('report'));
+      $('report').hidden = copied;
+      $('tool-status').textContent = copied ? 'Report copied. Paste it to Claude to tune the vocabulary.' : 'Select the report below and copy it.';
+    });
+    let armed = null;
+    $('forget').addEventListener('click', (event) => {
+      const button = event.currentTarget;
+      const count = liveRatings().length;
+      if (!count) { $('tool-status').textContent = 'There are no ratings to forget.'; return; }
+      if (!armed) {
+        button.textContent = 'Tap again to erase ' + count + (count === 1 ? ' rating' : ' ratings');
+        armed = setTimeout(() => { armed = null; button.textContent = 'Forget all ratings'; }, 5000);
+        return;
+      }
+      clearTimeout(armed);
+      armed = null;
+      button.textContent = 'Forget all ratings';
+      for (const rating of liveRatings()) removeRating(rating.id);
+      $('report').hidden = true;
+      $('tool-status').textContent = 'Erased. The pads are back to even odds.';
+    });
+  }
+
+  /* ---------- start ---------- */
+
+  renderPads();
+  $('reason-chips').replaceChildren(...Object.entries(Forge.learn.REASONS).map(([id, reason]) => el('button', { type: 'button', class: 'reason', 'data-reason': id, 'aria-pressed': 'false', text: reason.label })));
+  const savedPrefs = readJson(PREFS_KEY, {});
+  if (savedPrefs && typeof savedPrefs === 'object') {
+    if (typeof savedPrefs.vocalChops === 'boolean') state.prefs.vocalChops = savedPrefs.vocalChops;
+    if (['auto', 'sparse', 'full'].includes(savedPrefs.density)) state.prefs.density = savedPrefs.density;
+  }
+  const savedRatings = readJson(RATINGS_KEY, []);
+  for (const raw of Array.isArray(savedRatings) ? savedRatings : []) {
+    const rating = raw && typeof raw.id === 'string' ? cleanRating(text(raw.id, 80), raw) : null;
+    if (rating) state.ratings.set(rating.id, rating);
+  }
+  wire();
+  rollTake('any');
+  renderLearned();
+  connectStore();
+})();
+</script>

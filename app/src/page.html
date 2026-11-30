@@ -1,0 +1,690 @@
+<title>Suno Forge</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one column shaped like a drum machine. A row of pads on top, the screen under it
+     showing the take, then the three fields in Suno's order, then the rating keys. */
+  :root {
+    --bg: #d8d5cd;          /* putty chassis */
+    --panel: #e7e4dd;       /* raised plate */
+    --well: #f4f2ed;        /* where copyable text sits */
+    --ink: #1c1b19;
+    --muted: #5d5a53;
+    --line: #b7b3a9;
+    --pad: #2a2927;         /* rubber pad */
+    --pad-ink: #f0ede6;
+    --pad-sub: #b9b5ab;
+    --accent: #e09a2b;      /* a lit pad */
+    --accent-ink: #1c1407;
+    --lcd: #24302a;         /* the screen */
+    --lcd-ink: #d2ebbd;
+    --lcd-dim: #8fae86;
+    --good: #1c7442;
+    --good-ink: #f1fff6;
+    --bad: #ad2f1c;
+    --bad-ink: #fff4f1;
+    --shade: rgba(0, 0, 0, 0.28);
+    --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --body: "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17181b; --panel: #202226; --well: #111214; --ink: #ecebe6; --muted: #9c9a92; --line: #383a41;
+      --pad: #2e3138; --pad-ink: #f2f0ea; --pad-sub: #a2a39f; --accent: #f0a63a; --accent-ink: #1c1407;
+      --lcd: #0e1411; --lcd-ink: #c3e6a8; --lcd-dim: #7d9c74;
+      --good: #2f9d62; --good-ink: #f1fff6; --bad: #d24c37; --bad-ink: #fff4f1; --shade: rgba(0, 0, 0, 0.5);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17181b; --panel: #202226; --well: #111214; --ink: #ecebe6; --muted: #9c9a92; --line: #383a41;
+    --pad: #2e3138; --pad-ink: #f2f0ea; --pad-sub: #a2a39f; --accent: #f0a63a; --accent-ink: #1c1407;
+    --lcd: #0e1411; --lcd-ink: #c3e6a8; --lcd-dim: #7d9c74;
+    --good: #2f9d62; --good-ink: #f1fff6; --bad: #d24c37; --bad-ink: #fff4f1; --shade: rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; }
+  .wrap {
+    max-width: 880px; margin: 0 auto; padding-block: 28px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex; flex-direction: column; gap: 28px;
+  }
+  h1, h2, .label, .pad-name, .key { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; }
+  h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); font-weight: 700; line-height: 0.95; margin: 0; }
+  h2 { font-size: 1.25rem; font-weight: 700; margin: 0; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.875rem; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .top { display: flex; flex-direction: column; gap: 8px; }
+  .top p { max-width: 60ch; }
+
+  /* Pads */
+  .deck { display: flex; flex-direction: column; gap: 12px; }
+  .pads { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .pad {
+    min-width: 0; min-height: 96px; padding: 12px; border: 0; border-radius: 8px; text-align: left;
+    background: var(--pad); color: var(--pad-ink); box-shadow: inset 0 -4px 0 var(--shade);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  }
+  .pad:active { transform: translateY(2px); box-shadow: inset 0 -2px 0 var(--shade); }
+  .pad-name { font-size: 1.35rem; font-weight: 700; line-height: 1; }
+  .pad-sub { font-size: 0.8125rem; line-height: 1.25; color: var(--pad-sub); }
+  .pad[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .pad[aria-pressed="true"] .pad-sub { color: var(--accent-ink); }
+  .options { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+  .option { display: flex; align-items: center; gap: 8px; }
+  .option input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .seg button { border: 0; background: transparent; padding: 6px 12px; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--pad); color: var(--pad-ink); }
+
+  /* The screen */
+  .lcd {
+    background: var(--lcd); color: var(--lcd-ink); border-radius: 6px; padding: 16px 18px; font-family: var(--mono);
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px;
+    box-shadow: inset 0 2px 6px var(--shade);
+  }
+  .lcd-title { font-size: clamp(1.25rem, 4.5vw, 1.75rem); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; min-width: 0; overflow-wrap: anywhere; }
+  .lcd-meta { color: var(--lcd-dim); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+  .lcd-row { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+  .lcd button { border: 1px solid var(--lcd-dim); background: transparent; color: var(--lcd-ink); border-radius: 4px; padding: 3px 10px; font-family: var(--body); font-size: 0.8125rem; }
+
+  .take { display: flex; flex-direction: column; gap: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+  .chips li { border: 1px solid var(--line); border-radius: 4px; padding: 3px 9px; font-size: 0.875rem; background: var(--panel); font-variant-numeric: tabular-nums; }
+  .chips b { font-weight: 600; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .label { font-size: 1.05rem; font-weight: 700; }
+  .count { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .copy {
+    margin-left: auto; border: 0; border-radius: 6px; padding: 7px 16px; font-weight: 600;
+    background: var(--pad); color: var(--pad-ink); box-shadow: inset 0 -3px 0 var(--shade);
+  }
+  .copy[data-done="true"] { background: var(--good); color: var(--good-ink); }
+  .well {
+    margin: 0; padding: 14px 16px; background: var(--well); border: 1px solid var(--line); border-radius: 6px;
+    font-family: var(--mono); font-size: 0.9375rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all;
+  }
+  .alert { border: 2px solid var(--bad); border-radius: 6px; padding: 10px 14px; }
+
+  /* Rating keys */
+  .rate { background: var(--panel); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .key {
+    min-width: 0; padding: 16px 8px; border-radius: 8px; font-size: 1.35rem; font-weight: 700; background: transparent;
+    border: 2px solid var(--line); color: var(--ink);
+  }
+  .key[data-verdict="banger"] { border-color: var(--good); color: var(--good); }
+  .key[data-verdict="trash"] { border-color: var(--bad); color: var(--bad); }
+  .key[aria-pressed="true"] { background: var(--pad); color: var(--pad-ink); border-color: var(--pad); }
+  .key[data-verdict="banger"][aria-pressed="true"] { background: var(--good); color: var(--good-ink); border-color: var(--good); }
+  .key[data-verdict="trash"][aria-pressed="true"] { background: var(--bad); color: var(--bad-ink); border-color: var(--bad); }
+  .reasons { display: flex; flex-direction: column; gap: 10px; }
+  .reason-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .reason { border: 1px solid var(--line); background: var(--well); border-radius: 999px; padding: 7px 14px; }
+  .reason[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: var(--bad-ink); }
+  .note { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--well); }
+
+  /* What it has learned */
+  .learned { display: flex; flex-direction: column; gap: 14px; }
+  .tally { display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .tally b { font-weight: 500; font-size: 1.5rem; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .col { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .col h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; font-size: 1rem; margin: 0; }
+  .rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .rows li { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); min-width: 0; }
+  .rows .what { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .rows .slot { color: var(--muted); font-size: 0.8125rem; }
+  .rows .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.875rem; white-space: nowrap; }
+  .pill { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; font-size: 0.8125rem; border-radius: 4px; padding: 1px 7px; border: 1px solid var(--line); white-space: nowrap; }
+  .pill[data-verdict="banger"] { background: var(--good); border-color: var(--good); color: var(--good-ink); }
+  .pill[data-verdict="trash"] { background: var(--bad); border-color: var(--bad); color: var(--bad-ink); }
+  .plain { border: 1px solid var(--line); background: transparent; border-radius: 6px; padding: 6px 12px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .sync { display: flex; gap: 8px; align-items: baseline; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; transform: translateY(-1px); }
+  .dot[data-state="synced"] { background: var(--good); }
+  .dot[data-state="readonly"], .dot[data-state="slow"] { background: var(--bad); }
+
+  @media (max-width: 640px) {
+    .pads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pad[data-sound="any"] { grid-column: 1 / -1; min-height: 64px; }
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    .key { font-size: 1.15rem; padding: 14px 4px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pad, .copy, .key { transition: background-color 120ms ease, transform 60ms ease; }
+    .lcd[data-fresh="true"] .lcd-title { animation: wake 260ms ease-out; }
+    @keyframes wake { from { opacity: 0.35; } to { opacity: 1; } }
+  }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Suno Forge</h1>
+    <p class="muted">Hip hop instrumental prompts for Suno. Hit a pad, paste three fields, then tell it what you heard. It rolls more of what you call a banger.</p>
+  </header>
+
+  <section class="deck" aria-label="Sounds">
+    <div class="pads" id="pads"></div>
+    <div class="options">
+      <label class="option" for="vocal-chops"><input type="checkbox" id="vocal-chops" checked> Vocal chops and choir hits</label>
+      <div class="option"><span id="space-label">Space</span>
+        <div class="seg" id="density" role="group" aria-labelledby="space-label">
+          <button type="button" data-density="auto" aria-pressed="true">Mixed</button>
+          <button type="button" data-density="sparse" aria-pressed="false">Sparse</button>
+          <button type="button" data-density="full" aria-pressed="false">Full</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="take" id="take" aria-live="polite">
+    <div class="lcd" id="lcd">
+      <div class="lcd-row"><span class="lcd-title" id="title"></span><button type="button" id="copy-title" data-copy="title">Copy title</button></div>
+      <span class="lcd-meta" id="meta"></span>
+    </div>
+    <div class="alert" id="qa" hidden></div>
+    <div class="field">
+      <div class="field-head"><span class="label">Set in Suno</span></div>
+      <ul class="chips" id="settings"></ul>
+    </div>
+    <div class="field">
+      <div class="field-head"><span class="label">Lyrics</span><span class="count" id="count-lyrics"></span><button type="button" class="copy" data-copy="lyrics">Copy</button></div>
+      <pre class="well" id="lyrics"></pre>
+    </div>
+    <div class="field">
+      <div class="field-head"><span class="label">Styles</span><span class="count" id="count-style"></span><button type="button" class="copy" data-copy="style">Copy</button></div>
+      <pre class="well" id="style"></pre>
+    </div>
+    <div class="field">
+      <div class="field-head"><span class="label">Exclude Styles</span><span class="count" id="count-exclude"></span><button type="button" class="copy" data-copy="exclude">Copy</button></div>
+      <pre class="well" id="exclude"></pre>
+    </div>
+  </main>
+
+  <section class="rate" aria-labelledby="rate-title">
+    <div>
+      <h2 id="rate-title">What did you hear?</h2>
+      <p class="muted small">Suno's takes differ more than prompts do. Make two takes before you judge one prompt.</p>
+    </div>
+    <div class="keys" id="keys">
+      <button type="button" class="key" data-verdict="banger" aria-pressed="false">Banger</button>
+      <button type="button" class="key" data-verdict="ok" aria-pressed="false">OK</button>
+      <button type="button" class="key" data-verdict="trash" aria-pressed="false">Trash</button>
+    </div>
+    <div class="reasons" id="reasons" hidden>
+      <p class="small">What was wrong with it? Tap every one that fits.</p>
+      <div class="reason-chips" id="reason-chips"></div>
+    </div>
+    <div id="note-row" hidden>
+      <label class="small muted" for="note">Anything else you heard (optional)</label>
+      <input class="note" type="text" id="note" maxlength="240" autocomplete="off">
+    </div>
+    <p class="small muted" id="rate-status" role="status"></p>
+  </section>
+
+  <section class="learned" aria-labelledby="learned-title">
+    <h2 id="learned-title">What it has learned</h2>
+    <p class="muted" id="learned-empty">Nothing rated yet. Rate a take and the pads start leaning toward your bangers and away from what you threw out.</p>
+    <div class="tally" id="tally" hidden></div>
+    <div class="cols" id="learned-cols" hidden>
+      <div class="col"><h3>Rolling more of</h3><ul class="rows" id="best"></ul></div>
+      <div class="col"><h3>Rolling less of</h3><ul class="rows" id="worst"></ul></div>
+    </div>
+    <div class="col" id="reason-tally-col" hidden><h3>Why takes were thrown out</h3><ul class="rows" id="reason-tally"></ul></div>
+  </section>
+
+  <section class="learned" aria-labelledby="history-title" id="history-section" hidden>
+    <h2 id="history-title">Rated takes</h2>
+    <ul class="rows" id="history"></ul>
+  </section>
+
+  <footer class="learned">
+    <div class="sync small"><span class="dot" id="sync-dot" data-state="local"></span><span id="sync-text">Ratings are kept in this browser.</span></div>
+    <div class="tools">
+      <button type="button" class="plain" id="copy-report">Copy ratings report</button>
+      <button type="button" class="plain" id="forget">Forget all ratings</button>
+      <span class="small muted" id="tool-status" role="status"></span>
+    </div>
+    <pre class="well small" id="report" hidden></pre>
+  </footer>
+</div>
+
+<!--BUNDLE-->
+<script>
+(function () {
+  'use strict';
+  const Forge = window.SunoForge;
+  const PREFS_KEY = 'sunoForge.v3.prefs';
+  const RATINGS_KEY = 'sunoForge.v3.ratings';
+  const RATINGS_COLLECTION = 'ratings';
+  const HISTORY_LIMIT = 40;
+  const $ = (id) => document.getElementById(id);
+
+  const state = {
+    block: null,
+    sound: 'any',
+    prefs: { vocalChops: true, density: 'auto' },
+    /** id -> rating. A rating with `deleted: true` is a tombstone waiting for the shared store. */
+    ratings: new Map(),
+    db: null,
+  };
+
+  /* ---------- small helpers ---------- */
+
+  function el(tag, props, children) {
+    const node = document.createElement(tag);
+    for (const [name, value] of Object.entries(props || {})) {
+      if (name === 'text') node.textContent = value;
+      else if (name === 'class') node.className = value;
+      else node.setAttribute(name, value);
+    }
+    for (const child of children || []) node.append(child);
+    return node;
+  }
+  function readJson(key, fallback) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+  }
+  function writeJson(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* the page works without storage */ }
+  }
+  const text = (value, max) => (typeof value === 'string' ? value.slice(0, max) : '');
+
+  async function copyText(value, button, sourceNode) {
+    let copied = false;
+    try { await navigator.clipboard.writeText(value); copied = true; } catch (e) {
+      const area = el('textarea', { 'aria-hidden': 'true', style: 'position:fixed;top:0;left:0;opacity:0' });
+      area.value = value;
+      document.body.append(area);
+      area.select();
+      try { copied = document.execCommand('copy'); } catch (e2) { copied = false; }
+      area.remove();
+    }
+    if (!copied && sourceNode) {
+      const range = document.createRange();
+      range.selectNodeContents(sourceNode);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+    const label = button.dataset.label || (button.dataset.label = button.textContent);
+    button.textContent = copied ? 'Copied' : 'Selected: press copy';
+    button.dataset.done = String(copied);
+    setTimeout(() => { button.textContent = label; delete button.dataset.done; }, 1600);
+    return copied;
+  }
+
+  /* ---------- ratings: one record per take ---------- */
+
+  const liveRatings = () => [...state.ratings.values()].filter((r) => !r.deleted);
+  const persistLocal = () => writeJson(RATINGS_KEY, [...state.ratings.values()]);
+
+  /** Anything read from storage or the shared store is data, never markup: coerce it to the known shape. */
+  function cleanRating(id, raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    if (raw.deleted) return { id, deleted: true, at: text(raw.at, 40), synced: !!raw.synced };
+    if (!Forge.learn.VERDICTS.includes(raw.verdict) || !raw.picks || typeof raw.picks !== 'object') return null;
+    const picks = {};
+    for (const [slot, pick] of Object.entries(raw.picks).slice(0, 40)) if (typeof pick === 'string') picks[text(slot, 40)] = text(pick, 80);
+    const take = raw.take && typeof raw.take === 'object' ? raw.take : {};
+    const sliders = take.sliders && typeof take.sliders === 'object' ? take.sliders : {};
+    return {
+      id,
+      at: text(raw.at, 40),
+      verdict: raw.verdict,
+      reasons: Array.isArray(raw.reasons) ? raw.reasons.filter((r) => Object.prototype.hasOwnProperty.call(Forge.learn.REASONS, r)) : [],
+      note: text(raw.note, 240),
+      picks,
+      take: {
+        title: text(take.title, 80), soundName: text(take.soundName, 40), seed: Number(take.seed) || 0, bpm: Number(take.bpm) || 0,
+        halfTime: !!take.halfTime, density: text(take.density, 12), hookVocal: !!take.hookVocal,
+        style: text(take.style, 1000), lyrics: text(take.lyrics, 5000), exclude: text(take.exclude, 1000),
+        sliders: { weirdness: Number(sliders.weirdness) || 0, styleInfluence: Number(sliders.styleInfluence) || 0 },
+      },
+      synced: !!raw.synced,
+    };
+  }
+  const toDocument = (rating) => ({ at: rating.at, verdict: rating.verdict, reasons: rating.reasons, note: rating.note, picks: rating.picks, take: rating.take, v: 3 });
+
+  function ratingFor(block, verdict, previous) {
+    return {
+      id: block.id,
+      at: new Date().toISOString(),
+      verdict,
+      reasons: verdict === 'trash' && previous ? previous.reasons : [],
+      note: previous ? previous.note : '',
+      picks: block.picks,
+      take: {
+        title: block.title, soundName: block.sound.name, seed: block.seed, bpm: block.bpm, halfTime: block.halfTime, density: block.density,
+        hookVocal: block.hook.vocal, style: block.style, lyrics: block.lyrics, exclude: block.exclude, sliders: block.sliders,
+      },
+      synced: false,
+    };
+  }
+  const blockFromRating = (rating) => ({
+    id: rating.id, seed: rating.take.seed, sound: { id: rating.picks.sound, name: rating.take.soundName }, bpm: rating.take.bpm,
+    halfTime: rating.take.halfTime, density: rating.take.density, hook: { id: rating.picks.hook, vocal: rating.take.hookVocal },
+    picks: rating.picks, style: rating.take.style, lyrics: rating.take.lyrics, exclude: rating.take.exclude, title: rating.take.title,
+    sliders: rating.take.sliders, settings: Object.assign({ model: Forge.SUNO.models.default }, Forge.SUNO.settings), qa: { ok: true, errors: [], warnings: [] },
+  });
+
+  function putRating(rating) {
+    state.ratings.set(rating.id, rating);
+    persistLocal();
+    queuePush(rating.id);
+    renderRate();
+    renderLearned();
+  }
+  function removeRating(id) {
+    const existing = state.ratings.get(id);
+    if (!existing) return;
+    if (existing.synced || state.db) state.ratings.set(id, { id, deleted: true, at: new Date().toISOString(), synced: existing.synced });
+    else state.ratings.delete(id);
+    persistLocal();
+    queuePush(id);
+    renderRate();
+    renderLearned();
+  }
+
+  /* ---------- the shared store: a mirror of the ratings, so they follow the owner across devices ---------- */
+
+  const pending = new Set();
+  const retried = new Set();
+  let flushTimer = null;
+  let flushing = false;
+
+  function setSync(mode) {
+    const messages = {
+      local: 'Ratings are kept in this browser.',
+      connecting: 'Looking for your saved ratings.',
+      synced: 'Ratings are saved with this page in your Claude account.',
+      slow: 'Saved ratings could not be reached yet. Showing this browser’s copy.',
+      readonly: 'This view cannot save ratings to the page. They are kept in this browser.',
+    };
+    $('sync-dot').dataset.state = mode;
+    $('sync-text').textContent = messages[mode];
+  }
+  function queuePush(id) {
+    if (!state.db) return;
+    pending.add(id);
+    retried.delete(id);
+    clearTimeout(flushTimer);
+    flushTimer = setTimeout(flush, 700); // one write per pause, not one per tap
+  }
+  async function flush() {
+    if (flushing || !state.db) return;
+    flushing = true;
+    try {
+      while (pending.size && state.db) {
+        const id = pending.values().next().value;
+        pending.delete(id);
+        const rating = state.ratings.get(id);
+        const ref = state.db.collection(RATINGS_COLLECTION).doc(id);
+        try {
+          if (!rating || rating.deleted) {
+            await ref.delete();
+            if (state.ratings.get(id) === rating) state.ratings.delete(id);
+          } else {
+            await ref.set(toDocument(rating));
+            if (state.ratings.get(id) === rating) state.ratings.set(id, Object.assign({}, rating, { synced: true }));
+          }
+        } catch (error) {
+          const code = error && error.code;
+          if (code === 'invalid_argument' || code === 'transform_error') { state.db = null; setSync('readonly'); }
+          else if (code === 'quota_exceeded') { state.db = null; setSync('readonly'); $('tool-status').textContent = 'The page’s storage is full. Forget old ratings to save new ones.'; }
+          else if (code === 'revoked' || code === 'not_granted' || code === 'capability_disabled' || code === 'capability_removed') { state.db = null; setSync('local'); }
+          else if (!retried.has(id)) {
+            retried.add(id);
+            setTimeout(() => { pending.add(id); flush(); }, 2500 + Math.random() * 2500);
+          }
+        }
+      }
+    } finally {
+      flushing = false;
+      persistLocal();
+    }
+  }
+  function mergeRemote(snapshot) {
+    const remoteIds = new Set();
+    for (const doc of snapshot.docs) {
+      remoteIds.add(doc.id);
+      const remote = cleanRating(doc.id, doc.data());
+      const local = state.ratings.get(doc.id);
+      if (!remote || pending.has(doc.id)) continue;
+      if (local && local.deleted) { pending.add(doc.id); continue; }
+      if (!local || remote.at >= local.at) state.ratings.set(doc.id, Object.assign(remote, { synced: true }));
+    }
+    if (!snapshot.metadata.fromCache) {
+      for (const [id, local] of state.ratings) {
+        if (remoteIds.has(id) || pending.has(id)) continue;
+        if (local.deleted || local.synced) state.ratings.delete(id); // gone from the store: erased here or elsewhere
+        else pending.add(id); // rated while offline: send it up
+      }
+      setSync('synced');
+    }
+    persistLocal();
+    if (pending.size) { clearTimeout(flushTimer); flushTimer = setTimeout(flush, 300); }
+    renderRate();
+    renderLearned();
+  }
+  async function connectStore() {
+    if (!window.claude || typeof window.claude.use !== 'function') return;
+    setSync('connecting');
+    let db = null;
+    try { db = await window.claude.use('db'); } catch (e) { db = null; }
+    if (!db) return setSync('local');
+    state.db = db;
+    const slow = setTimeout(() => setSync('slow'), 10000);
+    db.collection(RATINGS_COLLECTION).onSnapshot(
+      (snapshot) => { if (!snapshot.metadata.fromCache) clearTimeout(slow); mergeRemote(snapshot); },
+      () => { clearTimeout(slow); state.db = null; setSync('local'); }
+    );
+  }
+
+  /* ---------- rendering ---------- */
+
+  function renderPads() {
+    const pads = Forge.SOUNDS.map((s) => ({ id: s.id, name: s.name, sub: s.tagline.split(': ')[1] || s.tagline }));
+    pads.push({ id: 'any', name: 'Surprise me', sub: 'any of the four' });
+    $('pads').replaceChildren(...pads.map((p) => el('button', { type: 'button', class: 'pad', 'data-sound': p.id, 'aria-pressed': 'false' }, [
+      el('span', { class: 'pad-name', text: p.name }), el('span', { class: 'pad-sub', text: p.sub }),
+    ])));
+  }
+  function renderOptions() {
+    $('vocal-chops').checked = state.prefs.vocalChops;
+    for (const button of $('density').children) button.setAttribute('aria-pressed', String(button.dataset.density === state.prefs.density));
+    for (const pad of $('pads').children) pad.setAttribute('aria-pressed', String(pad.dataset.sound === state.sound));
+  }
+  function renderTake() {
+    const b = state.block;
+    $('title').textContent = b.title;
+    $('meta').textContent = [b.sound.name, b.bpm + ' BPM' + (b.halfTime ? ' half-time' : ''), b.density, 'seed ' + b.seed].join('  /  ');
+    const s = b.settings;
+    const chips = [
+      ['Model', s.model], ['Mode', s.mode], ['Instrumental', s.instrumental ? 'On' : 'Off'], ['Variety', s.variety], ['Max Mode', s.maxMode ? 'On' : 'Off'],
+      ['Weirdness', b.sliders.weirdness], ['Style Influence', b.sliders.styleInfluence], ['Duration', s.duration],
+    ];
+    $('settings').replaceChildren(...chips.map(([name, value]) => el('li', {}, [name + ' ', el('b', { text: String(value) })])));
+    for (const field of ['lyrics', 'style', 'exclude']) {
+      $(field).textContent = b[field];
+      $('count-' + field).textContent = b[field].length + ' / ' + Forge.SUNO.limits[field];
+    }
+    $('qa').hidden = b.qa.ok;
+    $('qa').textContent = b.qa.ok ? '' : 'This roll failed its own checks; hit the pad again. ' + b.qa.errors.join(' ');
+    $('lcd').dataset.fresh = 'true';
+    setTimeout(() => { delete $('lcd').dataset.fresh; }, 300);
+  }
+  function renderRate() {
+    const rating = state.block ? state.ratings.get(state.block.id) : null;
+    const live = rating && !rating.deleted ? rating : null;
+    for (const key of $('keys').children) key.setAttribute('aria-pressed', String(!!live && live.verdict === key.dataset.verdict));
+    $('reasons').hidden = !live || live.verdict !== 'trash';
+    $('note-row').hidden = !live;
+    for (const chip of $('reason-chips').children) chip.setAttribute('aria-pressed', String(!!live && live.reasons.includes(chip.dataset.reason)));
+    if (document.activeElement !== $('note')) $('note').value = live ? live.note : '';
+    $('rate-status').textContent = live
+      ? { banger: 'Saved. The pads now lean toward every part of this one.', ok: 'Saved. An OK does not change the rolls.', trash: live.reasons.length ? 'Saved. The parts behind those problems get rolled less.' : 'Saved. Tap a reason so it knows which parts to blame.' }[live.verdict] + ' Tap the lit key again to undo.'
+      : '';
+  }
+  function ingredientRow(item) {
+    const d = Forge.catalogue.describe(item.key);
+    return el('li', {}, [
+      el('span', { class: 'what' }, [el('span', { class: 'slot', text: d.slotLabel + '  ' }), d.text]),
+      el('span', { class: 'num', text: '×' + item.multiplier.toFixed(2) }),
+    ]);
+  }
+  function renderLearned() {
+    const ratings = liveRatings();
+    const summary = Forge.learn.summarize(ratings);
+    const any = summary.total > 0;
+    $('learned-empty').hidden = any;
+    $('tally').hidden = !any;
+    $('learned-cols').hidden = !(summary.best.length || summary.worst.length);
+    $('tally').replaceChildren(...[['rated', summary.total], ['bangers', summary.bangers], ['ok', summary.ok], ['trash', summary.trash]]
+      .map(([name, n]) => el('span', {}, [el('b', { text: String(n).padStart(2, '0') }), ' ' + name])));
+    $('best').replaceChildren(...(summary.best.length ? summary.best.map(ingredientRow) : [el('li', { class: 'muted', text: 'No bangers yet.' })]));
+    $('worst').replaceChildren(...(summary.worst.length ? summary.worst.map(ingredientRow) : [el('li', { class: 'muted', text: 'Nothing thrown out with a reason yet.' })]));
+    const reasons = Object.entries(summary.reasons).sort((a, b) => b[1] - a[1]);
+    $('reason-tally-col').hidden = reasons.length === 0;
+    $('reason-tally').replaceChildren(...reasons.map(([id, n]) => el('li', {}, [el('span', { class: 'what', text: Forge.learn.REASONS[id].label }), el('span', { class: 'num', text: String(n) })])));
+
+    const recent = ratings.sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, HISTORY_LIMIT);
+    $('history-section').hidden = recent.length === 0;
+    $('history').replaceChildren(...recent.map((r) => el('li', {}, [
+      el('span', { class: 'pill', 'data-verdict': r.verdict, text: r.verdict }),
+      el('span', { class: 'what' }, [r.take.title + '  ', el('span', { class: 'slot', text: [r.take.soundName, r.take.bpm + ' BPM', r.reasons.map((x) => Forge.learn.REASONS[x].label).join(', '), r.note].filter(Boolean).join(' / ') })]),
+      el('button', { type: 'button', class: 'plain', 'data-open': r.id, text: 'Open' }),
+    ])));
+  }
+
+  /* ---------- actions ---------- */
+
+  function rollTake(sound) {
+    state.sound = sound;
+    state.block = Forge.generate({
+      sound, vocalChops: state.prefs.vocalChops, density: state.prefs.density === 'auto' ? undefined : state.prefs.density, ratings: liveRatings(),
+    });
+    renderOptions();
+    renderTake();
+    renderRate();
+  }
+  function buildReport() {
+    const ratings = liveRatings().sort((a, b) => (a.at < b.at ? -1 : 1));
+    const compact = ratings.map((r) => ({ id: r.id, at: r.at, verdict: r.verdict, reasons: r.reasons, note: r.note, picks: r.picks, style: r.take.style }));
+    return 'suno-forge ratings report\n\n' + Forge.format.formatSummary(Forge.learn.summarize(ratings)) + '\n\n' + JSON.stringify({ ratings: compact });
+  }
+
+  function wire() {
+    $('pads').addEventListener('click', (event) => {
+      const pad = event.target.closest('.pad');
+      if (pad) rollTake(pad.dataset.sound);
+    });
+    $('vocal-chops').addEventListener('change', (event) => {
+      state.prefs.vocalChops = event.target.checked;
+      writeJson(PREFS_KEY, state.prefs);
+      rollTake(state.sound);
+    });
+    $('density').addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      state.prefs.density = button.dataset.density;
+      writeJson(PREFS_KEY, state.prefs);
+      rollTake(state.sound);
+    });
+    document.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-copy]');
+      if (!button || !state.block) return;
+      const field = button.dataset.copy;
+      copyText(state.block[field], button, $(field));
+    });
+    $('keys').addEventListener('click', (event) => {
+      const key = event.target.closest('.key');
+      if (!key || !state.block) return;
+      const existing = state.ratings.get(state.block.id);
+      const live = existing && !existing.deleted ? existing : null;
+      if (live && live.verdict === key.dataset.verdict) removeRating(state.block.id);
+      else putRating(ratingFor(state.block, key.dataset.verdict, live));
+    });
+    $('reason-chips').addEventListener('click', (event) => {
+      const chip = event.target.closest('.reason');
+      const rating = state.block && state.ratings.get(state.block.id);
+      if (!chip || !rating || rating.deleted) return;
+      const reason = chip.dataset.reason;
+      const reasons = rating.reasons.includes(reason) ? rating.reasons.filter((r) => r !== reason) : rating.reasons.concat(reason);
+      putRating(Object.assign({}, rating, { reasons, at: new Date().toISOString(), synced: false }));
+    });
+    $('note').addEventListener('change', (event) => {
+      const rating = state.block && state.ratings.get(state.block.id);
+      if (!rating || rating.deleted || rating.note === event.target.value) return;
+      putRating(Object.assign({}, rating, { note: text(event.target.value, 240), at: new Date().toISOString(), synced: false }));
+    });
+    $('history').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-open]');
+      const rating = button && state.ratings.get(button.dataset.open);
+      if (!rating || rating.deleted) return;
+      state.block = blockFromRating(rating);
+      state.sound = '';
+      renderOptions();
+      renderTake();
+      renderRate();
+      $('take').scrollIntoView({ block: 'start' });
+    });
+    $('copy-report').addEventListener('click', async (event) => {
+      const report = buildReport();
+      $('report').textContent = report;
+      $('report').hidden = false; // visible while copying so a refused clipboard can still select it
+      const copied = await copyText(report, event.currentTarget, $('report'));
+      $('report').hidden = copied;
+      $('tool-status').textContent = copied ? 'Report copied. Paste it to Claude to tune the vocabulary.' : 'Select the report below and copy it.';
+    });
+    let armed = null;
+    $('forget').addEventListener('click', (event) => {
+      const button = event.currentTarget;
+      const count = liveRatings().length;
+      if (!count) { $('tool-status').textContent = 'There are no ratings to forget.'; return; }
+      if (!armed) {
+        button.textContent = 'Tap again to erase ' + count + (count === 1 ? ' rating' : ' ratings');
+        armed = setTimeout(() => { armed = null; button.textContent = 'Forget all ratings'; }, 5000);
+        return;
+      }
+      clearTimeout(armed);
+      armed = null;
+      button.textContent = 'Forget all ratings';
+      for (const rating of liveRatings()) removeRating(rating.id);
+      $('report').hidden = true;
+      $('tool-status').textContent = 'Erased. The pads are back to even odds.';
+    });
+  }
+
+  /* ---------- start ---------- */
+
+  renderPads();
+  $('reason-chips').replaceChildren(...Object.entries(Forge.learn.REASONS).map(([id, reason]) => el('button', { type: 'button', class: 'reason', 'data-reason': id, 'aria-pressed': 'false', text: reason.label })));
+  const savedPrefs = readJson(PREFS_KEY, {});
+  if (savedPrefs && typeof savedPrefs === 'object') {
+    if (typeof savedPrefs.vocalChops === 'boolean') state.prefs.vocalChops = savedPrefs.vocalChops;
+    if (['auto', 'sparse', 'full'].includes(savedPrefs.density)) state.prefs.density = savedPrefs.density;
+  }
+  const savedRatings = readJson(RATINGS_KEY, []);
+  for (const raw of Array.isArray(savedRatings) ? savedRatings : []) {
+    const rating = raw && typeof raw.id === 'string' ? cleanRating(text(raw.id, 80), raw) : null;
+    if (rating) state.ratings.set(rating.id, rating);
+  }
+  wire();
+  rollTake('any');
+  renderLearned();
+  connectStore();
+})();
+</script>

@@ -1,41 +1,49 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * Audit the engine over many seeds: filler-word scan, phrase shares (kick/snare/hats/lead family),
- * style-length histogram, drums-line survival, mode and layout shares, fingerprint uniqueness.
- *   node scripts/audit.js [rolls=2000] [lane=any]
+ * Audit: how varied are the rolls? Sameness is the complaint this project exists to fix, so it is
+ * measured. Prints Style length, how often each ingredient is rolled, and the most repeated ones.
+ *
+ *   node scripts/audit.js              2000 rolls of "any"
+ *   node scripts/audit.js boss 500     500 rolls of one sound
  */
-const { generate, LANES } = require('../lib/engine');
-const Guard = require('../lib/guard');
+const { generate, catalogue } = require('../src');
 
-const N = Number(process.argv[2]) || 2000;
-const laneArg = process.argv[3] || 'any';
-const lanes = laneArg === 'all' ? Object.keys(LANES) : [laneArg];
-
-for (const lane of lanes) {
-  const counts = { kick: {}, snare: {}, hats: {}, family: {}, layout: {}, mode: {}, key: {} };
-  const lens = []; let drums = 0, fillers = 0, guardHits = 0; const fps = new Set();
-  const FILLER = /\b(fills?|rolls?|risers?|sweeps?|transition\w*|build-?ups?|drops?|comes in|enters?|bar 4|4th bar|every other bar)\b/i;
-  for (let i = 0; i < N; i++) {
-    const b = generate({ lane, seed: i * 7919 + 3 });
-    lens.push(b.style.length);
-    if (/\bdrums:/.test(b.style)) drums++;
-    if (FILLER.test(`${b.style}\n${b.lyrics}`)) fillers++;
-    if (b.warnings.length) guardHits++;
-    fps.add(b.fingerprint);
-    const d = b.parts.drums;
-    for (const [k, v] of [['kick', d.kick], ['snare', d.snare], ['hats', d.hats], ['family', b.parts.lead.family], ['layout', b.meta.layout], ['mode', b.meta.mode], ['key', b.meta.key]]) counts[k][v] = (counts[k][v] || 0) + 1;
+function audit(sound = 'any', count = 2000) {
+  const lengths = [];
+  const styles = new Set();
+  const shares = new Map();
+  for (let seed = 0; seed < count; seed += 1) {
+    const block = generate({ sound, seed: `audit-${seed}` });
+    lengths.push(block.style.length);
+    styles.add(block.style.replace(/\d+ BPM/, 'BPM'));
+    for (const [slot, id] of Object.entries(block.picks)) shares.set(`${slot}:${id}`, (shares.get(`${slot}:${id}`) || 0) + 1);
   }
-  const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]);
-  const pct = (x) => `${(100 * x / N).toFixed(1)}%`;
-  console.log(`\n== ${lane} (${N} rolls) ==`);
-  console.log(`style length: min ${Math.min(...lens)} avg ${Math.round(lens.reduce((a, b) => a + b) / N)} max ${Math.max(...lens)} | drums line kept ${pct(drums)} | filler words ${fillers} | guard warnings ${guardHits} | unique fingerprints ${fps.size}/${N}`);
-  const hist = {}; for (const l of lens) { const b = Math.floor(l / 100) * 100; hist[b] = (hist[b] || 0) + 1; }
-  console.log('length histogram: ' + Object.entries(hist).sort((a, b) => a[0] - b[0]).map(([b, c]) => `${b}s:${c}`).join('  '));
-  for (const k of ['kick', 'snare', 'hats']) { const t = top(counts[k]); console.log(`${k}: ${t.length} distinct, top ${pct(t[0][1])} "${t[0][0].slice(0, 60)}"`); }
-  console.log('lead families: ' + top(counts.family).map(([k, v]) => `${k} ${pct(v)}`).join(', '));
-  console.log('modes: ' + top(counts.mode).map(([k, v]) => `${k} ${pct(v)}`).join(', '));
-  console.log('layouts: ' + top(counts.layout).map(([k, v]) => `${k} ${pct(v)}`).join(', '));
-  console.log('keys: ' + top(counts.key).slice(0, 8).map(([k, v]) => `${k} ${pct(v)}`).join(', '));
+  lengths.sort((a, b) => a - b);
+  const top = [...shares.entries()]
+    .filter(([key]) => !key.startsWith('sound:') && !key.startsWith('density:'))
+    .map(([key, n]) => ({ key, share: n / count }))
+    .sort((a, b) => b.share - a.share);
+  return {
+    count,
+    distinctStyles: styles.size,
+    length: { min: lengths[0], median: lengths[Math.floor(count / 2)], max: lengths[count - 1] },
+    sparse: (shares.get('density:sparse') || 0) / count,
+    top,
+  };
 }
-console.log(`\nguard rules: ${Guard.RULES.map((r) => r.name).join(' | ')}`);
+
+if (require.main === module) {
+  const [sound = 'any', count = '2000'] = process.argv.slice(2);
+  const report = audit(sound, Number(count));
+  console.log(`${report.count} rolls of "${sound}": ${report.distinctStyles} distinct Style fields`);
+  console.log(`Style length: min ${report.length.min}, median ${report.length.median}, max ${report.length.max}`);
+  console.log(`Sparse rolls: ${(report.sparse * 100).toFixed(0)}%`);
+  console.log('Most repeated ingredients:');
+  for (const { key, share } of report.top.slice(0, 12)) {
+    const d = catalogue.describe(key);
+    console.log(`  ${(share * 100).toFixed(1).padStart(5)}%  ${d.slotLabel}: ${d.text}`);
+  }
+}
+
+module.exports = { audit };

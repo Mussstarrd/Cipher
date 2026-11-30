@@ -1,0 +1,821 @@
+[
+  {
+    "id": "one-word-chop-bare-808",
+    "name": "One-word chop over a bare 808",
+    "fromRecords": [
+      "Lil Wayne - A Milli",
+      "Lil Wayne - 6 Foot 7 Foot",
+      "Ludacris - How Low",
+      "T.I. - Bring Em Out",
+      "Drake - Nonstop",
+      "Jadakiss - The Champ Is Here"
+    ],
+    "era": "2004-2018",
+    "region": "Atlanta, New Orleans, Memphis",
+    "bpmWritten": [
+      148,
+      158
+    ],
+    "halfTime": true,
+    "drums": [
+      "The kick is a long tuned 808 that lands off the beat as often as on it and leaves one strong beat of every bar empty.",
+      "One dry clap or cracking snare on beat 3 of the half-time count, identical every bar.",
+      "Hats are few or absent; a clipped grunt or rim tick keeps time in their place.",
+      "A short burst of fast snare ticks sits at the same spot in every bar as a fixed part of the loop.",
+      "The drums are the loudest thing in the mix and the chop sits just under the clap."
+    ],
+    "bass": [
+      "The 808 kick is the only bass: one or two pitches, each note held until it dies.",
+      "Each 808 note ends before the next one starts for at least half the bar.",
+      "On small speakers the 808 is heard by its gritty upper edge."
+    ],
+    "leads": [
+      "one spoken word chopped from an old rap sample, pitched down and retriggered all bar long",
+      "a two-word shout chopped short and hit like a drum",
+      "a work-song call chopped into three syllables, each on its own pad",
+      "a pitched-down grunt used as a metronome tick",
+      "a single baritone choir syllable cut hard at both ends",
+      "a slurred half-speed phrase with the end of each word cut away",
+      "one low brass blat sampled and replayed as a one-note riff",
+      "a crowd chant looped from a film scene, clipped and dry",
+      "a murmured street phrase looped low under the drums"
+    ],
+    "signatures": [
+      "the chop is the only pitched thing above the bass",
+      "the same syllable two or three times in a row, then a hole",
+      "a one-bar loop that stays identical all song",
+      "sections are made only by muting the 808 or the chop",
+      "the chop is filtered dull in verses and opened up for the hook"
+    ],
+    "space": [
+      "Everything between the chop, the 808 and the clap is empty air.",
+      "Whole bars of drums alone, and whole bars of the chop alone.",
+      "Beat 1 or beat 3 is left to the 808 tail with nothing on top."
+    ],
+    "moods": [
+      "swagger",
+      "defiance",
+      "menace",
+      "hunger",
+      "cold"
+    ],
+    "avoid": [
+      "chord progression",
+      "pads",
+      "piano chords",
+      "sung melody",
+      "melodic vocal run",
+      "synth arpeggio",
+      "four-on-the-floor kick",
+      "snare lead-in at bar ends",
+      "sidechain pumping",
+      "DJ scratches"
+    ]
+  },
+  {
+    "id": "regal-synth-brass-trap",
+    "name": "Majestic synth-brass southern trap",
+    "fromRecords": [
+      "T.I. - What You Know",
+      "T.I. - U Don't Know Me",
+      "T.I. - Top Back",
+      "T.I. - Rubber Band Man",
+      "Lil Wayne - Right Above It",
+      "J. Cole - MIDDLE CHILD",
+      "Ludacris - Rollout (My Business)"
+    ],
+    "era": "2001-2019",
+    "region": "Atlanta and the Gulf South",
+    "bpmWritten": [
+      124,
+      156
+    ],
+    "halfTime": true,
+    "drums": [
+      "Half-time: 808 kick on beat 1 with one or two extra kicks late in the bar, cracking snare on beat 3.",
+      "Hats tick in even sixteenths with a brief double-speed stutter at a fixed spot in the bar.",
+      "The snare is tight, bright and dry, closer to a military field snare than a clap.",
+      "Drums stay identical bar to bar while the brass does the moving."
+    ],
+    "bass": [
+      "Long 808 notes on the chord roots, each held under the brass chord above it.",
+      "The 808 slides down into the last note of the phrase.",
+      "The sub is steady and loud, a little below the snare in level."
+    ],
+    "leads": [
+      "a wall of synth brass holding slow three-note chords",
+      "a sampled soul horn section looped with a long hall tail",
+      "low trombones and tuba playing a four-note fanfare in unison",
+      "an ascending organ riff, one hand, climbing a scale and stopping",
+      "a baritone choir holding one wordless chord per bar",
+      "a horn-like synth swelling into each chord",
+      "a sawtooth string synth doubling the brass an octave up",
+      "a soul horn stab pitched down until it drags",
+      "a tubular bell struck once at the top of each phrase"
+    ],
+    "signatures": [
+      "a slow regal melody of three to five long notes over fast hats",
+      "the fanfare answers itself: phrase, gap, lower phrase",
+      "the brass sits out the first bars of a verse and returns whole",
+      "a soul melody replayed on synths",
+      "big hall tail on the lead and bone-dry drums"
+    ],
+    "space": [
+      "Long held chords leave rhythmic space, so the drums stay sparse beneath them.",
+      "A full bar of 808 and hats alone between fanfare phrases.",
+      "Verses strip to drums, 808 and one faint sustained note."
+    ],
+    "moods": [
+      "triumph",
+      "proud",
+      "swagger",
+      "defiance"
+    ],
+    "avoid": [
+      "festive marching band",
+      "brass band",
+      "trumpet solo",
+      "big band",
+      "movie trailer",
+      "supersaw trance lead",
+      "bright pop major",
+      "jazz chords",
+      "funk horn riffs",
+      "cymbal swells",
+      "timpani"
+    ]
+  },
+  {
+    "id": "sped-up-soul-triumph",
+    "name": "Sped-up soul loop over hard straight drums",
+    "fromRecords": [
+      "Jadakiss - We Gonna Make It",
+      "J. Cole - Wet Dreamz",
+      "Drake - Nice for What",
+      "JID - Surround Sound",
+      "Drake - 0 to 100 / The Catch Up"
+    ],
+    "era": "2001-2022",
+    "region": "New York, North Carolina, Atlanta, Toronto",
+    "bpmWritten": [
+      86,
+      100
+    ],
+    "halfTime": false,
+    "drums": [
+      "Straight time: hard kick on 1 and the and of 2, loud snare on 2 and 4.",
+      "The snare is a thick sampled crack with its original room still on it.",
+      "Hats are a loose eighth-note tick lifted with the snare, uneven by nature.",
+      "Kick and snare are louder than the loop and cut it down each time they hit."
+    ],
+    "bass": [
+      "A plain sub note under each kick, following the roots of the loop.",
+      "The low end of the loop is filtered away so only the new bass is heard."
+    ],
+    "leads": [
+      "a 1970s soul string-and-horn fanfare pitched up and looped",
+      "a soul singer's two-word phrase pitched up until it squeaks",
+      "a soul ballad piano intro chopped into four pieces and reordered",
+      "a group harmony ooh sped up and cut away mid-breath",
+      "a soul horn stab and the gasp before it, as one chop",
+      "a slowed baritone soul phrase dragging behind the beat",
+      "a gospel choir shout chopped to a single chord hit",
+      "the last bar of a soul song looped so it hangs unresolved"
+    ],
+    "signatures": [
+      "the loop is one or two bars and audibly cut: the splice is heard",
+      "the chop restarts mid-word",
+      "a pitched-up sample against heavy, slow, dry drums",
+      "the loop goes silent and the drums carry alone for a bar",
+      "hard-edited and radio clean"
+    ],
+    "space": [
+      "The loop has a hole where the singer breathes and it stays empty.",
+      "Verses filter the loop down to a dull murmur under the drums.",
+      "Single-beat full stops before the loop restarts."
+    ],
+    "moods": [
+      "triumph",
+      "proud",
+      "hunger",
+      "grit"
+    ],
+    "avoid": [
+      "jazzy soul",
+      "electric piano",
+      "walking bass",
+      "saxophone",
+      "brushed drums",
+      "lounge",
+      "smooth",
+      "lo-fi",
+      "sweet string pad",
+      "funk rhythm guitar",
+      "DJ scratches",
+      "vinyl crackle"
+    ]
+  },
+  {
+    "id": "soul-loop-southern-boom",
+    "name": "Old soul loop under a new southern 808",
+    "fromRecords": [
+      "BigXthaPlug - Mmhmm",
+      "BigXthaPlug - The Largest",
+      "BigXthaPlug - Change Me",
+      "BigXthaPlug - Texas",
+      "J. Cole - a lot (21 Savage feat. J. Cole)",
+      "J. Cole - m y . l i f e"
+    ],
+    "era": "2018-2025",
+    "region": "Texas, Memphis, Atlanta",
+    "bpmWritten": [
+      125,
+      150
+    ],
+    "halfTime": true,
+    "drums": [
+      "Half-time drums laid on top of an old sample: 808 kick, sharp clap on beat 3.",
+      "Hats in steady quiet sixteenths, lower in level than the loop.",
+      "The clap is layered with a tight snare so it cracks through the sample.",
+      "The kick pattern is simple and heavy: beat 1, then one late kick near beat 3."
+    ],
+    "bass": [
+      "A booming long 808 retuned to the loop, replacing the old bass.",
+      "808 notes glide between two pitches at the end of the phrase.",
+      "The 808 is the loudest element and the loop sits a little behind it."
+    ],
+    "leads": [
+      "a 1970s soul band riff looped for two bars with thick low mids",
+      "a deep male hum answering the loop",
+      "a pleading sung soul phrase looped whole",
+      "a single bent, sliding note phrase from an old country-soul sample",
+      "a soul horn section pitched down a third so it drags",
+      "a baritone gospel choir chord chopped on the beat",
+      "a soul organ chord held and cut hard",
+      "a chopped tenor wail from an old live take"
+    ],
+    "signatures": [
+      "an old warm sample under a new cold 808",
+      "the low mids are full: a baritone presence",
+      "the loop is recognisable inside two seconds",
+      "a hum or grunt answers the hook",
+      "the sample is the only music; nothing is played on top"
+    ],
+    "space": [
+      "The loop runs constantly, so space comes from muting the drums.",
+      "The 808 leaves beat 2 and beat 4 empty.",
+      "Hook and verse differ only by the 808 going silent for a bar."
+    ],
+    "moods": [
+      "swagger",
+      "proud",
+      "grit",
+      "triumph"
+    ],
+    "avoid": [
+      "slap bass",
+      "disco hats",
+      "funk groove",
+      "jazz guitar",
+      "country strumming",
+      "acoustic guitar lead",
+      "party chant",
+      "bright synth pluck",
+      "four-on-the-floor kick"
+    ]
+  },
+  {
+    "id": "dry-stutter-minimal",
+    "name": "Staccato stutter-step minimal",
+    "fromRecords": [
+      "Ludacris - Southern Hospitality",
+      "Jadakiss - Knock Yourself Out",
+      "Usher - U Don't Have to Call",
+      "Ludacris - Stand Up",
+      "Ludacris - What's Your Fantasy",
+      "Ludacris - Rollout (My Business)"
+    ],
+    "era": "2000-2004",
+    "region": "Virginia, Atlanta, Chicago",
+    "bpmWritten": [
+      92,
+      105
+    ],
+    "halfTime": false,
+    "drums": [
+      "Kicks come in tight pairs a sixteenth apart, then a hole where a kick is expected.",
+      "One loud bone-dry clap or snare on 2 and 4.",
+      "Hats are sparse; a rim click or tongue-click sound ticks in their place.",
+      "Every drum is short and dead, with its tail cut.",
+      "The pattern is two bars long and repeats exactly."
+    ],
+    "bass": [
+      "A short synth bass note doubling some of the kicks, always clipped.",
+      "The low riff and the hook riff are the same line an octave apart.",
+      "The silence between bass notes is as long as the notes."
+    ],
+    "leads": [
+      "a detuned staccato synth stab on two notes",
+      "a squelchy low synth riff of four notes",
+      "a plucked key hit muted short",
+      "a blaring synth-horn blat, one note, repeated",
+      "a plucked string-synth figure, dry and clipped",
+      "a baritone choir stab cut to a sixteenth",
+      "a low piano note hit hard and choked",
+      "a tuned wood-block knock playing the riff"
+    ],
+    "signatures": [
+      "the riff is three or four notes and shorter than one bar",
+      "more silence than sound inside each bar",
+      "every hit stops dead, bone dry",
+      "the drum pattern is as much the hook as the riff",
+      "one odd percussion one-shot where a hat would be"
+    ],
+    "space": [
+      "A full beat of total silence, twice a bar.",
+      "The riff and the kick take turns and rarely hit together.",
+      "Every sound is short; the gaps are the sustained part."
+    ],
+    "moods": [
+      "swagger",
+      "cold",
+      "defiance"
+    ],
+    "avoid": [
+      "funk guitar",
+      "slap bass",
+      "disco",
+      "funk horn section",
+      "swing feel",
+      "reverb wash",
+      "pads",
+      "house piano",
+      "electro",
+      "techno"
+    ]
+  },
+  {
+    "id": "stomp-and-shout-drumline",
+    "name": "Stomp-and-shout drumline club",
+    "fromRecords": [
+      "T.I. - Bring Em Out",
+      "Lil Wayne - Uproar",
+      "Jadakiss - Who's Real",
+      "Ludacris - Move Bitch",
+      "Ludacris - Stand Up",
+      "Drake - Headlines"
+    ],
+    "era": "2002-2018",
+    "region": "New York, Atlanta, New Orleans",
+    "bpmWritten": [
+      89,
+      100
+    ],
+    "halfTime": false,
+    "drums": [
+      "Straight time: a stomping kick on 1 and 3 and a hard snare on 2 and 4.",
+      "The snare is a snappy military field snare: one bright dry crack, tuned high.",
+      "A quiet second snare tap sits right beside the main hit, like two hands.",
+      "Hand claps are stacked on the snare, slightly spread in time.",
+      "Hats are minimal and the kick and snare carry everything."
+    ],
+    "bass": [
+      "Short hard low hits locked to the kick, one pitch for most of the bar.",
+      "A low brass or synth blat doubles the bass on the stabs."
+    ],
+    "leads": [
+      "a shouted two-word phrase chopped from a rap sample",
+      "low brass and low strings hitting one ominous stab together",
+      "a fuzzy stop-start riff from an old synthesizer sample",
+      "a crowd chant on one pitch",
+      "blaring low horn stabs on the off-beats",
+      "a baritone choir shout, one syllable, on beat 1",
+      "trombones sliding into a single low note",
+      "a siren-like synth bend held for two beats"
+    ],
+    "signatures": [
+      "the hook is a shout, with rhythm doing the work of melody",
+      "the stab lands with the kick and the bar after it is bare",
+      "the whole beat stops for one beat and slams back",
+      "the drums sound like a drumline in a gym: dry, loud, close",
+      "one riff, one bar, all song"
+    ],
+    "space": [
+      "Stab, then three beats of drums alone.",
+      "One-beat full stops with total silence.",
+      "Verses are kick, snare and a single low note."
+    ],
+    "moods": [
+      "defiance",
+      "swagger",
+      "menace",
+      "triumph"
+    ],
+    "avoid": [
+      "festive marching band",
+      "brass band",
+      "whistles",
+      "carnival",
+      "party horns",
+      "tom fills",
+      "snare rolls",
+      "big band",
+      "air horn",
+      "EDM horns"
+    ]
+  },
+  {
+    "id": "high-riff-808-clap",
+    "name": "Tiny high riff over 808 and claps",
+    "fromRecords": [
+      "Usher - Yeah!",
+      "Lil Wayne - Go DJ",
+      "T.I. - Rubber Band Man",
+      "Ludacris - What's Your Fantasy"
+    ],
+    "era": "2000-2004",
+    "region": "Atlanta, New Orleans",
+    "bpmWritten": [
+      96,
+      108
+    ],
+    "halfTime": false,
+    "drums": [
+      "A drum-machine 808 kit: booming kick, hand clap on 2 and 4.",
+      "Hats are a thin metallic tick in steady eighths or sixteenths.",
+      "A cowbell or rim tick answers the clap.",
+      "One kick, one clap, one hat, each a single unlayered sound."
+    ],
+    "bass": [
+      "The long tail of the 808 kick is the bass, tuned to the root of the riff.",
+      "One low note per bar, sometimes two."
+    ],
+    "leads": [
+      "a piercing high synth lead playing four notes",
+      "an ascending organ riff, five notes up and stop",
+      "a siren-like synth bend rising a fourth",
+      "a staccato string-synth pluck riff",
+      "a thin sine lead with a fast slide between notes",
+      "low brass answering the high riff an octave down",
+      "a baritone choir hey stab on the off-beat",
+      "a slurred low synth-brass note bending down under the riff"
+    ],
+    "signatures": [
+      "one tiny high riff repeated every bar for the whole song",
+      "a huge gap in the middle register between the riff and the 808",
+      "claps wide and loud, like a room of hands",
+      "the riff keeps one set of pitches and only goes silent and returns"
+    ],
+    "space": [
+      "The middle register is open: high riff, low 808, air between.",
+      "The riff rests for half of every bar.",
+      "Verses lose the riff and keep the clap and the 808."
+    ],
+    "moods": [
+      "swagger",
+      "proud",
+      "defiance"
+    ],
+    "avoid": [
+      "trance lead",
+      "rave stabs",
+      "EDM",
+      "big room",
+      "supersaw chords",
+      "techno kick",
+      "four-on-the-floor kick",
+      "pop chorus lift",
+      "electro house bass"
+    ]
+  },
+  {
+    "id": "filtered-keys-long-808",
+    "name": "Sparse filtered keys with long 808s",
+    "fromRecords": [
+      "Drake - Started from the Bottom",
+      "Drake - God's Plan",
+      "J. Cole - No Role Modelz",
+      "J. Cole - Power Trip",
+      "Lil Wayne - Lollipop"
+    ],
+    "era": "2008-2018",
+    "region": "Toronto, North Carolina, Miami",
+    "bpmWritten": [
+      148,
+      172
+    ],
+    "halfTime": true,
+    "drums": [
+      "A snappy clap or rimmed snare on the backbeat, dry and forward.",
+      "Kicks are few: two or three a bar, placed off the beat, with a clear hole.",
+      "Hats tick quietly in sixteenths and thin out to silence for a beat.",
+      "The drums are much louder and drier than the keys."
+    ],
+    "bass": [
+      "Long warm 808 notes that ring into silence.",
+      "The 808 moves between only two or three pitches.",
+      "The bass leaves for a stretch and the kick carries alone."
+    ],
+    "leads": [
+      "a short piano figure low-passed until it sounds like it is in the next room",
+      "a muffled warm pad holding two chords",
+      "a hazy piano loop that sounds played backwards",
+      "a thin buzzing synth line stepping down a minor scale",
+      "a darkened breathy sample wobbling in pitch",
+      "a low piano note struck once per bar with a long tail",
+      "a slurred pitched-down choir pad heard through a wall",
+      "a bell-like pluck answering every second bar",
+      "a baritone hum sample looped under the keys"
+    ],
+    "signatures": [
+      "the melody is dull and far away, the drums bright and close",
+      "a two-bar loop that hangs unresolved",
+      "major or minor is hard to tell",
+      "the drum and 808 pattern is as much the hook as the keys",
+      "one stop where everything cuts for a single sound"
+    ],
+    "space": [
+      "The keys are quiet enough that the gaps between drum hits feel empty.",
+      "Whole beats with only the 808 tail ringing.",
+      "Stretches where the bass leaves and only kick, clap and keys remain."
+    ],
+    "moods": [
+      "cold",
+      "hunger",
+      "proud",
+      "swagger"
+    ],
+    "avoid": [
+      "jazzy chords",
+      "electric piano",
+      "lo-fi",
+      "chillhop",
+      "smooth",
+      "lush pads",
+      "ambient wash",
+      "sad piano ballad",
+      "pop chorus"
+    ]
+  },
+  {
+    "id": "eerie-chant-menace",
+    "name": "Eerie chant over a blown-out 808",
+    "fromRecords": [
+      "JID - 151 Rum",
+      "JID - Dance Now",
+      "JID - Off Deez",
+      "JID - Never",
+      "Usher - Lil Freak",
+      "Ludacris - Move Bitch"
+    ],
+    "era": "2002-2022",
+    "region": "Atlanta, New Orleans",
+    "bpmWritten": [
+      130,
+      170
+    ],
+    "halfTime": true,
+    "drums": [
+      "Half-time with a restless top: hats in fast even ticks that break into brief triple-speed bursts mid-bar.",
+      "A hard short snare on beat 3 with a rim tick just after it.",
+      "Kicks cluster in twos and threes late in the bar and leave beat 1 to the 808 alone.",
+      "The drums are dry, clipped and very loud."
+    ],
+    "bass": [
+      "A distorted 808 with a gritty edge, long notes that bend down at the end.",
+      "The 808 plays its own rhythm against the kick.",
+      "Some bars carry the 808 only on the last two beats."
+    ],
+    "leads": [
+      "a wordless male group chant chopped into a four-note riff",
+      "a pitched-down choir phrase looped until it sounds wrong",
+      "a single cold bell note repeated with a long dark tail",
+      "a wailing bent sample that slides up and hangs",
+      "a darkened soul chord swell cut hard",
+      "low strings sawing one note in short strokes",
+      "a baritone choir drone on one note",
+      "a detuned low piano two-note figure",
+      "a slurred half-speed moan chopped at the breath"
+    ],
+    "signatures": [
+      "an old sacred-sounding sample over violent drums",
+      "the 808 is distorted on purpose",
+      "the riff sits in a minor mode and stays dark",
+      "double-time energy on top of a slow half-time pulse",
+      "a second, different beat arrives by hard cut"
+    ],
+    "space": [
+      "The chant leaves the second half of the bar empty.",
+      "Bars where the hats stop and only the 808 and snare remain.",
+      "The lead goes silent for whole stretches and the drums stay."
+    ],
+    "moods": [
+      "menace",
+      "hunger",
+      "defiance",
+      "cold",
+      "grit"
+    ],
+    "avoid": [
+      "horror movie score",
+      "cinematic strings",
+      "dubstep wobble",
+      "trap EDM",
+      "festival",
+      "choir singing words",
+      "hymn",
+      "jazz chords",
+      "drill slides on every note"
+    ]
+  },
+  {
+    "id": "two-beats-one-edit",
+    "name": "Two beats joined by a hard cut",
+    "fromRecords": [
+      "JID - Surround Sound",
+      "JID - Never",
+      "Drake - 0 to 100 / The Catch Up",
+      "Drake - Nice for What"
+    ],
+    "era": "2014-2022",
+    "region": "Atlanta, Toronto",
+    "bpmWritten": [
+      86,
+      100
+    ],
+    "halfTime": false,
+    "drums": [
+      "First beat: hard clipped kick and snare in straight time under a chopped loop.",
+      "Second beat: slower and heavier, half the pulse, with the snare alone on beat 3.",
+      "Each beat keeps one fixed pattern for its whole stretch.",
+      "The cut lands on a downbeat, straight in, with the first beat simply ending."
+    ],
+    "bass": [
+      "First beat: short sub hits with the kick.",
+      "Second beat: long sustained 808 notes that sag in pitch."
+    ],
+    "leads": [
+      "a sped-up soul phrase, then the same phrase slowed and darkened",
+      "a chopped keyboard loop, then a hazy underwater pad",
+      "a bright choir chop, then the same choir pitched down an octave",
+      "low brass stabs, then one held low brass note",
+      "a soul piano loop, then a single piano note with a long tail",
+      "a chopped chant, then its last syllable looped"
+    ],
+    "signatures": [
+      "two finished beats placed side by side",
+      "the second beat sits in a different key and feels slower",
+      "a single beat of silence or one shouted word at the join",
+      "the second beat has fewer elements than the first"
+    ],
+    "space": [
+      "The second beat is emptier: about half as many hits per bar.",
+      "One clean gap at the join.",
+      "The loop of the first beat is cut mid-phrase."
+    ],
+    "moods": [
+      "hunger",
+      "defiance",
+      "cold",
+      "swagger"
+    ],
+    "avoid": [
+      "riser",
+      "reverse cymbal",
+      "drum fill into the switch",
+      "filter sweep",
+      "tape stop",
+      "DJ scratch",
+      "gradual tempo change",
+      "key change inside one beat",
+      "EDM drop"
+    ]
+  },
+  {
+    "id": "pluck-bell-stop-start",
+    "name": "Clean plucked riff with stop-start mutes",
+    "fromRecords": [
+      "Connor Price - Spinnin",
+      "Connor Price - Violet",
+      "Connor Price - Trendsetter",
+      "Connor Price - Buddy"
+    ],
+    "era": "2022-2023",
+    "region": "Toronto and online",
+    "bpmWritten": [
+      130,
+      145
+    ],
+    "halfTime": true,
+    "drums": [
+      "Tight on-grid half-time: a short clicky kick and a bright snap or clap on beat 3.",
+      "Crisp closed hats in even eighths.",
+      "Finger snaps and rim clicks carry the top instead of busy hats.",
+      "The whole kit goes silent for one beat and returns on the next downbeat."
+    ],
+    "bass": [
+      "A clean rounded 808 with a short decay, pitched to the root.",
+      "The 808 glides to the next note at the end of the phrase.",
+      "The 808 answers the riff: riff, then bass, in turns."
+    ],
+    "leads": [
+      "a short-decay synth pluck playing a one-bar minor riff",
+      "a glassy bell patch, four notes",
+      "a dry mallet riff in one register",
+      "a thumb-key pluck with a quick echo",
+      "a plucked string-synth figure in a single register",
+      "a low piano stab choked short",
+      "a baritone choir stab answering the pluck",
+      "a muted low brass pop on the off-beat"
+    ],
+    "signatures": [
+      "the riff is heard alone for two bars, then everything at once",
+      "constant mutes: one element at a time goes silent for a beat or a bar",
+      "everything on the grid and very clean",
+      "the riff is present in every section",
+      "short songs, two to three minutes"
+    ],
+    "space": [
+      "Space is made by mutes: the drums vanish for a beat.",
+      "A bar with only the 808 and snaps.",
+      "One full stop of silence before the hook."
+    ],
+    "moods": [
+      "swagger",
+      "proud"
+    ],
+    "avoid": [
+      "nursery-rhyme cuteness",
+      "toy piano",
+      "cartoon musical pop",
+      "ukulele",
+      "whistle hook",
+      "comedy sound effects",
+      "risers",
+      "DJ scratches",
+      "EDM",
+      "bright major key"
+    ]
+  },
+  {
+    "id": "slow-snap-one-synth",
+    "name": "Slow snap and sub with one synth line",
+    "fromRecords": [
+      "Lil Wayne - Lollipop",
+      "Usher - Confessions Part II",
+      "Usher - Love in This Club",
+      "T.I. - Whatever You Like"
+    ],
+    "era": "2004-2008",
+    "region": "Atlanta, Miami",
+    "bpmWritten": [
+      138,
+      150
+    ],
+    "halfTime": true,
+    "drums": [
+      "A slow kick and a finger snap or soft clap on the backbeat, with very few hits per bar.",
+      "Hats tick evenly and quietly.",
+      "The snap is dry and close and nothing rings after it."
+    ],
+    "bass": [
+      "Long clean sub 808 notes.",
+      "The bass follows the same short scale figure as the lead, an octave or two down."
+    ],
+    "leads": [
+      "a thin buzzing synth stepping through a truncated minor scale",
+      "a plucked harp-like synth arpeggio of four notes",
+      "a baritone synth-brass line holding long notes",
+      "a low choir pad on two chords",
+      "a slurred pitched-down choir swell",
+      "a soft bell on the off-beat",
+      "a low piano figure of three notes with a long tail"
+    ],
+    "signatures": [
+      "snap, sub and one line: three elements",
+      "the lead is a single line, one note at a time",
+      "slow enough that every hit is heard separately",
+      "the hook line repeats every bar or every two bars"
+    ],
+    "space": [
+      "Very open: long gaps between kick and snap.",
+      "Verses are snap, sub and the one line."
+    ],
+    "moods": [
+      "swagger",
+      "proud",
+      "cold"
+    ],
+    "avoid": [
+      "trance",
+      "EDM pads",
+      "supersaw",
+      "pop ballad",
+      "slow-jam sweetness",
+      "acoustic guitar",
+      "rock guitar solo",
+      "big synth build",
+      "glittering arpeggio"
+    ]
+  }
+]

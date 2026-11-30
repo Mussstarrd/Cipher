@@ -1,0 +1,53 @@
+'use strict';
+/**
+ * The catalogue: every ingredient a roll can pick, addressable by the same "slot:id" key that
+ * ratings are credited to (src/domain/learn.js). Lets the page and reports say "Hook: baritone
+ * choir hits" instead of "hook:choir-hit".
+ */
+const { SOUNDS } = require('../data/sounds');
+const shared = require('../data/shared');
+
+const SLOT_LABELS = {
+  sound: 'Sound', density: 'Density', scene: 'Scene', tempo: 'Tempo', colour: 'Key colour', mood: 'Mood',
+  hook: 'Hook', treatment: 'Treatment', signature: 'Signature', structure: 'Structure', bass: 'Bass',
+  kick: 'Kick', snare: 'Snare', feel: 'Rhythm', hats: 'Hi-hats', space: 'Space', mix: 'Mix',
+};
+
+/** Slots a sound owns, mapped to the pool name on the sound. */
+const SOUND_POOLS = { scene: 'scenes', tempo: 'tempos', colour: 'colours', mood: 'moods', hook: 'hooks', signature: 'signatures' };
+/** Slots every sound shares. */
+const SHARED_POOLS = {
+  treatment: shared.TREATMENTS, bass: shared.BASS, kick: shared.KICKS, snare: shared.SNARES, feel: shared.FEELS,
+  hats: shared.HATS, mix: shared.MIXES, space: [...shared.SPACES.sparse, ...shared.SPACES.full],
+  structure: shared.STRUCTURES.map((s) => ({ id: s.id, text: s.name })),
+  density: [{ id: 'sparse', text: 'sparse, with empty space' }, { id: 'full', text: 'full' }],
+};
+
+/** @returns {Array<{slot: string, id: string, text: string, sound?: string}>} every ingredient, one row per place it appears */
+function entries() {
+  const rows = SOUNDS.map((s) => ({ slot: 'sound', id: s.id, text: s.name }));
+  for (const sound of SOUNDS) {
+    for (const [slot, pool] of Object.entries(SOUND_POOLS)) {
+      for (const item of sound[pool]) rows.push({ slot, id: item.id, text: item.text, sound: sound.id });
+    }
+  }
+  for (const [slot, pool] of Object.entries(SHARED_POOLS)) for (const item of pool) rows.push({ slot, id: item.id, text: item.text });
+  return rows;
+}
+
+const BY_KEY = new Map(entries().map((row) => [`${row.slot}:${row.id}`, row]));
+
+/**
+ * @param {string} key "slot:id"
+ * @returns {{slot: string, id: string, slotLabel: string, text: string}} a readable name; unknown keys
+ *   (vocabulary that has since been removed) fall back to the raw id
+ */
+function describe(key) {
+  const at = String(key).indexOf(':');
+  const slot = at < 0 ? String(key) : key.slice(0, at);
+  const id = at < 0 ? '' : key.slice(at + 1);
+  const row = BY_KEY.get(key);
+  return { slot, id, slotLabel: SLOT_LABELS[slot] || slot, text: row ? row.text : id };
+}
+
+module.exports = { SLOT_LABELS, entries, describe };

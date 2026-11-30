@@ -1,0 +1,148 @@
+'use strict';
+/**
+ * Vocabulary every sound shares. Each entry is one decision in a prompt: `{ id, text }`.
+ * `id` is stable (ratings are stored against it), `text` is what Suno reads.
+ *
+ * Rules for a text (enforced by test/vocabulary.test.js):
+ *   - passes the guard (src/domain/guard.js): no jazz, funk, EDM, pop, reggae, rock or transition words
+ *   - one decision: a single phrase with no comma, at most ~70 characters, no trailing punctuation
+ *   - says what is there, never what is absent ("no X" plants X)
+ */
+
+/**
+ * How the hook sound is treated. Chops and slurs are the owner's signatures; "slurred" is said the
+ * way Suno has heard it (slowed and pitched down, chopped and screwed: research/11).
+ * `fits` lists the hook kinds a treatment makes sense on (see `kind` in src/data/sounds.js):
+ * a pad cannot be "dry and loud up front", a pitched-up sample cannot be slowed down.
+ */
+const TREATMENTS = [
+  { id: 'chopped', text: 'chopped and rearranged', fits: ['sample', 'sped', 'line'] },
+  { id: 'chop-stabs', text: 'chopped into short stabs', fits: ['sample', 'sped', 'pad'] },
+  { id: 'screwed', text: 'slowed and pitched down until it slurs', fits: ['sample', 'hit', 'line', 'pad'] },
+  { id: 'retrigger', text: 'retriggered so its first note stutters', fits: ['sample', 'sped', 'hit', 'line'] },
+  { id: 'filtered', text: 'low-pass filtered and distant', fits: ['sample', 'sped', 'line', 'pad'] },
+  { id: 'splice', text: 'looped with the splice left audible', fits: ['sample', 'sped'] },
+  { id: 'choked', text: 'every note choked short', fits: ['hit', 'line'] },
+  { id: 'dry', text: 'dry and loud up front', fits: ['sped', 'hit', 'line'] },
+];
+
+const KICKS = [
+  { id: 'knock', text: 'hard knocking kick' },
+  { id: 'punch', text: 'hard punchy kick' },
+  { id: 'boom', text: 'booming 808 kick' },
+  { id: 'dry-short', text: 'short dry kick with its tail cut' },
+];
+
+/**
+ * The snare. Military snares are the owner's sound and are rolled more often; beside brass the word
+ * reads as a marching band (research/11), so they sit out when the hook is brass. The twitch is a
+ * quiet second tap beside every hit: a property of the drum, in every bar, never a lead-in.
+ */
+const SNARES = [
+  { id: 'military', text: 'snappy military snare tuned high', weight: 1.5, avoidWith: ['brass'] },
+  { id: 'military-twitch', text: 'snappy military snare with a ghost tap beside each hit', weight: 1.5, avoidWith: ['brass'] },
+  { id: 'twitch', text: 'tight snare with a quiet second tap right beside each hit' },
+  { id: 'snappy', text: 'crisp snappy snare' },
+  { id: 'crack', text: 'tight hard snare crack' },
+  { id: 'clap-snare', text: 'sharp clap layered with a tight snare' },
+  { id: 'dry-clap', text: 'one loud bone-dry clap' },
+  { id: 'cavernous', text: 'big cavernous snare' },
+];
+
+/**
+ * One rhythmic idea per roll: where the syncopation and the human feel come from. On the hit
+ * records the drums are steady and one voice moves (research/10 section 4): a missing kick, a late
+ * 808, a hook that lands between the kicks.
+ */
+const FEELS = [
+  { id: 'syncopated-kick', text: 'syncopated kick pattern' },
+  { id: 'kick-pairs', text: 'kicks in tight pairs then a beat of nothing' },
+  { id: 'empty-strong-beat', text: 'one strong beat of every bar left empty' },
+  { id: 'late-808', text: 'the 808 lands late and holds' },
+  { id: 'hook-kick-turns', text: 'the hook and the kick take turns' },
+  { id: 'hook-between', text: 'the hook lands between the kicks' },
+  { id: 'off-grid', text: 'off-grid broken kick placement' },
+  { id: 'late-snare', text: 'the snare always a hair late' },
+  { id: 'stutter-step', text: 'stutter-step drum pattern' },
+  { id: 'straight-hard', text: 'hard straight drums dead on the grid' },
+];
+
+const HATS = [
+  { id: 'sparse', text: 'sparse ticking hi-hats' },
+  { id: 'tight16', text: 'tight 16th hi-hats' },
+  { id: 'triplet', text: 'hi-hats in quick triplet bursts' },
+  { id: 'quiet', text: 'quiet steady hi-hats' },
+  { id: 'skitter', text: 'skittering hi-hats' },
+];
+
+const BASS = [
+  { id: 'long-808', text: 'booming long 808' },
+  { id: 'glide-808', text: 'distorted 808 that glides between notes' },
+  { id: 'punch-808', text: 'short punchy 808 locked to the kick' },
+  { id: 'sub', text: 'deep sub bass holding long notes' },
+  { id: 'two-note-808', text: 'tuned 808 moving between two notes' },
+  { id: 'dying-808', text: 'long 808 notes that die away before the next hit' },
+];
+
+/**
+ * Density. A sparse roll leaves out the hats and the signature and says its space out loud. On the
+ * hit records space is made by leaving hits out, never by turning them down.
+ */
+const SPACES = {
+  sparse: [
+    { id: 'empty', text: 'lots of empty space' },
+    { id: 'pockets', text: 'sparse with pockets of silence' },
+    { id: 'negative', text: 'minimal with negative space' },
+    { id: 'three-elements', text: 'only three elements with air between them' },
+    { id: 'hook-rests', text: 'the hook rests for half of every bar' },
+  ],
+  full: [
+    { id: 'bass-heavy', text: 'bass-heavy and loud' },
+    { id: 'hard-full', text: 'hard-hitting and full' },
+    { id: 'big-drums', text: 'big hard-hitting drums' },
+  ],
+};
+
+/** The drums are the loudest, driest thing on these records; the hook is distant, thin or chopped. */
+const MIXES = [
+  { id: 'dry-punch', text: 'dry punchy mix' },
+  { id: 'drums-top', text: 'loud dry mix with the drums on top' },
+  { id: 'raw', text: 'gritty raw mix' },
+  { id: 'clean-low', text: 'huge clean low end' },
+  { id: 'low-crisp', text: 'heavy low end and a crisp top' },
+  { id: 'dry-drums-far-hook', text: 'bone-dry drums and a distant hook' },
+];
+
+/**
+ * Lyrics-field structures. `name` is for people (the page and reports); `lines` are bracket tags;
+ * {HOOK} is the hook sound's short name. `styleNote` is an extra Style decision for structures
+ * that change state halfway.
+ *
+ * The hit records arrange by muting (the hook sits out, the 808 leaves), never by building, and a
+ * beat switch is a hard cut into a second finished beat (research/10). Fewer sections mean fewer
+ * boundaries for Suno to decorate, so every structure is short, the drums never drop out (a drum
+ * re-entry invites a lead-in), and the two switches are rolled half as often as the rest unless a
+ * sound raises them with `structureBias`.
+ */
+const STRUCTURES = [
+  { id: 'hook-verse', name: 'hook, verse, hook', lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Hook | full beat, {HOOK} up front]'] },
+  { id: 'verse-hook', name: 'verse first, then the hook', lines: ['[Verse | drums and 808, {HOOK} muted]', '[Hook | same drums, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Hook | same drums, {HOOK} up front]'] },
+  { id: 'one-loop', name: 'one loop all song', lines: ['[Hook | the same loop all song, {HOOK} up front]'] },
+  { id: 'bass-out', name: 'the 808 leaves for the verse', lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, the 808 muted, {HOOK} quieter]', '[Hook | full beat, the 808 back, {HOOK} up front]'] },
+  { id: 'switch-half', name: 'hard cut into a slower second beat', weight: 0.5, lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Beat Switch | hard cut to slower heavier drums, {HOOK} pitched down]', '[Hook | slower heavier drums, {HOOK} pitched down]'], styleNote: 'a hard cut halfway into a second slower heavier beat' },
+  { id: 'switch-key', name: 'hard cut into a second beat a minor third lower', weight: 0.5, lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Beat Switch | hard cut, everything a minor third lower]', '[Hook | a minor third lower, {HOOK} up front]'], styleNote: 'a hard cut halfway into a second beat a minor third lower' },
+];
+
+/**
+ * Always in the Exclude Styles field: bare nouns, the genres and devices the owner named. A sound
+ * adds the one nearest wrong genre of its own (`exclude` in src/data/sounds.js). Short lists work best (research/07).
+ */
+const EXCLUDE_BASE = ['drum fills', 'toms', 'DJ scratches', 'jazz', 'funk', 'EDM', 'pop', 'guitar'];
+/** Which vocal terms to exclude: a chopped vocal or choir hook must survive, sung and rapped lines must not. */
+const EXCLUDE_VOCALS = { instrumental: ['vocals'], vocalHook: ['lead vocals', 'rapping', 'singing'] };
+
+/** Title words: neutral, short, never a genre. */
+const TITLE_A = ['Cold', 'Iron', 'Heavy', 'Last', 'Late', 'Black', 'Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Hard', 'Bare', 'Slow', 'Blood', 'Burnt', 'Steel', 'Dead', 'High', 'Low'];
+const TITLE_B = ['Crown', 'Verdict', 'Ledger', 'Altar', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Curfew', 'Oath', 'Furnace', 'Marble', 'Hunger', 'Rival', 'Sentence', 'Pulpit', 'Vault', 'Warning', 'Throne', 'Proof'];
+
+module.exports = { TREATMENTS, KICKS, SNARES, FEELS, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };

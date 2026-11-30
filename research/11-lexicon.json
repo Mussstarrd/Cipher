@@ -1,0 +1,1523 @@
+{
+  "genreTags": [
+    {
+      "tag": "trap",
+      "sources": 28,
+      "note": "Universal anchor. Bare 'trap' returns the stock template (rolling hats, 808, dark pad); name a region, era or adjective with it."
+    },
+    {
+      "tag": "boom bap",
+      "sources": 23,
+      "note": "FLAG jazz and scratches: 15 of the 17 quoted boom bap prompts (10 of 12 sources) contain jazz, upright bass, Rhodes, trumpet, vinyl crackle or turntable scratches."
+    },
+    {
+      "tag": "lo-fi hip hop",
+      "sources": 19,
+      "note": "FLAG jazz and neo-soul: always written with Rhodes, jazz chords, vinyl crackle, swung soft drums. Co-occurrence neighbours of lo-fi: chill, funk, jazz."
+    },
+    {
+      "tag": "drill",
+      "sources": 16,
+      "note": "Sliding 808, skittering hats, dark piano. One source reports UK drill coming back as plain American trap unless Style Influence is high."
+    },
+    {
+      "tag": "phonk",
+      "sources": 13,
+      "note": "Brings cowbell, Memphis vocal chops, distortion and lo-fi tape by association."
+    },
+    {
+      "tag": "90s hip hop",
+      "sources": 12,
+      "note": "Era anchor (mid-90s, 1994). Strong steer, and it carries the boom bap jazz and scratch cluster with it."
+    },
+    {
+      "tag": "melodic rap",
+      "sources": 12,
+      "note": "Vocal tag (sung-rap). Not for instrumentals."
+    },
+    {
+      "tag": "east coast hip hop",
+      "sources": 11,
+      "note": "Written with boom bap in most sources; 'East Coast hardcore' variants say aggressive drums, hard snare, minimal melody, and still add scratching."
+    },
+    {
+      "tag": "memphis rap / memphis phonk",
+      "sources": 10,
+      "note": "Tape hiss, cowbell, chanted hooks, lo-fi. Chants are a vocal risk."
+    },
+    {
+      "tag": "old school hip hop",
+      "sources": 10,
+      "note": "FLAG funk and party: written with funky bass, disco or funk samples, scratching, party energy."
+    },
+    {
+      "tag": "cloud rap",
+      "sources": 9,
+      "note": "Reverb-washed pads, ethereal, soft drums. Pulls soft."
+    },
+    {
+      "tag": "grime",
+      "sources": 9,
+      "note": "Sparse, square-wave bass, 'lots of empty space'. Electronic, UK."
+    },
+    {
+      "tag": "rage",
+      "sources": 9,
+      "note": "FLAG EDM-adjacent: distorted detuned synth lead, supersaw stabs."
+    },
+    {
+      "tag": "west coast",
+      "sources": 9,
+      "note": "FLAG funk and party: G-funk synth lead, talkbox, sunny, laid-back, group chant."
+    },
+    {
+      "tag": "conscious hip hop / conscious rap",
+      "sources": 8,
+      "note": "FLAG jazz: every source that writes it adds jazzy piano, jazz samples, live drums or soulful keys."
+    },
+    {
+      "tag": "dark trap",
+      "sources": 8,
+      "note": "The safest dark anchor in circulation. Written with distorted 808, bell motifs, choir pads, industrial percussion."
+    },
+    {
+      "tag": "g-funk",
+      "sources": 8,
+      "note": "FLAG funk: talkbox, P-funk organ, funk guitar, whistles, major keys."
+    },
+    {
+      "tag": "jazz rap",
+      "sources": 8,
+      "note": "FLAG: the jazz lane itself. Upright bass, Rhodes, brushed drums, muted trumpet in every source."
+    },
+    {
+      "tag": "pop rap",
+      "sources": 8,
+      "note": "FLAG pop."
+    },
+    {
+      "tag": "uk drill",
+      "sources": 8,
+      "note": "See drill."
+    },
+    {
+      "tag": "drift phonk",
+      "sources": 7,
+      "note": "FLAG EDM-adjacent: sidechain, drop, supersaw, cowbell lead, clipped mix."
+    },
+    {
+      "tag": "emo rap",
+      "sources": 6,
+      "note": "FLAG rock: guitar-driven in every source."
+    },
+    {
+      "tag": "hard trap",
+      "sources": 6,
+      "note": "In use as 'hard trap beat', 'hard trap drums'. Attach 'hard' to drums or 808, a bare 'hard' leans rock."
+    },
+    {
+      "tag": "plugg / pluggnb",
+      "sources": 6,
+      "note": "FLAG bright pop: bright bells, marimba plucks, airy pads."
+    },
+    {
+      "tag": "trap soul / soul trap",
+      "sources": 6,
+      "note": "FLAG neo-soul: Rhodes, smooth, falsetto, R&B vocals. 'Soul-trap' appears once as pain music with gospel piano, live guitar and organ."
+    },
+    {
+      "tag": "trip hop",
+      "sources": 6,
+      "note": "Dub bass, dusty breakbeat, tremolo guitar: off target."
+    },
+    {
+      "tag": "cinematic trap / cinematic hip hop",
+      "sources": 5,
+      "note": "FLAG film score: brings strings, low brass, risers, 'trailer-like energy', builds."
+    },
+    {
+      "tag": "horrorcore",
+      "sources": 5,
+      "note": "Church organ, music box, choir swells, dissonant strings; one lane asks for tom fills."
+    },
+    {
+      "tag": "instrumental hip hop / beat tape",
+      "sources": 5,
+      "note": "Rare as a tag. The one full prompt allows 'one sampled vocal phrase used purely as an instrument' and excludes 'rapping vocals, sung hooks, pop song structure, EDM drops'."
+    },
+    {
+      "tag": "melodic trap",
+      "sources": 5,
+      "note": "Vocal-led (autotune, sung hooks); soft pads and piano."
+    },
+    {
+      "tag": "ny / brooklyn drill",
+      "sources": 5,
+      "note": "Hard distorted sliding 808, cracking snare, dark piano and orchestral stabs."
+    },
+    {
+      "tag": "southern hip hop / southern rap",
+      "sources": 5,
+      "note": "Written with crunk, bounce, chant hooks, party rap in the keyword lists: pair it with 'dark' or 'trap', never alone."
+    },
+    {
+      "tag": "trap metal",
+      "sources": 5,
+      "note": "FLAG rock: distorted guitar."
+    },
+    {
+      "tag": "atlanta trap",
+      "sources": 4,
+      "note": "Used with a year ('2015 Atlanta trap')."
+    },
+    {
+      "tag": "chicago drill",
+      "sources": 4,
+      "note": "Dark piano loops, hard drums, 808 slides."
+    },
+    {
+      "tag": "chopped and screwed",
+      "sources": 4,
+      "note": "Slowed, pitched down, syrupy, hazy. The only published home for a dragged, slurred feel; nobody writes 'slurred'."
+    },
+    {
+      "tag": "crunk",
+      "sources": 4,
+      "note": "Chant hooks, synth brass, sirens, shouted: vocal and party risk on an instrumental."
+    },
+    {
+      "tag": "hardcore hip hop / hardcore rap",
+      "sources": 4,
+      "note": "Raw, aggressive drums, minimal melody."
+    },
+    {
+      "tag": "hyphy",
+      "sources": 4,
+      "note": "FLAG party: bright synth leads, stutter fills, bouncy 808."
+    },
+    {
+      "tag": "minimal trap",
+      "sources": 4,
+      "note": "'Minimal', 'restrained', 'sparse arrangement' are the published space words."
+    },
+    {
+      "tag": "southern trap",
+      "sources": 4,
+      "note": "Slow, heavy, half-time, cavernous snare, long-decay 808, eerie piano or organ, tape flutter. Closest published match to the target sound."
+    },
+    {
+      "tag": "golden era / golden age",
+      "sources": 3,
+      "note": "FLAG funk and party when written as 80s; boom bap cluster when 90s."
+    },
+    {
+      "tag": "snap music",
+      "sources": 3,
+      "note": "FLAG bright: finger snaps, whistled melody, dance."
+    },
+    {
+      "tag": "soundcloud rap",
+      "sources": 3,
+      "note": "Lo-fi trap, distorted 808, processed vocals."
+    },
+    {
+      "tag": "street rap",
+      "sources": 3,
+      "note": "Mood tag more than a sound."
+    },
+    {
+      "tag": "underground hip hop",
+      "sources": 3,
+      "note": "Lo-fi, dusty, jazz samples in the keyword lists."
+    },
+    {
+      "tag": "dirty south",
+      "sources": 2,
+      "note": "Rare as a Suno tag (2 sources). One database entry writes it with brass, organ and a shuffle: funk risk."
+    },
+    {
+      "tag": "gangsta rap",
+      "sources": 2,
+      "note": "Rare; overlaps g-funk in the lists."
+    },
+    {
+      "tag": "mafioso",
+      "sources": 2,
+      "note": "Rare."
+    },
+    {
+      "tag": "new orleans bounce",
+      "sources": 2,
+      "note": "FLAG party and brass band: triplet kick, handclaps, call-and-response, second line."
+    },
+    {
+      "tag": "chipmunk soul",
+      "sources": 1,
+      "note": "One source only (a v6 builder preset). Untested as a tag; the common wording is 'chopped soul sample, pitched up'."
+    }
+  ],
+  "drumTags": [
+    {
+      "tag": "half-time",
+      "sources": 18,
+      "note": "The most common feel word. Always written with the number: '140 BPM, half-time feel'."
+    },
+    {
+      "tag": "hi-hat rolls",
+      "sources": 16,
+      "note": "The stock trap signature: 'roll' is in 13 of the 26 quoted trap prompts. One source lists 'too many hi-hat rolls' as a failure mode; four exclude lists (boom bap and cinematic prompts) name it."
+    },
+    {
+      "tag": "trap hi-hats",
+      "sources": 16,
+      "note": "As above; also the most excluded hip hop term by other genres."
+    },
+    {
+      "tag": "trap drums",
+      "sources": 15,
+      "note": "Generic; pulls the stock pattern."
+    },
+    {
+      "tag": "swung drums / swing",
+      "sources": 12,
+      "note": "FLAG weak tag: two sources say 'swing' needs reinforcement and otherwise defaults to a neighbour; its co-occurrence neighbours are electro, jazz, funk. Two others call 'swung' the key word for boom bap. One lane catalog excludes 'swing' from nine lanes, among them trap, crunk, both drill lanes and rage."
+    },
+    {
+      "tag": "clap",
+      "sources": 11,
+      "note": "Neutral in trap; 'handclaps' is a party word."
+    },
+    {
+      "tag": "drum machine",
+      "sources": 11,
+      "note": "Era word (808/909, old school, Memphis)."
+    },
+    {
+      "tag": "boom bap drums",
+      "sources": 10,
+      "note": "Carries the boom bap cluster."
+    },
+    {
+      "tag": "breakbeat / drum break",
+      "sources": 10,
+      "note": "FLAG funk: 'funk-derived breakbeats', 'punchy breakbeat drums' sit in party and old-school prompts."
+    },
+    {
+      "tag": "cowbell",
+      "sources": 10,
+      "note": "Phonk marker; also go-go and old electro."
+    },
+    {
+      "tag": "drum fills",
+      "sources": 10,
+      "note": "FLAG: published prompts ask for fills ('tom fills', 'stutter fills', 'a short arpeggio fill every four bars', '[drum fill]', 'snare rolls'). No source publishes a way to remove them."
+    },
+    {
+      "tag": "rapid / fast hi-hats",
+      "sources": 10,
+      "note": "Trap and drill."
+    },
+    {
+      "tag": "dusty drums",
+      "sources": 9,
+      "note": "Boom bap and lo-fi; safe texture word."
+    },
+    {
+      "tag": "live drums",
+      "sources": 9,
+      "note": "FLAG neo-soul and jazz: band cue. Three hip hop exclude lists name it."
+    },
+    {
+      "tag": "rolling hi-hats",
+      "sources": 9,
+      "note": "Stock trap."
+    },
+    {
+      "tag": "syncopated",
+      "sources": 9,
+      "note": "Shared with funk ('syncopated drums' in a funk hip hop prompt, 'syncopated' slap bass). Safer attached to kick, 808 or percussion."
+    },
+    {
+      "tag": "triplet hi-hats",
+      "sources": 9,
+      "note": "Stock trap."
+    },
+    {
+      "tag": "808 kick",
+      "sources": 7,
+      "note": "Trap, Miami bass."
+    },
+    {
+      "tag": "handclaps",
+      "sources": 7,
+      "note": "FLAG party: on two and four in party rap, bounce, gospel."
+    },
+    {
+      "tag": "hard-hitting (drums)",
+      "sources": 7,
+      "note": "Common, generic; fine."
+    },
+    {
+      "tag": "rimshot / rim click",
+      "sources": 7,
+      "note": "In jazz rap ('rimshot snare') and East Coast hard patterns."
+    },
+    {
+      "tag": "snare roll(s)",
+      "sources": 7,
+      "note": "FLAG EDM build marker ('snare roll and riser into each drop'); also Memphis and crunk lanes."
+    },
+    {
+      "tag": "crisp snare",
+      "sources": 6,
+      "note": "Common trap snare word."
+    },
+    {
+      "tag": "finger snaps",
+      "sources": 6,
+      "note": "Snap music, R&B."
+    },
+    {
+      "tag": "punchy kick",
+      "sources": 6,
+      "note": "Common."
+    },
+    {
+      "tag": "shaker",
+      "sources": 6,
+      "note": "Afro, amapiano, g-funk."
+    },
+    {
+      "tag": "behind the beat",
+      "sources": 5,
+      "note": "FLAG neo-soul: 'live drums played loose and behind the beat' is the neo-soul kit's drum line."
+    },
+    {
+      "tag": "head-nod",
+      "sources": 5,
+      "note": "Boom bap word; also in a funk-leaning 'hip-hop groove with live brass' prompt."
+    },
+    {
+      "tag": "MPC",
+      "sources": 4,
+      "note": "Era and source word for boom bap drums."
+    },
+    {
+      "tag": "hard snare / hard-hitting snare",
+      "sources": 4,
+      "note": "East Coast."
+    },
+    {
+      "tag": "skittering hi-hats",
+      "sources": 4,
+      "note": "Drill and grime."
+    },
+    {
+      "tag": "snappy / snap snare",
+      "sources": 4,
+      "note": "In use ('snappy snare and clap', 'snap snare')."
+    },
+    {
+      "tag": "tom fills / toms",
+      "sources": 4,
+      "note": "FLAG: toms are written into horrorcore, Detroit, old electro and stadium rock prompts. Never in a trap prompt."
+    },
+    {
+      "tag": "knock / knocking",
+      "sources": 3,
+      "note": "'half-time knock', 'slow trap knock', 'a knocking kick and snare'."
+    },
+    {
+      "tag": "sparse hats",
+      "sources": 3,
+      "note": "In use for southern trap and drill."
+    },
+    {
+      "tag": "tight snare",
+      "sources": 3,
+      "note": "In use."
+    },
+    {
+      "tag": "SP-1200",
+      "sources": 2,
+      "note": "Era word, boom bap."
+    },
+    {
+      "tag": "tambourine",
+      "sources": 2,
+      "note": "Phonk lane and gospel only."
+    },
+    {
+      "tag": "unquantized / off-grid",
+      "sources": 2,
+      "note": "One source: an abstract hip hop lane writes 'off-grid broken drum placement' and an [Off-Grid] tag. No result shown."
+    },
+    {
+      "tag": "crunchy snare",
+      "sources": 1,
+      "note": "One vendor's boom bap kits."
+    }
+  ],
+  "bassTags": [
+    {
+      "tag": "808 bass",
+      "sources": 18,
+      "note": "Universal."
+    },
+    {
+      "tag": "upright bass",
+      "sources": 15,
+      "note": "FLAG jazz: boom bap, jazz rap, lo-fi, neo-soul prompts only."
+    },
+    {
+      "tag": "sliding 808 / 808 slides",
+      "sources": 14,
+      "note": "Trap and drill signature."
+    },
+    {
+      "tag": "sub bass",
+      "sources": 13,
+      "note": "Universal."
+    },
+    {
+      "tag": "808 sub",
+      "sources": 11,
+      "note": "Universal."
+    },
+    {
+      "tag": "deep 808",
+      "sources": 11,
+      "note": "Common."
+    },
+    {
+      "tag": "distorted 808",
+      "sources": 11,
+      "note": "Dark trap, phonk, drill. One party rap kit excludes it: it is the anti-party guard."
+    },
+    {
+      "tag": "synth bass",
+      "sources": 8,
+      "note": "FLAG funk and pop: g-funk, party rap, disco."
+    },
+    {
+      "tag": "walking bass",
+      "sources": 8,
+      "note": "FLAG jazz."
+    },
+    {
+      "tag": "bass-heavy",
+      "sources": 7,
+      "note": "Common, generic."
+    },
+    {
+      "tag": "gliding 808 / 808 glides",
+      "sources": 7,
+      "note": "Same as slides."
+    },
+    {
+      "tag": "heavy 808(s)",
+      "sources": 7,
+      "note": "Common."
+    },
+    {
+      "tag": "warm bass",
+      "sources": 6,
+      "note": "Boom bap, lo-fi, soul. Soft."
+    },
+    {
+      "tag": "bass guitar",
+      "sources": 5,
+      "note": "FLAG band cue (country rap, conscious, funk)."
+    },
+    {
+      "tag": "booming 808",
+      "sources": 5,
+      "note": "In use."
+    },
+    {
+      "tag": "slap bass",
+      "sources": 5,
+      "note": "FLAG funk."
+    },
+    {
+      "tag": "reese",
+      "sources": 4,
+      "note": "DnB and house."
+    },
+    {
+      "tag": "long / sustained 808",
+      "sources": 3,
+      "note": "'long-decay 808 sub on root notes' is the southern trap wording."
+    },
+    {
+      "tag": "tuned 808",
+      "sources": 3,
+      "note": "In use."
+    },
+    {
+      "tag": "short punchy 808",
+      "sources": 2,
+      "note": "'Short, consistent 808s with clear kick separation' is the one published minimal-trap wording."
+    }
+  ],
+  "leadTags": [
+    {
+      "tag": "piano (any)",
+      "sources": 25,
+      "note": "The default. Bare 'piano' has pop, guitar, bass, drum as co-occurrence neighbours: say what kind (dark, detuned, eerie, minor, a loop)."
+    },
+    {
+      "tag": "guitar",
+      "sources": 21,
+      "note": "FLAG rock: listed as a default loop option for trap by three guides ('sparse piano or guitar loop'). Top neighbour of 'guitar' is rock."
+    },
+    {
+      "tag": "chopped samples / chops",
+      "sources": 19,
+      "note": "Common ('chopped soul sample', 'MPC chops', 'vocal chops'). 'Chopped' is well supported."
+    },
+    {
+      "tag": "choir",
+      "sources": 18,
+      "note": "Double-edged: used as a dark pad in dark trap, drill and horrorcore ('dissonant choir pads', 'dark choir pad', 'choir sample'), and named in four exclude lists; also the gospel marker."
+    },
+    {
+      "tag": "Rhodes / electric piano",
+      "sources": 17,
+      "note": "FLAG jazz and neo-soul."
+    },
+    {
+      "tag": "synth pads",
+      "sources": 17,
+      "note": "Common; dark or atmospheric pads in trap."
+    },
+    {
+      "tag": "brass / horns",
+      "sources": 15,
+      "note": "FLAG funk and festive when written as horn section, live brass, horn stabs with funk bass or guitar. 'Synth-brass stabs' is the crunk wording; 'low brass' the cinematic one."
+    },
+    {
+      "tag": "jazz samples / jazzy",
+      "sources": 15,
+      "note": "FLAG jazz."
+    },
+    {
+      "tag": "strings",
+      "sources": 15,
+      "note": "Drill and cinematic; 'string stabs', 'orchestral string hits'."
+    },
+    {
+      "tag": "vinyl crackle",
+      "sources": 15,
+      "note": "FLAG: travels with jazz samples and scratches in boom bap and lo-fi prompts."
+    },
+    {
+      "tag": "dark / eerie / ominous piano",
+      "sources": 14,
+      "note": "The best supported lead for drill and southern trap."
+    },
+    {
+      "tag": "soul sample",
+      "sources": 14,
+      "note": "Common in boom bap; in trap only as 'sample drill' and soul-trap."
+    },
+    {
+      "tag": "sample-based / sampled loop",
+      "sources": 12,
+      "note": "Common."
+    },
+    {
+      "tag": "vocal chops",
+      "sources": 12,
+      "note": "Phonk, future bass, dark trap. Vocal risk; two instrumental exclude lists name it."
+    },
+    {
+      "tag": "trumpet",
+      "sources": 11,
+      "note": "FLAG jazz: 'muted trumpet' is the jazz rap marker."
+    },
+    {
+      "tag": "dusty samples",
+      "sources": 10,
+      "note": "Boom bap."
+    },
+    {
+      "tag": "scratches / turntable",
+      "sources": 10,
+      "note": "FLAG: written into boom bap, East Coast, old school and conscious prompts by 10 sources."
+    },
+    {
+      "tag": "bells / bell melody",
+      "sources": 9,
+      "note": "Trap and dark trap; with marimba it reads plugg (bright)."
+    },
+    {
+      "tag": "dark pads / dark synths",
+      "sources": 9,
+      "note": "Common in trap; 'dark' plus 'synth' has synthwave and electro as neighbours."
+    },
+    {
+      "tag": "horn stabs",
+      "sources": 9,
+      "note": "FLAG funk in old-school and boom bap revival prompts."
+    },
+    {
+      "tag": "piano loop",
+      "sources": 8,
+      "note": "Common."
+    },
+    {
+      "tag": "plucks",
+      "sources": 8,
+      "note": "Plugg (bright) and house arpeggios."
+    },
+    {
+      "tag": "saxophone",
+      "sources": 8,
+      "note": "FLAG jazz."
+    },
+    {
+      "tag": "flute",
+      "sources": 7,
+      "note": "Drill foreground in one guide; jazz rap in another."
+    },
+    {
+      "tag": "organ",
+      "sources": 7,
+      "note": "Southern trap ('eerie minor piano or organ loop'), horrorcore church organ, gospel, reggae bubble."
+    },
+    {
+      "tag": "synth lead",
+      "sources": 7,
+      "note": "G-funk, rage."
+    },
+    {
+      "tag": "supersaw",
+      "sources": 6,
+      "note": "FLAG EDM."
+    },
+    {
+      "tag": "talkbox",
+      "sources": 6,
+      "note": "FLAG funk."
+    },
+    {
+      "tag": "whistle",
+      "sources": 6,
+      "note": "FLAG party: g-funk, snap, party rap."
+    },
+    {
+      "tag": "cowbell lead",
+      "sources": 5,
+      "note": "Phonk."
+    },
+    {
+      "tag": "marimba / kalimba",
+      "sources": 5,
+      "note": "Plugg, afro-trap: bright."
+    },
+    {
+      "tag": "orchestral hits / stabs",
+      "sources": 5,
+      "note": "Trap, drill, chopper lanes."
+    },
+    {
+      "tag": "pitched-up / pitched-down sample",
+      "sources": 5,
+      "note": "'pitched and chopped soul vocal sample', 'pitched down'."
+    },
+    {
+      "tag": "tuba",
+      "sources": 4,
+      "note": "FLAG: in this corpus tuba is corridos tumbados, banda and New Orleans brass ('tuba or sousaphone as the bass: new orleans brass'). Never in a trap prompt."
+    },
+    {
+      "tag": "low brass",
+      "sources": 3,
+      "note": "Only in cinematic hip hop and trailer prompts ('low brass swells')."
+    },
+    {
+      "tag": "music box",
+      "sources": 3,
+      "note": "Horror phonk and horrorcore."
+    },
+    {
+      "tag": "trombone",
+      "sources": 2,
+      "note": "Salsa and banda in the two places it appears near hip hop text."
+    }
+  ],
+  "moodTags": [
+    {
+      "tag": "aggressive",
+      "sources": 24,
+      "note": "Common. Top co-occurrence neighbour is metal: pair with a hip hop noun."
+    },
+    {
+      "tag": "dark",
+      "sources": 23,
+      "note": "The most reliable mood word in the set; neighbours are synth and electro, so pair with trap or 808."
+    },
+    {
+      "tag": "bright",
+      "sources": 19,
+      "note": "FLAG pop: high count because it is in party kits and in exclude lists ('bright major keys', 'bright pop')."
+    },
+    {
+      "tag": "sparse",
+      "sources": 18,
+      "note": "The published space word."
+    },
+    {
+      "tag": "cinematic",
+      "sources": 17,
+      "note": "FLAG film score."
+    },
+    {
+      "tag": "hard",
+      "sources": 17,
+      "note": "Attach to a drum or 808."
+    },
+    {
+      "tag": "laid-back",
+      "sources": 17,
+      "note": "FLAG soft and neo-soul."
+    },
+    {
+      "tag": "space / spacious / negative space",
+      "sources": 17,
+      "note": "'lots of empty space', 'pockets of silence', 'negative space', 'leave space' are all in use."
+    },
+    {
+      "tag": "emotional",
+      "sources": 16,
+      "note": "Top neighbour is emo."
+    },
+    {
+      "tag": "minimal / minimalist",
+      "sources": 16,
+      "note": "Common in trap and drill."
+    },
+    {
+      "tag": "warm",
+      "sources": 16,
+      "note": "FLAG soft: lo-fi, soul, boom bap, neo-soul."
+    },
+    {
+      "tag": "atmospheric",
+      "sources": 14,
+      "note": "Neighbours dark, piano, synth."
+    },
+    {
+      "tag": "menacing",
+      "sources": 14,
+      "note": "Well supported for trap and drill."
+    },
+    {
+      "tag": "raw",
+      "sources": 14,
+      "note": "East Coast, Memphis."
+    },
+    {
+      "tag": "energetic / high energy",
+      "sources": 13,
+      "note": "Party-adjacent."
+    },
+    {
+      "tag": "gritty",
+      "sources": 13,
+      "note": "Boom bap and East Coast."
+    },
+    {
+      "tag": "introspective / reflective",
+      "sources": 13,
+      "note": "Soft."
+    },
+    {
+      "tag": "bouncy / bounce",
+      "sources": 12,
+      "note": "FLAG party and pop."
+    },
+    {
+      "tag": "cold",
+      "sources": 12,
+      "note": "Drill and trap."
+    },
+    {
+      "tag": "confident",
+      "sources": 12,
+      "note": "In use for trap and boom bap revival; also in the party kit ('sunny and confident')."
+    },
+    {
+      "tag": "melancholic",
+      "sources": 12,
+      "note": "Soft."
+    },
+    {
+      "tag": "smooth",
+      "sources": 12,
+      "note": "FLAG jazz: top neighbour of 'smooth' is jazz."
+    },
+    {
+      "tag": "tense",
+      "sources": 11,
+      "note": "Drill, thriller."
+    },
+    {
+      "tag": "mellow",
+      "sources": 10,
+      "note": "FLAG lo-fi and jazz."
+    },
+    {
+      "tag": "nocturnal / late-night",
+      "sources": 10,
+      "note": "Trap soul, melodic trap."
+    },
+    {
+      "tag": "ominous",
+      "sources": 10,
+      "note": "Trap, drill."
+    },
+    {
+      "tag": "playful",
+      "sources": 10,
+      "note": "FLAG pop."
+    },
+    {
+      "tag": "soulful",
+      "sources": 10,
+      "note": "FLAG vocals and neo-soul."
+    },
+    {
+      "tag": "upbeat",
+      "sources": 10,
+      "note": "FLAG pop: neighbours beat and pop."
+    },
+    {
+      "tag": "chill",
+      "sources": 9,
+      "note": "FLAG lo-fi."
+    },
+    {
+      "tag": "nostalgic",
+      "sources": 9,
+      "note": "Boom bap, lo-fi."
+    },
+    {
+      "tag": "moody",
+      "sources": 8,
+      "note": "Trap soul, alt R&B."
+    },
+    {
+      "tag": "street",
+      "sources": 8,
+      "note": "Trap, drill."
+    },
+    {
+      "tag": "party",
+      "sources": 7,
+      "note": "FLAG."
+    },
+    {
+      "tag": "swagger",
+      "sources": 7,
+      "note": "FLAG: in prompts it appears as 'West Coast swagger' (g-funk), 'laid-back swagger' (a funk-brass prompt) and 'swaggering' (glam metal, hard rock). No quoted trap prompt uses it."
+    },
+    {
+      "tag": "triumphant",
+      "sources": 7,
+      "note": "FLAG: in finished prompts it appears in a pop anthem, a pop ballad, orchestral cues and a brass-band stadium cue. No quoted trap prompt uses it; one v6 builder offers it as an emotion preset for sample beats."
+    },
+    {
+      "tag": "eerie",
+      "sources": 6,
+      "note": "Trap, phonk, horror."
+    },
+    {
+      "tag": "epic",
+      "sources": 6,
+      "note": "FLAG: neighbours metal and orchestral; one v6 builder says 'smooth, lush or epic pull it toward safe defaults'."
+    },
+    {
+      "tag": "hypnotic",
+      "sources": 6,
+      "note": "Crunk, Memphis, trap."
+    },
+    {
+      "tag": "sunny",
+      "sources": 6,
+      "note": "FLAG."
+    },
+    {
+      "tag": "defiant",
+      "sources": 4,
+      "note": "FLAG rock: in prompts it appears only in pop-punk, arena rock, stadium rock and grunge. No quoted trap prompt uses it."
+    },
+    {
+      "tag": "brooding",
+      "sources": 3,
+      "note": "Trap keyword list."
+    },
+    {
+      "tag": "haunting",
+      "sources": 3,
+      "note": "Trap keyword list."
+    },
+    {
+      "tag": "sinister",
+      "sources": 3,
+      "note": "Drill, horrorcore."
+    }
+  ],
+  "mixTags": [
+    {
+      "tag": "lo-fi",
+      "sources": 24,
+      "note": "Very common; brings tape, vinyl and jazz with it outside phonk and Memphis."
+    },
+    {
+      "tag": "vinyl",
+      "sources": 21,
+      "note": "FLAG: scratch and jazz association."
+    },
+    {
+      "tag": "reverb",
+      "sources": 20,
+      "note": "Common ('reverb-heavy', 'cavernous snare')."
+    },
+    {
+      "tag": "distorted / saturated",
+      "sources": 19,
+      "note": "Common for 808 and mix."
+    },
+    {
+      "tag": "crisp",
+      "sources": 18,
+      "note": "Common, safe."
+    },
+    {
+      "tag": "punchy",
+      "sources": 18,
+      "note": "Common, safe."
+    },
+    {
+      "tag": "heavy low end",
+      "sources": 14,
+      "note": "'huge clean low end', 'heavy low end' in use."
+    },
+    {
+      "tag": "tape saturation / tape",
+      "sources": 14,
+      "note": "Memphis, lo-fi, southern trap ('tape flutter')."
+    },
+    {
+      "tag": "dry",
+      "sources": 13,
+      "note": "'dry punchy', 'loud dry mix', 'dry close mix' in use."
+    },
+    {
+      "tag": "polished",
+      "sources": 13,
+      "note": "Pop-adjacent ('glossy', 'polished')."
+    },
+    {
+      "tag": "filtered / low-pass",
+      "sources": 12,
+      "note": "Intro and lo-fi word."
+    },
+    {
+      "tag": "analog / analogue",
+      "sources": 10,
+      "note": "'warm analogue mix': soft."
+    },
+    {
+      "tag": "compressed / clipped",
+      "sources": 9,
+      "note": "Phonk, rage, crunk."
+    },
+    {
+      "tag": "radio-ready / radio",
+      "sources": 9,
+      "note": "Used by vendors; research/07 found bare compliments change nothing."
+    },
+    {
+      "tag": "wide",
+      "sources": 9,
+      "note": "Common."
+    },
+    {
+      "tag": "sidechain",
+      "sources": 8,
+      "note": "FLAG EDM. One guide lists engineering terms such as sidechain as WEAK in the Exclude field."
+    },
+    {
+      "tag": "gated",
+      "sources": 7,
+      "note": "80s snare word."
+    },
+    {
+      "tag": "modern production",
+      "sources": 7,
+      "note": "Generic."
+    },
+    {
+      "tag": "clean mix / clean low end",
+      "sources": 6,
+      "note": "In use for trap."
+    },
+    {
+      "tag": "close / close-mic",
+      "sources": 5,
+      "note": "Mostly vocal."
+    },
+    {
+      "tag": "mono",
+      "sources": 5,
+      "note": "'mono-leaning mix' in one boom bap kit."
+    },
+    {
+      "tag": "warm",
+      "sources": 5,
+      "note": "Soft."
+    },
+    {
+      "tag": "12-bit / bitcrush",
+      "sources": 4,
+      "note": "Boom bap era word; phonk."
+    },
+    {
+      "tag": "hard-hitting mix",
+      "sources": 2,
+      "note": "Rare."
+    },
+    {
+      "tag": "hi-fi",
+      "sources": 2,
+      "note": "Rare."
+    }
+  ],
+  "drift": {
+    "jazz": [
+      "jazz",
+      "jazzy",
+      "jazz samples",
+      "jazz piano",
+      "jazz chords",
+      "extended chords",
+      "Rhodes",
+      "electric piano",
+      "upright bass",
+      "walking bass",
+      "brushed drums",
+      "ride cymbal",
+      "muted trumpet",
+      "saxophone",
+      "vibraphone",
+      "flute",
+      "smooth",
+      "mellow",
+      "soulful",
+      "warm",
+      "laid-back",
+      "behind the beat",
+      "live drums",
+      "live band",
+      "live instrumentation",
+      "one take",
+      "swing",
+      "swung",
+      "neo-soul",
+      "conscious hip hop",
+      "jazz rap",
+      "lo-fi",
+      "chill",
+      "vinyl crackle",
+      "dusty piano",
+      "boom bap written without hard-drum words",
+      "sophisticated",
+      "soft keys",
+      "gospel chords"
+    ],
+    "funk": [
+      "funk",
+      "funky",
+      "groovy",
+      "groove",
+      "slap bass",
+      "slapped bass",
+      "bass guitar",
+      "funk guitar",
+      "clean guitar",
+      "rhythm guitar",
+      "clavinet",
+      "horn section",
+      "horn stabs",
+      "live brass",
+      "brass band",
+      "second line",
+      "sousaphone",
+      "tuba",
+      "marching snares",
+      "drumline",
+      "fanfare",
+      "festive",
+      "celebratory",
+      "party",
+      "danceable",
+      "bounce",
+      "bouncy",
+      "breakbeat",
+      "disco",
+      "g-funk",
+      "talkbox",
+      "old school",
+      "golden era 80s",
+      "west coast",
+      "congas",
+      "handclaps",
+      "tambourine",
+      "syncopated bass",
+      "sunny",
+      "block party",
+      "swagger next to laid-back or sunny"
+    ],
+    "edm": [
+      "drop",
+      "bass drop",
+      "beat drop",
+      "build",
+      "build-up",
+      "riser",
+      "sweep",
+      "noise sweep",
+      "snare roll",
+      "breakdown",
+      "sidechain",
+      "pumping",
+      "four-on-the-floor",
+      "supersaw",
+      "synth stabs",
+      "arpeggio",
+      "festival",
+      "club",
+      "rave",
+      "euphoric",
+      "dance",
+      "electronic",
+      "electro",
+      "futuristic",
+      "deep with no noun",
+      "dark synth",
+      "synthwave",
+      "wobble",
+      "reese",
+      "glitch",
+      "EDM trap",
+      "festival trap",
+      "drift phonk",
+      "rage",
+      "hyperpop",
+      "trance",
+      "techno",
+      "house",
+      "big room"
+    ],
+    "pop": [
+      "pop",
+      "pop rap",
+      "catchy",
+      "upbeat",
+      "bright",
+      "playful",
+      "fun",
+      "happy",
+      "cheerful",
+      "sunny",
+      "bouncy",
+      "major key",
+      "glossy",
+      "polished",
+      "radio-friendly",
+      "anthem",
+      "anthemic",
+      "sing-along",
+      "whistle",
+      "whistled melody",
+      "handclaps",
+      "bells with marimba",
+      "plucks",
+      "glockenspiel",
+      "ukulele",
+      "chiptune",
+      "feel-good",
+      "dance-pop",
+      "plugg",
+      "snap music",
+      "lush",
+      "melodic with no noun",
+      "beat with no noun",
+      "piano with no adjective"
+    ],
+    "reggae": [
+      "reggae",
+      "dub",
+      "dancehall",
+      "riddim",
+      "one-drop",
+      "steppers",
+      "rockers",
+      "skank",
+      "offbeat guitar",
+      "offbeat keys",
+      "organ bubble",
+      "island",
+      "tropical",
+      "toasting",
+      "dub delay",
+      "spring reverb with dub",
+      "dembow",
+      "afro",
+      "laid-back with offbeat stabs",
+      "melodic bass up front"
+    ],
+    "rock": [
+      "guitar",
+      "electric guitar",
+      "acoustic guitar",
+      "guitar loop",
+      "riff",
+      "power chords",
+      "distorted guitar",
+      "band",
+      "live drums",
+      "drum kit",
+      "toms",
+      "floor toms",
+      "stadium",
+      "arena",
+      "anthemic",
+      "aggressive with no noun",
+      "heavy with no noun",
+      "hard with no noun",
+      "epic",
+      "driving",
+      "punk",
+      "stomp",
+      "gang shouts",
+      "emo rap",
+      "trap metal",
+      "country rap",
+      "banjo",
+      "harmonica"
+    ]
+  },
+  "structureTags": [
+    {
+      "tag": "[Intro]",
+      "note": "In nearly every published layout, usually with a build direction ('808 enters on the last bar'). One guide calls it the least reliable tag; an intro description is an invitation to a lead-in."
+    },
+    {
+      "tag": "[Verse] / [Verse 1]",
+      "note": "Standard. Instrumental layouts reuse vocal section names."
+    },
+    {
+      "tag": "[Hook]",
+      "note": "Used instead of [Chorus] in trap, drill and conscious layouts (rhythm-reaper, MeriaApp, SunoForge)."
+    },
+    {
+      "tag": "[Chorus]",
+      "note": "Standard."
+    },
+    {
+      "tag": "[Pre-Chorus]",
+      "note": "Where published dark trap layouts put risers and dropouts ('cinematic riser, drums drop out', 'prepare transition')."
+    },
+    {
+      "tag": "[Bridge]",
+      "note": "Published as a dropout ('drums drop out, pads only', 'vocal and 808 only', 'drumless'). A fill and re-entry risk."
+    },
+    {
+      "tag": "[Outro]",
+      "note": "'piano loop alone, fades'. One v6 builder: use one outro only, Suno reads it as the end."
+    },
+    {
+      "tag": "[Instrumental]",
+      "note": "Used as a section tag and as the first line; an empty tag is how an instrumental section is requested."
+    },
+    {
+      "tag": "[Instrumental Break] / [Break]",
+      "note": "Standard names; 'more predictable than custom ones'."
+    },
+    {
+      "tag": "[Breakdown]",
+      "note": "EDM and hard lanes; a staged return follows it."
+    },
+    {
+      "tag": "[Build] / [Build-up]",
+      "note": "EDM. Produces a riser and snare roll by design."
+    },
+    {
+      "tag": "[Drop]",
+      "note": "EDM and phonk."
+    },
+    {
+      "tag": "[Beat switch]",
+      "note": "Listed in one v6 trap recipe after [Bridge]; no hit rate published."
+    },
+    {
+      "tag": "[Fade Out]",
+      "note": "Reliable ending tag."
+    },
+    {
+      "tag": "[End]",
+      "note": "Strongest stop signal per research/07."
+    },
+    {
+      "tag": "[Theme A] / [Theme B] / [Loop Point]",
+      "note": "One skill's lo-fi instrumental form; custom names are less reliable."
+    },
+    {
+      "tag": "[Section | cue, cue]",
+      "note": "Pipe descriptor form: MeriaApp (v6, every layout), sovietmenace, mttkllr. Two to four short cues."
+    },
+    {
+      "tag": "[Section: cue, cue]",
+      "note": "Colon descriptor form: 0xQuan93, RealBombi (v6). Three to four cues."
+    },
+    {
+      "tag": "[Section - cue]",
+      "note": "Dash form: bitwize, SunoForge ('[Bridge — vocal and 808 only]'). A word or two."
+    },
+    {
+      "tag": "[cue | cue | cue] on its own line under a section",
+      "note": "Stacked directive lines (mttkllr dark trap template), including 'no X' inside tags. v5-era, untested on v6."
+    },
+    {
+      "tag": "[808 Slide] [Rolling Hi-Hats] [Beat Stop] [Choir] [Half-Time]",
+      "note": "Standalone sound tags, four per lane in rhythm-reaper. No evidence they are read."
+    },
+    {
+      "tag": "(empty Lyrics field)",
+      "note": "Three v6-era sources leave Lyrics empty for instrumentals and steer by Style and Exclude only (cgbarlow, cassiomc1, EdBrown simple mode)."
+    }
+  ],
+  "excludeTerms": [
+    {
+      "term": "EDM drops / EDM build",
+      "sources": 7
+    },
+    {
+      "term": "autotune",
+      "sources": 6
+    },
+    {
+      "term": "electric / rock guitars",
+      "sources": 6
+    },
+    {
+      "term": "pop (bright pop, pop chorus, pop drums)",
+      "sources": 6
+    },
+    {
+      "term": "singing / sung hooks",
+      "sources": 5
+    },
+    {
+      "term": "vocals",
+      "sources": 5
+    },
+    {
+      "term": "acoustic guitar",
+      "sources": 4
+    },
+    {
+      "term": "bright or EDM synths",
+      "sources": 4
+    },
+    {
+      "term": "choir",
+      "sources": 4
+    },
+    {
+      "term": "orchestral",
+      "sources": 4
+    },
+    {
+      "term": "rap",
+      "sources": 4
+    },
+    {
+      "term": "synth pads / synths",
+      "sources": 4
+    },
+    {
+      "term": "trap hi-hats / hi-hat rolls",
+      "sources": 4
+    },
+    {
+      "term": "808 behaviours (slides, drops, distorted)",
+      "sources": 3
+    },
+    {
+      "term": "acoustic or live instruments",
+      "sources": 3
+    },
+    {
+      "term": "bright / happy / playful",
+      "sources": 3
+    },
+    {
+      "term": "live drums / acoustic drums",
+      "sources": 3
+    },
+    {
+      "term": "ad-libs",
+      "sources": 2
+    },
+    {
+      "term": "clean production",
+      "sources": 2
+    },
+    {
+      "term": "four-on-the-floor",
+      "sources": 2
+    },
+    {
+      "term": "harsh distortion",
+      "sources": 2
+    },
+    {
+      "term": "humming / wordless vocals",
+      "sources": 2
+    },
+    {
+      "term": "jazz (scat, warmth)",
+      "sources": 2
+    },
+    {
+      "term": "long intro",
+      "sources": 2
+    },
+    {
+      "term": "screaming",
+      "sources": 2
+    },
+    {
+      "term": "slow tempo / ballad",
+      "sources": 2
+    },
+    {
+      "term": "spoken word",
+      "sources": 2
+    },
+    {
+      "term": "vocal chops",
+      "sources": 2
+    }
+  ],
+  "midi": {
+    "confirmed": true,
+    "details": "MIDI in Create launched 2026-11-04 (reachable through Suno's MCP server from 2026-11-06). Accepts a standard .mid or .midi file, at most 256 KB (262144 bytes), which must contain notes. Desktop web only, Pro and Premier plans. Simple mode only: the request carries a description and nothing else (no Lyrics field, no Styles field, no Exclude Styles, no sliders, no Max Mode). v6-wild only (through the MCP any other model is a 400 error). The file gives notes and timing; the description says how literally to follow it (exactly as written, the top-line motif developed, or the same notes on new instruments) and what to play it on. Suno takes no lyrics with a score, so the result is an instrumental; instrumental:true and a duration were accepted in one first-hand test. Each take passes a copyright check on the score before it renders. The score counts as one of the 10 references. Not documented anywhere I could read: whether a drum (channel 10) track is rendered as drums, how multi-track files are mapped to instruments, tempo-map handling, any length limit beyond file size, and when Advanced mode or v6 will get it. Suno's own example prompts are all melodic and harmonic (full orchestra, gospel choir, string quartet). One first-hand test returned the written key and 100 BPM for a written 96.",
+    "evidence": "VERIFIED in two independent hands-on community sources read in full on GitHub: sanic732/SunoForge DATA_SUNO_2026-10.md and DATA_SUNO_LIVE_2026-10.md (cites the official help page 'Using MIDI files in Create' and the blog 'Start Songs with MIDI', both dated 2026-11-04, plus first-hand MCP calls on a Pro account on 2026-11-07), and bitwize-music-studio/claude-ai-music-skills CHANGELOG 0.104.0 (2026-11-14) and reference/suno/mcp-api-mapping.md (measured credit costs, 'v6-wild, the only model that plays a score', 256 KB check). SNIPPET only for Suno's own pages (help.suno.com/en/articles/14594177 and suno.com/blog/MIDI-in-create were unreachable from this session; search summaries of them agree on Simple mode, .mid/.midi, desktop web, Pro and Premier, v6-wild at launch). Grade: strong community plus official-by-summary. The official text itself was not opened."
+  }
+}

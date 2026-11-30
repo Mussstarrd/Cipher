@@ -1,0 +1,26 @@
+'use strict';
+/**
+ * What this project believes about Suno, in one place. Sources: research/01-suno-platform.md and
+ * research/07-suno-practice-2026-11.md (community-grade evidence; see the grades there).
+ * Change a value only with a source, and note the date.
+ *
+ * Deliberately unused: uploads, Audio Influence, Cover, and MIDI in Create (launched 2026-11-04;
+ * Simple mode and v6-wild only, with no Styles, Lyrics, Exclude or sliders: research/11 section on
+ * MIDI). The owner's rule is that all steering is text and sliders.
+ */
+const SUNO = {
+  verifiedOn: '2026-11-23',
+  models: { default: 'v6', wild: 'v6-wild' },
+  limits: { style: 1000, lyrics: 5000, exclude: 1000, title: 80 },
+  /** A Style field is a list of decisions. Nobody recommends filling the 1000 characters. */
+  styleTarget: { minChars: 260, maxChars: 640, minDecisions: 10, maxDecisions: 18 },
+  settings: {
+    mode: 'Custom',
+    instrumental: true,
+    variety: 'Off',
+    maxMode: true,
+    duration: 'Custom, about 3:00',
+  },
+};
+
+module.exports = { SUNO };

@@ -1,0 +1,48 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const { execFileSync } = require('node:child_process');
+const { build, bundle } = require('../scripts/build');
+const forge = require('../src');
+
+const ROOT = path.join(__dirname, '..');
+
+test('the bundle behaves exactly like the source', () => {
+  const sandbox = { window: {} };
+  vm.runInNewContext(bundle(), sandbox);
+  for (const options of [{ seed: 11 }, { seed: 12, sound: 'moody', vocalChops: false }, { seed: 13, sound: 'dark', density: 'sparse' }]) {
+    const fromBundle = JSON.parse(JSON.stringify(sandbox.window.SunoForge.generate(options)));
+    assert.deepEqual(fromBundle, JSON.parse(JSON.stringify(forge.generate(options))));
+  }
+});
+
+test('the built pages on disk are up to date with src/', () => {
+  for (const [file, text] of Object.entries(build())) {
+    assert.equal(fs.readFileSync(path.join(ROOT, file), 'utf8'), text, `${file} is stale: run npm run build`);
+  }
+});
+
+test('the published page is a fragment and the standalone page is a document', () => {
+  const outputs = build();
+  assert.doesNotMatch(outputs['app/artifact.html'], /<!doctype|<html|<body/i);
+  assert.match(outputs['app/artifact.html'], /^<title>Suno Forge<\/title>/);
+  assert.match(outputs['app/index.html'], /^<!doctype html>/);
+  for (const page of Object.values(outputs)) assert.doesNotMatch(page, /<!--BUNDLE-->/);
+  // The page itself never asks for audio: no file inputs, no reference clips.
+  assert.doesNotMatch(fs.readFileSync(path.join(ROOT, 'app/src/page.html'), 'utf8'), /type="file"|Audio Influence|upload|MIDI/i);
+});
+
+test('the CLI rolls reproducibly, lists sounds and reports ratings', () => {
+  const run = (...args) => execFileSync(process.execPath, [path.join(ROOT, 'cli.js'), ...args], { encoding: 'utf8' });
+  assert.equal(run('--seed', '9', '--sound', 'boss'), run('--seed', '9', '--sound', 'boss'));
+  assert.equal(JSON.parse(run('--seed', '9', '--count', '3', '--json')).length, 3);
+  assert.match(run('sounds'), /^boss\s/m);
+  const file = path.join(fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'forge-')), 'ratings.json');
+  fs.writeFileSync(file, JSON.stringify({ ratings: [{ verdict: 'banger', picks: forge.generate({ seed: 3 }).picks }] }));
+  assert.match(run('report', file), /1 rated: 1 bangers/);
+  assert.match(run('--ratings', file, '--seed', '4'), /STYLES/);
+  assert.throws(() => run('--sound', 'polka'), /Unknown sound/);
+});

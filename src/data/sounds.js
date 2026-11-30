@@ -1,0 +1,243 @@
+'use strict';
+/**
+ * The four sounds: one pad each. A sound is a production recipe distilled from hit records
+ * (research/10-hit-anatomy.md, twelve archetypes) and written in the words Suno has seen next to
+ * trap and hard hip hop (research/11-suno-lexicon.md). The records and artists are named only in
+ * research and docs, never in a prompt.
+ *
+ * Every pool entry is `{ id, text }` (see src/data/shared.js for the rules). An id means one thing:
+ * where two sounds share an id they share the text, and ratings for it are pooled.
+ *
+ * Hooks carry more:
+ *   name     the short name the Lyrics tags use for the hook sound
+ *   kind     what the hook physically is (hit, line, sample, sped = a pitched-up sample, pad), so
+ *            that only treatments that make sense on it are rolled
+ *   vocal    a sampled voice used as an instrument (a vocal chop, a choir hit): it changes the
+ *            Exclude list and the owner can switch these hooks off
+ *   treated  the text already says how the sound is processed, so no treatment is rolled
+ *   tags     what the hook brings with it; shared entries with a matching `avoidWith` are not
+ *            rolled beside it (a military snare beside brass reads as a marching band)
+ *
+ * `exclude` is the one bare noun a sound adds to the Exclude list: its nearest wrong genre.
+ *
+ * Watched words (kept on purpose, flagged by the lexicon research as pop-leaning; the ratings will
+ * decide): "triumphant" and "major key", both only in the Triumph sound.
+ */
+const SHARED_HOOKS = {
+  synthBrassChords: { id: 'synth-brass-chords', kind: 'line', name: 'the synth brass', text: 'slow regal synth brass chords', tags: ['brass'] },
+  lowChoirHits: { id: 'low-choir-hits', kind: 'hit', name: 'the choir hits', text: 'deep low male choir hits', vocal: true },
+  oneWordVox: { id: 'one-word-vox', kind: 'sample', name: 'the vocal chop', text: 'a one-word vocal sample', vocal: true },
+  soulLowMids: { id: 'soul-low-mids', kind: 'sample', name: 'the soul sample', text: 'an old soul sample with thick low mids' },
+};
+
+const SHARED_SIGNATURES = {
+  answerLow: { id: 'answer-low', text: 'the hook answers itself an octave lower' },
+  oneLoop: { id: 'one-loop', text: 'one short loop repeated until it sticks' },
+  fullStop: { id: 'full-stop', text: 'one full stop of dead silence inside the hook' },
+};
+
+const SOUNDS = [
+  {
+    id: 'boss',
+    name: 'Boss',
+    tagline: 'Southern boss trap: big hits, booming 808, swagger',
+    weight: 1,
+    scenes: [
+      { id: 'southern-slow', text: 'slow heavy southern trap' },
+      { id: 'atl-2000s', text: 'mid-2000s Atlanta trap' },
+      { id: 'southern-dark', text: 'dark southern trap' },
+      { id: 'texas-hard', text: 'hard Texas trap' },
+      { id: 'southern-minimal', text: 'hard minimal southern trap' },
+    ],
+    tempos: [
+      { id: 'boss-slow-half', bpm: [124, 144], halfTime: true, text: 'slow half-time knock' },
+      { id: 'boss-up-half', bpm: [146, 158], halfTime: true, text: 'heavy half-time knock' },
+      { id: 'boss-straight', bpm: [90, 104], halfTime: false, text: 'steady and hard' },
+    ],
+    colours: [
+      { id: 'minor-dark', text: 'dark minor key' },
+      { id: 'minor-proud', text: 'proud minor key' },
+      { id: 'minor-regal', text: 'regal minor key' },
+    ],
+    moods: [
+      { id: 'menacing-confident', text: 'menacing and confident' },
+      { id: 'unbothered', text: 'confident and unbothered' },
+      { id: 'raw-proud', text: 'raw and proud' },
+      { id: 'gritty-victorious', text: 'gritty and victorious' },
+    ],
+    hooks: [
+      SHARED_HOOKS.synthBrassChords,
+      { id: 'synth-brass-stabs', kind: 'hit', name: 'the brass stabs', text: 'low synth brass stabs', tags: ['brass'] },
+      { id: 'orch-hit', kind: 'hit', name: 'the orchestral hit', text: 'one huge orchestral hit' },
+      { id: 'string-hits', kind: 'hit', name: 'the string hits', text: 'orchestral string hits' },
+      SHARED_HOOKS.lowChoirHits,
+      SHARED_HOOKS.oneWordVox,
+      { id: 'shout-hit', kind: 'hit', name: 'the shout', text: 'a two-word shout sample hit like a drum', vocal: true },
+      { id: 'eerie-low-piano', kind: 'line', name: 'the piano loop', text: 'an eerie low piano loop of three notes' },
+      { id: 'organ-climb', kind: 'line', name: 'the organ line', text: 'an eerie minor organ line climbing five notes' },
+      { id: 'dark-bells', kind: 'line', name: 'the bell melody', text: 'a dark bell melody of four notes' },
+      SHARED_HOOKS.soulLowMids,
+    ],
+    signatures: [
+      { id: 'slow-over-fast', text: 'a slow melody of long notes over fast tense hats' },
+      SHARED_SIGNATURES.answerLow,
+      { id: 'hit-then-air', text: 'a huge hit followed by empty air' },
+      { id: 'hook-808-turns', text: 'the hook and the 808 take turns' },
+      SHARED_SIGNATURES.oneLoop,
+      SHARED_SIGNATURES.fullStop,
+    ],
+    exclude: ['brass band'],
+    sliders: { weirdness: [40, 52], styleInfluence: [72, 82] },
+  },
+  {
+    id: 'triumph',
+    name: 'Triumph',
+    tagline: 'Soul-chop triumph: pitched-up soul over hard drums, victory with grit',
+    weight: 1,
+    scenes: [
+      { id: 'sample-hard', text: 'hard sample-based hip hop' },
+      { id: 'chipmunk-soul', text: 'mid-2000s chipmunk soul hip hop' },
+      { id: 'southern-sample', text: 'southern sample trap' },
+      { id: 'hardcore-raw', text: 'raw hardcore hip hop' },
+      { id: 'street-gritty', text: 'gritty street hip hop' },
+    ],
+    tempos: [
+      { id: 'triumph-straight', bpm: [86, 100], halfTime: false, text: 'steady and heavy' },
+      { id: 'triumph-half', bpm: [126, 150], halfTime: true, text: 'slow half-time knock' },
+    ],
+    colours: [
+      { id: 'minor-bittersweet', text: 'bittersweet minor key' },
+      { id: 'minor-proud', text: 'proud minor key' },
+      { id: 'major-hardwon', text: 'hard-won major key', weight: 0.5 },
+    ],
+    moods: [
+      { id: 'gritty-triumphant', text: 'gritty and triumphant' },
+      { id: 'hungry-proud', text: 'hungry and proud' },
+      { id: 'raw-victorious', text: 'raw and victorious' },
+      { id: 'hardwon-proud', text: 'hard-won and proud' },
+    ],
+    hooks: [
+      { id: 'soul-vox-up', kind: 'sped', name: 'the soul chop', text: 'a pitched-up soul vocal sample', vocal: true },
+      { id: 'soul-strings-up', kind: 'sped', name: 'the string sample', text: 'a pitched-up soul string sample' },
+      { id: 'soul-strings-keys', kind: 'sample', name: 'the soul sample', text: 'a 1970s soul sample of strings and keys' },
+      { id: 'soul-choir', kind: 'sample', name: 'the choir chop', text: 'a soul choir sample', vocal: true },
+      { id: 'soul-piano', kind: 'sample', name: 'the piano chop', text: 'a soul piano sample' },
+      { id: 'soul-last-bar', kind: 'sample', name: 'the soul loop', text: 'the last bar of an old soul song looped so it hangs' },
+      SHARED_HOOKS.lowChoirHits,
+      SHARED_HOOKS.soulLowMids,
+      { id: 'string-climb', kind: 'line', name: 'the string line', text: 'a climbing string melody of four notes' },
+      SHARED_HOOKS.synthBrassChords,
+    ],
+    signatures: [
+      { id: 'drums-cut-sample', text: 'the drums cut the sample down each time they hit' },
+      { id: 'drums-alone', text: 'the loop goes silent and the drums carry alone' },
+      { id: 'climb-hold', text: 'a melody that climbs and holds' },
+      SHARED_SIGNATURES.answerLow,
+      SHARED_SIGNATURES.oneLoop,
+    ],
+    exclude: ['neo-soul'],
+    sliders: { weirdness: [38, 50], styleInfluence: [72, 82] },
+  },
+  {
+    id: 'dark',
+    name: 'Dark technical',
+    tagline: 'Dark technical: tense samples, syncopated drums, a hard cut',
+    weight: 1,
+    scenes: [
+      { id: 'dark-trap', text: 'dark trap' },
+      { id: 'dark-atl', text: 'dark Atlanta trap' },
+      { id: 'minimal-hard', text: 'hard minimal trap' },
+      { id: 'cold-menacing', text: 'cold menacing trap' },
+      { id: 'hardcore-dark', text: 'dark hardcore hip hop' },
+    ],
+    tempos: [
+      { id: 'dark-half', bpm: [130, 150], halfTime: true, text: 'tense half-time knock' },
+      { id: 'dark-fast-half', bpm: [152, 168], halfTime: true, text: 'slow pulse with a restless top' },
+      { id: 'dark-straight', bpm: [88, 100], halfTime: false, text: 'steady and tense' },
+    ],
+    colours: [
+      { id: 'minor-dark', text: 'dark minor key' },
+      { id: 'minor-flat2', text: 'minor key with a tense flat second' },
+      { id: 'minor-cold', text: 'cold minor key' },
+    ],
+    moods: [
+      { id: 'tense-hungry', text: 'tense and hungry' },
+      { id: 'cold-menacing', text: 'cold and menacing' },
+      { id: 'ominous-coiled', text: 'ominous and coiled' },
+      { id: 'sinister-sharp', text: 'sinister and sharp' },
+    ],
+    hooks: [
+      { id: 'chant', kind: 'sample', name: 'the chant', text: 'a wordless male chant sample', vocal: true },
+      { id: 'old-choir', kind: 'sample', name: 'the choir sample', text: 'an old choir sample', vocal: true },
+      { id: 'eerie-choir-hits', kind: 'hit', name: 'the choir hits', text: 'low eerie choir hits', vocal: true },
+      SHARED_HOOKS.oneWordVox,
+      { id: 'cold-bell', kind: 'line', name: 'the bell', text: 'a single cold bell note with a long dark tail' },
+      { id: 'detuned-piano', kind: 'line', name: 'the piano figure', text: 'a detuned low piano figure of two notes' },
+      { id: 'eerie-piano', kind: 'line', name: 'the piano loop', text: 'an eerie dark piano loop' },
+      { id: 'low-strings', kind: 'hit', name: 'the low strings', text: 'low strings sawing one note in short strokes' },
+      { id: 'string-stabs', kind: 'hit', name: 'the string stabs', text: 'tense staccato string stabs' },
+      { id: 'soul-dark', kind: 'sample', name: 'the soul chop', text: 'a darkened soul sample' },
+      { id: 'piano-stab', kind: 'hit', name: 'the piano stab', text: 'a choked low piano stab of two notes' },
+    ],
+    signatures: [
+      { id: '808-own-rhythm', text: 'the 808 plays its own rhythm against the kick' },
+      { id: 'one-wrong-note', text: 'one deliberately wrong note in the loop' },
+      { id: 'hook-in-gaps', text: 'the hook sits in the gaps of the kick' },
+      SHARED_SIGNATURES.answerLow,
+      SHARED_SIGNATURES.fullStop,
+    ],
+    structureBias: { 'switch-half': 2.5, 'switch-key': 2.5 },
+    exclude: ['dubstep'],
+    sliders: { weirdness: [45, 58], styleInfluence: [70, 80] },
+  },
+  {
+    id: 'moody',
+    name: 'Moody 808',
+    tagline: 'Moody sparse 808: few sounds, long bass, cold confidence',
+    weight: 1,
+    scenes: [
+      { id: 'moody-minimal', text: 'moody minimal trap' },
+      { id: 'late-night-cold', text: 'cold late-night trap' },
+      { id: 'dark-atmospheric', text: 'dark atmospheric trap' },
+      { id: 'sparse-minimal', text: 'sparse minimal trap' },
+      { id: 'late-night-hiphop', text: 'moody late-night hip hop' },
+    ],
+    tempos: [
+      { id: 'moody-half', bpm: [138, 154], halfTime: true, text: 'slow and floating' },
+      { id: 'moody-up-half', bpm: [156, 170], halfTime: true, text: 'a slow pulse that hovers' },
+      { id: 'moody-straight', bpm: [88, 100], halfTime: false, text: 'unhurried' },
+    ],
+    colours: [
+      { id: 'minor-dark', text: 'dark minor key' },
+      { id: 'minor-cold', text: 'cold minor key' },
+      { id: 'minor-unresolved', text: 'minor key that hangs unresolved' },
+    ],
+    moods: [
+      { id: 'cold-confident', text: 'cold and confident' },
+      { id: 'brooding-sure', text: 'brooding and sure of itself' },
+      { id: 'quiet-menace', text: 'quiet menace' },
+      { id: 'wounded-proud', text: 'wounded but proud' },
+    ],
+    hooks: [
+      { id: 'muffled-piano', kind: 'line', name: 'the piano loop', text: 'a muffled piano loop heard from the next room', treated: true },
+      { id: 'piano-note', kind: 'hit', name: 'the piano note', text: 'one low piano note with a long tail' },
+      { id: 'dark-pad', kind: 'pad', name: 'the pad', text: 'a muffled dark pad holding two chords', treated: true },
+      { id: 'choir-wall', kind: 'pad', name: 'the choir', text: 'a pitched-down choir pad heard through a wall', vocal: true, treated: true },
+      { id: 'vox-smear', kind: 'pad', name: 'the vocal sample', text: 'a pitched-down vocal sample smeared into a pad', vocal: true, treated: true },
+      { id: 'lonely-bell', kind: 'line', name: 'the bell', text: 'a lonely bell melody of few notes' },
+      { id: 'buzz-synth', kind: 'line', name: 'the synth line', text: 'a thin buzzing synth line stepping down three notes' },
+      { id: 'soul-murmur', kind: 'pad', name: 'the soul sample', text: 'an old soul sample filtered down to a murmur', treated: true },
+    ],
+    signatures: [
+      { id: 'hook-far', text: 'the hook far away and the drums close' },
+      { id: '808-leads', text: 'the 808 says more than the melody' },
+      { id: 'bass-leaves', text: 'the bass leaves and the kick carries alone' },
+      SHARED_SIGNATURES.oneLoop,
+    ],
+    sparseBias: 0.7,
+    exclude: ['lo-fi'],
+    sliders: { weirdness: [40, 52], styleInfluence: [70, 80] },
+  },
+];
+
+module.exports = { SOUNDS };

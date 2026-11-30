@@ -1,23 +1,16 @@
 {
   "name": "suno-forge",
-  "version": "1.0.0",
-  "description": "Suno prompt generator for radio-ready hip hop instrumentals: physical sound grammar with a guard, five lanes, lyrics layouts, QA checker, one-button page, CLI, Claude Code skills and agents.",
-  "main": "lib/generate.js",
-  "bin": {
-    "forge": "./forge.js"
-  },
+  "version": "3.0.0",
+  "description": "Suno prompt generator for label-quality hip hop instrumentals, with a rating loop that learns from the owner's ear.",
+  "main": "src/index.js",
+  "bin": { "forge": "./cli.js" },
   "scripts": {
-    "forge": "node forge.js",
-    "examples": "node scripts/build-examples.js",
-    "app": "node scripts/build-app.js",
-    "qa": "node forge.js qa examples/*.md",
-    "test": "node scripts/test.js",
-    "audit": "node scripts/audit.js 2000 all",
-    "docs": "node scripts/docs.js"
+    "test": "node --test",
+    "build": "node scripts/build.js",
+    "audit": "node scripts/audit.js",
+    "roll": "node cli.js"
   },
-  "engines": {
-    "node": ">=18"
-  },
+  "engines": { "node": ">=20" },
   "license": "MIT",
   "private": true
 }
