@@ -18,9 +18,10 @@ holdings held unchanged. Every brief adds one row, including "no trade" days.
 | 10 | 2026-11-24 | No trade | NVDA closed +31.5% on Nov 23 (Reuters-syndicated reports; one newsletter headline ties it to Huang returning, not confirmed), then -4.9% pre-market; MU -6.7%, INTC -6.0%, SMH -4.7%. No entry setup defined in v1 | n/a | n/a | n/a | $0 | n/a | not run | n/a | $0 |
 | 11 | 2026-11-25 | No trade | Sell-off pre-market ahead of PCE: MU -7.9%, AMD -6.6%, NVDA -6.0%, SMH -5.2%, SPCX -5.0%, QQQ -3.2%, SPY -2.1%. No entry setup defined in v1 | n/a | n/a | n/a | $0 | n/a | not run | n/a | $0 |
 | 12 | 2026-11-27 | No trade (half day, 1 pm close) | Rebound pre-market: MU +6.0%, INTC +4.5%, AMD +4.3%, SMH +3.8%, NVDA +2.4%, QQQ +2.3%, SPY +1.6%. No data or earnings scheduled. No entry setup defined in v1 | n/a | n/a | n/a | $0 | n/a | not run | n/a | $0 |
+| 13 | 2026-11-30 | No trade | Mixed pre-market: MU +4.2%, TSM +3.1%, AMD +2.4%, NVDA -2.3%, SPCX -2.4%; SPY +0.3%. Huang congressional hearings this week; unconfirmed Tesla-SpaceX merger reports. No entry setup defined in v1 | n/a | n/a | n/a | $0 | n/a | not run | n/a | $0 |
 
 ## Running totals
-- Recommendations: 12. Trades: 0. No-trade days: 12. Vetoes: 0.
+- Recommendations: 13. Trades: 0. No-trade days: 13. Vetoes: 0.
 - Paper P&L: $0. Open paper risk: $0.
 - Benchmarks (start = Nov 10 close): SPY 749.92. Holdings 14.890133 NVDA @ 168.89 + 24.613125 SPCX @ 143.09 = $6,036.68.
 - Nov 11 8:47 am (pre-market): SPY 756.91 (+0.93%). Holdings $6,126.70 (+1.49%). Paper 0.00%.
@@ -36,6 +37,7 @@ holdings held unchanged. Every brief adds one row, including "no trade" days.
 - Nov 25 8:47 am (pre-market): SPY 703.82 (-6.15%). Holdings $5,117.35 (-15.23%). Paper 0.00%.
 - Nov 26 (Thanksgiving, market closed; not a counted day): Nov 25 closes SPY 716.75 (-4.42%). Holdings $5,359.13 (-11.22%). Paper 0.00%.
 - Nov 27 8:47 am (pre-market): SPY 728.14 (-2.90%). Holdings $5,504.17 (-8.82%). Paper 0.00%.
+- Nov 30 8:48 am (pre-market): SPY 730.50 (-2.59%). Holdings $5,398.25 (-10.58%). Paper 0.00%.
 
 ## Notes
 - 2026-11-10 2:07 pm: Jeffery bought 2x CRWV Nov 27 $90C at $0.12 in 731123444 (real, off-system, before CRWV's earnings that evening). Not a paper position.
@@ -76,3 +78,17 @@ Grade of the Nov 16 review, one week in (pre-market to pre-market): NVDA -13.4% 
 - Interim check 2026-11-25: SPCX $119.58 pre-market, below its Nov 5 closing low of $123.62 (no unlock confirmed). Dec $170C bid $0.26 (review bids: $1.70 on Nov 16, $0.42 on Nov 23). Mar $340C and CRWV $90C have no bid.
 - 2026-11-26: market closed. Oct PCE 3.8% y/y, core 3.3% vs 3.2% est. S&P 500 recovered from -3.2% intraday to close -0.25% on Nov 25. Dec $170C bid $0.29. CRWV $90C expires Nov 27 with no bid.
 - 2026-11-27: CRWV Nov 27 $90C x2 expires today with no bid; realised loss $24 (real, off-system). Dec $170C bid $0.29.
+
+### 2026-11-30
+Grade of the Nov 23 review, one week in: NVDA +7.8% ($136.36 to $146.99), SPCX -0.7% ($131.35 to $130.40). Dec $170C bid $0.42 to $0.32, $10 lower by holding (and $138 lower than the first sell lean at $1.70 on Nov 16).
+
+| Position | Bull p(hold beats sell) | Bear p | Checker | Review output |
+|---|---|---|---|---|
+| NVDA shares (40.1%) | 55% over 12 mo (Estimate) | 49% (Estimate) | value $2,188.70, unrealised -$1,240: match | No edge either way. Low confidence |
+| SPCX shares (58.8%) | 50% (Guess) | 45% (Guess) | value $3,209.55, unrealised -$852: match | No edge either way; merger reports have no terms. Low confidence |
+| SPCX Dec 18 $170C x1 | no hold case; 5-8% | 4-6% | 2.3% above $170 (lognormal, IV 62%, 18 d); needs +30.4% vs a 13.8% one-sigma move. Both analysts' figures are above the Checker's; they added for a headline spike | Sell lean, third week; about $32 at the bid. Medium-high confidence |
+| SPCX Mar $340C x4 | hold by default | immaterial | $4 at the bid vs $20 mark | Count as $0 |
+
+- Bear flag: the unconfirmed Dec 8 SPCX unlock lands one day after the next review (Dec 7).
+- Both analysts: the two share positions are 99% of the account. Low disagreement again; confidence on the shares capped at low.
+- CRWV Nov 27 $90C x2 expired worthless (-$24).
