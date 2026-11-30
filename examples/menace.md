@@ -19,12 +19,12 @@ Lane `menace` | 132 BPM (half-time feel) | C# minor (i7 - IV7 (Dorian): C#m7 - F
 - **Duration:** Custom 3:20 (estimated 3:09 from the layout at 132 BPM, plus a buffer rounded up to the next 5 s; [End] stops it early, Crop any tail). Never Auto: v6 runs long on Auto.
 - **Song Title:** Stolen Boss Hit
 
-## 3. STYLE FIELD (706/1000 chars; head tags first, then lead / bass / drums / counter)
+## 3. STYLE FIELD (692/1000 chars; head tags first, then lead / bass / drums / counter)
 ```text
-bayou slow trap, ominous, 132 BPM half-time, crawling tempo, gritty minor, restless, instrumental, threatening, the drums like footsteps, rebellion with its head up, a barn with the doors open to the river, ominous, the boss hit up front, jittery glitched snare, tom, tom, clap, beat switch to half-time, long silences, same drums all song, a little grit on top of the 808 so every bass note reads on a phone speaker. lead: a low organ-and-brass stab sampled as one hit, hard-clipped and loud. bass: an 808 tuned low. drums: a dead dry kick under a huge sub, a snare slap bit-crushed at the edges, the snare hits on time, then stutters once a 16th late, now and then, like a sampler misfire, slow open hat.
+slow heavy southern trap, grave, 132 BPM half-time, slow heavy head-nod, restless minor with a raised sixth, instrumental, threatening, the drums like footsteps, scarred and sure, ominous, the boss hit up front, snappy military snare, jittery glitched snare, quiet taps around 2, second half a minor third lower, long silences, the drums a two-bar loop, a little grit on top of the 808 so every bass note reads on a phone speaker. lead: a low organ-and-brass stab sampled as one hit, slowed until it slurs. bass: an 808 tuned low. drums: a hard knocking kick, a high-tuned military snare struck dead centre, now and then the snare lands between the beats as well as on them, a nervous double.
 ```
 
-## 4. LYRICS FIELD (279/5000 chars; section tags only, no words)
+## 4. LYRICS FIELD (289/5000 chars; section tags only, no words)
 ```text
 [Instrumental]
 
@@ -32,40 +32,40 @@ bayou slow trap, ominous, 132 BPM half-time, crawling tempo, gritty minor, restl
 
 [Verse | same drums, the boss hit half as many notes]
 
-[Beat Switch | half-time drums]
+[Beat Switch | the whole beat sits a minor third lower]
 
-[Hook | half-time, slow heavy kick, the boss hit up front]
+[Hook | a minor third lower, the boss hit up front]
 
-[Verse | half-time, slow heavy kick, the boss hit an octave down]
+[Verse | a minor third lower, the boss hit an octave down]
 
 [End]
 ```
 
-## 5. EXCLUDE STYLES FIELD (49/1000 chars)
+## 5. EXCLUDE STYLES FIELD (93/1000 chars)
 ```text
-vocals, humming, drum fills, risers, jazz, reggae
+vocals, humming, drum fills, tom fills, snare rolls, DJ scratches, jazz, funk, reggae, guitar
 ```
 
 ## 6. SLIDERS
-- **Weirdness:** 55% — Menace: slow heavy boss trap: the lane's tested range is 45-55; above 60 Suno starts drifting tempo and structure.
-- **Style Influence:** 85% — High so the physical descriptions are followed; 75-85 landed closest to the written prompt.
+- **Weirdness:** 50% — Menace: slow heavy boss trap: the lane's tested range is 45-55; above 60 Suno starts drifting tempo and structure.
+- **Style Influence:** 81% — High so the physical descriptions are followed; 75-85 landed closest to the written prompt.
 - **Audio Influence:** Not used. No audio is uploaded in this workflow, so the slider does not appear; leave it alone.
 - **Variety:** Off (Exact style). Any setting above Off rewrites and expands the Style text before the model sees it (official FAQ: 'reduce the Variety slider to 0 to retain full control of your style tags'). Engineered prompts must run at Off.
 
 ## 7. VARIATIONS
-**A. Safer** (v6, Weirdness 45%, Style Influence 90%; 604 chars). Sound-neutral anchor, no twitch or slur tags, no hint: the plainest reading of the same sounds.
+**A. Safer** (v6, Weirdness 40%, Style Influence 86%; 639 chars). Sound-neutral anchor, no twitch or slur tags, no hint: the plainest reading of the same sounds.
 ```text
-bayou slow trap, ominous, 132 BPM half-time, crawling tempo, gritty minor, restless, instrumental, threatening, the drums like footsteps, rebellion with its head up, a barn with the doors open to the river, ominous, the boss hit up front, beat switch to half-time, long silences, same drums all song, huge dark mix. lead: a low organ-and-brass stab sampled as one hit, hard-clipped and loud. bass: an 808 tuned low. drums: a dead dry kick under a huge sub, a snare slap bit-crushed at the edges, the snare hits on time, then stutters once a 16th late, now and then, like a sampler misfire, slow open hat.
+slow heavy southern trap, grave, 132 BPM half-time, slow heavy head-nod, restless minor with a raised sixth, instrumental, threatening, the drums like footsteps, scarred and sure, a barn with the doors open to the river, ominous, the boss hit up front, snappy military snare, second half a minor third lower, long silences, the drums a two-bar loop, huge dark mix. lead: a low organ-and-brass stab sampled as one hit, hard-clipped and loud. bass: an 808 tuned low. drums: a hard knocking kick, a high-tuned military snare struck dead centre, now and then the snare lands between the beats as well as on them, a nervous double, closed hats.
 ```
-**B. Weirder** (v6-wild, Weirdness 72%, Style Influence 64%; 701 chars). One wild tag added; run it on v6-wild.
+**B. Weirder** (v6-wild, Weirdness 79%, Style Influence 55%; 651 chars). One wild tag added; run it on v6-wild.
 ```text
-bayou slow trap, ominous, 132 BPM half-time, crawling tempo, gritty minor, restless, instrumental, threatening, the drums like footsteps, rebellion with its head up, a barn with the doors open to the river, ominous, the boss hit up front, jittery glitched snare, tom, tom, clap, beat switch to half-time, long silences, bit-mangled lead, same drums all song, a little grit on top of the 808 so every bass note reads on a phone speaker. lead: a low organ-and-brass stab sampled as one hit. bass: an 808 tuned low. drums: a dead dry kick under a huge sub, a snare slap bit-crushed at the edges, the snare hits on time, then stutters once a 16th late, now and then, like a sampler misfire, slow open hat.
+slow heavy southern trap, grave, 132 BPM half-time, slow heavy head-nod, restless minor with a raised sixth, instrumental, threatening, the drums like footsteps, scarred and sure, ominous, the boss hit up front, snappy military snare, jittery glitched snare, quiet taps around 2, second half a minor third lower, long silences, the loop resampled until it smears, the drums a two-bar loop. lead: a low organ-and-brass stab sampled as one hit, slowed until it slurs. bass: an 808 tuned low. drums: a hard knocking kick, a high-tuned military snare struck dead centre, now and then the snare lands between the beats as well as on them, a nervous double.
 ```
 
 ## 8. POST-GEN NOTES
 - The snare is written to twitch: on the beat and off it at once ("jittery glitched snare"). It is a constant property of the drum, not a one-time event. If the snare comes back plain, raise Style Influence five points before changing the seed.
 - Tight prompt: a short Style field (a scene, a tempo feel, a key colour, the lead, one lateness phrase) and three to five short section tags, following the 2026-11 research (research/07). Judge it on four or more takes: one take tells you less than the difference between two takes of the same prompt. The Detailed switch writes the long version of the same roll.
-- Structure: the first full beat lands at about 0:29; the layout is "Drums cut, lead alone, then beat B is simply there" and runs about 3:09. The beat switch is one axis ("beat switch to half-time"); its words repeat in the head tag and in every section after the switch so Suno cannot undo it.
+- Structure: the first full beat lands at about 0:29; the layout is "Drums cut, lead alone, then beat B is simply there" and runs about 3:09. The beat switch is one axis ("second half a minor third lower"); its words repeat in the head tag and in every section after the switch so Suno cannot undo it.
 - Attitude: cold ("threatening, the drums like footsteps"). Menace without sadness: patient, even, nothing rushed.
 - No hint on this roll; the hook device in the lead line ("a five-note motif on a simple rise-and-fall shape, the second note always a sixteenth late, every pass") carries the stickiness. Listen for it on the second pass.
 - The hit should land like a drum: one big dark chord, then silence. If it turns into a held pad or a film-score swell, re-roll.

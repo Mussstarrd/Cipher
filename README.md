@@ -27,7 +27,7 @@ node forge.js lanes | layouts | spec
 | Lane | Sound (records never named in prompts) | Written BPM |
 |---|---|---|
 | `anomaly` (flagship) | Technical syncopated drums played off the grid, a heavy dry low end, one lead that should not work; minor and Phrygian only | 130-148 half-time, or 84-96 |
-| `triumph` | Defiant, hard-won victory: a blaring sampled horn riff, a slide on rusted steel, a harmonica wail or a straining sped-up soul sample over big hard drums (the lift of "Touch the Sky", "Live Your Life", "Lucifer", with dirt and blood on it) | 78-108 |
+| `triumph` | Gritty, defiant victory: a baritone choir hit or a low brass riff, chopped and slurred, over big hard drums with a snappy military snare (the lift of "Touch the Sky", "Live Your Life", "Lucifer", with dirt and blood on it) | 78-108 |
 | `menace` | Slow ominous Southern trap: one big dark hit used like a drum, a huge long 808, a late snare, long silences | 120-140 half-time, or 66-76 |
 | `machine` | Industrial glitch hip hop: distorted drums, struck metal tuned to the key, a lead that sounds like a fault in the machine | 132-146 half-time, 84-96 or 100-110 |
 | `jid-dark` | Dense dark boom-bap/trap hybrid: sliced soul keys and pitched-down strings over knocking drums, twitching hats, a beat switch | 140-152 half-time, or 86-94 |
@@ -40,7 +40,7 @@ About half of rolls carry a **hint**: one strange ingredient in the counter's se
 
 ## The house sound
 
-Every button is set in the same place: a backwoods barn on the river in Louisiana. Pained, defiant, rebellious, confident, triumphant. No reggae, no jazz, nothing polite: the word filter bans those words in every prompt, and every Exclude list carries `jazz` and `reggae`. On most rolls the snare twitches: it lands on the beat and off it at once.
+Every button is set in the same place, a backwoods barn on the river, said as grit, rust and dirt. Pained, defiant, rebellious, confident, triumphant. The owner's sounds lead: choirs (always a chopped, wordless sample), baritone brass and low piano, leads that are chopped up or slurred, snappy military snares that twitch on and off the beat, and real empty space on about four rolls in ten. No guitars, no reggae, no jazz, no funk, nothing festive; no break, intro or outro sections for Suno to fill with toms.
 
 ## Two prompt writers
 

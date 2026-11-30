@@ -19,12 +19,12 @@ Lane `anomaly` | 142 BPM (half-time feel) | C# minor (i7 - IV7 (Dorian): C#m7 - 
 - **Duration:** Custom 3:10 (estimated 2:56 from the layout at 142 BPM, plus a buffer rounded up to the next 5 s; [End] stops it early, Crop any tail). Never Auto: v6 runs long on Auto.
 - **Song Title:** Stolen Dying Siren
 
-## 3. STYLE FIELD (715/1000 chars; head tags first, then lead / bass / drums / counter)
+## 3. STYLE FIELD (660/1000 chars; head tags first, then lead / bass / drums / counter)
 ```text
-levee-town technical trap, 142 BPM half-time, crawling tempo, gritty minor, restless, instrumental, threatening, the drums like footsteps, rebellion with its head up, a barn with the doors open to the river, cold, the dying siren up front, jittery glitched snare, tom, tom, clap, second half double-time, same drums all song, a little grit on top of the 808 so every bass note reads on a phone speaker. lead: a detuned sine lead that slides between two notes like a siren winding down. bass: a short punchy 808 following the kick. drums: a clipped kick with a wooden thud under it, a rimshot-style snare, the snare hits on time, then stutters once a 16th late, now and then, like a sampler misfire, sparse 8th hats.
+gritty minimal trap, off-grid drums, 142 BPM half-time, slow heavy head-nod, restless minor with a raised sixth, instrumental, threatening, the drums like footsteps, scarred and sure, cold, the dying siren up front, snappy military snare, jittery glitched snare, quiet taps around 2, second half a minor third lower, the drums a two-bar loop. lead: a detuned sine lead that slides between two notes like a siren winding down, slowed until it slurs. bass: a rubbery mono synth bass. drums: a rubbery kick with a quick pitch dip, a high-tuned military snare struck dead centre, now and then the snare lands between the beats as well as on them, a nervous double.
 ```
 
-## 4. LYRICS FIELD (291/5000 chars; section tags only, no words)
+## 4. LYRICS FIELD (301/5000 chars; section tags only, no words)
 ```text
 [Instrumental]
 
@@ -32,40 +32,40 @@ levee-town technical trap, 142 BPM half-time, crawling tempo, gritty minor, rest
 
 [Verse | same drums, the dying siren half as many notes]
 
-[Beat Switch | double-time drums]
+[Beat Switch | the whole beat sits a minor third lower]
 
-[Hook | double-time, hats doubled, the dying siren up front]
+[Hook | a minor third lower, the dying siren up front]
 
-[Verse | double-time, hats doubled, the dying siren an octave down]
+[Verse | a minor third lower, the dying siren an octave down]
 
 [End]
 ```
 
-## 5. EXCLUDE STYLES FIELD (54/1000 chars)
+## 5. EXCLUDE STYLES FIELD (93/1000 chars)
 ```text
-vocals, humming, drum fills, party music, jazz, reggae
+vocals, humming, drum fills, tom fills, snare rolls, DJ scratches, jazz, funk, reggae, guitar
 ```
 
 ## 6. SLIDERS
-- **Weirdness:** 55% — Anomaly: syncopated, off-grid, one strange lead: the lane's tested range is 45-55; above 60 Suno starts drifting tempo and structure.
-- **Style Influence:** 85% — High so the physical descriptions are followed; 75-85 landed closest to the written prompt.
+- **Weirdness:** 50% — Anomaly: syncopated, off-grid, one strange lead: the lane's tested range is 45-55; above 60 Suno starts drifting tempo and structure.
+- **Style Influence:** 81% — High so the physical descriptions are followed; 75-85 landed closest to the written prompt.
 - **Audio Influence:** Not used. No audio is uploaded in this workflow, so the slider does not appear; leave it alone.
 - **Variety:** Off (Exact style). Any setting above Off rewrites and expands the Style text before the model sees it (official FAQ: 'reduce the Variety slider to 0 to retain full control of your style tags'). Engineered prompts must run at Off.
 
 ## 7. VARIATIONS
-**A. Safer** (v6, Weirdness 45%, Style Influence 90%; 637 chars). Sound-neutral anchor, no twitch or slur tags, no hint: the plainest reading of the same sounds.
+**A. Safer** (v6, Weirdness 40%, Style Influence 86%; 672 chars). Sound-neutral anchor, no twitch or slur tags, no hint: the plainest reading of the same sounds.
 ```text
-levee-town technical trap, 142 BPM half-time, crawling tempo, gritty minor, restless, instrumental, threatening, the drums like footsteps, rebellion with its head up, a barn with the doors open to the river, cold, the dying siren up front, second half double-time, same drums all song, dry heavy mix. lead: a detuned sine lead that slides between two notes like a siren winding down, doubled an octave down. bass: a short punchy 808 following the kick. drums: a clipped kick with a wooden thud under it, a rimshot-style snare, the snare hits on time, then stutters once a 16th late, now and then, like a sampler misfire, sparse 8th hats.
+gritty minimal trap, off-grid drums, 142 BPM half-time, slow heavy head-nod, restless minor with a raised sixth, instrumental, threatening, the drums like footsteps, scarred and sure, a barn with the doors open to the river, cold, the dying siren up front, snappy military snare, second half a minor third lower, the drums a two-bar loop, dry heavy mix. lead: a detuned sine lead that slides between two notes like a siren winding down, doubled an octave down. bass: a rubbery mono synth bass. drums: a rubbery kick with a quick pitch dip, a high-tuned military snare struck dead centre, now and then the snare lands between the beats as well as on them, a nervous double.
 ```
-**B. Weirder** (v6-wild, Weirdness 72%, Style Influence 64%; 716 chars). One wild tag added; run it on v6-wild.
+**B. Weirder** (v6-wild, Weirdness 79%, Style Influence 55%; 696 chars). One wild tag added; run it on v6-wild.
 ```text
-levee-town technical trap, 142 BPM half-time, crawling tempo, gritty minor, restless, instrumental, threatening, the drums like footsteps, rebellion with its head up, a barn with the doors open to the river, cold, the dying siren up front, jittery glitched snare, tom, tom, clap, second half double-time, bit-mangled lead, same drums all song, a little grit on top of the 808 so every bass note reads on a phone speaker. lead: a detuned sine lead that slides between two notes like a siren winding down. bass: a short punchy 808 following the kick. drums: a clipped kick with a wooden thud under it, a rimshot-style snare, the snare hits on time, then stutters once a 16th late, now and then, like a sampler misfire.
+gritty minimal trap, off-grid drums, 142 BPM half-time, slow heavy head-nod, restless minor with a raised sixth, instrumental, threatening, the drums like footsteps, scarred and sure, cold, the dying siren up front, snappy military snare, jittery glitched snare, quiet taps around 2, second half a minor third lower, the loop resampled until it smears, the drums a two-bar loop. lead: a detuned sine lead that slides between two notes like a siren winding down, slowed until it slurs. bass: a rubbery mono synth bass. drums: a rubbery kick with a quick pitch dip, a high-tuned military snare struck dead centre, now and then the snare lands between the beats as well as on them, a nervous double.
 ```
 
 ## 8. POST-GEN NOTES
 - The snare is written to twitch: on the beat and off it at once ("jittery glitched snare"). It is a constant property of the drum, not a one-time event. If the snare comes back plain, raise Style Influence five points before changing the seed.
 - Tight prompt: a short Style field (a scene, a tempo feel, a key colour, the lead, one lateness phrase) and three to five short section tags, following the 2026-11 research (research/07). Judge it on four or more takes: one take tells you less than the difference between two takes of the same prompt. The Detailed switch writes the long version of the same roll.
-- Structure: the first full beat lands at about 0:27; the layout is "Drums cut, lead alone, then beat B is simply there" and runs about 2:56. The beat switch is one axis ("second half double-time"); its words repeat in the head tag and in every section after the switch so Suno cannot undo it.
+- Structure: the first full beat lands at about 0:27; the layout is "Drums cut, lead alone, then beat B is simply there" and runs about 2:56. The beat switch is one axis ("second half a minor third lower"); its words repeat in the head tag and in every section after the switch so Suno cannot undo it.
 - Attitude: cold ("threatening, the drums like footsteps"). Menace without sadness: patient, even, nothing rushed.
 - No hint on this roll; the hook device in the lead line ("a five-note motif on a simple rise-and-fall shape, the second note always a sixteenth late, every pass") carries the stickiness. Listen for it on the second pass.
 - This lane is about the drums: the kick should land off the grid and the snare should slap. If it comes back as party or dance music, re-roll; the lane bans every word that caused that.

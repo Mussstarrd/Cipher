@@ -23,17 +23,14 @@ Generated from `lib/grammar.js` and `lib/lanes.js` by `node scripts/docs.js` (ed
 - clipped staccato 16ths that skip the downbeat
 - two long notes then a triplet stab
 - off-beat stabs on the and of 2 and 4
-- one held note per bar, cut before the snare
 - three-against-two stabs that fight the hats
 - dotted-8th repeats drifting across the bar line
 - 16th stutters that cut out in the verse
-- a push note one 16th before each downbeat
 - legato runs that slur into each other
 - ghosted notes with one hard accent per bar
 - stabs that only answer the snare
 - three quick notes landing on beat 1, then silence
 - quarter-note triplets over straight drums
-- 32nd-note retriggers on the last beat of each bar
 - long tones that start a 16th late
 - two stabs, then two bars of silence
 - staggered 8ths with every third note muted
@@ -41,7 +38,6 @@ Generated from `lib/grammar.js` and `lib/lanes.js` by `node scripts/docs.js` (ed
 
 **Lead motif**
 - a five-note figure that climbs a minor third and falls an octave
-- a two-note motif bouncing a tritone
 - a three-note cell: root, flat second, root
 - a four-note minor descent, last note bent flat
 - one repeated note with a single octave leap
@@ -57,7 +53,6 @@ Generated from `lib/grammar.js` and `lib/lanes.js` by `node scripts/docs.js` (ed
 - a dark minor stab that slides down a whole step
 - a three-note creeping climb, half step by half step, back to the root
 - a two-chord loop, the second chord a hair late
-- a four-note major hook that lands on the sixth and grins
 
 **Human timing (the anti-quantize slot)**
 - played by hand, never snapped to the grid
@@ -111,7 +106,6 @@ Generated from `lib/grammar.js` and `lib/lanes.js` by `node scripts/docs.js` (ed
 - a clean round body
 - hard-clipped grit
 - glide between every note
-- glide only into the downbeat
 - a tight decay that dies before the next kick
 - long tails that ring into the snare
 - a click on the attack
@@ -126,14 +120,12 @@ Generated from `lib/grammar.js` and `lib/lanes.js` by `node scripts/docs.js` (ed
 - one note per bar
 - syncopated 16ths with long rests
 - one octave slide into the hook
-- a slide up a fifth into each new bar
 - silent for 2 bars, then hits
 - three notes then nothing
 - root and flat second only
 - 32nd stutters on the last beat
 - holding under the lead and moving when it rests
 - playing the lead's motif two octaves down
-- a triplet bounce against straight hats
 - landing a 16th late on purpose
 
 **Bass human**
@@ -166,7 +158,6 @@ Generated from `lib/grammar.js` and `lib/lanes.js` by `node scripts/docs.js` (ed
 - stuttering 32nds for half a beat
 - repeating every 3 16ths against the bar
 - in uneven pairs, long-short
-- in a quick double hit right before the snare
 - in a broken 7-hit pattern that loops every 2 bars
 - in single hits that land in random 16th slots
 - retriggering at triple speed for one beat
@@ -175,12 +166,9 @@ Generated from `lib/grammar.js` and `lib/lanes.js` by `node scripts/docs.js` (ed
 - triplets that stop dead
 - in a burst that slows down as it decays
 
-- on the last beat of every 2nd bar
 - between the kick and snare
-- right before each downbeat
 - only in the gaps the lead leaves
 - answering the snare
-- on the last beat of each hook only
 - quietly through the verse
 - only after the switch
 - on beat 3, never the same way twice
@@ -194,7 +182,6 @@ Generated from `lib/grammar.js` and `lib/lanes.js` by `node scripts/docs.js` (ed
 - accents on the last 16th of each beat
 - the 808 and kick anticipate the downbeat
 - half-time snare under double-time hats
-- the snare a hair early on the last beat of the hook
 - a broken kick pattern that never repeats twice
 - kick syncopation that tracks the lead's rhythm
 - a gap on beat 1 so the downbeat hits harder
@@ -205,7 +192,6 @@ Generated from `lib/grammar.js` and `lib/lanes.js` by `node scripts/docs.js` (ed
 - unquantized, snare a hair late
 - hats rushing slightly ahead
 - kick drifting behind the grid
-- 16ths pushed slightly late for a lazy bounce
 - a loose pocket, played in, never snapped
 - clap layers a few milliseconds apart
 - quiet uneven extra snare taps
@@ -225,7 +211,6 @@ Generated from `lib/grammar.js` and `lib/lanes.js` by `node scripts/docs.js` (ed
 - the kick trips over itself on beat 3
 - beat 3 drags, beat 4 catches up
 - the hats slur into threes on beat 3, then straighten
-- a drunk triplet 808 bounce on the third beat
 - the snare lands, then the 808 stumbles three quick notes
 - beats 1 and 2 straight, beat 3 slurred into three
 - the loop stumbles on 3 and lands the one hard
@@ -264,13 +249,10 @@ Generated from `lib/grammar.js` and `lib/lanes.js` by `node scripts/docs.js` (ed
 - jittery 32nd knock bursts
 - twitching kick retriggers
 
-- drunk 808 bounce
-- slurred triplet bounce
 - a stumble on beat 3
 - 808 slurring into beat 3
 - three-note stumble on beat 3
 - triplet stumble on beat 3
-- drunken bounce pocket
 - hats dragging on beat 3
 - lazy triplet 808 slide
 - stumbling triplet kicks
@@ -341,26 +323,65 @@ Landings:
 - the new beat already playing when the section begins, as if it had been there all along
 
 **Percussion colour (base)**
-- maracas shaken by hand under the hats, a little behind the beat
 - a military snare playing tight rudiments under the hats
-- a tambourine smacked on 2 and 4, never quite even
 - finger snaps landing a hair late
 - a dry woodblock knocking the off-beats
 - a shaker played live, the accents wandering
 - a second clap layer slapped by hand, slightly early
-- congas played with the palms, two hits before each snare
 - a bottle tapped with a stick on the and of 3
 
 **Counter roles**
 - answering the lead at the end of each phrase
 - one long held note under the hook only
-- two notes on the turnaround, then gone
 - doubling the last note of each lead phrase
 - only after the switch, never before
 - a three-note reply in the gaps the lead leaves
 - a single low note on beat 3, every other pass silent
 
 ## Guest families (experimental palette any lane may borrow for the lead)
+
+**choir** (a sampled choir used as an instrument: chopped, low, hit like a drum)
+
+Sources (description | handle):
+- a baritone men's choir chord sampled as one hit, low and grave, struck like a drum | the baritone choir hit
+- a low choir stab chopped to a single dark vowel, pitched down a fourth | the low choir stab
+- a sampled choir chord chopped into four pieces and replayed out of order | the chopped choir
+- a men's choir holding one low note, slowed until it slurs | the slurred choir
+- a choir sample off an old sample, two chords, chopped and gated | the two-chord choir
+- a baritone choir phrase slurred down a half step as it ends, sampled | the falling choir
+- a wall of low choir on one minor chord, hit once per bar and choked | the choir wall
+- a choir chop pitched down an octave until it growls | the growling choir
+- a deep choir chord, chopped short, answered by its own slurred echo | the choir and its echo
+
+Processing characters:
+- chopped into pieces and hit like drums
+- slurred down a half step as it ends
+- slowed until it slurs
+- pitched down until it sounds huge
+- gated so each hit ends in an instant
+- wordless, a chord and never a phrase
+- dusty, the hiss of the old sample on it
+
+**baritone** (low and heavy, played hard over the drums)
+
+Sources (description | handle):
+- a baritone horn riff, three low notes that climb, breathy and close | the baritone horn
+- a trombone section holding one low chord, sampled, slurring between two notes | the slurred trombones
+- a tuba line sampled and chopped, two notes, heavy | the chopped tuba
+- a low brass stab, trombones and tuba, one chord, choked | the low brass stab
+- a baritone string-section riff sawing two low notes, stern | the low strings
+- a low piano riff in the bottom octave, three notes, hammered | the bottom-octave piano
+- a euphonium line slurred between notes, sampled low | the euphonium
+- a baritone synth brass riff, detuned, growling | the growling brass
+- a low brass blast, one proud note held then cut | the low brass blast
+
+Processing characters:
+- slurred between notes
+- chopped and replayed out of order
+- pitched down until it sounds heavy
+- dry and close
+- overdriven at the edges
+- gated so each note ends in an instant
 
 **chart** (one nameable sound, short and percussive, played as the hook over hard drums)
 
@@ -401,11 +422,8 @@ Sources (description | handle):
 - a noise burst through a tuned comb filter so it carries a pitch, short and breathy, five hits per bar | the tuned noise hit
 - a synth lead that glides up a whole octave on the first note of the riff and stays there | the octave glide
 - a sped-up stab of massed strings and brass, two notes, the low end filtered off so it is thin and urgent | the thin stab
-- a brass-band horn hit sampled from a parade, one fat chord pitched down a third and cut to an eighth | the parade hit
-- a trumpet phrase with the low end filtered away so it sounds like a tin speaker, four notes, mono | the tin-speaker trumpet
 - a double-reed horn sample, nasal and piercing, pitched down a fifth so it growls, three notes | the nasal reed
 - one piano note stretched to ten times its length until it turns into a grainy held tone | the stretched grain tone
-- a guitar feedback squeal caught in a sampler and played from pads, the same squeal at four pitches | the sampled feedback
 - a plastic toy horn, one braying flat note bent a half step by the lips, short blasts | the toy horn
 - a duck call squeezed into three pitches, nasal and rude, played low | the duck call
 - a kazoo through a small amp, doubled an octave down, a buzzing four-note riff | the amp kazoo
@@ -428,7 +446,6 @@ Sources (description | handle):
 - a sampled car horn tuned to the key, honking the riff in short blasts | the car horn
 - a landline dial tone resampled and pitched into the melody | the dial tone
 - a tuned kick drum pitched into a melody, booming each note | the tuned kick lead
-- a pitched tom line played as the melody, dead and dry | the tom melody
 - a rubber band plucked over a tin can, pitched and looped | the rubber band pluck
 - a door buzzer pitched down and played as notes | the door buzzer
 - a smoke alarm chirp tuned down two octaves, thick and dark | the smoke alarm
@@ -449,7 +466,6 @@ Sources (description | handle):
 - a rubber-band mono synth that boings on every glide | the rubber-band synth
 - a woozy, seasick detuned synth that slides into every note | the woozy synth
 - a syrupy slowed-down synth lead with a pitch sag | the syrupy synth
-- a grinding, bit-mangled digital lead | the grinding lead
 - a thick, chewy analog brass patch | the analog brass patch
 - a thin nagging square lead like a pager going off | the pager lead
 - a cold detuned triangle lead, slightly out of tune | the cold triangle lead
@@ -492,12 +508,7 @@ Processing characters:
 **guitar** (over hard drums and 808s)
 
 Sources (description | handle):
-- a muted electric guitar through a fuzz pedal | the fuzz guitar
-- a pitched-up soul guitar sample cut to one bar | the soul guitar sample
-- a dark baritone guitar, picked low and close | the baritone guitar
-- a distorted bass guitar played up high as the lead | the distorted bass guitar
-- a pitch-bent electric guitar harmonic, sampled and looped | the guitar harmonic
-- a detuned acoustic guitar sample, pitched down and dark | the acoustic guitar sample
+
 
 Processing characters:
 - palm-muted and gated tight
@@ -512,16 +523,12 @@ Processing characters:
 
 Sources (description | handle):
 - an erhu sample bending and sliding between notes, pitched down into the mids | the erhu
-- a harmonica sample slurred and bent between notes, pitched down into the low mids | the slurred harmonica
-- a bamboo flute sample, overblown so it squeaks, pitched down | the bamboo flute
-- a low flute sample pitched down an octave, dark and woody | the low flute
 - a melodica played breathy and slurred, pitched down into the low mids | the melodica
 
 Processing characters:
 - breath and finger noise left in
 - bent hard between notes
 - doubled by a distorted 808 on the root
-- run through a guitar amp until it barks
 - time-stretched so the grain smears
 - cut into one-bar pieces and rearranged
 - a slight pitch warble, never steady
@@ -531,45 +538,11 @@ Processing characters:
 
 A hint takes the counter's seat, gets "a <word> hint of <handle>" in the head tags, a `hint:` line after the drums line (it outlives the counter in the cut order), and its handle reaches one Lyrics tag. Families, with their roles:
 
-**fuzzlament** (a slow guitar lament over the beat)
-
-Sources (description | handle):
-- a fuzz guitar wailing one long bent note, tape echo trailing behind it out of time | the crying fuzz guitar
-- an electric guitar through a fuzz pedal and a half-open wah, one slow bend per bar, feedback swelling into the next | the wah lament
-- a reversed fuzz-guitar swell that blooms into each downbeat and dies before the snare | the reversed fuzz swell
-- a lone fuzzed guitar line played slow and mournful, the echo repeats louder than the notes | the mourning guitar
-- a guitar bend held until it breaks into feedback, then let fall, tape echo smearing the fall | the feedback fall
-- a fuzz guitar playing two notes a minor third apart, each held for a bar and bent flat at the end | the two-note lament
-- a phased fuzz guitar hanging one note over the whole hook, the phase moving slower than the bar | the hanging fuzz note
-- a fuzz guitar with tape echo regenerating so each phrase overlaps the last, the echo darker than the dry note | the regenerating echo guitar
-- a wah rocked slowly across one held fuzz note so the tone opens and closes once per bar | the breathing wah note
-
-Processing characters:
-- tape echo set long, the repeats decaying out of time
-- the fuzz cranked until the note blooms into feedback
-- bent flat and held until the sustain breaks up
-- played slow over the beat like a funeral, never on the grid
-- the wah barely moving, half open
-- mixed under the drums, the echo louder than the note
-- one take, the string squeaks and amp buzz left in
-- pitched down a whole step so it sounds heavy and sad
-- the fuzz set thick enough that two notes together turn to grit, so the line is single notes only
-- leaning on the flat seventh and the fourth, slow and mournful
-
-Roles:
-- a faint hint under the hook only
-- one long note before the last hook, then gone
-- crying in the gaps the lead leaves
-- low in the mix through the verse, up front for the last eight bars
-- answering the lead once per phrase with a single bend
-
 **machineglitch** (an industrial machine texture cut into the beat)
 
 Sources (description | handle):
-- a distorted guitar chord sliced into a skipping-disc stutter, retriggering off the grid | the skipping chord
 - a machine-shop clank sampled and tuned to the key, hard-clipped on every hit | the tuned clank
 - a bit-reduced industrial hit that repeats like a damaged disc, three skips then silence | the skipping-disc hit
-- a detuned guitar riff crushed to a grinding digital edge, slowed to half speed | the grinding riff
 - a short noise burst gated into a mechanical rhythm, cold and dry | the gated noise
 - a pitch-dropped sample stab mangled through a ring modulator, metallic and wrong | the ring-mod stab
 - a drum loop resampled through a broken converter, the bits splintering on the snare | the splintered loop
@@ -597,38 +570,6 @@ Roles:
 - quietly through the verse, arriving on the last hook unannounced
 - answering the snare with one skip per bar
 
-**staxtwitch** (recorded hot to tape over the beat)
-
-Sources (description | handle):
-- a trumpet and baritone horn stack jabbing three quick stabs then silence, recorded hot | the horn jabs
-- a clean electric guitar chucking short chords on the and of 2 and 4, dry and close | the guitar chucks
-- a tambourine shaken in nervous bursts between the snares, a hair ahead | the nervous tambourine
-- a drawbar organ pushing one chord in short urgent stabs, the percussion click on | the organ stabs
-- a baritone horn honking a two-note reply on the turnaround | the bari honk
-- a horn section swelling in one breath then cut off dead on beat 3 | the horn swell
-- a trumpet playing one urgent stabbed note, repeated three times, each a hair earlier | the urgent trumpet
-- a clean guitar lick of four notes sliding up to the root, played once per 8 bars | the guitar lick
-- a horn stack of trumpet over baritone, two-note stabs that answer the lead a beat after it stops | the answering horns
-- the horns stabbing three times fast then holding once, the figure identical every pass | the three-stab horns
-- a spinet drawbar organ holding one chord under everything, a second chord only at the turn of the two bars | the spinet organ
-- a bright single-coil guitar doubling the bass line note for note, then chopping one muted chord on beats 2 and 4 | the doubling guitar
-
-Processing characters:
-- recorded hot to tape, the horns rasping
-- a little out of tune between players, so it sounds real
-- played a hair ahead, urgent
-- dry and close, the room tail cut off
-- pushed until the tape saturates on the loud hits
-- mono, up the middle, loud
-- the breath and valve clicks left in
-
-Roles:
-- a twitch of it answering the snare in the hook
-- three stabs at the end of each phrase, then nothing
-- urgent through the verse, cut dead for the hook
-- one stab on beat 3 every other pass, the rest silent
-- jabbing in the gaps the lead leaves
-
 **hits** (struck and damped by hand over the beat)
 
 Sources (description | handle):
@@ -641,7 +582,6 @@ Sources (description | handle):
 - a piano chord slammed with both hands then one bass note a 16th late, four times then nothing | the hand-slammed chord
 - a low piano note struck hard on 2 and 4 with the snare, the hammer thud louder than the pitch | the piano thud
 - a string stab pitched down an octave and struck in a 2+3 pattern, the tail cut on the snare | the low string stab
-- a single piano hit, high and sour, placed on the and of 4 every bar, damped before the one | the sour hit
 - a grand piano struck in short damped hits, the sustain pedal off, every note cut by the hand | the damped piano hits
 - piano hits on a 3+3+2 cell across one bar of sixteenths, the same cell every bar, the last hit a sixteenth late | the 3+3+2 piano
 - piano hits damped by the palm on the strings inside the lid, more thud than tone | the lid-damped piano
@@ -658,7 +598,7 @@ Processing characters:
 - pitched down a whole step so it sounds heavy
 - the last hit of each bar left to ring
 - hard-clipped so each hit cracks
-- sampled off a record, the hiss left in
+- sampled off a sample, the hiss left in
 
 Roles:
 - the hook's backbone, every bar, identical
@@ -666,32 +606,6 @@ Roles:
 - answering the lead with one hit per phrase
 - twice per bar through the verse, four times in the hook
 - alone with the drums for the last eight bars
-
-**cadenceglitch** (a surprise in the count, said in beats, never in time signatures)
-
-Sources (description | handle):
-- one bar in eight is a beat short, so the loop restarts a beat early and the hook lands before you expect it | the short bar
-- the whole loop stops dead on beat 3 of one bar and restarts from the one, like a skipped groove | the skipped groove
-- a beat dropped out of one bar in eight, the kick landing where the snare should be for that bar | the dropped beat
-- the loop stumbles: one bar of three beats inside the four, then straight again, the drums never flinching | the three-beat bar
-- the snare moves to beat 3 for one bar only, then back, the lead ignoring it | the moved snare
-- two bars of the loop played at half speed, pitch and all, then snapping back to tempo | the half-speed bars
-- the loop restarts on the and of 4, a beat early, four times in a row, then settles | the early restart
-- one extra beat added to the last bar of the hook, a hiccup before the verse | the extra beat
-
-Processing characters:
-- the drums keep their pattern through the glitch
-- identical each time it happens
-- cut hard, like a sampler misfire
-- the bass follows the glitch, the lead does not
-- never announced, never prepared
-
-Roles:
-- once in the whole song, in the second verse
-- twice only, once per verse
-- in the last hook only
-- once, right before the last hook
-- in the eighth bar of every section
 
 **foundsound** (a real object recorded close and placed as an instrument)
 
@@ -704,7 +618,6 @@ Sources (description | handle):
 - a glass bottle blown across the top, one breathy low note | the bottle note
 - a typewriter key clack sampled and tuned, four notes | the typewriter
 - keys jangling in a pocket, filtered dark, in rhythm | the pocket keys
-- a basketball bounced on a gym floor, pitched down, the room left in | the basketball bounce
 - a car door shutting, sampled, tuned to the key, placed on beat 3 | the car door
 
 Processing characters:
@@ -722,85 +635,10 @@ Roles:
 - only in the last four bars
 - one hit per phrase, answering the lead
 
-**radiostatic** (a radio in the room)
-
-Sources (description | handle):
-- a shortwave radio tuning between stations, bursts of static cut to the grid | the shortwave
-- AM radio static swelling under one bar then cut dead | the static swell
-- a detuned station bleeding in for two bars, filtered thin, then gone | the bleeding station
-- a radio dial clicking through stations as percussion, dry and quiet | the dial clicks
-- a tone from a test-card broadcast, one long note, filtered dark, under the hook | the test tone
-- a walkie-talkie squelch burst as a snare layer, once per bar | the squelch burst
-
-Processing characters:
-- filtered thin like a phone speaker
-- quiet, under the drums
-- cut hard on the grid
-- resampled at a low rate so it crackles
-- mono, far right, barely there
-
-Roles:
-- once in the whole song, in the intro only
-- under the last hook only
-- barely there the whole way
-- twice only, between sections
-- in the gaps the lead leaves
-
-**tapelurch** (the whole record moving)
-
-Sources (description | handle):
-- the whole loop slowing down for one beat like a finger on the reel, then catching up | the tape lurch
-- the whole beat pitching down a half step for the last bar of the hook, then snapping back | the pitch sag
-- the entire mix cut to mono and filtered thin for two bars, then full again | the phone-speaker bars
-- the whole loop played backwards for one bar, then forwards again | the backwards bar
-- everything but the kick cut for one beat before the hook, just the hole | the hole
-- the whole loop stuttering like a skipping disc for half a bar, then clean | the disc skip
-- the tempo lurching faster for one bar then dragging back | the tempo lurch
-
-Processing characters:
-- identical each time it happens
-- cut hard, like a sampler misfire
-- the drums keep their pattern through it
-- never announced
-- once and then the record pretends it never happened
-
-Roles:
-- once in the whole song, right before the last hook
-- twice only, at the end of each verse
-- in the last hook only
-- once, in the second verse
-- at the end of the song, the last thing heard
-
-**reversebloom** (something played backwards into the beat)
-
-Sources (description | handle):
-- a reversed piano note blooming into each downbeat and cut dead on it | the reversed piano bloom
-- a reversed guitar chord swelling into the snare, gone before it lands | the reversed chord
-- the lead sampled and played backwards under itself, quiet, one bar in four | the backwards lead
-- a reversed bell swelling into beat 3 and cut on it, dark | the reversed bell
-- a reversed snare tail sucking into each snare hit | the reversed snare
-- a reversed organ chord blooming for two beats into the hook, then cut | the reversed organ
-
-Processing characters:
-- cut dead on the beat it blooms into
-- low-passed so it sits behind the drums
-- quiet, felt more than heard
-- pitched down a whole step
-- the same length every time
-
-Roles:
-- once, into the last hook only
-- into every hook, nowhere else
-- twice only, in the second verse
-- barely there, under the whole hook
-- the last sound in the song
-
 **lowbrass** (one low horn note)
 
 Sources (description | handle):
-- a tuba honking one low note on the and of 4, breathy and close | the tuba honk
 - a sousaphone pumping the root under the 808 for one bar in four | the sousaphone
-- a bass trombone sliding down into the one, once per phrase | the trombone slide
 - a baritone horn holding one note under the hook, a little flat | the baritone note
 - a tuba and an 808 playing the same note, the tuba a hair late | the tuba double
 
@@ -808,7 +646,7 @@ Processing characters:
 - blown so hard it rasps
 - a little out of tune, so it sounds real
 - recorded close, the valve clicks left in
-- pitched down off an old record
+- pitched down off an old sample
 - doubled by the 808 on the root
 
 Roles:
@@ -823,11 +661,9 @@ Roles:
 - the hook is three notes and a rest, and the rest is the hook
 - the hook repeats four times, the fourth time with one note changed
 - the phrase stops one note short of the root, every time
-- a full beat of silence right before the hook, then the hook
 - one unusual leap in the middle of a plain contour, the leap never resolved
 - the hook answers itself an octave down on the repeat
 - the last note of the hook lands a 16th early every time
-- the hook starts on the and of 4, a beat before you expect it
 - the same two bars, the second time one note sour
 - the hook is two notes, the second held until the snare cuts it
 - the melody circles the fifth and never lands on the root until the last bar
@@ -862,7 +698,7 @@ The flagship. Technical syncopated drums played off the grid, a heavy dry low en
 
 **Tempo:** 84-96 or 96-104 or 138-148 or 150-160 BPM (half-time above 120). Major share 0, soul/Dorian loops 0, slur tag 0.5, low lead 0.5. Modes straight 50, loop 30, switch 20. Sliders Weirdness 45-55, Style Influence 75-85.
 
-**Families** (weights odd 6, stab 3, synth 2, found 2; guest share 0.4)
+**Families** (weights odd 6, stab 3, synth 2, found 2, choir 3, baritone 3; guest share 0.4)
 
 **odd** (over tight syncopated drums, dry and close)
 
@@ -879,7 +715,6 @@ Sources (description | handle):
 - a high sine blip figure like a hospital monitor, uneven | the monitor blips
 - a bit-crushed bell tone pitched down into the low mids, sour | the sour bell
 - a scraped string-like tone, grainy, bending up a half step and falling | the scraped tone
-- a breathy flute-like tone pitched down, three notes and a long rest | the low breath tone
 - a short dark keys stab, two chords per bar, clipped and dry | the dark stabs
 - a pager-like square lead, thin and stubborn, the same two notes | the pager lead
 - a tuned kick drum pitched into a melody, booming each note | the tuned kick lead
@@ -899,7 +734,6 @@ Processing characters:
 Sources (description | handle):
 - a brass-and-organ stab sampled as one hit, pitched down, gated | the low hit
 - a detuned piano chord struck once and choked | the choked chord
-- a distorted guitar chug sampled as a single hit | the chug hit
 - a string-section stab pitched down a fourth, short and dark | the string hit
 - a horn blast sample, one note, the tail cut on the snare | the horn blast
 - a synth brass stab in two-note bursts, dry | the brass bursts
@@ -914,7 +748,6 @@ Processing characters:
 - sample-rate reduced to a grainy edge
 
 **Bass**
-- a clean round 808 with glide into the downbeat
 - a short punchy 808 following the kick
 - a rubbery mono synth bass, one note per kick, cut short
 - a sine sub that only sustains on the root, the kick doing the knock
@@ -941,11 +774,9 @@ Bass patterns:
 - a short punchy kick with a click on top, placed a 16th ahead of the one
 - a kick on the one and the and of two, nothing on 3
 - a kick that skips the one and lands on the and
-- a tight kick doubled before the snare, the second hit softer
 - a dry kick, the low end left to the 808, syncopated against the hats
 - a kick on beat 1 and the and of 3, nothing else
 - a kick pattern that changes every two bars and never repeats twice in a row
-- a kick that lands a 16th early on the last beat of every 2nd bar
 - two short kicks stacked on the one, the second a hair softer
 - a kick that skips beat 3 entirely in the verse
 - a kick in a 3+3+2 cell across the bar, dry
@@ -953,8 +784,6 @@ Bass patterns:
 **Snare**
 - a crisp dry snare with a short tail, a hair early
 - a short dry snare with a high ring, the tail cut on the next hat
-- a rimshot-style snare, tight, a hair early on the last beat of the hook
-- a snare that lands on the and of 4 instead of 4 every other pass
 - a tight snare tuned high, hit softer in the verse, hard in the hook
 - a dry snare with a quiet second tap a 16th after it
 - a snare slap with a bit-crushed flam, dry and loud
@@ -974,73 +803,30 @@ Bass patterns:
 - a tight hat on every 8th and a pitched-up tick on every third 16th
 - hats in a 3+3+2 pattern against a straight kick
 
-**Exclude Styles:** vocals, humming, ad-libs, vocal chops, drum fills, tom fills, snare rolls, hat rolls, drum rolls, transitions, transition fills, section transitions, risers, sweeps, filter sweeps, white noise sweeps, build-ups, breakdown FX, impacts, crash cymbals, reverse cymbals, DJ drops, DJ scratching, tape stop, party music, cartoon music, kids music, tropical, steel drums, ukulele, whistling, K-pop, dance pop, EDM, club music, dubstep, orchestral, lo-fi, neo-soul, jazz, smooth jazz, reggae, elevator music
+**Exclude Styles:** vocals, humming, ad-libs, vocal chops, drum fills, tom fills, snare rolls, hat rolls, drum rolls, transitions, transition fills, section transitions, risers, sweeps, filter sweeps, white noise sweeps, build-ups, breakdown FX, impacts, crash cymbals, reverse cymbals, DJ drops, DJ scratching, tape stop, party music, cartoon music, kids music, tropical, steel drums, ukulele, whistling, K-pop, dance pop, EDM, club music, dubstep, orchestral, lo-fi, neo-soul, DJ scratches, jazz, smooth jazz, funk, reggae, elevator music, guitar, brass band
 
 **Guard:** allow none; deny \b(pop|dance|club|party|festival|bright\w*|sunny|playful|cheerful|feel-good|upbeat|bounc\w*|pluck\w*|mallets?|toy|claps|lo-?fi|dusty|vinyl|crackl\w*|cassette|tape|memphis|phonk|cowbell|soul|jazz\w*|funk\w*|drill|horror|major hook|grins?)\b (pop, dance, bright and cute words turn this lane into party music; dusty or soul words pull it toward the soul lane).
 
-## Lane `triumph`: Triumph: defiant, hard-won, horns and steel
+## Lane `triumph`: Triumph: gritty, defiant, choir and low brass
 
-Victory that cost something. A blaring sampled horn riff, a slide on rusted steel, a harmonica wail or a sped-up soul sample that strains, over big hard drums in a backwoods barn. Pained, defiant, rebellious, confident, triumphant. Never sweet, never church.
+Victory that cost something, with grit on it. A baritone choir hit or a low brass riff, chopped and slurred, over big hard drums with a snappy military snare. Pained, defiant, confident, triumphant. Never sweet, never festive, never church.
 
-**Anchors** (sound-neutral when the lead is a guest: "defiant triumphant hip hop instrumental, hard drums, raw and proud")
-- defiant triumphant hip hop, hard drums, big and proud
+**Anchors** (sound-neutral when the lead is a guest: "gritty triumphant hip hop instrumental, hard drums, raw and proud")
+- gritty triumphant hip hop, hard drums, big and grave
 - hard-won victory hip hop, loud drums, raw and wide
-- rebel hip hop instrumental, heavy drums, head up
-- backwoods triumph hip hop, dirt and brass, the snare cracking
-- proud pained southern hip hop, big drums, a riff that climbs
-- river-barn hip hop, raw, defiant, the drums up front
-- bloodied-but-standing boom bap, heavy underneath, proud on top
-- southern rebel boom bap, loud and unbowed
+- defiant hip hop instrumental, heavy drums, head up
+- pained proud southern hip hop, big drums, a riff that climbs
+- gritty boom bap, heavy underneath, proud on top
 - triumphant hip hop with dirt on it, hard kick and snare
-- stern victorious hip hop, a climbing riff, drums that march
-- defiant boom bap, rust and brass, heavy low end
+- stern victorious hip hop, a climbing riff, heavy drums
+- defiant boom bap, rust and low brass, heavy low end
+- grave triumphant trap, wide and heavy
 
 **Mix tag:** big raw mix, the riff up front, the snare cracking (neutral: big raw mix, the snare cracking)
 
-**Tempo:** 84-96 or 98-108 or 78-84 BPM (half-time above 999). Major share 0.45, soul/Dorian loops 0, slur tag 0.15, low lead 0.3. Modes straight 55, loop 30, switch 15. Sliders Weirdness 40-50, Style Influence 75-85.
+**Tempo:** 84-96 or 98-108 or 78-84 BPM (half-time above 999). Major share 0.25, soul/Dorian loops 0, slur tag 0.15, low lead 0.3. Modes straight 55, loop 30, switch 15. Sliders Weirdness 40-50, Style Influence 75-85.
 
-**Families** (weights horns 5, steel 5, soulup 2, chipmunk 1; guest share 0.1)
-
-**horns** (a sampled horn riff blaring over big hard drums)
-
-Sources (description | handle):
-- a soul horn-section riff sampled off an old 45 and sped up, blaring, four notes climbing | the climbing horns
-- a brass stab from a 70s soul intro, pitched up a step, hit on the one, dirty | the victory stab
-- a trumpet-and-trombone line rising a fourth then a fifth, sampled, cracked at the top | the rising horns
-- a low brass blast, trombones and a tuba, one proud note held then cut | the low brass blast
-- a sped-up brass riff with the old hiss left in, answering itself | the answering brass
-- a horn blast held long then three short jabs, sampled and looped | the long-short horns
-- a stack of horns hitting one chord like a door kicked open | the kicked-door chord
-- a single trumpet line, cracked and proud, sampled off worn tape | the cracked trumpet
-
-Processing characters:
-- sped up until it sounds urgent and angry
-- the hiss of the old record left on it
-- filtered so the bass of the sample is gone
-- wide and loud, overdriven at the edges
-- pitched up a step, worn and proud
-- looped off the one so it tumbles forward
-
-**steel** (rust, wire and wood played hard over big drums)
-
-Sources (description | handle):
-- a slide guitar riff on a rusted resonator, three notes that climb and bite | the resonator slide
-- a harmonica wail sampled and pitched down, one long bent note then two short | the harmonica wail
-- a fuzz guitar riff, five notes that rise and hold, played like a fist raised | the raised riff
-- a dobro lick sampled and looped, steel over dirt, two bars | the dobro lick
-- a low piano hammered in the bottom octave, out of tune, three chords that climb | the hammered low piano
-- a single-string riff plucked on a cigar-box guitar, buzzing, defiant | the cigar-box riff
-- a baritone guitar line, picked hard and low, rising a fourth and holding | the baritone climb
-- a bottleneck slide wailing one note up into the next, sampled off a dusty tape | the bottleneck wail
-- a low string-section riff sawing two notes, stern and proud, sampled | the sawing strings
-
-Processing characters:
-- overdriven through a small amp, the speaker rattling
-- string squeaks and pick noise left in
-- pitched down until it sounds heavy
-- dry and close, a short wooden room on it
-- hard-clipped so it reads on a phone speaker
-- bent slightly flat on the long notes, then pulled up
+**Families** (weights choir 6, baritone 5, soulup 2, chipmunk 1; guest share 0.1)
 
 **soulup** (a sped-up soul sample over big hard drums)
 
@@ -1048,40 +834,38 @@ Sources (description | handle):
 - a sped-up soul sample, strings and keys together, two bars looped, straining | the straining chop
 - an old soul intro pitched up a fourth, the strings pushed until they crack, one bar long | the cracked strings chop
 - a sampled string-section climb, four notes up, pitched up a step | the string climb
-- a soul record keys-and-strings phrase sped up, the final chord left ringing | the ringing chop
+- a soul sample keys-and-strings phrase sped up, the final chord left ringing | the ringing chop
 - a 70s soul bridge sampled and pitched up, two chords rocking back and forth, proud | the rocking chords
 
 Processing characters:
 - sped up until it sounds urgent and angry
-- the hiss of the old record left on it
+- the hiss of the old sample left on it
 - filtered so the bass of the sample is gone
 - looped off the one so it tumbles forward
 - dusty, a little out of tune, worn
 
-**chipmunk** (a sped-up soul record over big hard drums)
+**chipmunk** (a sped-up soul sample over big hard drums)
 
 Sources (description | handle):
-- a soul record pitched up a fourth and cut to one bar, the horns and keys chirping, the room left in | the chipmunk soul chop
+- a soul sample pitched up a fourth and cut to one bar, the horns and keys chirping, the room left in | the chipmunk soul chop
 - an old soul intro sped up until the strings and keys squeak, cut to two bars and looped off the one | the sped-up soul loop
-- a soul record keys-and-horns phrase pitched up a fifth, cut into four one-beat stabs | the pitched soul stabs
+- a soul sample keys-and-horns phrase pitched up a fifth, cut into four one-beat stabs | the pitched soul stabs
 - a soul ballad intro sped up a step and a half, the piano chirping, the hiss left in | the chirping piano chop
 - a one-bar soul horn-and-keys hit pitched up until it sounds tiny and urgent, played on every downbeat | the tiny horn hit
-- a soul record cut into half-bar pieces and rearranged so it stumbles, pitched up a third | the stumbling soul chop
-- a soul record keys loop at its own pitch, warm and dusty, the room and hiss left in, cut to two bars | the warm soul loop
-- a soul record pitched DOWN a third, slow and heavy, cut to one bar, the hiss rising | the slowed soul chop
-- a 70s library-music record cut to one bar, the keys and brass pitched up a step, dusty | the library chop
-- an old TV theme record sped up until it chirps, cut to two bars, the hiss left in | the TV-theme chop
-- a radio jingle record pitched up a fourth and cut to one beat, played on the one only | the jingle hit
-- a wedding-band record pitched down a step, the horns smeared, cut to one bar | the wedding-band chop
-- an exercise record from the 70s sped up, the keys chirping, cut to two bars and looped off the one | the exercise-record chop
+- a soul sample cut into half-bar pieces and rearranged so it stumbles, pitched up a third | the stumbling soul chop
+- a soul sample keys loop at its own pitch, warm and dusty, the room and hiss left in, cut to two bars | the warm soul loop
+- a soul sample pitched DOWN a third, slow and heavy, cut to one bar, the hiss rising | the slowed soul chop
+- a 70s library-music sample cut to one bar, the keys and brass pitched up a step, dusty | the library chop
+- an old TV theme sample sped up until it chirps, cut to two bars, the hiss left in | the TV-theme chop
+- a radio jingle sample pitched up a fourth and cut to one beat, played on the one only | the jingle hit
+- a wedding-band sample pitched down a step, the horns smeared, cut to one bar | the wedding-band chop
+- an exercise sample from the 70s sped up, the keys chirping, cut to two bars and looped off the one | the exercise-sample chop
 - a hold-music loop pitched up a fifth, thin and chirping, cut to one bar | the hold-music chop
-- a soul record played at the wrong speed, a quarter tone sharp, cut to one bar, warm | the wrong-speed chop
+- a soul sample played at the wrong speed, a quarter tone sharp, cut to one bar, warm | the wrong-speed chop
 
 Processing characters:
 - pitched up until it chirps, the hiss rising with it
-- cut on the one, the tail chopped before the snare
-- the record hiss and room left in
-- filtered so the bass of the record is gone and the bass guitar takes it
+- the sample hiss and room left in
 - resampled until the grain shows
 - sliced off the one so it stumbles
 - hard-clipped on every hit
@@ -1089,10 +873,9 @@ Processing characters:
 
 **Bass**
 - a round sub bass following the roots, steady
-- a bass guitar sample playing root and fifth, picked hard
 - a deep 808 holding long notes under the riff
 - a clean sine sub doubling the kick
-- a bass line lifted from the same soul record, pitched to the key
+- a bass line lifted from the same soul sample, pitched to the key
 - a distorted 808 that growls on the long notes
 
 Bass patterns:
@@ -1107,14 +890,12 @@ Bass patterns:
 - a big punchy boom-bap kick, the low end round
 - a kick like a boot on barn boards, hard and square
 - a hard kick on the one and the and of two
-- two kicks before the snare, pushing forward
-- a kick that stomps on the one, heavy
 - a deep round kick, short, tuned to the root
 - a hard dry kick, loud, the sub left to the bass
-- a kick layered with a foot stomp on a wooden floor
+- a kick like a boot on barn boards, hard and square
+- a heavy dead kick, short, the low end left to the sub
 
 **Snare**
-- a cracking snare with a clap stacked on it, loud
 - a fat snare with the ring left in, hit hard on 2 and 4
 - a snare like a slap, sharp and dry
 - a big roomy snare, a hair late
@@ -1124,7 +905,6 @@ Bass patterns:
 - a rimshot and a snare a few milliseconds apart, hard
 
 **Hats**
-- open hats on the off-beats, washing
 - tight hats in 16ths with the accent on the downbeats
 - a chain shaken on the off-beats in place of hats
 - hats in straight 8ths, tight, marching
@@ -1132,9 +912,9 @@ Bass patterns:
 - sparse hats, two per bar, the room doing the rest
 - a shaker of nails in a tin, uneven
 
-**Exclude Styles:** vocals, humming, ad-libs, vocal chops, drum fills, tom fills, snare rolls, hat rolls, drum rolls, transitions, transition fills, section transitions, risers, sweeps, filter sweeps, white noise sweeps, build-ups, breakdown FX, impacts, crash cymbals, reverse cymbals, DJ drops, DJ scratching, tape stop, dark trap, horror, EDM, neo-soul, lo-fi, sad, jazz, smooth jazz, reggae, elevator music
+**Exclude Styles:** vocals, humming, ad-libs, vocal chops, drum fills, tom fills, snare rolls, hat rolls, drum rolls, transitions, transition fills, section transitions, risers, sweeps, filter sweeps, white noise sweeps, build-ups, breakdown FX, impacts, crash cymbals, reverse cymbals, DJ drops, DJ scratching, tape stop, dark trap, horror, EDM, neo-soul, lo-fi, sad, DJ scratches, jazz, smooth jazz, funk, reggae, elevator music, guitar, brass band
 
-**Guard:** allow none; deny \b(sinister|horror|villain|drill|phonk|memphis|cowbell|funk\w*|neo-soul|chill|lo-?fi|playful|cheerful|happy|joy\w*|celebrat\w*|party|hopeful|uplifting|organ|tambourine)\b (sweet, churchy and playful words turn hard-won triumph into Sunday school; horror words turn it into every other lane).
+**Guard:** allow none; deny \b(sinister|horror|villain|drill|phonk|memphis|cowbell|neo-soul|chill|lo-?fi|playful|cheerful|happy|joy\w*|hopeful|uplifting|organ|claps?|blaring)\b (sweet, churchy, festive and party words turn hard-won triumph into Sunday school or a street fair; horror words turn it into every other lane).
 
 ## Lane `menace`: Menace: slow heavy boss trap
 
@@ -1158,7 +938,7 @@ Slow, ominous Southern trap: one big dark hit (organ, low brass, a struck low pi
 
 **Tempo:** 126-140 or 120-132 or 66-76 BPM (half-time above 120). Major share 0, soul/Dorian loops 0, slur tag 0.35, low lead 0.7. Modes switch 40, straight 35, loop 25. Sliders Weirdness 45-55, Style Influence 75-85.
 
-**Families** (weights hit 5, lowkeys 3, synth 1; guest share 0.15)
+**Families** (weights hit 5, lowkeys 3, synth 1, choir 4, baritone 3; guest share 0.15)
 
 **hit** (one big hit used like a drum, over slow heavy drums)
 
@@ -1220,7 +1000,6 @@ Bass patterns:
 **Kick**
 - a boomy kick that shares its note with the 808
 - a hard knocking kick, short, the 808 doing the sustain
-- a deep slow kick, one per bar, with a ghost hit before the snare
 - a kick doubled a 16th apart like a heartbeat
 - a dead dry kick under a huge sub
 - a kick on the one and the and of two, heavy
@@ -1248,7 +1027,7 @@ Bass patterns:
 - a ride bell tick on the off-beats, dark
 - closed hats in uneven 16ths, played by hand, quiet
 
-**Exclude Styles:** vocals, humming, ad-libs, vocal chops, drum fills, tom fills, snare rolls, hat rolls, drum rolls, transitions, transition fills, section transitions, risers, sweeps, filter sweeps, white noise sweeps, build-ups, breakdown FX, impacts, crash cymbals, reverse cymbals, DJ drops, DJ scratching, tape stop, film score, cinematic, orchestral, EDM, dubstep, neo-soul, party music, pop, jazz, smooth jazz, reggae, elevator music
+**Exclude Styles:** vocals, humming, ad-libs, vocal chops, drum fills, tom fills, snare rolls, hat rolls, drum rolls, transitions, transition fills, section transitions, risers, sweeps, filter sweeps, white noise sweeps, build-ups, breakdown FX, impacts, crash cymbals, reverse cymbals, DJ drops, DJ scratching, tape stop, film score, cinematic, orchestral, EDM, dubstep, neo-soul, party music, pop, DJ scratches, jazz, smooth jazz, funk, reggae, elevator music, guitar, brass band
 
 **Guard:** allow none; deny \b(bright\w*|sunny|playful|cheerful|chill|jazz\w*|funk\w*|bounc\w*|pluck\w*|pop|dance|club|party|soul|memphis|phonk|cowbell|drill)\b (bright, playful, jazz and film-score words pull this lane out of its slow heavy menace).
 
@@ -1263,9 +1042,7 @@ Abrasive and mechanical: distorted drums, metal hits tuned to the key, a lead th
 - machine-shop hip hop, clanks tuned to the key, sub-heavy
 - noisy experimental trap, distorted kick, a buzzing lead
 - harsh digital hip hop, broken sampler sounds, hard drums
-- industrial boom bap, a metal snare, grinding bass
 - glitchy dark trap, the lead a malfunction, heavy low end
-- distorted minimal hip hop, one grinding sound and a huge kick
 - mechanical hip hop, a motor for a melody, metal for a snare
 - cold abrasive trap, clipped drums, a ringing metal lead
 
@@ -1273,14 +1050,13 @@ Abrasive and mechanical: distorted drums, metal hits tuned to the key, a lead th
 
 **Tempo:** 132-146 or 84-96 or 100-110 BPM (half-time above 120). Major share 0, soul/Dorian loops 0, slur tag 0.3, low lead 0.5. Modes switch 40, straight 35, loop 25. Sliders Weirdness 50-60, Style Influence 70-80.
 
-**Families** (weights motor 5, metal 4, fuzz 2, found 1; guest share 0.15)
+**Families** (weights motor 5, metal 4, found 1, baritone 1; guest share 0.15)
 
 **motor** (a machine sound played as the melody over distorted drums)
 
 Sources (description | handle):
 - a ring-modulated metallic clang tuned to three notes | the tuned clang
 - a feedback tone bent by hand into a four-note melody | the feedback melody
-- a grinding, bit-mangled digital lead, two notes | the grinding lead
 - a dead-channel buzz gated into a riff, harsh | the buzz riff
 - a motor whine pitched to the key, rising into each note and settling | the motor whine
 - a dot-matrix printer sampled and pitched into a melody, each note a buzz | the printer buzz
@@ -1317,24 +1093,7 @@ Processing characters:
 - gated so each hit ends in an instant
 - doubled by a distorted 808 on the root
 
-**fuzz** (distorted and low over hard drums)
-
-Sources (description | handle):
-- a fuzz guitar chug sampled as one hit, down-tuned | the fuzz chug
-- a detuned distorted bass riff played up high as the lead | the distorted bass riff
-- a fuzz guitar note held until it tips into feedback | the feedback note
-- a down-tuned guitar harmonic, squealing, sampled and looped | the squeal
-- a two-note distorted guitar figure, palm-muted, mechanical | the muted chug
-
-Processing characters:
-- palm-muted and gated tight
-- overdriven through a small amp
-- band-passed thin like a phone speaker
-- doubled and panned hard left and right
-- bit-crushed at the edges
-
 **Bass**
-- a distorted 808 with a long tail, grinding
 - an 808 saturated until the harmonics show on a phone speaker
 - a square sub with a slow pitch dive on each note, dark
 - a blown-out 808 that only sustains on the root
@@ -1355,7 +1114,6 @@ Bass patterns:
 - a short punchy kick layered with a metal thud
 - a kick that skips the one and lands on the and, distorted
 - two clipped kicks a 16th apart, the second softer
-- a dry dead kick under a grinding sub
 - a kick on the one and the and of two, hard-clipped
 
 **Snare**
@@ -1378,7 +1136,7 @@ Bass patterns:
 - sparse distorted hats, two per bar
 - a relay click on the off-beats, dry
 
-**Exclude Styles:** vocals, humming, ad-libs, vocal chops, drum fills, tom fills, snare rolls, hat rolls, drum rolls, transitions, transition fills, section transitions, risers, sweeps, filter sweeps, white noise sweeps, build-ups, breakdown FX, impacts, crash cymbals, reverse cymbals, DJ drops, DJ scratching, tape stop, EDM, dubstep, techno, rock drums, guitar solo, metal band, film score, pop, party music, jazz, smooth jazz, reggae, elevator music
+**Exclude Styles:** vocals, humming, ad-libs, vocal chops, drum fills, tom fills, snare rolls, hat rolls, drum rolls, transitions, transition fills, section transitions, risers, sweeps, filter sweeps, white noise sweeps, build-ups, breakdown FX, impacts, crash cymbals, reverse cymbals, DJ drops, DJ scratching, tape stop, EDM, dubstep, techno, rock drums, guitar solo, metal band, film score, pop, party music, DJ scratches, jazz, smooth jazz, funk, reggae, elevator music, guitar, brass band
 
 **Guard:** allow none; deny \b(bright\w*|sunny|playful|cheerful|chill|jazz\w*|funk\w*|soul|bounc\w*|pluck\w*|pop|dance|club|party|dusty|memphis|phonk|cowbell)\b (bright, playful and soul words soften this lane; dance words turn it into club music).
 
@@ -1392,10 +1150,10 @@ Sliced soul keys and pitched-down strings over hard knocking drums, busy twitchi
 - dark Atlanta trap, soul sample stabs, knocking drums
 - gritty East Atlanta hip hop, dark strings, busy hats
 - dark hip hop instrumental, sliced samples, knocking drums
-- dark hip hop built on a pitched-down piano record and a knocking kick
+- dark hip hop built on a pitched-down piano sample and a knocking kick
 - underground trap, sped-up soul chop, distorted 808, twitching hats
 - dark half-time hip hop, one string stab, heavy 808, hard snare
-- menacing hip hop, a dark organ record slowed, 808 slides
+- menacing hip hop, a dark organ sample slowed, 808 slides
 - gritty hip hop, dead drums, a reversed piano, heavy sub
 - dark boom bap, dusty strings, a cracking snare, 808 under it
 - heavy underground hip hop, pitched-down brass stab, busy hats
@@ -1408,18 +1166,18 @@ Sliced soul keys and pitched-down strings over hard knocking drums, busy twitchi
 
 **Tempo:** 140-152 or 86-94 BPM (half-time above 120). Major share 0.05, soul/Dorian loops 0.05, slur tag 0.6, low lead 0.75. Modes switch 40, straight 35, loop 25. Sliders Weirdness 45-55, Style Influence 75-85.
 
-**Families** (weights chop 4, strings 2, synth 2, organ 1; guest share 0.25)
+**Families** (weights chop 4, strings 2, synth 2, organ 1, choir 3, baritone 2; guest share 0.25)
 
 **chop** (sliced and pitched over hard knocking drums)
 
 Sources (description | handle):
-- a soul record keys stab sliced into one-beat pieces and pitched down, dark | the sliced soul keys
+- a soul sample keys stab sliced into one-beat pieces and pitched down, dark | the sliced soul keys
 - a pitched-down piano sample looped off the one, the hiss left in | the pitched piano loop
 - a reversed piano chord resampled into a one-shot stab | the reversed piano
 - a dark low piano note struck hard and left to ring | the low piano
 - a grand piano through a distortion pedal, one chord per bar | the distorted piano
-- a pitched-down brass stab off an old record, sliced short | the sliced brass
-- a soul-record organ swell sliced to a half bar and pitched down a fourth | the sliced organ
+- a pitched-down brass stab off an old sample, sliced short | the sliced brass
+- a soul-sample organ swell sliced to a half bar and pitched down a fourth | the sliced organ
 - a detuned electric piano sample pitched down an octave, dark and thick | the dark keys
 
 Processing characters:
@@ -1428,14 +1186,14 @@ Processing characters:
 - resampled until the grain shows
 - low-passed so it sits behind the drums
 - hard-clipped on every hit
-- the record hiss left in
+- the sample hiss left in
 - sliced off the one so it stumbles
 - doubled by a distorted 808 on the root
 
-**strings** (off an old record, pitched down, over hard drums)
+**strings** (off an old sample, pitched down, over hard drums)
 
 Sources (description | handle):
-- a string section off an old record pitched down a whole step, one held minor chord | the pitched strings
+- a string section off an old sample pitched down a whole step, one held minor chord | the pitched strings
 - a staccato string stab sample, sliced to the snare, dark | the string stabs
 - a low string sample playing one note bent flat, dark and slow | the low string
 - a string section sample reversed into each downbeat, dark | the reversed strings
@@ -1445,14 +1203,13 @@ Sources (description | handle):
 Processing characters:
 - pitched down until it sounds heavy
 - low-passed so it sits behind the drums
-- the record hiss left in
+- the sample hiss left in
 - sliced short on every snare
 - spread wide with the lows summed to mono
 - resampled until the grain shows
 
 **Bass**
 - a distorted 808 with a long tail
-- an 808 with a hard knock on top, sliding into the downbeat
 - a sliding 808 doubled by a sine sub
 - a blown-out 808 that only sustains on the root
 - an 808 pitched down until the tail buzzes, sliding
@@ -1462,18 +1219,14 @@ Bass patterns:
 - playing off the kick, landing in its gaps
 - one octave slide into the hook
 - syncopated 16ths with long rests
-- a slide up a fifth into each new bar
 - root and flat second only
-- a triplet bounce against straight hats
 
 **Kick**
 - a hard knocking kick with the low end cut so the 808 owns the sub
 - a kick stacked with a punch sample, dry
 - a kick that skips the one in the verse and lands on the and
-- a syncopated double kick before the snare
 - a dry knocking kick placed slightly ahead of the grid
 - a kick that only hits twice per bar
-- a kick layered with a low tom hit, the tom tuned to the key
 - a kick that stutters twice before beat 3 then rests
 - a dead kick with the beater buried, placed a 16th ahead of the 808
 
@@ -1481,7 +1234,6 @@ Bass patterns:
 - a hard sampled snare compressed until it cracks, a hair late
 - a boom-bap snare stacked on a trap clap, dry
 - a pitched-down snare with a short room, loud
-- a snare with a quiet extra tap right before beat 4
 - a crisp dry snare with a heavy transient snap
 - a half-time snare on 3 only
 - a snare stacked with a clap and a rimshot, the rimshot a hair early
@@ -1497,49 +1249,46 @@ Bass patterns:
 - trap hats pitched up a step on the last beat
 - hats that run straight for three bars and stop dead for the fourth
 - a hat pattern that doubles on the and of every beat, tight and dry
-- crunchy hats in 16ths with one 32nd burst at the end of each bar
 
-**Exclude Styles:** vocals, humming, ad-libs, vocal chops, choir, drum fills, tom fills, snare rolls, hat rolls, drum rolls, transitions, transition fills, section transitions, risers, sweeps, filter sweeps, white noise sweeps, build-ups, breakdown FX, impacts, crash cymbals, reverse cymbals, DJ drops, DJ scratching, tape stop, film score, cinematic, drill, EDM, jazz, smooth jazz, reggae, elevator music
+**Exclude Styles:** vocals, humming, ad-libs, vocal chops, choir, drum fills, tom fills, snare rolls, hat rolls, drum rolls, transitions, transition fills, section transitions, risers, sweeps, filter sweeps, white noise sweeps, build-ups, breakdown FX, impacts, crash cymbals, reverse cymbals, DJ drops, DJ scratching, tape stop, film score, cinematic, drill, EDM, DJ scratches, jazz, smooth jazz, funk, reggae, elevator music, guitar, brass band
 
 **Guard:** allow \b(strings?|string section|boom-bap|boom bap)\b; deny \b(drill|clean (modern|pop) mix|polished|bright|sunny|memphis|phonk|cowbell|chill)\b (film-score, drill and clean-pop words pull this lane out of its gritty hybrid).
 
 ## Lane `phonk-experimental`: Dark slowed cassette hip hop
 
-Dark slowed hip hop: a piano, organ, guitar or bell record dragged down, cassette grit, 808 cowbell knocks, a blown-out 808, a slow dragging pocket. The genre names are never said (they summon chopped vocal samples); instruments only.
+Dark slowed hip hop: a piano, organ, guitar or bell sample dragged down, cassette grit, 808 cowbell knocks, a blown-out 808, a slow dragging pocket. The genre names are never said (they summon chopped vocal samples); instruments only.
 
 **Anchors** (sound-neutral when the lead is a guest: "dark slowed hip hop instrumental, cassette grit, distorted 808")
 - dark slowed hip hop, 808 cowbell knocks, cassette grit, distorted 808
 - underground southern hip hop, slowed and dark, cassette hiss
-- dark slowed instrumental, a piano record dragged down, blown-out 808, cowbell knocks
+- dark slowed instrumental, a piano sample dragged down, blown-out 808, cowbell knocks
 - cassette hip hop, dark bells, heavy 808, cowbell on the off-beats
-- slowed organ-record hip hop, heavy 808, cowbell knocks
+- slowed organ-sample hip hop, heavy 808, cowbell knocks
 - dark 808 drum-machine hip hop, cassette grit, a slowed piano
 - murky slowed hip hop, 808 cowbell, one dark bell
 - southern cassette hip hop, slow dragging pocket, distorted 808
-- dark lo-fi hip hop, a guitar record slowed, cowbell knocks, 808
 - dragging dark hip hop, the tape sagging, cowbell and 808 only
 - skeletal dark hip hop, one cowbell knock, one 808, hiss
-- slowed dark hip hop, the record wobbling, 808 drum machine
+- slowed dark hip hop, the sample wobbling, 808 drum machine
 - dark hip hop on cassette, the pitch sagging, cowbell knocks
-- murky 808 hip hop, a dark bell record slowed, cowbell under the hats
+- murky 808 hip hop, a dark bell sample slowed, cowbell under the hats
 
 **Mix tag:** murky lo-fi mix, the sub kept clean, loud and crunchy (neutral: murky lo-fi mix, the sub kept clean)
 
 **Tempo:** 132-146 or 66-74 BPM (half-time above 120). Major share 0, soul/Dorian loops 0, slur tag 0.75, low lead 0.7. Modes loop 45, straight 35, switch 20. Sliders Weirdness 50-60, Style Influence 70-80.
 
-**Families** (weights screwed 5, organ 2, synth 2, found 1; guest share 0.25)
+**Families** (weights screwed 5, organ 2, synth 2, found 1, baritone 2; guest share 0.25)
 
-**screwed** (slowed off a record over 808 drum-machine drums, instruments only)
+**screwed** (slowed off a sample over 808 drum-machine drums, instruments only)
 
 Sources (description | handle):
-- a piano record from the 70s slowed down until it drags, the hiss left in | the slowed piano
-- an organ record slowed until the vibrato wobbles, cut to one bar | the slowed organ
+- a piano sample from the 70s slowed down until it drags, the hiss left in | the slowed piano
+- an organ sample slowed until the vibrato wobbles, cut to one bar | the slowed organ
 - a two-note keys sample slowed and looped off the one, murky | the murky keys
 - a bell-tone synth stab sampled to cassette and slowed, dark and wobbling | the cassette bell
 - a dark piano riff of three notes recorded to cassette, slowed a step, the hiss riding on it | the cassette piano
-- a slowed guitar record, one muted chord per bar, dark and warped | the slowed guitar
 - a tubular bell sample slowed and pitched down a fifth, one hit per bar, ringing dark | the dark bell
-- a string-free slowed record of just piano and room, two chords, murky | the murky piano loop
+- a string-free slowed sample of just piano and room, two chords, murky | the murky piano loop
 
 Processing characters:
 - slowed until the pitch sags
@@ -1561,17 +1310,14 @@ Processing characters:
 Bass patterns:
 - following the kick exactly
 - one note per bar
-- a slide up a fifth into each new bar
 - root and flat second only
 - playing off the kick, landing in its gaps
 - holding under the lead and moving when it rests
-- a triplet bounce against straight hats
 
 **Kick**
 - an 808 drum-machine kick, boomy and long, hit a hair late
 - a sampled kick off a cassette, dull and dragging
 - a kick that skips the one and lands on the and, slow
-- an 808 kick doubled before the snare, dragging
 - a boomy kick with the low end cut so the 808 owns the sub
 - an 808 kick pitched down a step, long and sagging, late
 - a kick sampled off a damaged tape, wobbling, on 1 and the and of 2
@@ -1604,114 +1350,87 @@ Bass patterns:
 - an 808 cowbell ticking a sparse pattern under the hats, a hair late
 - a cowbell and a woodblock trading knocks on the and of 3
 
-**Exclude Styles:** vocals, vocal samples, vocal chops, chopped vocals, pitched vocals, screwed vocals, humming, singing, rapping, drum fills, tom fills, snare rolls, hat rolls, drum rolls, transitions, transition fills, section transitions, risers, sweeps, filter sweeps, white noise sweeps, build-ups, breakdown FX, impacts, crash cymbals, reverse cymbals, DJ drops, DJ scratching, tape stop, drift phonk, Brazilian funk, EDM, house, cowbell melody, clean pop mix, dubstep, jazz, smooth jazz, reggae, elevator music
+**Exclude Styles:** vocals, vocal samples, vocal chops, chopped vocals, pitched vocals, screwed vocals, humming, singing, rapping, drum fills, tom fills, snare rolls, hat rolls, drum rolls, transitions, transition fills, section transitions, risers, sweeps, filter sweeps, white noise sweeps, build-ups, breakdown FX, impacts, crash cymbals, reverse cymbals, DJ drops, DJ scratching, tape stop, drift phonk, Brazilian funk, EDM, house, cowbell melody, clean pop mix, dubstep, DJ scratches, jazz, smooth jazz, funk, reggae, elevator music, guitar, brass band
 
 **Guard:** allow \b(cowbell|tape|cassette|lo-?fi|dusty|vinyl|crackl\w*|12 bits)\b; deny \b(phonk|memphis|chopped|screwed|chop|chops|sliced|drift|gym|brazilian|baile|mandel\w*|clean (modern|pop) mix|polished|bright|sunny|cowbell (lead|melody)|melodic cowbell|sample stabs?|vocal stabs?)\b (the genre names themselves summon chopped vocal samples (that is what the genre means to Suno); drift, gym and Brazilian words pull toward the cowbell-melody style).
 
-## Lane `paak-pocket`: Soul chop: juke-joint grit, hard drums
+## Lane `paak-pocket`: Soul chop: chopped and slurred, hard drums
 
-Soul-record chops (pitched up until they chirp, or left warm) over a hard boom-bap kit played behind the beat, bass guitar, horn jabs recorded hot. No jazz, no funk pastiche.
+Soul-sample chops (pitched up until they chirp, or left warm) over a hard boom-bap kit played behind the beat, bass guitar, horn jabs recorded hot. No jazz, no funk pastiche.
 
 **Anchors** (sound-neutral when the lead is a guest: "soul boom bap instrumental, hard snare, drums played by hand")
 - soul-chop boom bap, hard snare, drums played by hand behind the beat
-- chipmunk soul hip hop, pitched-up record chops, knocking drums
-- soul-sample boom bap, live kit behind the beat, bass guitar
-- dusty soul hip hop, sliced record, hard snare, late pocket
-- boom bap instrumental, soul record chops, urgent horns, late snare
-- slowed soul-record hip hop, the sample at its own pitch, hard drums
+- chipmunk soul hip hop, pitched-up sample chops, knocking drums
+- dusty soul hip hop, sliced sample, hard snare, late pocket
+- boom bap instrumental, soul sample chops, urgent horns, late snare
+- slowed soul-sample hip hop, the sample at its own pitch, hard drums
 - sped-up soul loop boom bap, the horns chirping, the snare cracking late
-- soul boom bap built on one two-bar record loop and a cracking snare
-- late-pocket boom bap, the kick behind the bass, a dusty record on top
-- soul-record hip hop, the loop filtered dark, drums up front
-- hard boom bap, a soul horn hit on every downbeat, bass guitar
-- dusty library-record boom bap, late snare, warm
-- boom bap with a sped-up soul record, nervous horns, bass guitar
-- soul hip hop, the record warped and warm, the snare a hair late
-- skeletal soul boom bap, one chop, one kick, one snare, bass guitar
+- soul boom bap built on one two-bar sample loop and a cracking snare
+- late-pocket boom bap, the kick behind the bass, a dusty sample on top
+- soul-sample hip hop, the loop filtered dark, drums up front
+- dusty library-sample boom bap, late snare, warm
+- soul hip hop, the sample warped and warm, the snare a hair late
 
 **Mix tag:** dusty warm mix, the snare on top, the kick and bass as one sound (neutral: dusty warm mix, the snare on top)
 
 **Tempo:** 86-98 or 98-106 BPM (half-time above 999). Major share 0.15, soul/Dorian loops 0.1, slur tag 0.6, low lead 0.5. Modes straight 55, loop 30, switch 15. Sliders Weirdness 45-55, Style Influence 75-85.
 
-**Families** (weights chipmunk 5, soulchop 3, horn 2; guest share 0.1)
+**Families** (weights chipmunk 5, soulchop 3, choir 2, baritone 1; guest share 0.1)
 
-**chipmunk** (sliced off a soul record over a hard boom-bap kit)
+**chipmunk** (sliced off a soul sample over a hard boom-bap kit)
 
 Sources (description | handle):
-- a soul record pitched up a fourth and cut to one bar, the horns and keys chirping, the room left in | the chipmunk soul chop
+- a soul sample pitched up a fourth and cut to one bar, the horns and keys chirping, the room left in | the chipmunk soul chop
 - an old soul intro sped up until the strings and keys squeak, cut to two bars and looped off the one | the sped-up soul loop
-- a soul record keys-and-horns phrase pitched up a fifth, cut into four one-beat stabs | the pitched soul stabs
+- a soul sample keys-and-horns phrase pitched up a fifth, cut into four one-beat stabs | the pitched soul stabs
 - a soul ballad intro sped up a step and a half, the piano chirping, the hiss left in | the chirping piano chop
 - a one-bar soul horn-and-keys hit pitched up until it sounds tiny and urgent, played on every downbeat | the tiny horn hit
-- a soul record cut into half-bar pieces and rearranged so it stumbles, pitched up a third | the stumbling soul chop
-- a soul record keys loop at its own pitch, warm and dusty, the room and hiss left in, cut to two bars | the warm soul loop
-- a soul record pitched DOWN a third, slow and heavy, cut to one bar, the hiss rising | the slowed soul chop
-- a 70s library-music record cut to one bar, the keys and brass pitched up a step, dusty | the library chop
-- an old TV theme record sped up until it chirps, cut to two bars, the hiss left in | the TV-theme chop
-- a radio jingle record pitched up a fourth and cut to one beat, played on the one only | the jingle hit
-- a wedding-band record pitched down a step, the horns smeared, cut to one bar | the wedding-band chop
-- an exercise record from the 70s sped up, the keys chirping, cut to two bars and looped off the one | the exercise-record chop
+- a soul sample cut into half-bar pieces and rearranged so it stumbles, pitched up a third | the stumbling soul chop
+- a soul sample keys loop at its own pitch, warm and dusty, the room and hiss left in, cut to two bars | the warm soul loop
+- a soul sample pitched DOWN a third, slow and heavy, cut to one bar, the hiss rising | the slowed soul chop
+- a 70s library-music sample cut to one bar, the keys and brass pitched up a step, dusty | the library chop
+- an old TV theme sample sped up until it chirps, cut to two bars, the hiss left in | the TV-theme chop
+- a radio jingle sample pitched up a fourth and cut to one beat, played on the one only | the jingle hit
+- a wedding-band sample pitched down a step, the horns smeared, cut to one bar | the wedding-band chop
+- an exercise sample from the 70s sped up, the keys chirping, cut to two bars and looped off the one | the exercise-sample chop
 - a hold-music loop pitched up a fifth, thin and chirping, cut to one bar | the hold-music chop
-- a soul record played at the wrong speed, a quarter tone sharp, cut to one bar, warm | the wrong-speed chop
+- a soul sample played at the wrong speed, a quarter tone sharp, cut to one bar, warm | the wrong-speed chop
 
 Processing characters:
 - pitched up until it chirps, the hiss rising with it
-- cut on the one, the tail chopped before the snare
-- the record hiss and room left in
-- filtered so the bass of the record is gone and the bass guitar takes it
+- the sample hiss and room left in
 - resampled until the grain shows
 - sliced off the one so it stumbles
 - hard-clipped on every hit
 - warm, at its own pitch, dusty
 
-**horn** (recorded hot to tape over a hard boom-bap kit)
+**soulchop** (sliced off an old soul sample over a hard boom-bap kit)
 
 Sources (description | handle):
-- a trumpet and trombone stack playing short stabs, recorded close | the horn stabs
-- a muted trumpet sample, one long note bent flat | the muted trumpet
-- a baritone horn line doubling the bass, breathy | the bari horn
-- a flute sample pitched down, dark and woody, a three-note reply | the low flute
-- a two-trumpet unison line played slightly out of tune, warm | the trumpet pair
-- a trombone section playing short punchy pushes, a hair late | the trombones
-
-Processing characters:
-- a little out of tune between players, so it sounds real
-- blown soft, the breath noise left in
-- tight and dry, the room tail cut off
-- pitched down off an old record so it sounds heavy
-- spread wide across the stereo field
-- played behind the beat on purpose
-
-**soulchop** (sliced off an old soul record over a hard boom-bap kit)
-
-Sources (description | handle):
-- a soul record sliced into one-bar keys-and-horns pieces, pitched down a step, warm | the soul slice
+- a soul sample sliced into one-bar keys-and-horns pieces, pitched down a step, warm | the soul slice
 - a pitched-down soul loop, the bass cut out, just the keys and room | the keys loop
-- a one-bar guitar lick off a soul record, muted and warm, looped off the one | the soul lick
-- an old record intro sliced to two bars, the hiss left in, played under the drums | the record loop
-- a soul record drum-and-horn break sliced to four beats, each beat triggered by hand, dusty | the hand-triggered break
+- an old sample intro sliced to two bars, the hiss left in, played under the drums | the sample loop
+- a soul sample drum-and-horn break sliced to four beats, each beat triggered by hand, dusty | the hand-triggered break
 
 Processing characters:
 - pitched down until it sounds heavy and warm
-- the record hiss left in
+- the sample hiss left in
 - cut into one-bar pieces and rearranged
 - low-passed so it sits behind the drums
 - resampled until the grain shows
 - a little off the grid on purpose
 
 **Bass**
-- a flatwound bass guitar played with the thumb, dull and thumpy, the same two-bar figure start to finish
-- a bass guitar doubled by a quiet sine sub on the root
-- a picked bass guitar with the tone rolled off, sitting a hair behind the kick
-- a bass guitar sample off the same soul record, pitched to the key, one note per bar
+- a round sub bass following the roots, steady
 - a low sine bass following the roots, one note per bar
-- a bass guitar sample picked hard, two notes per bar
+- a deep 808 holding long notes under the sample
+- a clean sine sub doubling the kick
+- a bass line lifted from the same soul sample, pitched to the key
 
 Bass patterns:
 - landing a hair behind the kick
 - playing off the kick, in its gaps
 - one note per bar with a slide up into the next
-- a two-bar line that pushes into beat 1 early
 - holding under the lead and moving when it rests
 - syncopated 16ths with long rests
 
@@ -1727,7 +1446,7 @@ Bass patterns:
 - a kick doubled on the and of 2 only in the hook, loose
 - a kick that waits for the bass and lands a hair after it
 - a hard sampled boom-bap kick, crunchy and loud
-- a kick off an old drum record, pitched down, thudding
+- a kick off an old drum sample, pitched down, thudding
 - a kick like a boot on barn boards
 
 **Snare**
@@ -1752,10 +1471,9 @@ Bass patterns:
 - hats played soft with one loud accent per bar, pulled late
 - a shaker played by hand instead of hats, the accents wandering
 - closed hats in lazy 16ths, the off-beats late
-- a hat pattern that opens once per bar on the and of 4, wet and late
 - hats played with the tip of the stick, quiet and uneven, the ride bell on beat 3
 - a shaker in one hand and a hat in the other, the two never quite together
 
-**Exclude Styles:** vocals, humming, ad-libs, vocal chops, drum fills, tom fills, snare rolls, hat rolls, drum rolls, transitions, transition fills, section transitions, risers, sweeps, filter sweeps, white noise sweeps, build-ups, breakdown FX, impacts, crash cymbals, reverse cymbals, DJ drops, DJ scratching, tape stop, funk, disco, trap hi-hats, 808, drum machine, EDM, jazz, smooth jazz, reggae, elevator music
+**Exclude Styles:** vocals, humming, ad-libs, vocal chops, drum fills, tom fills, snare rolls, hat rolls, drum rolls, transitions, transition fills, section transitions, risers, sweeps, filter sweeps, white noise sweeps, build-ups, breakdown FX, impacts, crash cymbals, reverse cymbals, DJ drops, DJ scratching, tape stop, disco, EDM, DJ scratches, jazz, smooth jazz, funk, reggae, elevator music, guitar, brass band
 
-**Guard:** allow \b(soul|dusty|chipmunk)\b; deny \b(funk\w*|jazz\w*|neo-soul|ninths?|elevenths?|thirteenths?|vibraphone|clav\w*|wah|disco|groove|trap hats|808s?|drum machine|quantiz\w*|memphis|phonk|cowbell|lo-?fi|cassette|bitcrush\w*|study)\b (funk, jazz and neo-soul words turn this lane into a funk or jazz pastiche; trap and drum-machine words erase the live pocket).
+**Guard:** allow \b(soul|dusty|chipmunk)\b; deny \b(funk\w*|jazz\w*|neo-soul|ninths?|elevenths?|thirteenths?|vibraphone|clav\w*|wah|disco|groove|trap hats|quantiz\w*|memphis|phonk|cowbell|lo-?fi|cassette|bitcrush\w*|study)\b (funk, jazz and neo-soul words turn this lane into a funk or jazz pastiche; trap and drum-machine words erase the live pocket).

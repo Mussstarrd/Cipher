@@ -33,7 +33,7 @@ test('spec is current (v6 family only, audio influence unused)', () => {
 test('every grammar, lane and layout string passes the guard', () => {
   const walk = (o, p, allow, deny) => {
     if (typeof o === 'string') { const h = Guard.check(o, allow, deny); assert.deepStrictEqual(h, [], `${p}: "${o}" -> ${h.map((x) => `${x.rule}:${x.word}`).join('; ')}`); }
-    else if (o && typeof o === 'object' && !(o instanceof RegExp)) for (const k of Object.keys(o)) if (!['exclude', 'label', 'blurb', 'listenFor', 'id', 'deny', 'allow'].includes(k) && typeof o[k] !== 'function') walk(o[k], `${p}.${k}`, allow, deny);
+    else if (o && typeof o === 'object' && !(o instanceof RegExp)) for (const k of Object.keys(o)) if (!['exclude', 'label', 'blurb', 'listenFor', 'id', 'deny', 'allow', 'ATTITUDE_WEIGHTS', 'GUEST_FAMILIES'].includes(k) && typeof o[k] !== 'function') walk(o[k], `${p}.${k}`, allow, deny);
   };
   walk(G, 'grammar', null, null);
   for (const [id, l] of Object.entries(LANES)) walk({ anchors: l.anchors, neutralAnchor: l.neutralAnchor, FAMILIES: l.FAMILIES, bass: l.bass, bassPattern: l.bassPattern, drums: l.drums, color: l.color, mixTag: l.mixTag, neutralMixTag: l.neutralMixTag }, `lanes.${id}`, l.allow, l.deny);
@@ -116,12 +116,11 @@ test('rolls are one of one and lanes keep their identity', () => {
   let phonkCowbell = 0, paakBassGuitar = 0, connorMajor = 0, connorN = 0, jidSwitch = 0, jidN = 0;
   for (const seed of SEEDS.slice(0, 500)) {
     const ph = generate({ lane: 'phonk-experimental', seed }); if (/cowbell/.test(ph.style)) phonkCowbell++;
-    const pk = generate({ lane: 'paak-pocket', seed }); if (/bass guitar/.test(pk.style)) paakBassGuitar++; assert.ok(!/\b808\b/.test(pk.style), pk.style);
+    const pk = generate({ lane: 'paak-pocket', seed }); assert.ok(!/guitar/.test(pk.style), pk.style);
     const cp = generate({ lane: 'anomaly', seed }); connorN++; if (/major/.test(cp.meta.key)) connorMajor++;
     const jd = generate({ lane: 'jid-dark', seed }); jidN++; if (jd.meta.mode === 'switch') jidSwitch++;
   }
   assert.ok(phonkCowbell > 330, `phonk cowbell ${phonkCowbell}/500`);
-  assert.ok(paakBassGuitar > 400, `paak bass guitar ${paakBassGuitar}/500`);
   assert.strictEqual(connorMajor, 0, `the flagship lane stays minor: ${connorMajor}/${connorN} rolls in major`);
   assert.ok(jidSwitch > jidN * 0.22, `jid switch ${jidSwitch}/${jidN}`);
 });
@@ -238,9 +237,10 @@ test('tight writer: short scene-first Style, a key colour instead of a tonic, sh
     assert.ok(b.style.includes(`${b.parts.lead.handle} up front`) && /lead: .+ bass: .+ drums: /.test(b.style), b.style);
     assert.strictEqual((b.style.match(/a hair late|a touch behind|always late|dragged late|unevenly by hand|a touch early|ahead of the beat|milliseconds late|twitch|flam|glitch|jittery|nervous|stutters/g) || []).length >= 1, true, `${lane}/${seed}: one lateness phrase\n${b.style}`);
     const tags = b.lyrics.split('\n').filter((l) => /^\[/.test(l) && !/^\[(Instrumental|End)\]/.test(l));
-    assert.ok(tags.length >= 3 && tags.length <= 5 && tags.every((t) => t.length <= 110), `${lane}/${seed}: ${tags.length} tags\n${b.lyrics}`);
-    assert.ok(b.exclude.split(', ').length <= 6 && /vocals/.test(b.exclude) && /humming/.test(b.exclude), b.exclude);
-    if (b.meta.mode !== 'switch' && !b.meta.bare) { assert.strictEqual(tags.filter((t) => /^\[Break \|/.test(t)).length, 1, `${lane}/${seed}: one injection tag\n${b.lyrics}`); inj++; }
+    assert.ok(tags.length >= 3 && tags.length <= 5 && tags.every((t) => t.length <= 175), `${lane}/${seed}: ${tags.length} tags\n${b.lyrics}`);
+    assert.ok(!/^\[(Break|Intro|Outro|Bridge)/m.test(b.lyrics), `${lane}/${seed}: a break, intro or outro tag is a boundary Suno fills\n${b.lyrics}`);
+    assert.ok(b.exclude.split(', ').length <= 13 && /vocals/.test(b.exclude) && /humming/.test(b.exclude) && /tom fills/.test(b.exclude) && /DJ scratches/.test(b.exclude) && /guitar/.test(b.exclude), b.exclude);
+    if (b.meta.mode !== 'switch' && !b.meta.bare) { assert.strictEqual(tags.filter((t) => /, one time only, /.test(t)).length, 1, `${lane}/${seed}: the injection rides on exactly one tag\n${b.lyrics}`); inj++; }
     scenes[`${lane}: ${b.meta.scene}`] = (scenes[`${lane}: ${b.meta.scene}`] || 0) + 1;
   }
   assert.ok(Object.keys(scenes).length >= 30 && Math.max(...Object.values(scenes)) <= 300 * 0.3, JSON.stringify(scenes));
@@ -251,15 +251,15 @@ test('tight writer: short scene-first Style, a key colour instead of a tonic, sh
 });
 
 test('the house sound: no reggae, no lounge, a defiance phrase and a setting on every roll, the snare twitches', () => {
-  const SOFT = /\b(reggae|dancehall|island|skank\w*|tropical|jazz\w*|lounge|smooth|mellow|brushed|walking|fingerstyle|sweet|sunlit|sunny|glad|sparkl\w*|glow\w*|dorian|mixolydian|sermon|church\w*|sunday)\b/i;
+  const SOFT = /\b(reggae|dancehall|island|skank\w*|tropical|jazz\w*|lounge|smooth|mellow|brushed|walking|fingerstyle|sweet|sunlit|sunny|glad|sparkl\w*|glow\w*|dorian|mixolydian|sermon|church\w*|sunday|guitar\w*|dobro|banjo|harmonica|funk\w*|festive|party|parade|strut\w*|bounc\w*|groov\w*|tambourines?|congas?|toms?|louisiana|bayou|levee\w*|delta|juke|swamp\w*|trumpets?|flutes?|before the snare|right before)\b/i;
   let twitch = 0, N = 0; const places = new Set(), spines = new Set();
   for (const lane of LANE_IDS) for (const seed of SEEDS.slice(0, 250)) for (const mk of [generate, tight]) {
     const b = mk({ lane, seed }); N++;
     const m = (b.style + '\n' + b.lyrics + '\n' + b.meta.title).match(SOFT);
     assert.ok(!m, `${lane}/${seed}: soft or island word "${m && m[0]}"\n${b.style}`);
-    assert.ok(/jazz/.test(b.exclude) && /reggae/.test(b.exclude), `${lane}: Exclude must ban jazz and reggae: ${b.exclude}`);
+    assert.ok(/jazz/.test(b.exclude) && /reggae/.test(b.exclude) && /funk/.test(b.exclude) && /guitar/.test(b.exclude) && /tom fills/.test(b.exclude), `${lane}: Exclude must ban jazz, funk, reggae, guitar and tom fills: ${b.exclude}`);
     assert.ok(b.style.includes(b.parts.defiance), `${lane}/${seed}: defiance phrase missing\n${b.style}`);
-    if (mk === tight) { assert.ok(b.style.includes(b.parts.setting) || b.style.length > 640, `${lane}/${seed}: setting missing`); places.add(b.parts.setting); assert.ok(/Louisiana|river|swamp|bayou|levee|barn|backwoods|delta|juke|piney|dirt-road|tin-|sawmill|junkyard|southern/.test(b.meta.scene), `${lane}: scene is not the house place: ${b.meta.scene}`); }
+    if (mk === tight) { assert.ok(b.style.includes(b.parts.setting) || b.style.length > 640, `${lane}/${seed}: setting missing`); places.add(b.parts.setting); }
     spines.add(b.parts.defiance);
     if (b.parts.snareTwitch) { twitch++; assert.ok(b.style.slice(0, 520).includes(b.parts.snareTag), `${lane}/${seed}: snare tag not in the head\n${b.style}`); if (mk === tight) assert.ok(b.style.includes(b.parts.snareTwitch), `${lane}/${seed}: twitching snare missing from the drums line`); }
   }
@@ -272,21 +272,39 @@ test('triumph is defiant and hard-won: horns and steel, the rise attitude, never
   for (const seed of SEEDS.slice(0, N)) for (const mk of [generate, tight]) {
     const b = mk({ lane: 'triumph', seed });
     assert.ok(checkBlock(b).ok, checkBlock(b).errors.join(' | '));
-    const m = (b.style + '\n' + b.lyrics).match(/\b(playful|cheerful|happy|joy\w*|celebrat\w*|party|hopeful|uplifting|organ|tambourine|sinister|horror|villain)\b/i);
+    const m = (b.style + '\n' + b.lyrics).match(/\b(playful|cheerful|happy|joy\w*|celebrat\w*|party|hopeful|uplifting|organ|tambourine|claps?|blaring|sinister|horror|villain)\b/i);
     assert.ok(!m, `triumph/${seed}: "${m && m[0]}" does not belong in defiant triumph\n${b.style}`);
-    if (mk === tight) { if (/major/.test(b.meta.key)) major++; if (b.meta.attitude === 'rise') rise++; if (/horns|steel|soulup|chipmunk/.test(b.parts.lead.family)) own++; }
+    if (mk === tight) { if (/major/.test(b.meta.key)) major++; if (b.meta.attitude === 'rise') rise++; if (/choir|baritone|soulup|chipmunk/.test(b.parts.lead.family)) own++; }
   }
-  assert.ok(major > N * 0.25 && major < N * 0.65, `${major}/${N} triumph rolls in a major key`);
+  assert.ok(major > N * 0.1 && major < N * 0.45, `${major}/${N} triumph rolls in a major key`);
   assert.ok(rise > N * 0.6, `${rise}/${N} triumph rolls carry the rise attitude`);
-  assert.ok(own > N * 0.8, `${own}/${N} triumph leads are sampled horns, steel or sped-up soul`);
+  assert.ok(own > N * 0.8, `${own}/${N} triumph leads are choir, baritone brass or chopped soul`);
   let any = 0; for (const seed of SEEDS.slice(0, 600)) if (tight({ lane: 'any', seed }).meta.lane === 'triumph') any++;
   assert.ok(any > 600 * 0.12, `"Surprise me" lands on triumph ${any}/600 times`);
 });
 
+test('the owner\'s sounds: choirs, baritone, chopped and slurred, snappy military snares, empty space', () => {
+  let choir = 0, bari = 0, treat = 0, mil = 0, sparse = 0, N = 0;
+  for (const lane of LANE_IDS) for (const seed of SEEDS.slice(0, 250)) {
+    const b = tight({ lane, seed }); N++;
+    assert.ok(checkBlock(b).ok, `${lane}/${seed}: ${checkBlock(b).errors.join(' | ')}`);
+    if (b.parts.lead.family === 'choir') { choir++; assert.ok(/^lead vocals, rapping, singing/.test(b.exclude) && !/(^|, )vocals(,|$)/.test(b.exclude), `${lane}/${seed}: a choir roll must not ban the choir: ${b.exclude}`); assert.ok(/choir/.test(b.style), b.style); }
+    if (b.parts.lead.family === 'baritone') bari++;
+    if (b.parts.leadTreat) { treat++; assert.ok(b.style.includes(b.parts.leadTreat), `${lane}/${seed}: the chopped or slurred treatment is missing\n${b.style}`); }
+    if (b.parts.drums.military) { mil++; assert.ok(/snappy military snare/.test(b.style.slice(0, 520)) && b.style.includes(b.parts.drums.snare.split(',')[0]), `${lane}/${seed}: military snare missing\n${b.style}`); }
+    if (b.meta.sparse) { sparse++; assert.ok(b.style.includes(b.parts.space) && !/hint:/.test(b.style), `${lane}/${seed}: a sparse roll must say its space and carry no extra sound\n${b.style}`); }
+  }
+  assert.ok(choir > N * 0.12, `${choir}/${N} rolls lead with a choir`);
+  assert.ok(bari > N * 0.1, `${bari}/${N} rolls lead with a baritone sound`);
+  assert.ok(treat > N * 0.45, `${treat}/${N} leads are chopped or slurred`);
+  assert.ok(mil > N * 0.5, `${mil}/${N} rolls use a snappy military snare`);
+  assert.ok(sparse > N * 0.3 && sparse < N * 0.65, `${sparse}/${N} rolls are sparse`);
+});
+
 test('user mood and must-have words are guarded', () => {
-  const b = generate({ lane: 'paak-pocket', seed: 1, mood: 'sun-soaked, swung, late-night', constraints: 'a choir pad, horn stabs up front' });
-  assert.ok(b.style.includes('sun-soaked') && b.style.includes('late-night') && b.style.includes('horn stabs up front'));
-  assert.ok(!/\bswung\b|choir/.test(b.style));
+  const b = generate({ lane: 'paak-pocket', seed: 1, mood: 'sun-soaked, swung, late-night', constraints: 'a gospel pad, low brass up front' });
+  assert.ok(b.style.includes('sun-soaked') && b.style.includes('late-night') && b.style.includes('low brass up front'));
+  assert.ok(!/\bswung\b|gospel/.test(b.style));
   assert.strictEqual(b.warnings.filter((w) => /dropped/.test(w)).length, 2, b.warnings.join(' | '));
   assert.ok(checkBlock(b).ok);
 });

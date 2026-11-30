@@ -17,58 +17,58 @@ Lane `jid-dark` | 146 BPM (half-time feel) | C# minor (i7 - IV7 (Dorian): C#m7 -
 - **Variety:** Off. Any setting above Off rewrites and expands the Style text before the model sees it (official FAQ: 'reduce the Variety slider to 0 to retain full control of your style tags'). Engineered prompts must run at Off.
 - **Persona:** NO. Voices (formerly Personas; Style Personas live inside the Voices menu): In-app text: 'Songs with Voices cannot be instrumental.' Not used in this workflow.
 - **Duration:** Custom 3:05 (estimated 2:51 from the layout at 146 BPM, plus a buffer rounded up to the next 5 s; [End] stops it early, Crop any tail). Never Auto: v6 runs long on Auto.
-- **Song Title:** Stolen Soul Keys
+- **Song Title:** Stolen Pitched Strings
 
-## 3. STYLE FIELD (683/1000 chars; head tags first, then lead / bass / drums / counter)
+## 3. STYLE FIELD (675/1000 chars; head tags first, then lead / bass / drums / counter)
 ```text
-river-bottom boom-bap trap hybrid, 146 BPM half-time, crawling tempo, gritty minor, restless, instrumental, threatening, the drums like footsteps, rebellion with its head up, paranoid, the sliced soul keys up front, jittery glitched snare, quiet taps around 2, beat switch to half-time, same drums all song, a little grit on top of the 808 so every bass note reads on a phone speaker. lead: a soul record keys stab sliced into one-beat pieces and pitched down. bass: an 808 with a hard knock on top. drums: a syncopated double kick before the snare, a pitched-down snare with a short room, the snare hits on time, then stutters once a 16th late, now and then, like a sampler misfire.
+backwoods dark trap, 146 BPM half-time, slow heavy head-nod, restless minor with a raised sixth, instrumental, threatening, the drums like footsteps, scarred and sure, paranoid, the pitched strings up front, snappy military snare, jittery glitched snare, quiet taps around 2, second half a minor third lower, the drums a two-bar loop. lead: a string section off an old sample pitched down a whole step, slowed until it slurs. bass: a sliding 808 doubled by a sine sub. drums: a hard knocking kick with the low end cut so the 808 owns the sub, a high-tuned military snare struck dead centre, now and then the snare lands between the beats as well as on them, a nervous double.
 ```
 
-## 4. LYRICS FIELD (311/5000 chars; section tags only, no words)
+## 4. LYRICS FIELD (317/5000 chars; section tags only, no words)
 ```text
 [Instrumental]
 
-[Hook | full beat, the sliced soul keys up front]
+[Hook | full beat, the pitched strings up front]
 
-[Verse | same drums, the sliced soul keys half as many notes]
+[Verse | same drums, the pitched strings half as many notes]
 
-[Beat Switch | half-time drums]
+[Beat Switch | the whole beat sits a minor third lower]
 
-[Hook | half-time, slow heavy kick, the sliced soul keys up front]
+[Hook | a minor third lower, the pitched strings up front]
 
-[Verse | half-time, slow heavy kick, the sliced soul keys an octave down]
+[Verse | a minor third lower, the pitched strings an octave down]
 
 [End]
 ```
 
-## 5. EXCLUDE STYLES FIELD (49/1000 chars)
+## 5. EXCLUDE STYLES FIELD (93/1000 chars)
 ```text
-vocals, humming, drum fills, risers, jazz, reggae
+vocals, humming, drum fills, tom fills, snare rolls, DJ scratches, jazz, funk, reggae, guitar
 ```
 
 ## 6. SLIDERS
-- **Weirdness:** 55% — Dense dark boom-bap/trap hybrid: the lane's tested range is 45-55; above 60 Suno starts drifting tempo and structure.
-- **Style Influence:** 85% — High so the physical descriptions are followed; 75-85 landed closest to the written prompt.
+- **Weirdness:** 50% — Dense dark boom-bap/trap hybrid: the lane's tested range is 45-55; above 60 Suno starts drifting tempo and structure.
+- **Style Influence:** 81% — High so the physical descriptions are followed; 75-85 landed closest to the written prompt.
 - **Audio Influence:** Not used. No audio is uploaded in this workflow, so the slider does not appear; leave it alone.
 - **Variety:** Off (Exact style). Any setting above Off rewrites and expands the Style text before the model sees it (official FAQ: 'reduce the Variety slider to 0 to retain full control of your style tags'). Engineered prompts must run at Off.
 
 ## 7. VARIATIONS
-**A. Safer** (v6, Weirdness 45%, Style Influence 90%; 651 chars). Sound-neutral anchor, no twitch or slur tags, no hint: the plainest reading of the same sounds.
+**A. Safer** (v6, Weirdness 40%, Style Influence 86%; 704 chars). Sound-neutral anchor, no twitch or slur tags, no hint: the plainest reading of the same sounds.
 ```text
-river-bottom boom-bap trap hybrid, 146 BPM half-time, crawling tempo, gritty minor, restless, instrumental, threatening, the drums like footsteps, rebellion with its head up, a barn with the doors open to the river, paranoid, the sliced soul keys up front, beat switch to half-time, same drums all song, dense dark mix. lead: a soul record keys stab sliced into one-beat pieces and pitched down, resampled until the grain shows. bass: an 808 with a hard knock on top. drums: a syncopated double kick before the snare, a pitched-down snare with a short room, the snare hits on time, then stutters once a 16th late, now and then, like a sampler misfire.
+backwoods dark trap, 146 BPM half-time, slow heavy head-nod, restless minor with a raised sixth, instrumental, threatening, the drums like footsteps, scarred and sure, a barn with the doors open to the river, paranoid, the pitched strings up front, snappy military snare, second half a minor third lower, the drums a two-bar loop, dense dark mix. lead: a string section off an old sample pitched down a whole step, low-passed so it sits behind the drums. bass: a sliding 808 doubled by a sine sub. drums: a hard knocking kick with the low end cut so the 808 owns the sub, a high-tuned military snare struck dead centre, now and then the snare lands between the beats as well as on them, a nervous double.
 ```
-**B. Weirder** (v6-wild, Weirdness 72%, Style Influence 64%; 701 chars). One wild tag added; run it on v6-wild.
+**B. Weirder** (v6-wild, Weirdness 79%, Style Influence 55%; 711 chars). One wild tag added; run it on v6-wild.
 ```text
-river-bottom boom-bap trap hybrid, 146 BPM half-time, crawling tempo, gritty minor, restless, instrumental, threatening, the drums like footsteps, rebellion with its head up, paranoid, the sliced soul keys up front, jittery glitched snare, quiet taps around 2, beat switch to half-time, bit-mangled lead, same drums all song, a little grit on top of the 808 so every bass note reads on a phone speaker. lead: a soul record keys stab sliced into one-beat pieces and pitched down. bass: an 808 with a hard knock on top. drums: a syncopated double kick before the snare, a pitched-down snare with a short room, the snare hits on time, then stutters once a 16th late, now and then, like a sampler misfire.
+backwoods dark trap, 146 BPM half-time, slow heavy head-nod, restless minor with a raised sixth, instrumental, threatening, the drums like footsteps, scarred and sure, paranoid, the pitched strings up front, snappy military snare, jittery glitched snare, quiet taps around 2, second half a minor third lower, the loop resampled until it smears, the drums a two-bar loop. lead: a string section off an old sample pitched down a whole step, slowed until it slurs. bass: a sliding 808 doubled by a sine sub. drums: a hard knocking kick with the low end cut so the 808 owns the sub, a high-tuned military snare struck dead centre, now and then the snare lands between the beats as well as on them, a nervous double.
 ```
 
 ## 8. POST-GEN NOTES
 - The snare is written to twitch: on the beat and off it at once ("jittery glitched snare"). It is a constant property of the drum, not a one-time event. If the snare comes back plain, raise Style Influence five points before changing the seed.
 - Tight prompt: a short Style field (a scene, a tempo feel, a key colour, the lead, one lateness phrase) and three to five short section tags, following the 2026-11 research (research/07). Judge it on four or more takes: one take tells you less than the difference between two takes of the same prompt. The Detailed switch writes the long version of the same roll.
-- Structure: the first full beat lands at about 0:26; the layout is "Drums cut, lead alone, then beat B is simply there" and runs about 2:51. The beat switch is one axis ("beat switch to half-time"); its words repeat in the head tag and in every section after the switch so Suno cannot undo it.
+- Structure: the first full beat lands at about 0:26; the layout is "Drums cut, lead alone, then beat B is simply there" and runs about 2:51. The beat switch is one axis ("second half a minor third lower"); its words repeat in the head tag and in every section after the switch so Suno cannot undo it.
 - Attitude: cold ("threatening, the drums like footsteps"). Menace without sadness: patient, even, nothing rushed.
 - No hint on this roll; the hook device in the lead line ("a five-note motif on a simple rise-and-fall shape, the second note always a sixteenth late, every pass") carries the stickiness. Listen for it on the second pass.
-- The sliced keys should sound like a cut-up record, not a played melody; if Suno plays it clean, pick a source with "sliced" or "reversed" in it and re-roll.
+- The sliced keys should sound like a cut-up sample, not a played melody; if Suno plays it clean, pick a source with "sliced" or "reversed" in it and re-roll.
 - Hats should twitch and switch patterns; the twitch tag and the hats description carry this, keep both in the front 260 characters.
 - The beat switch must be audible as one axis (half-time, key falls, new drums); its words repeat in the head tag and in every section after the switch, so never edit them out.
 - Strings can take over and turn it into a trailer cue; "cinematic" and "film score" stay in the Exclude list for this reason.
