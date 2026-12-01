@@ -44,5 +44,8 @@ test('the CLI rolls reproducibly, lists sounds and reports ratings', () => {
   fs.writeFileSync(file, JSON.stringify({ ratings: [{ verdict: 'banger', picks: forge.generate({ seed: 3 }).picks }] }));
   assert.match(run('report', file), /1 rated: 1 bangers/);
   assert.match(run('--ratings', file, '--seed', '4'), /STYLES/);
+  // The page's "Copy my ratings" text, pasted into a file as it is, is a ratings file too.
+  fs.writeFileSync(file, `1 rated: 1 bangers, 0 ok, 0 trash\n\nSUNO-FORGE-RATINGS ${JSON.stringify({ v: 3, ratings: [{ id: 'x', verdict: 'banger', picks: forge.generate({ seed: 3 }).picks }] })}\n`);
+  assert.match(run('report', file), /1 rated: 1 bangers/);
   assert.throws(() => run('--sound', 'polka'), /Unknown sound/);
 });

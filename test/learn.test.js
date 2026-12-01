@@ -58,6 +58,7 @@ test('the summary names the best and worst ingredients and counts the reasons', 
 });
 
 test('every reason blames slots that exist in a recipe', () => {
-  const slots = new Set(Object.keys(generate({ sound: 'boss', seed: 3, density: 'full' }).picks));
+  const slots = new Set();
+  for (let seed = 0; seed < 200; seed += 1) for (const slot of Object.keys(generate({ seed }).picks)) slots.add(slot);
   for (const [id, reason] of Object.entries(learn.REASONS)) for (const slot of reason.blames) assert.ok(slots.has(slot), `${id} blames "${slot}", which no recipe has`);
 });

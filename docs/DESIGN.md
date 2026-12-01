@@ -45,11 +45,15 @@ Scene words changed for the same reason: "boom bap" carries jazz and scratches i
 
 ## The prompt
 
-**Styles**: scene, tempo, tempo feel, key colour, mood, `instrumental`, the hook, its treatment, a signature (full rolls only), a beat-switch note (when rolled), bass, kick, snare, rhythmic feel, hats (full rolls only), space, mix. Most important first, because the head of the field carries the most weight.
+**Styles**: scene, tempo, tempo feel, key colour, mood, `instrumental`, the hook, its treatment, a signature (full rolls only), a beat-switch note (when rolled), bass, kick, snare, rhythmic feel, a statement that the drums are one loop (every roll without a beat switch), one odd percussion sound with its own cadence (about a third of rolls), hats (full rolls only), space, mix. Most important first, because the head of the field carries the most weight.
 
 **Lyrics**: `[Instrumental]`, one to four section tags, `[End]`. Only `Hook`, `Verse` and `Beat Switch`. `Intro`, `Bridge`, `Break`, `Pre-Chorus` and `Outro` are never written: published layouts use them for risers, dropouts and re-entries.
 
 **Exclude Styles**: the vocal terms, then `drum fills, toms, DJ scratches, jazz, funk, EDM, pop, guitar`, then one term for the sound. No published Exclude list names fills, toms or scratches, so this is our own hypothesis.
+
+**Lead-ins** (owner's ear, 2026-12-01: "lead in DJ like rimshot rolls or scratches" at the section changes of the first v3 takes). Every section change is a place for Suno to stage one, and no published prompt shows a way to remove them. So: the single-section loop is rolled about four times in ten, the drums are stated positively as one unchanged loop, and `snare rolls` joined the Exclude list. "Military snare" may itself invite snare runs; it is kept because the owner asked for it by name, and the "Fills, lead-ins, scratches" reason blames the snare so the ratings can settle it.
+
+**Percussion cadence** (same day: "sounds offbeat but actually on beat, hopping on and off, waltz cadence"). `PERCS` in `src/data/shared.js`: one odd percussion sound that hops on and off the beat or counts in threes over the four-beat drums, plus a kick feel that counts in threes against the snare. A constant part of the loop, never a section marker.
 
 **Density**: about four rolls in ten are sparse (seven in ten for Moody 808): no hats, no signature, and a space phrase.
 
@@ -63,7 +67,7 @@ A roll is a set of picks: `{ sound, density, scene, tempo, colour, mood, hook, t
 
 A pick's weight is multiplied by `(2 * (up + 1) / (up + down + 2)) ^ 1.5`, clamped to 0.12 to 4. Three bangers roughly double an ingredient; three rejections cut it to a quarter. Nothing is ever removed, so the generator keeps exploring.
 
-Ratings are stored in the browser and mirrored to the page's `ratings` collection, where Claude can read them. The loop tunes weights on its own; the bigger step is a person or Claude reading the tally and rewriting vocabulary (`.claude/skills/suno-tune/SKILL.md`).
+Ratings are stored in the browser and mirrored to the page's `ratings` collection, where Claude can read them. The pop-up viewer in the Claude phone app keeps neither (seen 2026-12-01: ratings vanished on close and none reached the store), so the page warns when a rating has not reached the account, and **Copy my ratings** puts every rating on the clipboard as text that the page can restore and `cli.js report` can read. The loop tunes weights on its own; the bigger step is a person or Claude reading the tally and rewriting vocabulary (`.claude/skills/suno-tune/SKILL.md`).
 
 ## Limits, plainly
 

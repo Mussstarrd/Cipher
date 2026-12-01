@@ -152,6 +152,10 @@
   .pill[data-verdict="trash"] { background: var(--bad); border-color: var(--bad); color: var(--bad-ink); }
   .plain { border: 1px solid var(--line); background: transparent; border-radius: 6px; padding: 6px 12px; }
   .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .warn { border: 2px solid var(--bad); border-radius: 6px; padding: 10px 14px; }
+  .restore summary { cursor: pointer; font-weight: 600; }
+  .restore-body { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
+  textarea.note { font-family: var(--mono); font-size: 0.8125rem; resize: vertical; }
   .sync { display: flex; gap: 8px; align-items: baseline; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; transform: translateY(-1px); }
   .dot[data-state="synced"] { background: var(--good); }
@@ -233,6 +237,7 @@
       <input class="note" type="text" id="note" maxlength="240" autocomplete="off">
     </div>
     <p class="small muted" id="rate-status" role="status"></p>
+    <p class="small warn" id="save-warning" hidden></p>
   </section>
 
   <section class="learned" aria-labelledby="learned-title">
@@ -252,13 +257,22 @@
   </section>
 
   <footer class="learned">
-    <div class="sync small"><span class="dot" id="sync-dot" data-state="local"></span><span id="sync-text">Ratings are kept in this browser.</span></div>
+    <div class="sync small"><span class="dot" id="sync-dot" data-state="local"></span><span id="sync-text">Ratings are kept in this browser on this device.</span></div>
     <div class="tools">
-      <button type="button" class="plain" id="copy-report">Copy ratings report</button>
+      <button type="button" class="plain" id="copy-report">Copy my ratings</button>
       <button type="button" class="plain" id="forget">Forget all ratings</button>
       <span class="small muted" id="tool-status" role="status"></span>
     </div>
+    <p class="small muted">Copy my ratings puts every rating on your clipboard as text. Keep it in a note as a backup, or paste it to Claude to have the sounds tuned.</p>
     <pre class="well small" id="report" hidden></pre>
+    <details class="restore">
+      <summary>Bring saved ratings back</summary>
+      <div class="restore-body">
+        <label class="small muted" for="restore-text">Paste the text you got from Copy my ratings.</label>
+        <textarea class="note" id="restore-text" rows="4" autocomplete="off" spellcheck="false"></textarea>
+        <div class="tools"><button type="button" class="plain" id="restore">Restore</button><span class="small muted" id="restore-status" role="status"></span></div>
+      </div>
+    </details>
   </footer>
 </div>
 
@@ -370,6 +384,10 @@ function roll(options = {}) {
   };
   // A hook whose text already says how it is processed takes no treatment.
   if (!hook.treated) parts.treatment = choose('treatment', shared.TREATMENTS.filter((t) => t.fits.includes(hook.kind)));
+  // A beat switch describes its own drums; every other roll says its drums are one loop.
+  if (!parts.structure.styleNote) parts.steady = choose('steady', shared.STEADY);
+  // About a third of rolls carry one odd percussion sound with a cadence of its own.
+  if (rng.chance(shared.PERC_SHARE)) parts.perc = choose('perc', shared.PERCS);
   // A sparse roll is few sounds: it carries no hats and no second idea.
   if (density === 'full') {
     parts.hats = choose('hats', shared.HATS);
@@ -749,8 +767,8 @@ const KICKS = [
  * quiet second tap beside every hit: a property of the drum, in every bar, never a lead-in.
  */
 const SNARES = [
-  { id: 'military', text: 'snappy military snare tuned high', weight: 1.5, avoidWith: ['brass'] },
-  { id: 'military-twitch', text: 'snappy military snare with a ghost tap beside each hit', weight: 1.5, avoidWith: ['brass'] },
+  { id: 'military', text: 'snappy military snare with one dry crack', weight: 1.5, avoidWith: ['brass'] },
+  { id: 'military-twitch', text: 'snappy military snare with a ghost tap beside each hit', avoidWith: ['brass'] },
   { id: 'twitch', text: 'tight snare with a quiet second tap right beside each hit' },
   { id: 'snappy', text: 'crisp snappy snare' },
   { id: 'crack', text: 'tight hard snare crack' },
@@ -775,6 +793,22 @@ const FEELS = [
   { id: 'late-snare', text: 'the snare always a hair late' },
   { id: 'stutter-step', text: 'stutter-step drum pattern' },
   { id: 'straight-hard', text: 'hard straight drums dead on the grid' },
+  { id: 'threes-over-four', text: 'the kick counts in threes while the snare counts in fours' },
+];
+
+/**
+ * One odd percussion sound with a cadence of its own, on about a third of rolls: the owner's "off
+ * the beat but on the beat, hopping on and off". It is a constant part of the loop, like the snare
+ * twitch, and never marks a section. Words from published trap prompts (research/11): "syncopated
+ * percussion", "percussion accents", "metallic hits". "Rim" is a jazz-rap word and stays out.
+ */
+const PERC_SHARE = 0.35;
+const PERCS = [
+  { id: 'hop', text: 'one odd percussion hit hopping on and off the beat' },
+  { id: 'threes', text: 'a dry click counting in threes over the four-beat drums' },
+  { id: 'late-early', text: 'a metallic hit that lands late then early' },
+  { id: 'gaps', text: 'syncopated percussion accents in the gaps' },
+  { id: 'knock', text: 'a hollow knock answering the snare a moment late' },
 ];
 
 const HATS = [
@@ -824,6 +858,17 @@ const MIXES = [
 ];
 
 /**
+ * The owner keeps hearing lead-ins at section changes (fills, snare runs, scratches). Two levers:
+ * fewer section changes (see the structure weights below) and one positive statement that the
+ * drums are a single loop. Rolled on every roll whose structure has no beat switch.
+ */
+const STEADY = [
+  { id: 'one-loop-drums', text: 'one drum loop unchanged from start to finish' },
+  { id: 'same-pattern', text: 'the same drum pattern in every bar' },
+  { id: 'locked', text: 'drums locked in one steady loop' },
+];
+
+/**
  * Lyrics-field structures. `name` is for people (the page and reports); `lines` are bracket tags;
  * {HOOK} is the hook sound's short name. `styleNote` is an extra Style decision for structures
  * that change state halfway.
@@ -831,13 +876,15 @@ const MIXES = [
  * The hit records arrange by muting (the hook sits out, the 808 leaves), never by building, and a
  * beat switch is a hard cut into a second finished beat (research/10). Fewer sections mean fewer
  * boundaries for Suno to decorate, so every structure is short, the drums never drop out (a drum
- * re-entry invites a lead-in), and the two switches are rolled half as often as the rest unless a
- * sound raises them with `structureBias`.
+ * re-entry invites a lead-in). Every section change is a place for Suno to put a lead-in, and the
+ * owner hears them, so the single-section loop is rolled about half the time, and the two switches
+ * half as often as a plain structure unless a sound raises them with `structureBias`. A structure
+ * with `styleNote` describes its own drums; every other roll takes a STEADY phrase.
  */
 const STRUCTURES = [
   { id: 'hook-verse', name: 'hook, verse, hook', lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Hook | full beat, {HOOK} up front]'] },
-  { id: 'verse-hook', name: 'verse first, then the hook', lines: ['[Verse | drums and 808, {HOOK} muted]', '[Hook | same drums, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Hook | same drums, {HOOK} up front]'] },
-  { id: 'one-loop', name: 'one loop all song', lines: ['[Hook | the same loop all song, {HOOK} up front]'] },
+  { id: 'verse-hook', name: 'verse first, then the hook', weight: 0.5, lines: ['[Verse | drums and 808, {HOOK} muted]', '[Hook | same drums, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Hook | same drums, {HOOK} up front]'] },
+  { id: 'one-loop', name: 'one loop all song', weight: 3, lines: ['[Hook | the same loop all song, {HOOK} up front]'] },
   { id: 'bass-out', name: 'the 808 leaves for the verse', lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, the 808 muted, {HOOK} quieter]', '[Hook | full beat, the 808 back, {HOOK} up front]'] },
   { id: 'switch-half', name: 'hard cut into a slower second beat', weight: 0.5, lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Beat Switch | hard cut to slower heavier drums, {HOOK} pitched down]', '[Hook | slower heavier drums, {HOOK} pitched down]'], styleNote: 'a hard cut halfway into a second slower heavier beat' },
   { id: 'switch-key', name: 'hard cut into a second beat a minor third lower', weight: 0.5, lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Beat Switch | hard cut, everything a minor third lower]', '[Hook | a minor third lower, {HOOK} up front]'], styleNote: 'a hard cut halfway into a second beat a minor third lower' },
@@ -847,7 +894,7 @@ const STRUCTURES = [
  * Always in the Exclude Styles field: bare nouns, the genres and devices the owner named. A sound
  * adds the one nearest wrong genre of its own (`exclude` in src/data/sounds.js). Short lists work best (research/07).
  */
-const EXCLUDE_BASE = ['drum fills', 'toms', 'DJ scratches', 'jazz', 'funk', 'EDM', 'pop', 'guitar'];
+const EXCLUDE_BASE = ['drum fills', 'snare rolls', 'toms', 'DJ scratches', 'jazz', 'funk', 'EDM', 'pop', 'guitar'];
 /** Which vocal terms to exclude: a chopped vocal or choir hook must survive, sung and rapped lines must not. */
 const EXCLUDE_VOCALS = { instrumental: ['vocals'], vocalHook: ['lead vocals', 'rapping', 'singing'] };
 
@@ -855,7 +902,7 @@ const EXCLUDE_VOCALS = { instrumental: ['vocals'], vocalHook: ['lead vocals', 'r
 const TITLE_A = ['Cold', 'Iron', 'Heavy', 'Last', 'Late', 'Black', 'Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Hard', 'Bare', 'Slow', 'Blood', 'Burnt', 'Steel', 'Dead', 'High', 'Low'];
 const TITLE_B = ['Crown', 'Verdict', 'Ledger', 'Altar', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Curfew', 'Oath', 'Furnace', 'Marble', 'Hunger', 'Rival', 'Sentence', 'Pulpit', 'Vault', 'Warning', 'Throne', 'Proof'];
 
-module.exports = { TREATMENTS, KICKS, SNARES, FEELS, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
+module.exports = { TREATMENTS, KICKS, SNARES, FEELS, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
 
 },
 'src/domain/render.js': function (module, exports, require) {
@@ -866,7 +913,8 @@ module.exports = { TREATMENTS, KICKS, SNARES, FEELS, HATS, BASS, SPACES, MIXES, 
  * The Style field is a list of decisions, most important first (research/07: the model listens to
  * the genre, mood and era words and a few named sounds; long descriptions get averaged away):
  *   scene, tempo and feel, key colour, mood, "instrumental", the hook and its treatment,
- *   the signature, the bass, kick, snare, rhythmic feel, hats, space, mix.
+ *   the signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd
+ *   percussion sound (some rolls), hats, space, mix.
  */
 const { createRng } = require('src/core/rng.js');
 const shared = require('src/data/shared.js');
@@ -891,6 +939,8 @@ function renderStyle(recipe) {
     p.kick.text,
     p.snare.text,
     p.feel.text,
+    p.steady && p.steady.text,
+    p.perc && p.perc.text,
     p.hats && p.hats.text,
     p.space.text,
     p.mix.text,
@@ -1098,9 +1148,9 @@ const REASONS = {
   jazzy: { label: 'Jazzy or funky', blames: ['hook', 'scene', 'signature', 'colour'] },
   edm: { label: 'EDM or techno', blames: ['hook', 'scene', 'hats', 'mix'] },
   pop: { label: 'Pop or Disney', blames: ['hook', 'scene', 'colour', 'mood'] },
-  fills: { label: 'Fills, lead-ins, scratches', blames: ['structure', 'hats', 'feel', 'snare'] },
-  generic: { label: 'Generic, heard it before', blames: ['hook', 'treatment', 'signature', 'feel'] },
-  busy: { label: 'Too busy, no space', blames: ['density', 'space', 'hats', 'signature'] },
+  fills: { label: 'Fills, lead-ins, scratches', blames: ['structure', 'steady', 'hats', 'feel', 'snare', 'perc'] },
+  generic: { label: 'Generic, heard it before', blames: ['hook', 'treatment', 'signature', 'feel', 'perc'] },
+  busy: { label: 'Too busy, no space', blames: ['density', 'space', 'hats', 'signature', 'perc'] },
   drums: { label: 'Weak drums', blames: ['kick', 'snare', 'mix', 'feel'] },
   vocals: { label: 'Singing or rapping', blames: ['hook'] },
   vibe: { label: 'Wrong vibe', blames: ['sound', 'mood', 'scene', 'tempo'] },
@@ -1187,7 +1237,7 @@ const shared = require('src/data/shared.js');
 const SLOT_LABELS = {
   sound: 'Sound', density: 'Density', scene: 'Scene', tempo: 'Tempo', colour: 'Key colour', mood: 'Mood',
   hook: 'Hook', treatment: 'Treatment', signature: 'Signature', structure: 'Structure', bass: 'Bass',
-  kick: 'Kick', snare: 'Snare', feel: 'Rhythm', hats: 'Hi-hats', space: 'Space', mix: 'Mix',
+  kick: 'Kick', snare: 'Snare', feel: 'Rhythm', steady: 'Drum loop', perc: 'Percussion', hats: 'Hi-hats', space: 'Space', mix: 'Mix',
 };
 
 /** Slots a sound owns, mapped to the pool name on the sound. */
@@ -1195,7 +1245,7 @@ const SOUND_POOLS = { scene: 'scenes', tempo: 'tempos', colour: 'colours', mood:
 /** Slots every sound shares. */
 const SHARED_POOLS = {
   treatment: shared.TREATMENTS, bass: shared.BASS, kick: shared.KICKS, snare: shared.SNARES, feel: shared.FEELS,
-  hats: shared.HATS, mix: shared.MIXES, space: [...shared.SPACES.sparse, ...shared.SPACES.full],
+  hats: shared.HATS, mix: shared.MIXES, steady: shared.STEADY, perc: shared.PERCS, space: [...shared.SPACES.sparse, ...shared.SPACES.full],
   structure: shared.STRUCTURES.map((s) => ({ id: s.id, text: s.name })),
   density: [{ id: 'sparse', text: 'sparse, with empty space' }, { id: 'full', text: 'full' }],
 };
@@ -1439,16 +1489,30 @@ window.SunoForge = load('src/index.js');
   let flushTimer = null;
   let flushing = false;
 
-  function setSync(mode) {
+  /** Inside a Claude viewer the page is given `window.claude`; a copy opened from disk has none. */
+  const inViewer = !!(window.claude && typeof window.claude.use === 'function');
+  let syncMode = 'local';
+
+  function setSync(mode, detail) {
+    syncMode = mode;
     const messages = {
-      local: 'Ratings are kept in this browser.',
+      local: inViewer ? 'Ratings are only in this window.' : 'Ratings are kept in this browser on this device.',
       connecting: 'Looking for your saved ratings.',
       synced: 'Ratings are saved with this page in your Claude account.',
-      slow: 'Saved ratings could not be reached yet. Showing this browser’s copy.',
-      readonly: 'This view cannot save ratings to the page. They are kept in this browser.',
+      slow: 'Saved ratings could not be reached yet. Showing this window\u2019s copy.',
+      readonly: 'This view cannot save ratings to the page. They are only in this window.',
     };
     $('sync-dot').dataset.state = mode;
-    $('sync-text').textContent = messages[mode];
+    $('sync-text').textContent = messages[mode] + (detail ? ' (' + detail + ')' : '');
+    renderSaveWarning();
+  }
+  /** Say it where the owner is looking: a rating that will not outlive this window must not look saved. */
+  function renderSaveWarning() {
+    const atRisk = inViewer && (syncMode === 'local' || syncMode === 'readonly' || syncMode === 'slow') && liveRatings().length > 0;
+    $('save-warning').hidden = !atRisk;
+    $('save-warning').textContent = atRisk
+      ? 'Not saved to your account. Inside the Claude phone app these ratings are lost when you close this window. Open the link in your phone\u2019s browser to keep them, or tap Copy my ratings at the bottom before you close.'
+      : '';
   }
   function queuePush(id) {
     if (!state.db) return;
@@ -1476,12 +1540,14 @@ window.SunoForge = load('src/index.js');
           }
         } catch (error) {
           const code = error && error.code;
-          if (code === 'invalid_argument' || code === 'transform_error') { state.db = null; setSync('readonly'); }
+          if (code === 'invalid_argument' || code === 'transform_error') { state.db = null; setSync('readonly', 'write refused: ' + code); }
           else if (code === 'quota_exceeded') { state.db = null; setSync('readonly'); $('tool-status').textContent = 'The page’s storage is full. Forget old ratings to save new ones.'; }
-          else if (code === 'revoked' || code === 'not_granted' || code === 'capability_disabled' || code === 'capability_removed') { state.db = null; setSync('local'); }
+          else if (code === 'revoked' || code === 'not_granted' || code === 'capability_disabled' || code === 'capability_removed') { state.db = null; setSync('local', 'store ' + code); }
           else if (!retried.has(id)) {
             retried.add(id);
             setTimeout(() => { pending.add(id); flush(); }, 2500 + Math.random() * 2500);
+          } else {
+            setSync('slow', 'write failed: ' + text(String(code || 'unknown'), 40));
           }
         }
       }
@@ -1518,12 +1584,12 @@ window.SunoForge = load('src/index.js');
     setSync('connecting');
     let db = null;
     try { db = await window.claude.use('db'); } catch (e) { db = null; }
-    if (!db) return setSync('local');
+    if (!db) return setSync('local', 'the page store is not offered in this view');
     state.db = db;
     const slow = setTimeout(() => setSync('slow'), 10000);
     db.collection(RATINGS_COLLECTION).onSnapshot(
       (snapshot) => { if (!snapshot.metadata.fromCache) clearTimeout(slow); mergeRemote(snapshot); },
-      () => { clearTimeout(slow); state.db = null; setSync('local'); }
+      (error) => { clearTimeout(slow); state.db = null; setSync('local', 'store error: ' + text(error && error.code, 40)); }
     );
   }
 
@@ -1568,6 +1634,7 @@ window.SunoForge = load('src/index.js');
     $('note-row').hidden = !live;
     for (const chip of $('reason-chips').children) chip.setAttribute('aria-pressed', String(!!live && live.reasons.includes(chip.dataset.reason)));
     if (document.activeElement !== $('note')) $('note').value = live ? live.note : '';
+    renderSaveWarning();
     $('rate-status').textContent = live
       ? { banger: 'Saved. The pads now lean toward every part of this one.', ok: 'Saved. An OK does not change the rolls.', trash: live.reasons.length ? 'Saved. The parts behind those problems get rolled less.' : 'Saved. Tap a reason so it knows which parts to blame.' }[live.verdict] + ' Tap the lit key again to undo.'
       : '';
@@ -1614,10 +1681,35 @@ window.SunoForge = load('src/index.js');
     renderTake();
     renderRate();
   }
+  const BACKUP_MARK = 'SUNO-FORGE-RATINGS ';
+  /** One text that is both a readable report and a full backup: a summary, then every rating as JSON. */
   function buildReport() {
     const ratings = liveRatings().sort((a, b) => (a.at < b.at ? -1 : 1));
-    const compact = ratings.map((r) => ({ id: r.id, at: r.at, verdict: r.verdict, reasons: r.reasons, note: r.note, picks: r.picks, style: r.take.style }));
-    return 'suno-forge ratings report\n\n' + Forge.format.formatSummary(Forge.learn.summarize(ratings)) + '\n\n' + JSON.stringify({ ratings: compact });
+    const records = ratings.map((r) => Object.assign({ id: r.id }, toDocument(r)));
+    return Forge.format.formatSummary(Forge.learn.summarize(ratings)) + '\n\n' + BACKUP_MARK + JSON.stringify({ v: 3, ratings: records });
+  }
+  /** @returns {number} how many ratings were taken from a pasted backup; -1 when the text is not one */
+  function restoreFrom(pasted) {
+    const start = pasted.indexOf('{', Math.max(0, pasted.indexOf(BACKUP_MARK)));
+    const end = pasted.lastIndexOf('}');
+    let parsed = null;
+    try { parsed = JSON.parse(pasted.slice(start, end + 1)); } catch (e) { return -1; }
+    const list = Array.isArray(parsed) ? parsed : parsed && parsed.ratings;
+    if (start < 0 || !Array.isArray(list)) return -1;
+    let taken = 0;
+    for (const raw of list.slice(0, 5000)) {
+      const id = raw && typeof raw.id === 'string' && /^[A-Za-z0-9_.~:@+-]{1,80}$/.test(raw.id) ? raw.id : null;
+      const rating = id ? cleanRating(id, raw) : null;
+      const local = id ? state.ratings.get(id) : null;
+      if (!rating || rating.deleted || (local && !local.deleted && local.at >= rating.at)) continue;
+      state.ratings.set(id, Object.assign(rating, { synced: false }));
+      queuePush(id);
+      taken += 1;
+    }
+    persistLocal();
+    renderRate();
+    renderLearned();
+    return taken;
   }
 
   function wire() {
@@ -1681,7 +1773,12 @@ window.SunoForge = load('src/index.js');
       $('report').hidden = false; // visible while copying so a refused clipboard can still select it
       const copied = await copyText(report, event.currentTarget, $('report'));
       $('report').hidden = copied;
-      $('tool-status').textContent = copied ? 'Report copied. Paste it to Claude to tune the vocabulary.' : 'Select the report below and copy it.';
+      $('tool-status').textContent = copied ? 'Copied. Paste it into a note to keep it, or to Claude to tune the sounds.' : 'Select the text below and copy it.';
+    });
+    $('restore').addEventListener('click', () => {
+      const taken = restoreFrom($('restore-text').value);
+      $('restore-status').textContent = taken < 0 ? 'That is not a ratings backup. Paste all of the text from Copy my ratings.' : taken === 0 ? 'Nothing new: those ratings are already here.' : 'Brought back ' + taken + (taken === 1 ? ' rating.' : ' ratings.');
+      if (taken > 0) $('restore-text').value = '';
     });
     let armed = null;
     $('forget').addEventListener('click', (event) => {

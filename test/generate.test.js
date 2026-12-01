@@ -24,7 +24,7 @@ test('every roll of every sound is clean, short and well-formed', () => {
     assert.ok(decisions.findIndex((d) => /\d+ BPM/.test(d)) === 1, `${sound}/${seed}: the tempo follows the scene`);
     assert.ok(b.style.indexOf(' as the hook') < 260, `${sound}/${seed}: the hook must sit in the front of the field\n${b.style}`);
     assert.equal(new Set(decisions).size, decisions.length, `${sound}/${seed}: a decision repeats\n${b.style}`);
-    assert.ok(b.exclude.split(', ').length <= 12 && /jazz/.test(b.exclude) && /funk/.test(b.exclude) && /EDM/.test(b.exclude) && /pop/.test(b.exclude) && /toms/.test(b.exclude) && /guitar/.test(b.exclude), b.exclude);
+    assert.ok(b.exclude.split(', ').length <= 13 && /snare rolls/.test(b.exclude) && /jazz/.test(b.exclude) && /funk/.test(b.exclude) && /EDM/.test(b.exclude) && /pop/.test(b.exclude) && /toms/.test(b.exclude) && /guitar/.test(b.exclude), b.exclude);
     assert.ok(/^[A-Z]\w+ [A-Z]\w+$/.test(b.title) && findDrift(b.title).length === 0, b.title);
   }
 });
@@ -103,4 +103,24 @@ test('tempos sit in the two zones the hit records use: half-time written 120-170
     if (b.halfTime) assert.ok(b.bpm >= 120 && b.bpm <= 170, `${b.sound.id} ${b.bpm} half-time`);
     else assert.ok(b.bpm >= 86 && b.bpm <= 104, `${b.sound.id} ${b.bpm}`);
   }
+});
+
+test('the drums are stated as one loop unless the roll is a beat switch, and half the rolls have one section', () => {
+  let oneSection = 0;
+  const N = 1000;
+  for (let seed = 0; seed < N; seed += 1) {
+    const b = generate({ seed });
+    const isSwitch = /^switch-/.test(b.picks.structure);
+    assert.equal(!!b.picks.steady, !isSwitch, b.style);
+    assert.equal(/Beat Switch/.test(b.lyrics), isSwitch);
+    if (b.picks.structure === 'one-loop') oneSection += 1;
+  }
+  assert.ok(oneSection > N * 0.38 && oneSection < N * 0.6, `${oneSection}/${N} single-section rolls`);
+});
+
+test('about a third of rolls carry one odd percussion sound', () => {
+  let perc = 0;
+  const N = 1000;
+  for (let seed = 0; seed < N; seed += 1) if (generate({ seed }).picks.perc) perc += 1;
+  assert.ok(perc > N * 0.27 && perc < N * 0.43, `${perc}/${N}`);
 });

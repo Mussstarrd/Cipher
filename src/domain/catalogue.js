@@ -10,7 +10,7 @@ const shared = require('../data/shared');
 const SLOT_LABELS = {
   sound: 'Sound', density: 'Density', scene: 'Scene', tempo: 'Tempo', colour: 'Key colour', mood: 'Mood',
   hook: 'Hook', treatment: 'Treatment', signature: 'Signature', structure: 'Structure', bass: 'Bass',
-  kick: 'Kick', snare: 'Snare', feel: 'Rhythm', hats: 'Hi-hats', space: 'Space', mix: 'Mix',
+  kick: 'Kick', snare: 'Snare', feel: 'Rhythm', steady: 'Drum loop', perc: 'Percussion', hats: 'Hi-hats', space: 'Space', mix: 'Mix',
 };
 
 /** Slots a sound owns, mapped to the pool name on the sound. */
@@ -18,7 +18,7 @@ const SOUND_POOLS = { scene: 'scenes', tempo: 'tempos', colour: 'colours', mood:
 /** Slots every sound shares. */
 const SHARED_POOLS = {
   treatment: shared.TREATMENTS, bass: shared.BASS, kick: shared.KICKS, snare: shared.SNARES, feel: shared.FEELS,
-  hats: shared.HATS, mix: shared.MIXES, space: [...shared.SPACES.sparse, ...shared.SPACES.full],
+  hats: shared.HATS, mix: shared.MIXES, steady: shared.STEADY, perc: shared.PERCS, space: [...shared.SPACES.sparse, ...shared.SPACES.full],
   structure: shared.STRUCTURES.map((s) => ({ id: s.id, text: s.name })),
   density: [{ id: 'sparse', text: 'sparse, with empty space' }, { id: 'full', text: 'full' }],
 };

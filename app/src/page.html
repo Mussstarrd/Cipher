@@ -152,6 +152,10 @@
   .pill[data-verdict="trash"] { background: var(--bad); border-color: var(--bad); color: var(--bad-ink); }
   .plain { border: 1px solid var(--line); background: transparent; border-radius: 6px; padding: 6px 12px; }
   .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .warn { border: 2px solid var(--bad); border-radius: 6px; padding: 10px 14px; }
+  .restore summary { cursor: pointer; font-weight: 600; }
+  .restore-body { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
+  textarea.note { font-family: var(--mono); font-size: 0.8125rem; resize: vertical; }
   .sync { display: flex; gap: 8px; align-items: baseline; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; transform: translateY(-1px); }
   .dot[data-state="synced"] { background: var(--good); }
@@ -233,6 +237,7 @@
       <input class="note" type="text" id="note" maxlength="240" autocomplete="off">
     </div>
     <p class="small muted" id="rate-status" role="status"></p>
+    <p class="small warn" id="save-warning" hidden></p>
   </section>
 
   <section class="learned" aria-labelledby="learned-title">
@@ -252,13 +257,22 @@
   </section>
 
   <footer class="learned">
-    <div class="sync small"><span class="dot" id="sync-dot" data-state="local"></span><span id="sync-text">Ratings are kept in this browser.</span></div>
+    <div class="sync small"><span class="dot" id="sync-dot" data-state="local"></span><span id="sync-text">Ratings are kept in this browser on this device.</span></div>
     <div class="tools">
-      <button type="button" class="plain" id="copy-report">Copy ratings report</button>
+      <button type="button" class="plain" id="copy-report">Copy my ratings</button>
       <button type="button" class="plain" id="forget">Forget all ratings</button>
       <span class="small muted" id="tool-status" role="status"></span>
     </div>
+    <p class="small muted">Copy my ratings puts every rating on your clipboard as text. Keep it in a note as a backup, or paste it to Claude to have the sounds tuned.</p>
     <pre class="well small" id="report" hidden></pre>
+    <details class="restore">
+      <summary>Bring saved ratings back</summary>
+      <div class="restore-body">
+        <label class="small muted" for="restore-text">Paste the text you got from Copy my ratings.</label>
+        <textarea class="note" id="restore-text" rows="4" autocomplete="off" spellcheck="false"></textarea>
+        <div class="tools"><button type="button" class="plain" id="restore">Restore</button><span class="small muted" id="restore-status" role="status"></span></div>
+      </div>
+    </details>
   </footer>
 </div>
 
@@ -405,16 +419,30 @@
   let flushTimer = null;
   let flushing = false;
 
-  function setSync(mode) {
+  /** Inside a Claude viewer the page is given `window.claude`; a copy opened from disk has none. */
+  const inViewer = !!(window.claude && typeof window.claude.use === 'function');
+  let syncMode = 'local';
+
+  function setSync(mode, detail) {
+    syncMode = mode;
     const messages = {
-      local: 'Ratings are kept in this browser.',
+      local: inViewer ? 'Ratings are only in this window.' : 'Ratings are kept in this browser on this device.',
       connecting: 'Looking for your saved ratings.',
       synced: 'Ratings are saved with this page in your Claude account.',
-      slow: 'Saved ratings could not be reached yet. Showing this browser’s copy.',
-      readonly: 'This view cannot save ratings to the page. They are kept in this browser.',
+      slow: 'Saved ratings could not be reached yet. Showing this window\u2019s copy.',
+      readonly: 'This view cannot save ratings to the page. They are only in this window.',
     };
     $('sync-dot').dataset.state = mode;
-    $('sync-text').textContent = messages[mode];
+    $('sync-text').textContent = messages[mode] + (detail ? ' (' + detail + ')' : '');
+    renderSaveWarning();
+  }
+  /** Say it where the owner is looking: a rating that will not outlive this window must not look saved. */
+  function renderSaveWarning() {
+    const atRisk = inViewer && (syncMode === 'local' || syncMode === 'readonly' || syncMode === 'slow') && liveRatings().length > 0;
+    $('save-warning').hidden = !atRisk;
+    $('save-warning').textContent = atRisk
+      ? 'Not saved to your account. Inside the Claude phone app these ratings are lost when you close this window. Open the link in your phone\u2019s browser to keep them, or tap Copy my ratings at the bottom before you close.'
+      : '';
   }
   function queuePush(id) {
     if (!state.db) return;
@@ -442,12 +470,14 @@
           }
         } catch (error) {
           const code = error && error.code;
-          if (code === 'invalid_argument' || code === 'transform_error') { state.db = null; setSync('readonly'); }
+          if (code === 'invalid_argument' || code === 'transform_error') { state.db = null; setSync('readonly', 'write refused: ' + code); }
           else if (code === 'quota_exceeded') { state.db = null; setSync('readonly'); $('tool-status').textContent = 'The page’s storage is full. Forget old ratings to save new ones.'; }
-          else if (code === 'revoked' || code === 'not_granted' || code === 'capability_disabled' || code === 'capability_removed') { state.db = null; setSync('local'); }
+          else if (code === 'revoked' || code === 'not_granted' || code === 'capability_disabled' || code === 'capability_removed') { state.db = null; setSync('local', 'store ' + code); }
           else if (!retried.has(id)) {
             retried.add(id);
             setTimeout(() => { pending.add(id); flush(); }, 2500 + Math.random() * 2500);
+          } else {
+            setSync('slow', 'write failed: ' + text(String(code || 'unknown'), 40));
           }
         }
       }
@@ -484,12 +514,12 @@
     setSync('connecting');
     let db = null;
     try { db = await window.claude.use('db'); } catch (e) { db = null; }
-    if (!db) return setSync('local');
+    if (!db) return setSync('local', 'the page store is not offered in this view');
     state.db = db;
     const slow = setTimeout(() => setSync('slow'), 10000);
     db.collection(RATINGS_COLLECTION).onSnapshot(
       (snapshot) => { if (!snapshot.metadata.fromCache) clearTimeout(slow); mergeRemote(snapshot); },
-      () => { clearTimeout(slow); state.db = null; setSync('local'); }
+      (error) => { clearTimeout(slow); state.db = null; setSync('local', 'store error: ' + text(error && error.code, 40)); }
     );
   }
 
@@ -534,6 +564,7 @@
     $('note-row').hidden = !live;
     for (const chip of $('reason-chips').children) chip.setAttribute('aria-pressed', String(!!live && live.reasons.includes(chip.dataset.reason)));
     if (document.activeElement !== $('note')) $('note').value = live ? live.note : '';
+    renderSaveWarning();
     $('rate-status').textContent = live
       ? { banger: 'Saved. The pads now lean toward every part of this one.', ok: 'Saved. An OK does not change the rolls.', trash: live.reasons.length ? 'Saved. The parts behind those problems get rolled less.' : 'Saved. Tap a reason so it knows which parts to blame.' }[live.verdict] + ' Tap the lit key again to undo.'
       : '';
@@ -580,10 +611,35 @@
     renderTake();
     renderRate();
   }
+  const BACKUP_MARK = 'SUNO-FORGE-RATINGS ';
+  /** One text that is both a readable report and a full backup: a summary, then every rating as JSON. */
   function buildReport() {
     const ratings = liveRatings().sort((a, b) => (a.at < b.at ? -1 : 1));
-    const compact = ratings.map((r) => ({ id: r.id, at: r.at, verdict: r.verdict, reasons: r.reasons, note: r.note, picks: r.picks, style: r.take.style }));
-    return 'suno-forge ratings report\n\n' + Forge.format.formatSummary(Forge.learn.summarize(ratings)) + '\n\n' + JSON.stringify({ ratings: compact });
+    const records = ratings.map((r) => Object.assign({ id: r.id }, toDocument(r)));
+    return Forge.format.formatSummary(Forge.learn.summarize(ratings)) + '\n\n' + BACKUP_MARK + JSON.stringify({ v: 3, ratings: records });
+  }
+  /** @returns {number} how many ratings were taken from a pasted backup; -1 when the text is not one */
+  function restoreFrom(pasted) {
+    const start = pasted.indexOf('{', Math.max(0, pasted.indexOf(BACKUP_MARK)));
+    const end = pasted.lastIndexOf('}');
+    let parsed = null;
+    try { parsed = JSON.parse(pasted.slice(start, end + 1)); } catch (e) { return -1; }
+    const list = Array.isArray(parsed) ? parsed : parsed && parsed.ratings;
+    if (start < 0 || !Array.isArray(list)) return -1;
+    let taken = 0;
+    for (const raw of list.slice(0, 5000)) {
+      const id = raw && typeof raw.id === 'string' && /^[A-Za-z0-9_.~:@+-]{1,80}$/.test(raw.id) ? raw.id : null;
+      const rating = id ? cleanRating(id, raw) : null;
+      const local = id ? state.ratings.get(id) : null;
+      if (!rating || rating.deleted || (local && !local.deleted && local.at >= rating.at)) continue;
+      state.ratings.set(id, Object.assign(rating, { synced: false }));
+      queuePush(id);
+      taken += 1;
+    }
+    persistLocal();
+    renderRate();
+    renderLearned();
+    return taken;
   }
 
   function wire() {
@@ -647,7 +703,12 @@
       $('report').hidden = false; // visible while copying so a refused clipboard can still select it
       const copied = await copyText(report, event.currentTarget, $('report'));
       $('report').hidden = copied;
-      $('tool-status').textContent = copied ? 'Report copied. Paste it to Claude to tune the vocabulary.' : 'Select the report below and copy it.';
+      $('tool-status').textContent = copied ? 'Copied. Paste it into a note to keep it, or to Claude to tune the sounds.' : 'Select the text below and copy it.';
+    });
+    $('restore').addEventListener('click', () => {
+      const taken = restoreFrom($('restore-text').value);
+      $('restore-status').textContent = taken < 0 ? 'That is not a ratings backup. Paste all of the text from Copy my ratings.' : taken === 0 ? 'Nothing new: those ratings are already here.' : 'Brought back ' + taken + (taken === 1 ? ' rating.' : ' ratings.');
+      if (taken > 0) $('restore-text').value = '';
     });
     let armed = null;
     $('forget').addEventListener('click', (event) => {

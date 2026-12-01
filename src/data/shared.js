@@ -39,8 +39,8 @@ const KICKS = [
  * quiet second tap beside every hit: a property of the drum, in every bar, never a lead-in.
  */
 const SNARES = [
-  { id: 'military', text: 'snappy military snare tuned high', weight: 1.5, avoidWith: ['brass'] },
-  { id: 'military-twitch', text: 'snappy military snare with a ghost tap beside each hit', weight: 1.5, avoidWith: ['brass'] },
+  { id: 'military', text: 'snappy military snare with one dry crack', weight: 1.5, avoidWith: ['brass'] },
+  { id: 'military-twitch', text: 'snappy military snare with a ghost tap beside each hit', avoidWith: ['brass'] },
   { id: 'twitch', text: 'tight snare with a quiet second tap right beside each hit' },
   { id: 'snappy', text: 'crisp snappy snare' },
   { id: 'crack', text: 'tight hard snare crack' },
@@ -65,6 +65,22 @@ const FEELS = [
   { id: 'late-snare', text: 'the snare always a hair late' },
   { id: 'stutter-step', text: 'stutter-step drum pattern' },
   { id: 'straight-hard', text: 'hard straight drums dead on the grid' },
+  { id: 'threes-over-four', text: 'the kick counts in threes while the snare counts in fours' },
+];
+
+/**
+ * One odd percussion sound with a cadence of its own, on about a third of rolls: the owner's "off
+ * the beat but on the beat, hopping on and off". It is a constant part of the loop, like the snare
+ * twitch, and never marks a section. Words from published trap prompts (research/11): "syncopated
+ * percussion", "percussion accents", "metallic hits". "Rim" is a jazz-rap word and stays out.
+ */
+const PERC_SHARE = 0.35;
+const PERCS = [
+  { id: 'hop', text: 'one odd percussion hit hopping on and off the beat' },
+  { id: 'threes', text: 'a dry click counting in threes over the four-beat drums' },
+  { id: 'late-early', text: 'a metallic hit that lands late then early' },
+  { id: 'gaps', text: 'syncopated percussion accents in the gaps' },
+  { id: 'knock', text: 'a hollow knock answering the snare a moment late' },
 ];
 
 const HATS = [
@@ -114,6 +130,17 @@ const MIXES = [
 ];
 
 /**
+ * The owner keeps hearing lead-ins at section changes (fills, snare runs, scratches). Two levers:
+ * fewer section changes (see the structure weights below) and one positive statement that the
+ * drums are a single loop. Rolled on every roll whose structure has no beat switch.
+ */
+const STEADY = [
+  { id: 'one-loop-drums', text: 'one drum loop unchanged from start to finish' },
+  { id: 'same-pattern', text: 'the same drum pattern in every bar' },
+  { id: 'locked', text: 'drums locked in one steady loop' },
+];
+
+/**
  * Lyrics-field structures. `name` is for people (the page and reports); `lines` are bracket tags;
  * {HOOK} is the hook sound's short name. `styleNote` is an extra Style decision for structures
  * that change state halfway.
@@ -121,13 +148,15 @@ const MIXES = [
  * The hit records arrange by muting (the hook sits out, the 808 leaves), never by building, and a
  * beat switch is a hard cut into a second finished beat (research/10). Fewer sections mean fewer
  * boundaries for Suno to decorate, so every structure is short, the drums never drop out (a drum
- * re-entry invites a lead-in), and the two switches are rolled half as often as the rest unless a
- * sound raises them with `structureBias`.
+ * re-entry invites a lead-in). Every section change is a place for Suno to put a lead-in, and the
+ * owner hears them, so the single-section loop is rolled about half the time, and the two switches
+ * half as often as a plain structure unless a sound raises them with `structureBias`. A structure
+ * with `styleNote` describes its own drums; every other roll takes a STEADY phrase.
  */
 const STRUCTURES = [
   { id: 'hook-verse', name: 'hook, verse, hook', lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Hook | full beat, {HOOK} up front]'] },
-  { id: 'verse-hook', name: 'verse first, then the hook', lines: ['[Verse | drums and 808, {HOOK} muted]', '[Hook | same drums, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Hook | same drums, {HOOK} up front]'] },
-  { id: 'one-loop', name: 'one loop all song', lines: ['[Hook | the same loop all song, {HOOK} up front]'] },
+  { id: 'verse-hook', name: 'verse first, then the hook', weight: 0.5, lines: ['[Verse | drums and 808, {HOOK} muted]', '[Hook | same drums, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Hook | same drums, {HOOK} up front]'] },
+  { id: 'one-loop', name: 'one loop all song', weight: 3, lines: ['[Hook | the same loop all song, {HOOK} up front]'] },
   { id: 'bass-out', name: 'the 808 leaves for the verse', lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, the 808 muted, {HOOK} quieter]', '[Hook | full beat, the 808 back, {HOOK} up front]'] },
   { id: 'switch-half', name: 'hard cut into a slower second beat', weight: 0.5, lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Beat Switch | hard cut to slower heavier drums, {HOOK} pitched down]', '[Hook | slower heavier drums, {HOOK} pitched down]'], styleNote: 'a hard cut halfway into a second slower heavier beat' },
   { id: 'switch-key', name: 'hard cut into a second beat a minor third lower', weight: 0.5, lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Beat Switch | hard cut, everything a minor third lower]', '[Hook | a minor third lower, {HOOK} up front]'], styleNote: 'a hard cut halfway into a second beat a minor third lower' },
@@ -137,7 +166,7 @@ const STRUCTURES = [
  * Always in the Exclude Styles field: bare nouns, the genres and devices the owner named. A sound
  * adds the one nearest wrong genre of its own (`exclude` in src/data/sounds.js). Short lists work best (research/07).
  */
-const EXCLUDE_BASE = ['drum fills', 'toms', 'DJ scratches', 'jazz', 'funk', 'EDM', 'pop', 'guitar'];
+const EXCLUDE_BASE = ['drum fills', 'snare rolls', 'toms', 'DJ scratches', 'jazz', 'funk', 'EDM', 'pop', 'guitar'];
 /** Which vocal terms to exclude: a chopped vocal or choir hook must survive, sung and rapped lines must not. */
 const EXCLUDE_VOCALS = { instrumental: ['vocals'], vocalHook: ['lead vocals', 'rapping', 'singing'] };
 
@@ -145,4 +174,4 @@ const EXCLUDE_VOCALS = { instrumental: ['vocals'], vocalHook: ['lead vocals', 'r
 const TITLE_A = ['Cold', 'Iron', 'Heavy', 'Last', 'Late', 'Black', 'Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Hard', 'Bare', 'Slow', 'Blood', 'Burnt', 'Steel', 'Dead', 'High', 'Low'];
 const TITLE_B = ['Crown', 'Verdict', 'Ledger', 'Altar', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Curfew', 'Oath', 'Furnace', 'Marble', 'Hunger', 'Rival', 'Sentence', 'Pulpit', 'Vault', 'Warning', 'Throne', 'Proof'];
 
-module.exports = { TREATMENTS, KICKS, SNARES, FEELS, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
+module.exports = { TREATMENTS, KICKS, SNARES, FEELS, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };

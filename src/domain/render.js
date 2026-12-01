@@ -5,7 +5,8 @@
  * The Style field is a list of decisions, most important first (research/07: the model listens to
  * the genre, mood and era words and a few named sounds; long descriptions get averaged away):
  *   scene, tempo and feel, key colour, mood, "instrumental", the hook and its treatment,
- *   the signature, the bass, kick, snare, rhythmic feel, hats, space, mix.
+ *   the signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd
+ *   percussion sound (some rolls), hats, space, mix.
  */
 const { createRng } = require('../core/rng');
 const shared = require('../data/shared');
@@ -30,6 +31,8 @@ function renderStyle(recipe) {
     p.kick.text,
     p.snare.text,
     p.feel.text,
+    p.steady && p.steady.text,
+    p.perc && p.perc.text,
     p.hats && p.hats.text,
     p.space.text,
     p.mix.text,

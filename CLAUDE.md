@@ -15,7 +15,7 @@ Never: jazz, funk, EDM, techno, Disney or party pop, reggae, elevator music, chu
 3. **Negatives go in Exclude Styles, never inline.** "no X" plants X. Say what is there.
 4. **No audio references, ever.** No uploads, Audio Influence, Cover or MIDI. All steering is the Styles, Lyrics and Exclude fields plus the sliders.
 5. **Say it in Suno's dialect.** A word is judged by the company it keeps in published prompts (`research/11-suno-lexicon.md`), not by what it means to us. "Swagger", "defiant", "tuba", "baritone", "riff", "boom bap" and "off-beat" are banned from prompts for that reason; `docs/DESIGN.md` has the translation table.
-6. **Short prompts.** A Styles field is a list of decisions, most important first, about 300 to 560 characters. One decision per phrase, no commas inside a phrase. Lyrics are at most four section tags: only `Hook`, `Verse` and `Beat Switch`. Arrangement is by muting, never by building; the drums never drop out.
+6. **Short prompts.** A Styles field is a list of decisions, most important first, about 300 to 560 characters. One decision per phrase, no commas inside a phrase. Lyrics are at most four section tags: only `Hook`, `Verse` and `Beat Switch`; about four rolls in ten are a single section, because every section change is a place for a lead-in. Arrangement is by muting, never by building; the drums never drop out, and every roll without a beat switch says its drums are one unchanged loop.
 7. **One hook object.** Every roll has one hook sound, three or four elements in total, drums loudest and driest (`research/10-hit-anatomy.md`).
 8. **Nothing is proven until the owner rates it.** Research here is community-grade and nothing was rendered by us. Change one thing at a time and judge on four or more takes; the ratings are the evidence.
 9. **Current Suno facts live in `src/data/suno.js`**, each with a source in `research/`.
@@ -52,7 +52,7 @@ node cli.js --sound dark -n 4 # four prompts
 node cli.js report ratings.json
 ```
 
-Published page: https://claude.ai/artifact/MJmFrji2UxV1aCb5s4JbD4 (publish `app/artifact.html`, capability `db`). The owner's ratings live in that page's `ratings` collection; read them with the `ArtifactData` tool and see `.claude/skills/suno-tune/SKILL.md` for what to do with them.
+Published page: https://claude.ai/artifact/MJmFrji2UxV1aCb5s4JbD4 (publish `app/artifact.html`, capability `db`). The owner's ratings live in that page's `ratings` collection; read them with the `ArtifactData` tool and see `.claude/skills/suno-tune/SKILL.md` for what to do with them. The owner works from a phone: the Claude app's pop-up viewer does not keep ratings, so they may instead paste the text from the page's **Copy my ratings** button; save it to a file and `node cli.js report <file>` reads it as it is.
 
 ## Editing vocabulary
 

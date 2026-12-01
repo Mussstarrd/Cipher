@@ -13,6 +13,8 @@ No artist names in any prompt, no audio uploads, no dependencies.
 3. Copy **Lyrics**, **Styles** and **Exclude Styles** into the fields of the same name.
 4. Make two takes. Then rate the prompt. For Trash, tap what was wrong.
 
+Ratings save to your Claude account when the page is opened in a browser. The pop-up inside the Claude phone app does not keep them: the page warns you, and **Copy my ratings** at the bottom gives you every rating as text to keep in a note, restore later, or paste to Claude.
+
 Two switches sit under the pads: **Vocal chops and choir hits** (sampled voices used as instruments; turn it off if they come back sung) and **Space** (Mixed, Sparse or Full).
 
 **The terminal** (Node 20 or newer):

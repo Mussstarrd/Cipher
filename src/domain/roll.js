@@ -60,6 +60,10 @@ function roll(options = {}) {
   };
   // A hook whose text already says how it is processed takes no treatment.
   if (!hook.treated) parts.treatment = choose('treatment', shared.TREATMENTS.filter((t) => t.fits.includes(hook.kind)));
+  // A beat switch describes its own drums; every other roll says its drums are one loop.
+  if (!parts.structure.styleNote) parts.steady = choose('steady', shared.STEADY);
+  // About a third of rolls carry one odd percussion sound with a cadence of its own.
+  if (rng.chance(shared.PERC_SHARE)) parts.perc = choose('perc', shared.PERCS);
   // A sparse roll is few sounds: it carries no hats and no second idea.
   if (density === 'full') {
     parts.hats = choose('hats', shared.HATS);

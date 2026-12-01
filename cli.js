@@ -41,9 +41,16 @@ Options
       --json             print the blocks as JSON
 `;
 
-/** Ratings files are either a bare array or the page's export `{ ratings: [...] }`. */
+/**
+ * A ratings file is a bare array, `{ "ratings": [...] }`, or the text the page's "Copy my ratings"
+ * button produces (a summary, then the JSON after a marker), pasted into a file as it is.
+ */
 function readRatings(file) {
-  const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const raw = fs.readFileSync(file, 'utf8');
+  const start = Math.min(...['[', '{'].map((c) => raw.indexOf(c, Math.max(0, raw.indexOf('SUNO-FORGE-RATINGS')))).filter((i) => i >= 0));
+  const end = Math.max(raw.lastIndexOf(']'), raw.lastIndexOf('}'));
+  let parsed;
+  try { parsed = JSON.parse(raw.slice(start, end + 1)); } catch (error) { throw new Error(`${file}: no ratings found (${error.message})`); }
   const ratings = Array.isArray(parsed) ? parsed : parsed.ratings;
   if (!Array.isArray(ratings)) throw new Error(`${file}: expected an array of ratings or { "ratings": [...] }`);
   return ratings;
