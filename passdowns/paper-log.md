@@ -19,9 +19,10 @@ holdings held unchanged. Every brief adds one row, including "no trade" days.
 | 11 | 2026-11-25 | No trade | Sell-off pre-market ahead of PCE: MU -7.9%, AMD -6.6%, NVDA -6.0%, SMH -5.2%, SPCX -5.0%, QQQ -3.2%, SPY -2.1%. No entry setup defined in v1 | n/a | n/a | n/a | $0 | n/a | not run | n/a | $0 |
 | 12 | 2026-11-27 | No trade (half day, 1 pm close) | Rebound pre-market: MU +6.0%, INTC +4.5%, AMD +4.3%, SMH +3.8%, NVDA +2.4%, QQQ +2.3%, SPY +1.6%. No data or earnings scheduled. No entry setup defined in v1 | n/a | n/a | n/a | $0 | n/a | not run | n/a | $0 |
 | 13 | 2026-11-30 | No trade | Mixed pre-market: MU +4.2%, TSM +3.1%, AMD +2.4%, NVDA -2.3%, SPCX -2.4%; SPY +0.3%. Huang congressional hearings this week; unconfirmed Tesla-SpaceX merger reports. No entry setup defined in v1 | n/a | n/a | n/a | $0 | n/a | not run | n/a | $0 |
+| 14 | 2026-12-01 | No trade | Pre-market: NVDA +3.3%, AMD +2.6%, SMH +2.1%, SPCX +0.6%, SPY +0.4%. Huang hearing today is closed-door; Semafor report on a possible US government stake in Nvidia; ISM manufacturing and JOLTS due. No entry setup defined in v1 | n/a | n/a | n/a | $0 | n/a | not run | n/a | $0 |
 
 ## Running totals
-- Recommendations: 13. Trades: 0. No-trade days: 13. Vetoes: 0.
+- Recommendations: 14. Trades: 0. No-trade days: 14. Vetoes: 0.
 - Paper P&L: $0. Open paper risk: $0.
 - Benchmarks (start = Nov 10 close): SPY 749.92. Holdings 14.890133 NVDA @ 168.89 + 24.613125 SPCX @ 143.09 = $6,036.68.
 - Nov 11 8:47 am (pre-market): SPY 756.91 (+0.93%). Holdings $6,126.70 (+1.49%). Paper 0.00%.
@@ -38,6 +39,7 @@ holdings held unchanged. Every brief adds one row, including "no trade" days.
 - Nov 26 (Thanksgiving, market closed; not a counted day): Nov 25 closes SPY 716.75 (-4.42%). Holdings $5,359.13 (-11.22%). Paper 0.00%.
 - Nov 27 8:47 am (pre-market): SPY 728.14 (-2.90%). Holdings $5,504.17 (-8.82%). Paper 0.00%.
 - Nov 30 8:48 am (pre-market): SPY 730.50 (-2.59%). Holdings $5,398.25 (-10.58%). Paper 0.00%.
+- Dec 1 8:46 am (pre-market): SPY 735.57 (-1.91%). Holdings $5,761.12 (-4.56%). Paper 0.00%.
 
 ## Notes
 - 2026-11-10 2:07 pm: Jeffery bought 2x CRWV Nov 27 $90C at $0.12 in 731123444 (real, off-system, before CRWV's earnings that evening). Not a paper position.
