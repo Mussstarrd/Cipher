@@ -22,9 +22,10 @@ holdings held unchanged. Every brief adds one row, including "no trade" days.
 | 14 | 2026-12-01 | No trade | Pre-market: NVDA +3.3%, AMD +2.6%, SMH +2.1%, SPCX +0.6%, SPY +0.4%. Huang hearing today is closed-door; Semafor report on a possible US government stake in Nvidia; ISM manufacturing and JOLTS due. No entry setup defined in v1 | n/a | n/a | n/a | $0 | n/a | not run | n/a | $0 |
 | 15 | 2026-12-02 | No trade | Pre-market: INTC -2.7%, MU -2.1%, AMD -2.0%, SMH -1.5%, NVDA -1.0% (ex-dividend), SPCX -0.8%, SPY +0.2%. ADP 76K vs 75K est. Lawmakers questioned Huang's Dec 1 testimony. No entry setup defined in v1 | n/a | n/a | n/a | $0 | n/a | not run | n/a | $0 |
 | 16 | 2026-12-03 | No trade | Pre-market: NVDA -2.7% ahead of Huang's public Senate Banking testimony at 10 am; MU +2.3% (Goldman upgrade); SPCX -1.4%; SPY -0.8%. Jobless claims and ISM services due. No entry setup defined in v1 | n/a | n/a | n/a | $0 | n/a | not run | n/a | $0 |
+| 17 | 2026-12-04 | No trade | Nov payrolls -6K vs ~+80-92K est, unemployment 4.0%, wages +0.2%. Pre-market: INTC -4.6%, MU -4.3%, AMD -4.2%, NVDA -4.1%, SMH -3.9%, SPCX -1.8%, SPY -0.3%. No entry setup defined in v1 | n/a | n/a | n/a | $0 | n/a | not run | n/a | $0 |
 
 ## Running totals
-- Recommendations: 16. Trades: 0. No-trade days: 16. Vetoes: 0.
+- Recommendations: 17. Trades: 0. No-trade days: 17. Vetoes: 0.
 - Paper P&L: $0. Open paper risk: $0.
 - Benchmarks (start = Nov 10 close): SPY 749.92. Holdings 14.890133 NVDA @ 168.89 + 24.613125 SPCX @ 143.09 = $6,036.68.
 - Nov 11 8:47 am (pre-market): SPY 756.91 (+0.93%). Holdings $6,126.70 (+1.49%). Paper 0.00%.
@@ -44,6 +45,7 @@ holdings held unchanged. Every brief adds one row, including "no trade" days.
 - Dec 1 8:46 am (pre-market): SPY 735.57 (-1.91%). Holdings $5,761.12 (-4.56%). Paper 0.00%.
 - Dec 2 8:46 am (pre-market): SPY 740.80 (-1.22%). Holdings $5,660.84 (-6.23%, price only; NVDA went ex-dividend today). Paper 0.00%.
 - Dec 3 8:46 am (pre-market): SPY 732.74 (-2.29%). Holdings $5,591.75 (-7.37%). Paper 0.00%.
+- Dec 4 8:46 am (pre-market): SPY 737.14 (-1.70%). Holdings $5,503.68 (-8.83%). Paper 0.00%.
 
 ## Notes
 - 2026-11-10 2:07 pm: Jeffery bought 2x CRWV Nov 27 $90C at $0.12 in 731123444 (real, off-system, before CRWV's earnings that evening). Not a paper position.
