@@ -4,9 +4,10 @@
  *
  * The Style field is a list of decisions, most important first (research/07: the model listens to
  * the genre, mood and era words and a few named sounds; long descriptions get averaged away):
- *   scene, tempo and feel, key colour, mood, "instrumental", the hook and its treatment,
- *   the signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd
- *   percussion sound (some rolls), hats, space, mix.
+ *   scene, tempo and feel, the off-grid timing (most rolls), key colour with its tonic, mood,
+ *   "instrumental", the hook, who and what the sample is (sample hooks), its treatment, the
+ *   signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd percussion
+ *   sound (some rolls), hats, space, mix.
  */
 const { createRng } = require('../core/rng');
 const shared = require('../data/shared');
@@ -14,16 +15,27 @@ const { SUNO } = require('../data/suno');
 
 const joinDecisions = (decisions) => decisions.filter(Boolean).join(', ');
 
+/** "bittersweet minor key" with a tonic of F# reads "bittersweet F# minor key". */
+const withTonic = (colour, tonic) => colour.replace(/\b(minor|major) key\b/, `${tonic} $1 key`);
+
+/** One phrase for what the sampled record is: whose voice (if it is a voice) and how it feels. */
+function sampleCharacter(parts) {
+  if (!parts.emotion) return null;
+  return parts.voice ? `the sample is ${parts.voice.text} sounding ${parts.emotion.text}` : `the sample sounds ${parts.emotion.text}`;
+}
+
 function renderStyle(recipe) {
   const p = recipe.parts;
   return joinDecisions([
     p.scene.text,
     `${recipe.bpm} BPM${recipe.halfTime ? ' half-time' : ''}`,
     p.tempo.text,
-    p.colour.text,
+    p.timing && p.timing.text,
+    withTonic(p.colour.text, recipe.tonic),
     p.mood.text,
     'instrumental',
     `${p.hook.text} as the hook`,
+    sampleCharacter(p),
     p.treatment && p.treatment.text,
     p.signature && p.signature.text,
     p.structure.styleNote,
@@ -65,4 +77,4 @@ function render(recipe) {
   return { style: renderStyle(recipe), lyrics: renderLyrics(recipe), exclude: renderExclude(recipe), title: renderTitle(recipe), sliders: renderSliders(recipe) };
 }
 
-module.exports = { render };
+module.exports = { render, renderStyle };

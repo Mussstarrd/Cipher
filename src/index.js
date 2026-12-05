@@ -26,6 +26,7 @@ function generate(options = {}) {
     sound: { id: recipe.sound.id, name: recipe.sound.name },
     bpm: recipe.bpm,
     halfTime: recipe.halfTime,
+    tonic: recipe.tonic,
     density: recipe.density,
     hook: { id: recipe.parts.hook.id, name: recipe.parts.hook.name, vocal: !!recipe.parts.hook.vocal },
     picks: recipe.picks,

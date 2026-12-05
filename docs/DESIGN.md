@@ -16,7 +16,7 @@ Neither research pass rendered anything. Both are evidence about words and recor
 
 - One hook object, one or two bars long, that a listener could point at. Very often a sample.
 - Three or four elements. The 808 is often the only bass.
-- Two tempo zones: half-time (written about 124 to 170) and straight 86 to 104. Nothing in between.
+- Two tempo zones: half-time (written about 124 to 170) and straight 86 to 104. Nothing in between. The owner's own baseline (2026-12-05) is 85 to 95, or the same thing counted double: about two rolls in three are written 85 to 95, or 170 to 190 half-time, and the rest keep the other half-time zones.
 - Drums are the loudest and driest thing. The hook is distant, thin or chopped.
 - Arrangement is by muting (the hook sits out, the 808 leaves) or by a hard cut into a second beat. No builds.
 - Syncopation comes from one voice moving while the drums hold: a missing kick, a late 808, a chop between the kicks.
@@ -45,7 +45,7 @@ Scene words changed for the same reason: "boom bap" carries jazz and scratches i
 
 ## The prompt
 
-**Styles**: scene, tempo, tempo feel, key colour, mood, `instrumental`, the hook, its treatment, a signature (full rolls only), a beat-switch note (when rolled), bass, kick, snare, rhythmic feel, a statement that the drums are one loop (every roll without a beat switch), one odd percussion sound with its own cadence (about a third of rolls), hats (full rolls only), space, mix. Most important first, because the head of the field carries the most weight.
+**Styles**: scene, tempo, tempo feel, off-grid timing (about seven rolls in ten), key colour with a tonic, mood, `instrumental`, the hook, who and what the sample is (sample hooks), its treatment, a signature (full rolls only), a beat-switch note (when rolled), bass, kick, snare, rhythmic feel, a statement that the drums are one loop (every roll without a beat switch), one odd percussion sound with its own cadence (a little under half of rolls), hats (full rolls only), space, mix. Most important first, because the head of the field carries the most weight. The field stays at or under 640 characters: the timing and percussion extras are left out of a roll they would push past that.
 
 **Lyrics**: `[Instrumental]`, one to four section tags, `[End]`. Only `Hook`, `Verse` and `Beat Switch`. `Intro`, `Bridge`, `Break`, `Pre-Chorus` and `Outro` are never written: published layouts use them for risers, dropouts and re-entries.
 
@@ -55,11 +55,15 @@ Scene words changed for the same reason: "boom bap" carries jazz and scratches i
 
 **Percussion cadence** (same day: "sounds offbeat but actually on beat, hopping on and off, waltz cadence"). `PERCS` in `src/data/shared.js`: one odd percussion sound that hops on and off the beat or counts in threes over the four-beat drums, plus a kick feel that counts in threes against the snare. A constant part of the loop, never a section marker.
 
+**Timing** (owner, 2026-12-05: "syncopation or twitchy, slur or ride off beat and back on beat, like third beat or waltz cadence, non quantized"). `TIMINGS` in `src/data/shared.js`: one phrase saying the hits sit off the grid (a snare that drags late and jumps back, a kick that comes early, every third hit early, a three-count cadence over the four-beat bar), written straight after the tempo. "Hard straight drums dead on the grid" was removed, the two twitch snares are rolled more, and the percussion share went from a third to a little under half. Only "off-grid" and "unquantized" have any published use (one source); "swing", "shuffle" and "bounce" are jazz and funk words and stay banned.
+
+**Samples** (same day: "always the same key, the same generalized descriptors, the same voice with the same emotion"). Three levers. More sources: a work-song chant, an opera note, an Eastern European choir, strings and piano "sampled off an old record", a 1960s string sample. A feeling of its own for every sample hook (`EMOTIONS`: "the sample sounds mournful and heavy"), separate from the mood of the beat. And for a sampled voice that does not already say whose it is, who is on the record (`VOICES`: "the sample is a hoarse old man's voice sounding weary and worn down", or a choir of women, a crowd of men). Both are rated slots. The risk: the more a voice is described, the more Suno may treat it as a singer; the "Singing or rapping" reason now blames the voice as well as the hook. A tonic is also written into the key colour ("bittersweet F# minor key"), one of twelve, unrated: published testing says Suno mostly ignores a written key in hip hop (research/07 3.3), so expect little from it.
+
 **Density**: about four rolls in ten are sparse (seven in ten for Moody 808): no hats, no signature, and a space phrase.
 
 ## The rating loop
 
-A roll is a set of picks: `{ sound, density, scene, tempo, colour, mood, hook, treatment, bass, kick, snare, feel, space, mix, structure, hats, signature }`.
+A roll is a set of picks: `{ sound, density, scene, tempo, timing, colour, mood, hook, voice, emotion, treatment, bass, kick, snare, feel, steady, perc, space, mix, structure, hats, signature }` (some only on some rolls).
 
 - **Banger**: every pick gets one vote up.
 - **Trash**, with reasons: only the slots a reason points at get a vote down ("Fills, lead-ins, scratches" blames structure, hats, feel and snare). With no reason, every pick gets half a vote down.
@@ -74,5 +78,6 @@ Ratings are stored in the browser and mirrored to the page's `ratings` collectio
 - One take says little. Suno's takes differ more than small prompt edits do. Rate after two or more takes of the same prompt.
 - A vote is shared by every pick in the roll, so early weights are noisy. They settle after a few dozen ratings.
 - A vocal chop or choir hook may come back sung. That is what the page's switch and the "Singing or rapping" reason are for.
-- Key is nearly ignored by Suno and BPM is a soft hint.
+- Key is nearly ignored by Suno and BPM is a soft hint: a tempo written 180 half-time and one written 90 may come back the same.
+- The first four ratings (2026-12-05) were all Bangers and all Triumph: three on the low-mids soul sample, three at 86 to 89 BPM. Good news, thin evidence.
 - MIDI in Create exists (2026-11-04) but takes no Styles, Lyrics or Exclude text and counts as a reference, so it is not used.

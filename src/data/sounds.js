@@ -17,17 +17,31 @@
  *   treated  the text already says how the sound is processed, so no treatment is rolled
  *   tags     what the hook brings with it; shared entries with a matching `avoidWith` are not
  *            rolled beside it (a military snare beside brass reads as a marching band)
+ *   voice    'solo' or 'group': the hook is a sampled voice whose text does not say whose, so the
+ *            roll says who is singing on the record that was sampled (VOICES in src/data/shared.js)
+ *
+ * A hook that is a sample (kind sample or sped, or one with a `voice`) also takes an emotion of its
+ * own (EMOTIONS): the owner heard every sample come back as the same voice with the same feeling.
+ *
+ * Tempos: the owner's baseline is 85 to 95 BPM or the same thing counted double (170 to 190 written
+ * half-time). About two rolls in three land there; the rest keep the other zones of the hit records.
+ * A key colour says "minor key" or "major key"; the roll writes a tonic in front of it.
  *
  * `exclude` is the one bare noun a sound adds to the Exclude list: its nearest wrong genre.
  *
  * Watched words (kept on purpose, flagged by the lexicon research as pop-leaning; the ratings will
  * decide): "triumphant" and "major key", both only in the Triumph sound.
  */
+const BASE = [85, 95];
+const BASE_DOUBLE = [170, 190];
+
 const SHARED_HOOKS = {
   synthBrassChords: { id: 'synth-brass-chords', kind: 'line', name: 'the synth brass', text: 'slow regal synth brass chords', tags: ['brass'] },
   lowChoirHits: { id: 'low-choir-hits', kind: 'hit', name: 'the choir hits', text: 'deep low male choir hits', vocal: true },
-  oneWordVox: { id: 'one-word-vox', kind: 'sample', name: 'the vocal chop', text: 'a one-word vocal sample', vocal: true },
+  oneWordVox: { id: 'one-word-vox', kind: 'sample', name: 'the vocal chop', text: 'a one-word vocal sample', vocal: true, voice: 'solo' },
   soulLowMids: { id: 'soul-low-mids', kind: 'sample', name: 'the soul sample', text: 'an old soul sample with thick low mids' },
+  workChant: { id: 'work-chant', kind: 'sample', name: 'the chant', text: 'an old work song chant sample', vocal: true, voice: 'group' },
+  operaNote: { id: 'opera-note', kind: 'sample', name: 'the opera sample', text: 'an old opera sample of one long held note', vocal: true, voice: 'solo', weight: 0.6 },
 };
 
 const SHARED_SIGNATURES = {
@@ -50,9 +64,10 @@ const SOUNDS = [
       { id: 'southern-minimal', text: 'hard minimal southern trap' },
     ],
     tempos: [
-      { id: 'boss-slow-half', bpm: [124, 144], halfTime: true, text: 'slow half-time knock' },
-      { id: 'boss-up-half', bpm: [146, 158], halfTime: true, text: 'heavy half-time knock' },
-      { id: 'boss-straight', bpm: [90, 104], halfTime: false, text: 'steady and hard' },
+      { id: 'boss-straight', bpm: BASE, halfTime: false, weight: 2, text: 'steady and hard' },
+      { id: 'boss-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1.25, text: 'slow heavy knock' },
+      { id: 'boss-slow-half', bpm: [124, 144], halfTime: true, weight: 0.75, text: 'slow half-time knock' },
+      { id: 'boss-up-half', bpm: [146, 158], halfTime: true, weight: 0.75, text: 'heavy half-time knock' },
     ],
     colours: [
       { id: 'minor-dark', text: 'dark minor key' },
@@ -77,6 +92,7 @@ const SOUNDS = [
       { id: 'organ-climb', kind: 'line', name: 'the organ line', text: 'an eerie minor organ line climbing five notes' },
       { id: 'dark-bells', kind: 'line', name: 'the bell melody', text: 'a dark bell melody of four notes' },
       SHARED_HOOKS.soulLowMids,
+      SHARED_HOOKS.workChant,
     ],
     signatures: [
       { id: 'slow-over-fast', text: 'a slow melody of long notes over fast tense hats' },
@@ -102,8 +118,9 @@ const SOUNDS = [
       { id: 'street-gritty', text: 'gritty street hip hop' },
     ],
     tempos: [
-      { id: 'triumph-straight', bpm: [86, 100], halfTime: false, text: 'steady and heavy' },
-      { id: 'triumph-half', bpm: [126, 150], halfTime: true, text: 'slow half-time knock' },
+      { id: 'triumph-straight', bpm: BASE, halfTime: false, weight: 2, text: 'steady and heavy' },
+      { id: 'triumph-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1.25, text: 'slow proud knock' },
+      { id: 'triumph-half', bpm: [126, 150], halfTime: true, weight: 1.5, text: 'slow half-time knock' },
     ],
     colours: [
       { id: 'minor-bittersweet', text: 'bittersweet minor key' },
@@ -117,14 +134,18 @@ const SOUNDS = [
       { id: 'hardwon-proud', text: 'hard-won and proud' },
     ],
     hooks: [
-      { id: 'soul-vox-up', kind: 'sped', name: 'the soul chop', text: 'a pitched-up soul vocal sample', vocal: true },
+      { id: 'soul-vox-up', kind: 'sped', name: 'the soul chop', text: 'a pitched-up soul vocal sample', vocal: true, voice: 'solo' },
       { id: 'soul-strings-up', kind: 'sped', name: 'the string sample', text: 'a pitched-up soul string sample' },
       { id: 'soul-strings-keys', kind: 'sample', name: 'the soul sample', text: 'a 1970s soul sample of strings and keys' },
-      { id: 'soul-choir', kind: 'sample', name: 'the choir chop', text: 'a soul choir sample', vocal: true },
+      { id: 'soul-choir', kind: 'sample', name: 'the choir chop', text: 'a soul choir sample', vocal: true, voice: 'group' },
       { id: 'soul-piano', kind: 'sample', name: 'the piano chop', text: 'a soul piano sample' },
       { id: 'soul-last-bar', kind: 'sample', name: 'the soul loop', text: 'the last bar of an old soul song looped so it hangs' },
       SHARED_HOOKS.lowChoirHits,
       SHARED_HOOKS.soulLowMids,
+      { id: 'soul-60s-strings', kind: 'sample', name: 'the string sample', text: 'a 1960s soul sample of weeping strings' },
+      { id: 'low-piano-record', kind: 'sample', name: 'the piano sample', text: 'two low piano chords sampled off an old record' },
+      SHARED_HOOKS.workChant,
+      SHARED_HOOKS.operaNote,
       { id: 'string-climb', kind: 'line', name: 'the string line', text: 'a climbing string melody of four notes' },
       SHARED_HOOKS.synthBrassChords,
     ],
@@ -151,9 +172,10 @@ const SOUNDS = [
       { id: 'hardcore-dark', text: 'dark hardcore hip hop' },
     ],
     tempos: [
-      { id: 'dark-half', bpm: [130, 150], halfTime: true, text: 'tense half-time knock' },
-      { id: 'dark-fast-half', bpm: [152, 168], halfTime: true, text: 'slow pulse with a restless top' },
-      { id: 'dark-straight', bpm: [88, 100], halfTime: false, text: 'steady and tense' },
+      { id: 'dark-straight', bpm: BASE, halfTime: false, weight: 2, text: 'steady and tense' },
+      { id: 'dark-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1.25, text: 'slow tense knock' },
+      { id: 'dark-half', bpm: [130, 150], halfTime: true, weight: 0.75, text: 'tense half-time knock' },
+      { id: 'dark-fast-half', bpm: [152, 168], halfTime: true, weight: 0.75, text: 'slow pulse with a restless top' },
     ],
     colours: [
       { id: 'minor-dark', text: 'dark minor key' },
@@ -168,7 +190,10 @@ const SOUNDS = [
     ],
     hooks: [
       { id: 'chant', kind: 'sample', name: 'the chant', text: 'a wordless male chant sample', vocal: true },
-      { id: 'old-choir', kind: 'sample', name: 'the choir sample', text: 'an old choir sample', vocal: true },
+      { id: 'old-choir', kind: 'sample', name: 'the choir sample', text: 'an old choir sample', vocal: true, voice: 'group' },
+      { id: 'eastern-choir', kind: 'sample', name: 'the choir sample', text: 'an old Eastern European choir sample', vocal: true, voice: 'group' },
+      SHARED_HOOKS.operaNote,
+      { id: 'old-strings-record', kind: 'sample', name: 'the string sample', text: 'a tense string phrase sampled off an old record' },
       { id: 'eerie-choir-hits', kind: 'hit', name: 'the choir hits', text: 'low eerie choir hits', vocal: true },
       SHARED_HOOKS.oneWordVox,
       { id: 'cold-bell', kind: 'line', name: 'the bell', text: 'a single cold bell note with a long dark tail' },
@@ -203,9 +228,10 @@ const SOUNDS = [
       { id: 'late-night-hiphop', text: 'moody late-night hip hop' },
     ],
     tempos: [
-      { id: 'moody-half', bpm: [138, 154], halfTime: true, text: 'slow and floating' },
-      { id: 'moody-up-half', bpm: [156, 170], halfTime: true, text: 'a slow pulse that hovers' },
-      { id: 'moody-straight', bpm: [88, 100], halfTime: false, text: 'unhurried' },
+      { id: 'moody-straight', bpm: BASE, halfTime: false, weight: 2, text: 'unhurried' },
+      { id: 'moody-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1.25, text: 'slow and heavy-lidded' },
+      { id: 'moody-half', bpm: [138, 154], halfTime: true, weight: 0.75, text: 'slow and floating' },
+      { id: 'moody-up-half', bpm: [156, 168], halfTime: true, weight: 0.75, text: 'a slow pulse that hovers' },
     ],
     colours: [
       { id: 'minor-dark', text: 'dark minor key' },
@@ -222,8 +248,8 @@ const SOUNDS = [
       { id: 'muffled-piano', kind: 'line', name: 'the piano loop', text: 'a muffled piano loop heard from the next room', treated: true },
       { id: 'piano-note', kind: 'hit', name: 'the piano note', text: 'one low piano note with a long tail' },
       { id: 'dark-pad', kind: 'pad', name: 'the pad', text: 'a muffled dark pad holding two chords', treated: true },
-      { id: 'choir-wall', kind: 'pad', name: 'the choir', text: 'a pitched-down choir pad heard through a wall', vocal: true, treated: true },
-      { id: 'vox-smear', kind: 'pad', name: 'the vocal sample', text: 'a pitched-down vocal sample smeared into a pad', vocal: true, treated: true },
+      { id: 'choir-wall', kind: 'pad', name: 'the choir', text: 'a pitched-down choir pad heard through a wall', vocal: true, treated: true, voice: 'group' },
+      { id: 'vox-smear', kind: 'pad', name: 'the vocal sample', text: 'a pitched-down vocal sample smeared into a pad', vocal: true, treated: true, voice: 'solo' },
       { id: 'lonely-bell', kind: 'line', name: 'the bell', text: 'a lonely bell melody of few notes' },
       { id: 'buzz-synth', kind: 'line', name: 'the synth line', text: 'a thin buzzing synth line stepping down three notes' },
       { id: 'soul-murmur', kind: 'pad', name: 'the soul sample', text: 'an old soul sample filtered down to a murmur', treated: true },

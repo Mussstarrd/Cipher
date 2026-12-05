@@ -216,6 +216,10 @@
       <div class="field-head"><span class="label">Exclude Styles</span><span class="count" id="count-exclude"></span><button type="button" class="copy" data-copy="exclude">Copy</button></div>
       <pre class="well" id="exclude"></pre>
     </div>
+    <div class="field">
+      <div class="field-head"><span class="label">Sliders, under Exclude Styles</span></div>
+      <ul class="chips" id="sliders"></ul>
+    </div>
   </main>
 
   <section class="rate" aria-labelledby="rate-title">
@@ -308,6 +312,7 @@ function generate(options = {}) {
     sound: { id: recipe.sound.id, name: recipe.sound.name },
     bpm: recipe.bpm,
     halfTime: recipe.halfTime,
+    tonic: recipe.tonic,
     density: recipe.density,
     hook: { id: recipe.parts.hook.id, name: recipe.parts.hook.name, vocal: !!recipe.parts.hook.vocal },
     picks: recipe.picks,
@@ -330,9 +335,14 @@ module.exports = { generate, SOUNDS, SUNO, learn, catalogue, format };
 const { createRng, toSeed, randomSeed } = require('src/core/rng.js');
 const { SOUNDS } = require('src/data/sounds.js');
 const shared = require('src/data/shared.js');
+const { SUNO } = require('src/data/suno.js');
+const { renderStyle } = require('src/domain/render.js');
 
 const SOUND_BY_ID = new Map(SOUNDS.map((s) => [s.id, s]));
 const DEFAULT_SPARSE_SHARE = 0.4;
+
+/** A hook that is a sample of a record: it has a source, so it can have a voice and a feeling of its own. */
+const isSample = (hook) => hook.kind === 'sample' || hook.kind === 'sped' || !!hook.voice;
 
 /**
  * @typedef {Object} RollOptions
@@ -345,7 +355,7 @@ const DEFAULT_SPARSE_SHARE = 0.4;
 
 /**
  * @param {RollOptions} [options]
- * @returns {{seed: number, sound: object, bpm: number, halfTime: boolean, density: 'sparse'|'full',
+ * @returns {{seed: number, sound: object, bpm: number, halfTime: boolean, tonic: string, density: 'sparse'|'full',
  *   parts: Record<string, {id: string, text: string}>, picks: Record<string, string>}}
  */
 function roll(options = {}) {
@@ -384,20 +394,35 @@ function roll(options = {}) {
   };
   // A hook whose text already says how it is processed takes no treatment.
   if (!hook.treated) parts.treatment = choose('treatment', shared.TREATMENTS.filter((t) => t.fits.includes(hook.kind)));
+  // A sample gets a feeling of its own, and a sampled voice gets a person or a group behind it.
+  if (hook.voice) parts.voice = choose('voice', shared.VOICES.filter((v) => v.fits.includes(hook.voice)));
+  if (isSample(hook)) parts.emotion = choose('emotion', shared.EMOTIONS);
   // A beat switch describes its own drums; every other roll says its drums are one loop.
   if (!parts.structure.styleNote) parts.steady = choose('steady', shared.STEADY);
-  // About a third of rolls carry one odd percussion sound with a cadence of its own.
-  if (rng.chance(shared.PERC_SHARE)) parts.perc = choose('perc', shared.PERCS);
   // A sparse roll is few sounds: it carries no hats and no second idea.
-  if (density === 'full') {
-    parts.hats = choose('hats', shared.HATS);
-    parts.signature = choose('signature', sound.signatures);
-  }
+  if (density === 'full') parts.hats = choose('hats', shared.HATS);
 
-  const picks = { sound: sound.id, density };
-  for (const [slot, item] of Object.entries(parts)) picks[slot] = item.id;
+  const recipe = {
+    seed, sound, bpm: rng.int(tempo.bpm[0], tempo.bpm[1]), halfTime: tempo.halfTime, tonic: rng.pick(shared.TONICS), density, parts,
+    titleSeed: rng.int(0, 1e9),
+  };
+  // Extras, each kept only while the Style field stays short. A full roll carries a second idea
+  // (left out only in the rare roll that is already long); most rolls say the drums sit off the
+  // grid; a little under half carry one odd percussion sound with a cadence of its own.
+  if (density === 'full') addIfShort(recipe, 'signature', choose('signature', sound.signatures));
+  addIfShort(recipe, 'timing', rng.chance(shared.TIMING_SHARE) && choose('timing', shared.TIMINGS));
+  addIfShort(recipe, 'perc', rng.chance(shared.PERC_SHARE) && choose('perc', shared.PERCS));
 
-  return { seed, sound, bpm: rng.int(tempo.bpm[0], tempo.bpm[1]), halfTime: tempo.halfTime, density, parts, picks, titleSeed: rng.int(0, 1e9) };
+  recipe.picks = { sound: sound.id, density };
+  for (const [slot, item] of Object.entries(parts)) recipe.picks[slot] = item.id;
+  return recipe;
+}
+
+/** Adds an optional part unless it would push the Style field past its target length. */
+function addIfShort(recipe, slot, item) {
+  if (!item) return;
+  recipe.parts[slot] = item;
+  if (renderStyle(recipe).length > SUNO.styleTarget.maxChars) delete recipe.parts[slot];
 }
 
 function pickSound(requested, choose) {
@@ -499,17 +524,31 @@ module.exports = { createRng, toSeed, randomSeed };
  *   treated  the text already says how the sound is processed, so no treatment is rolled
  *   tags     what the hook brings with it; shared entries with a matching `avoidWith` are not
  *            rolled beside it (a military snare beside brass reads as a marching band)
+ *   voice    'solo' or 'group': the hook is a sampled voice whose text does not say whose, so the
+ *            roll says who is singing on the record that was sampled (VOICES in src/data/shared.js)
+ *
+ * A hook that is a sample (kind sample or sped, or one with a `voice`) also takes an emotion of its
+ * own (EMOTIONS): the owner heard every sample come back as the same voice with the same feeling.
+ *
+ * Tempos: the owner's baseline is 85 to 95 BPM or the same thing counted double (170 to 190 written
+ * half-time). About two rolls in three land there; the rest keep the other zones of the hit records.
+ * A key colour says "minor key" or "major key"; the roll writes a tonic in front of it.
  *
  * `exclude` is the one bare noun a sound adds to the Exclude list: its nearest wrong genre.
  *
  * Watched words (kept on purpose, flagged by the lexicon research as pop-leaning; the ratings will
  * decide): "triumphant" and "major key", both only in the Triumph sound.
  */
+const BASE = [85, 95];
+const BASE_DOUBLE = [170, 190];
+
 const SHARED_HOOKS = {
   synthBrassChords: { id: 'synth-brass-chords', kind: 'line', name: 'the synth brass', text: 'slow regal synth brass chords', tags: ['brass'] },
   lowChoirHits: { id: 'low-choir-hits', kind: 'hit', name: 'the choir hits', text: 'deep low male choir hits', vocal: true },
-  oneWordVox: { id: 'one-word-vox', kind: 'sample', name: 'the vocal chop', text: 'a one-word vocal sample', vocal: true },
+  oneWordVox: { id: 'one-word-vox', kind: 'sample', name: 'the vocal chop', text: 'a one-word vocal sample', vocal: true, voice: 'solo' },
   soulLowMids: { id: 'soul-low-mids', kind: 'sample', name: 'the soul sample', text: 'an old soul sample with thick low mids' },
+  workChant: { id: 'work-chant', kind: 'sample', name: 'the chant', text: 'an old work song chant sample', vocal: true, voice: 'group' },
+  operaNote: { id: 'opera-note', kind: 'sample', name: 'the opera sample', text: 'an old opera sample of one long held note', vocal: true, voice: 'solo', weight: 0.6 },
 };
 
 const SHARED_SIGNATURES = {
@@ -532,9 +571,10 @@ const SOUNDS = [
       { id: 'southern-minimal', text: 'hard minimal southern trap' },
     ],
     tempos: [
-      { id: 'boss-slow-half', bpm: [124, 144], halfTime: true, text: 'slow half-time knock' },
-      { id: 'boss-up-half', bpm: [146, 158], halfTime: true, text: 'heavy half-time knock' },
-      { id: 'boss-straight', bpm: [90, 104], halfTime: false, text: 'steady and hard' },
+      { id: 'boss-straight', bpm: BASE, halfTime: false, weight: 2, text: 'steady and hard' },
+      { id: 'boss-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1.25, text: 'slow heavy knock' },
+      { id: 'boss-slow-half', bpm: [124, 144], halfTime: true, weight: 0.75, text: 'slow half-time knock' },
+      { id: 'boss-up-half', bpm: [146, 158], halfTime: true, weight: 0.75, text: 'heavy half-time knock' },
     ],
     colours: [
       { id: 'minor-dark', text: 'dark minor key' },
@@ -559,6 +599,7 @@ const SOUNDS = [
       { id: 'organ-climb', kind: 'line', name: 'the organ line', text: 'an eerie minor organ line climbing five notes' },
       { id: 'dark-bells', kind: 'line', name: 'the bell melody', text: 'a dark bell melody of four notes' },
       SHARED_HOOKS.soulLowMids,
+      SHARED_HOOKS.workChant,
     ],
     signatures: [
       { id: 'slow-over-fast', text: 'a slow melody of long notes over fast tense hats' },
@@ -584,8 +625,9 @@ const SOUNDS = [
       { id: 'street-gritty', text: 'gritty street hip hop' },
     ],
     tempos: [
-      { id: 'triumph-straight', bpm: [86, 100], halfTime: false, text: 'steady and heavy' },
-      { id: 'triumph-half', bpm: [126, 150], halfTime: true, text: 'slow half-time knock' },
+      { id: 'triumph-straight', bpm: BASE, halfTime: false, weight: 2, text: 'steady and heavy' },
+      { id: 'triumph-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1.25, text: 'slow proud knock' },
+      { id: 'triumph-half', bpm: [126, 150], halfTime: true, weight: 1.5, text: 'slow half-time knock' },
     ],
     colours: [
       { id: 'minor-bittersweet', text: 'bittersweet minor key' },
@@ -599,14 +641,18 @@ const SOUNDS = [
       { id: 'hardwon-proud', text: 'hard-won and proud' },
     ],
     hooks: [
-      { id: 'soul-vox-up', kind: 'sped', name: 'the soul chop', text: 'a pitched-up soul vocal sample', vocal: true },
+      { id: 'soul-vox-up', kind: 'sped', name: 'the soul chop', text: 'a pitched-up soul vocal sample', vocal: true, voice: 'solo' },
       { id: 'soul-strings-up', kind: 'sped', name: 'the string sample', text: 'a pitched-up soul string sample' },
       { id: 'soul-strings-keys', kind: 'sample', name: 'the soul sample', text: 'a 1970s soul sample of strings and keys' },
-      { id: 'soul-choir', kind: 'sample', name: 'the choir chop', text: 'a soul choir sample', vocal: true },
+      { id: 'soul-choir', kind: 'sample', name: 'the choir chop', text: 'a soul choir sample', vocal: true, voice: 'group' },
       { id: 'soul-piano', kind: 'sample', name: 'the piano chop', text: 'a soul piano sample' },
       { id: 'soul-last-bar', kind: 'sample', name: 'the soul loop', text: 'the last bar of an old soul song looped so it hangs' },
       SHARED_HOOKS.lowChoirHits,
       SHARED_HOOKS.soulLowMids,
+      { id: 'soul-60s-strings', kind: 'sample', name: 'the string sample', text: 'a 1960s soul sample of weeping strings' },
+      { id: 'low-piano-record', kind: 'sample', name: 'the piano sample', text: 'two low piano chords sampled off an old record' },
+      SHARED_HOOKS.workChant,
+      SHARED_HOOKS.operaNote,
       { id: 'string-climb', kind: 'line', name: 'the string line', text: 'a climbing string melody of four notes' },
       SHARED_HOOKS.synthBrassChords,
     ],
@@ -633,9 +679,10 @@ const SOUNDS = [
       { id: 'hardcore-dark', text: 'dark hardcore hip hop' },
     ],
     tempos: [
-      { id: 'dark-half', bpm: [130, 150], halfTime: true, text: 'tense half-time knock' },
-      { id: 'dark-fast-half', bpm: [152, 168], halfTime: true, text: 'slow pulse with a restless top' },
-      { id: 'dark-straight', bpm: [88, 100], halfTime: false, text: 'steady and tense' },
+      { id: 'dark-straight', bpm: BASE, halfTime: false, weight: 2, text: 'steady and tense' },
+      { id: 'dark-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1.25, text: 'slow tense knock' },
+      { id: 'dark-half', bpm: [130, 150], halfTime: true, weight: 0.75, text: 'tense half-time knock' },
+      { id: 'dark-fast-half', bpm: [152, 168], halfTime: true, weight: 0.75, text: 'slow pulse with a restless top' },
     ],
     colours: [
       { id: 'minor-dark', text: 'dark minor key' },
@@ -650,7 +697,10 @@ const SOUNDS = [
     ],
     hooks: [
       { id: 'chant', kind: 'sample', name: 'the chant', text: 'a wordless male chant sample', vocal: true },
-      { id: 'old-choir', kind: 'sample', name: 'the choir sample', text: 'an old choir sample', vocal: true },
+      { id: 'old-choir', kind: 'sample', name: 'the choir sample', text: 'an old choir sample', vocal: true, voice: 'group' },
+      { id: 'eastern-choir', kind: 'sample', name: 'the choir sample', text: 'an old Eastern European choir sample', vocal: true, voice: 'group' },
+      SHARED_HOOKS.operaNote,
+      { id: 'old-strings-record', kind: 'sample', name: 'the string sample', text: 'a tense string phrase sampled off an old record' },
       { id: 'eerie-choir-hits', kind: 'hit', name: 'the choir hits', text: 'low eerie choir hits', vocal: true },
       SHARED_HOOKS.oneWordVox,
       { id: 'cold-bell', kind: 'line', name: 'the bell', text: 'a single cold bell note with a long dark tail' },
@@ -685,9 +735,10 @@ const SOUNDS = [
       { id: 'late-night-hiphop', text: 'moody late-night hip hop' },
     ],
     tempos: [
-      { id: 'moody-half', bpm: [138, 154], halfTime: true, text: 'slow and floating' },
-      { id: 'moody-up-half', bpm: [156, 170], halfTime: true, text: 'a slow pulse that hovers' },
-      { id: 'moody-straight', bpm: [88, 100], halfTime: false, text: 'unhurried' },
+      { id: 'moody-straight', bpm: BASE, halfTime: false, weight: 2, text: 'unhurried' },
+      { id: 'moody-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1.25, text: 'slow and heavy-lidded' },
+      { id: 'moody-half', bpm: [138, 154], halfTime: true, weight: 0.75, text: 'slow and floating' },
+      { id: 'moody-up-half', bpm: [156, 168], halfTime: true, weight: 0.75, text: 'a slow pulse that hovers' },
     ],
     colours: [
       { id: 'minor-dark', text: 'dark minor key' },
@@ -704,8 +755,8 @@ const SOUNDS = [
       { id: 'muffled-piano', kind: 'line', name: 'the piano loop', text: 'a muffled piano loop heard from the next room', treated: true },
       { id: 'piano-note', kind: 'hit', name: 'the piano note', text: 'one low piano note with a long tail' },
       { id: 'dark-pad', kind: 'pad', name: 'the pad', text: 'a muffled dark pad holding two chords', treated: true },
-      { id: 'choir-wall', kind: 'pad', name: 'the choir', text: 'a pitched-down choir pad heard through a wall', vocal: true, treated: true },
-      { id: 'vox-smear', kind: 'pad', name: 'the vocal sample', text: 'a pitched-down vocal sample smeared into a pad', vocal: true, treated: true },
+      { id: 'choir-wall', kind: 'pad', name: 'the choir', text: 'a pitched-down choir pad heard through a wall', vocal: true, treated: true, voice: 'group' },
+      { id: 'vox-smear', kind: 'pad', name: 'the vocal sample', text: 'a pitched-down vocal sample smeared into a pad', vocal: true, treated: true, voice: 'solo' },
       { id: 'lonely-bell', kind: 'line', name: 'the bell', text: 'a lonely bell melody of few notes' },
       { id: 'buzz-synth', kind: 'line', name: 'the synth line', text: 'a thin buzzing synth line stepping down three notes' },
       { id: 'soul-murmur', kind: 'pad', name: 'the soul sample', text: 'an old soul sample filtered down to a murmur', treated: true },
@@ -754,6 +805,51 @@ const TREATMENTS = [
   { id: 'dry', text: 'dry and loud up front', fits: ['sped', 'hit', 'line'] },
 ];
 
+/**
+ * Who is on the record that was sampled. The owner heard every sample come back as the same voice,
+ * so a sampled-voice hook that does not already say whose voice it is rolls one of these (`fits`
+ * matches the hook's `voice`: one person or a group). A fragment: the renderer writes
+ * "the sample is <voice> sounding <emotion>". Singer words (baritone, tenor, falsetto) stay banned;
+ * a voice is described by who it is and how high it sits.
+ */
+const VOICES = [
+  { id: 'woman-high', text: "a high clear woman's voice", fits: ['solo'] },
+  { id: 'woman-low', text: "a low husky woman's voice", fits: ['solo'] },
+  { id: 'man-deep', text: "a deep rough man's voice", fits: ['solo'] },
+  { id: 'man-old', text: "a hoarse old man's voice", fits: ['solo'] },
+  { id: 'man-high', text: "a high strained man's voice", fits: ['solo'] },
+  { id: 'woman-whisper', text: "a young woman's near whisper", fits: ['solo'] },
+  { id: 'men-low', text: 'a choir of low men', fits: ['group'] },
+  { id: 'women', text: 'a choir of women', fits: ['group'] },
+  { id: 'mixed', text: 'a mixed choir of men and women', fits: ['group'] },
+  { id: 'women-few', text: 'a small group of women', fits: ['group'] },
+  { id: 'men-crowd', text: 'a huge crowd of men', fits: ['group'] },
+];
+
+/**
+ * What the sample feels like, apart from the mood of the beat: a sad record under hard drums is the
+ * oldest trick there is. Rolled for every hook that is a sample. A fragment: "the sample sounds
+ * <emotion>". "Haunting", "eerie" and "cold" are trap words in research/11; the rest are plain
+ * feeling words the lexicon has no count for, so the ratings decide.
+ */
+const EMOTIONS = [
+  { id: 'mournful', text: 'mournful and heavy' },
+  { id: 'pleading', text: 'pleading and desperate' },
+  { id: 'haunting', text: 'haunting and far away' },
+  { id: 'eerie', text: 'eerie and hollow' },
+  { id: 'aching', text: 'aching and raw' },
+  { id: 'furious', text: 'furious and strained' },
+  { id: 'weary', text: 'weary and worn down' },
+  { id: 'regal', text: 'regal and unhurried' },
+  { id: 'cold', text: 'cold and detached' },
+  { id: 'unbroken', text: 'proud and unbroken' },
+  { id: 'warning', text: 'like a warning' },
+  { id: 'lament', text: 'like a lament' },
+];
+
+/** Tonics, written in front of "minor key" or "major key". Not rated: Suno treats a written key as a hint at most (research/07 3.3). */
+const TONICS = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'];
+
 const KICKS = [
   { id: 'knock', text: 'hard knocking kick' },
   { id: 'punch', text: 'hard punchy kick' },
@@ -768,8 +864,8 @@ const KICKS = [
  */
 const SNARES = [
   { id: 'military', text: 'snappy military snare with one dry crack', weight: 1.5, avoidWith: ['brass'] },
-  { id: 'military-twitch', text: 'snappy military snare with a ghost tap beside each hit', avoidWith: ['brass'] },
-  { id: 'twitch', text: 'tight snare with a quiet second tap right beside each hit' },
+  { id: 'military-twitch', text: 'snappy military snare with a ghost tap beside each hit', weight: 1.5, avoidWith: ['brass'] },
+  { id: 'twitch', text: 'tight snare with a quiet second tap right beside each hit', weight: 1.5 },
   { id: 'snappy', text: 'crisp snappy snare' },
   { id: 'crack', text: 'tight hard snare crack' },
   { id: 'clap-snare', text: 'sharp clap layered with a tight snare' },
@@ -789,20 +885,38 @@ const FEELS = [
   { id: 'late-808', text: 'the 808 lands late and holds' },
   { id: 'hook-kick-turns', text: 'the hook and the kick take turns' },
   { id: 'hook-between', text: 'the hook lands between the kicks' },
-  { id: 'off-grid', text: 'off-grid broken kick placement' },
-  { id: 'late-snare', text: 'the snare always a hair late' },
   { id: 'stutter-step', text: 'stutter-step drum pattern' },
-  { id: 'straight-hard', text: 'hard straight drums dead on the grid' },
+  { id: 'kick-skips', text: 'the kick skips a beat then doubles up' },
   { id: 'threes-over-four', text: 'the kick counts in threes while the snare counts in fours' },
 ];
 
 /**
- * One odd percussion sound with a cadence of its own, on about a third of rolls: the owner's "off
+ * Micro-timing: the owner's "twitchy, non-quantized, slurs off the beat and back on, a third-beat
+ * or waltz cadence". The feel above says which voice moves; this says the hits do not sit on the
+ * grid. Written straight after the tempo, where Suno weighs it most, on about seven rolls in ten.
+ * "Off-grid" and "unquantized" are the only published words for this (research/11, one source);
+ * "swing", "shuffle" and "bounce" are jazz and funk words and stay banned.
+ */
+const TIMING_SHARE = 0.7;
+const TIMINGS = [
+  { id: 'unquantized', text: 'unquantized drums a little off the grid' },
+  { id: 'off-grid', text: 'off-grid broken kick placement' },
+  { id: 'late-snare', text: 'the snare always a hair late' },
+  { id: 'drag-snap', text: 'the snare drags late then jumps back on the beat' },
+  { id: 'kick-early', text: 'the kick jumps in early then lands dead on the one' },
+  { id: 'lean-catch', text: 'the drum loop leans late then catches up every bar' },
+  { id: 'third-early', text: 'every third drum hit lands a little early' },
+  { id: 'three-count', text: 'a limping three-count cadence over the four-beat bar' },
+  { id: 'twitch-kick', text: 'a twitchy double kick that stumbles into the beat' },
+];
+
+/**
+ * One odd percussion sound with a cadence of its own, on a little under half of rolls: the owner's "off
  * the beat but on the beat, hopping on and off". It is a constant part of the loop, like the snare
  * twitch, and never marks a section. Words from published trap prompts (research/11): "syncopated
  * percussion", "percussion accents", "metallic hits". "Rim" is a jazz-rap word and stays out.
  */
-const PERC_SHARE = 0.35;
+const PERC_SHARE = 0.45;
 const PERCS = [
   { id: 'hop', text: 'one odd percussion hit hopping on and off the beat' },
   { id: 'threes', text: 'a dry click counting in threes over the four-beat drums' },
@@ -902,7 +1016,36 @@ const EXCLUDE_VOCALS = { instrumental: ['vocals'], vocalHook: ['lead vocals', 'r
 const TITLE_A = ['Cold', 'Iron', 'Heavy', 'Last', 'Late', 'Black', 'Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Hard', 'Bare', 'Slow', 'Blood', 'Burnt', 'Steel', 'Dead', 'High', 'Low'];
 const TITLE_B = ['Crown', 'Verdict', 'Ledger', 'Altar', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Curfew', 'Oath', 'Furnace', 'Marble', 'Hunger', 'Rival', 'Sentence', 'Pulpit', 'Vault', 'Warning', 'Throne', 'Proof'];
 
-module.exports = { TREATMENTS, KICKS, SNARES, FEELS, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
+module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, KICKS, SNARES, FEELS, TIMINGS, TIMING_SHARE, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
+
+},
+'src/data/suno.js': function (module, exports, require) {
+'use strict';
+/**
+ * What this project believes about Suno, in one place. Sources: research/01-suno-platform.md and
+ * research/07-suno-practice-2026-11.md (community-grade evidence; see the grades there).
+ * Change a value only with a source, and note the date.
+ *
+ * Deliberately unused: uploads, Audio Influence, Cover, and MIDI in Create (launched 2026-11-04;
+ * Simple mode and v6-wild only, with no Styles, Lyrics, Exclude or sliders: research/11 section on
+ * MIDI). The owner's rule is that all steering is text and sliders.
+ */
+const SUNO = {
+  verifiedOn: '2026-11-23',
+  models: { default: 'v6', wild: 'v6-wild' },
+  limits: { style: 1000, lyrics: 5000, exclude: 1000, title: 80 },
+  /** A Style field is a list of decisions. Nobody recommends filling the 1000 characters. */
+  styleTarget: { minChars: 260, maxChars: 640, minDecisions: 10, maxDecisions: 18 },
+  settings: {
+    mode: 'Custom',
+    instrumental: true,
+    variety: 'Off',
+    maxMode: true,
+    duration: 'Custom, about 3:00',
+  },
+};
+
+module.exports = { SUNO };
 
 },
 'src/domain/render.js': function (module, exports, require) {
@@ -912,9 +1055,10 @@ module.exports = { TREATMENTS, KICKS, SNARES, FEELS, PERCS, PERC_SHARE, STEADY, 
  *
  * The Style field is a list of decisions, most important first (research/07: the model listens to
  * the genre, mood and era words and a few named sounds; long descriptions get averaged away):
- *   scene, tempo and feel, key colour, mood, "instrumental", the hook and its treatment,
- *   the signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd
- *   percussion sound (some rolls), hats, space, mix.
+ *   scene, tempo and feel, the off-grid timing (most rolls), key colour with its tonic, mood,
+ *   "instrumental", the hook, who and what the sample is (sample hooks), its treatment, the
+ *   signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd percussion
+ *   sound (some rolls), hats, space, mix.
  */
 const { createRng } = require('src/core/rng.js');
 const shared = require('src/data/shared.js');
@@ -922,16 +1066,27 @@ const { SUNO } = require('src/data/suno.js');
 
 const joinDecisions = (decisions) => decisions.filter(Boolean).join(', ');
 
+/** "bittersweet minor key" with a tonic of F# reads "bittersweet F# minor key". */
+const withTonic = (colour, tonic) => colour.replace(/\b(minor|major) key\b/, `${tonic} $1 key`);
+
+/** One phrase for what the sampled record is: whose voice (if it is a voice) and how it feels. */
+function sampleCharacter(parts) {
+  if (!parts.emotion) return null;
+  return parts.voice ? `the sample is ${parts.voice.text} sounding ${parts.emotion.text}` : `the sample sounds ${parts.emotion.text}`;
+}
+
 function renderStyle(recipe) {
   const p = recipe.parts;
   return joinDecisions([
     p.scene.text,
     `${recipe.bpm} BPM${recipe.halfTime ? ' half-time' : ''}`,
     p.tempo.text,
-    p.colour.text,
+    p.timing && p.timing.text,
+    withTonic(p.colour.text, recipe.tonic),
     p.mood.text,
     'instrumental',
     `${p.hook.text} as the hook`,
+    sampleCharacter(p),
     p.treatment && p.treatment.text,
     p.signature && p.signature.text,
     p.structure.styleNote,
@@ -973,36 +1128,7 @@ function render(recipe) {
   return { style: renderStyle(recipe), lyrics: renderLyrics(recipe), exclude: renderExclude(recipe), title: renderTitle(recipe), sliders: renderSliders(recipe) };
 }
 
-module.exports = { render };
-
-},
-'src/data/suno.js': function (module, exports, require) {
-'use strict';
-/**
- * What this project believes about Suno, in one place. Sources: research/01-suno-platform.md and
- * research/07-suno-practice-2026-11.md (community-grade evidence; see the grades there).
- * Change a value only with a source, and note the date.
- *
- * Deliberately unused: uploads, Audio Influence, Cover, and MIDI in Create (launched 2026-11-04;
- * Simple mode and v6-wild only, with no Styles, Lyrics, Exclude or sliders: research/11 section on
- * MIDI). The owner's rule is that all steering is text and sliders.
- */
-const SUNO = {
-  verifiedOn: '2026-11-23',
-  models: { default: 'v6', wild: 'v6-wild' },
-  limits: { style: 1000, lyrics: 5000, exclude: 1000, title: 80 },
-  /** A Style field is a list of decisions. Nobody recommends filling the 1000 characters. */
-  styleTarget: { minChars: 260, maxChars: 640, minDecisions: 10, maxDecisions: 18 },
-  settings: {
-    mode: 'Custom',
-    instrumental: true,
-    variety: 'Off',
-    maxMode: true,
-    duration: 'Custom, about 3:00',
-  },
-};
-
-module.exports = { SUNO };
+module.exports = { render, renderStyle };
 
 },
 'src/domain/qa.js': function (module, exports, require) {
@@ -1147,13 +1273,13 @@ module.exports = { DRIFT, NAMES };
 const REASONS = {
   jazzy: { label: 'Jazzy or funky', blames: ['hook', 'scene', 'signature', 'colour'] },
   edm: { label: 'EDM or techno', blames: ['hook', 'scene', 'hats', 'mix'] },
-  pop: { label: 'Pop or Disney', blames: ['hook', 'scene', 'colour', 'mood'] },
-  fills: { label: 'Fills, lead-ins, scratches', blames: ['structure', 'steady', 'hats', 'feel', 'snare', 'perc'] },
-  generic: { label: 'Generic, heard it before', blames: ['hook', 'treatment', 'signature', 'feel', 'perc'] },
+  pop: { label: 'Pop or Disney', blames: ['hook', 'scene', 'colour', 'mood', 'emotion'] },
+  fills: { label: 'Fills, lead-ins, scratches', blames: ['structure', 'steady', 'hats', 'feel', 'snare', 'perc', 'timing'] },
+  generic: { label: 'Generic, heard it before', blames: ['hook', 'voice', 'emotion', 'treatment', 'signature', 'feel', 'perc'] },
   busy: { label: 'Too busy, no space', blames: ['density', 'space', 'hats', 'signature', 'perc'] },
-  drums: { label: 'Weak drums', blames: ['kick', 'snare', 'mix', 'feel'] },
-  vocals: { label: 'Singing or rapping', blames: ['hook'] },
-  vibe: { label: 'Wrong vibe', blames: ['sound', 'mood', 'scene', 'tempo'] },
+  drums: { label: 'Weak drums', blames: ['kick', 'snare', 'mix', 'feel', 'timing'] },
+  vocals: { label: 'Singing or rapping', blames: ['hook', 'voice'] },
+  vibe: { label: 'Wrong vibe', blames: ['sound', 'mood', 'scene', 'tempo', 'emotion'] },
 };
 
 const VERDICTS = ['banger', 'ok', 'trash'];
@@ -1236,7 +1362,7 @@ const shared = require('src/data/shared.js');
 
 const SLOT_LABELS = {
   sound: 'Sound', density: 'Density', scene: 'Scene', tempo: 'Tempo', colour: 'Key colour', mood: 'Mood',
-  hook: 'Hook', treatment: 'Treatment', signature: 'Signature', structure: 'Structure', bass: 'Bass',
+  hook: 'Hook', voice: 'Sampled voice', emotion: 'Sample feeling', treatment: 'Treatment', timing: 'Timing', signature: 'Signature', structure: 'Structure', bass: 'Bass',
   kick: 'Kick', snare: 'Snare', feel: 'Rhythm', steady: 'Drum loop', perc: 'Percussion', hats: 'Hi-hats', space: 'Space', mix: 'Mix',
 };
 
@@ -1244,7 +1370,7 @@ const SLOT_LABELS = {
 const SOUND_POOLS = { scene: 'scenes', tempo: 'tempos', colour: 'colours', mood: 'moods', hook: 'hooks', signature: 'signatures' };
 /** Slots every sound shares. */
 const SHARED_POOLS = {
-  treatment: shared.TREATMENTS, bass: shared.BASS, kick: shared.KICKS, snare: shared.SNARES, feel: shared.FEELS,
+  treatment: shared.TREATMENTS, voice: shared.VOICES, emotion: shared.EMOTIONS, timing: shared.TIMINGS, bass: shared.BASS, kick: shared.KICKS, snare: shared.SNARES, feel: shared.FEELS,
   hats: shared.HATS, mix: shared.MIXES, steady: shared.STEADY, perc: shared.PERCS, space: [...shared.SPACES.sparse, ...shared.SPACES.full],
   structure: shared.STRUCTURES.map((s) => ({ id: s.id, text: s.name })),
   density: [{ id: 'sparse', text: 'sparse, with empty space' }, { id: 'full', text: 'full' }],
@@ -1292,16 +1418,18 @@ const { REASONS } = require('src/domain/learn.js');
 const fence = (text) => ['```', text, '```'].join('\n');
 const onOff = (value) => (value ? 'On' : 'Off');
 
-/** One line of everything to set in Suno outside the three text fields. */
+/** What is set at the top of Suno's Create form, before the text fields. */
 function settingsLine(block) {
   const s = block.settings;
-  return [
-    `Model ${s.model}`, `${s.mode} mode`, `Instrumental ${onOff(s.instrumental)}`, `Variety ${s.variety}`, `Max Mode ${onOff(s.maxMode)}`,
-    `Weirdness ${block.sliders.weirdness}`, `Style Influence ${block.sliders.styleInfluence}`, `Duration ${s.duration}`,
-  ].join(' | ');
+  return [`Model ${s.model}`, `${s.mode} mode`, `Instrumental ${onOff(s.instrumental)}`, `Max Mode ${onOff(s.maxMode)}`, `Duration ${s.duration}`].join(' | ');
 }
 
-/** A copy-ready block: title, settings, then Lyrics, Styles and Exclude Styles each in its own fence. */
+/** The sliders, which Suno shows under Exclude Styles. */
+function slidersLine(block) {
+  return [`Weirdness ${block.sliders.weirdness}`, `Style Influence ${block.sliders.styleInfluence}`, `Variety ${block.settings.variety}`].join(' | ');
+}
+
+/** A copy-ready block in the order Suno lays it out: settings, Lyrics, Styles, Exclude Styles, then the sliders. */
 function formatBlock(block) {
   const lines = [
     `# ${block.title}`,
@@ -1311,7 +1439,8 @@ function formatBlock(block) {
     '',
     'LYRICS', fence(block.lyrics), '',
     `STYLES (${block.style.length} characters)`, fence(block.style), '',
-    'EXCLUDE STYLES', fence(block.exclude),
+    'EXCLUDE STYLES', fence(block.exclude), '',
+    `SLIDERS: ${slidersLine(block)}`,
   ];
   if (!block.qa.ok) lines.push('', 'QA ERRORS', ...block.qa.errors.map((e) => `- ${e}`));
   if (block.qa.warnings.length) lines.push('', 'QA WARNINGS', ...block.qa.warnings.map((w) => `- ${w}`));
@@ -1333,7 +1462,7 @@ function formatSummary(summary) {
   return lines.join('\n');
 }
 
-module.exports = { formatBlock, formatSummary, settingsLine };
+module.exports = { formatBlock, formatSummary, settingsLine, slidersLine };
 
 }
 };
@@ -1612,11 +1741,12 @@ window.SunoForge = load('src/index.js');
     $('title').textContent = b.title;
     $('meta').textContent = [b.sound.name, b.bpm + ' BPM' + (b.halfTime ? ' half-time' : ''), b.density, 'seed ' + b.seed].join('  /  ');
     const s = b.settings;
-    const chips = [
-      ['Model', s.model], ['Mode', s.mode], ['Instrumental', s.instrumental ? 'On' : 'Off'], ['Variety', s.variety], ['Max Mode', s.maxMode ? 'On' : 'Off'],
-      ['Weirdness', b.sliders.weirdness], ['Style Influence', b.sliders.styleInfluence], ['Duration', s.duration],
-    ];
-    $('settings').replaceChildren(...chips.map(([name, value]) => el('li', {}, [name + ' ', el('b', { text: String(value) })])));
+    // Suno's own order: the switches sit above the text fields, the sliders under Exclude Styles.
+    const chip = ([name, value]) => el('li', {}, [name + ' ', el('b', { text: String(value) })]);
+    const above = [['Model', s.model], ['Mode', s.mode], ['Instrumental', s.instrumental ? 'On' : 'Off'], ['Max Mode', s.maxMode ? 'On' : 'Off'], ['Duration', s.duration]];
+    const below = [['Weirdness', b.sliders.weirdness], ['Style Influence', b.sliders.styleInfluence], ['Variety', s.variety]];
+    $('settings').replaceChildren(...above.map(chip));
+    $('sliders').replaceChildren(...below.map(chip));
     for (const field of ['lyrics', 'style', 'exclude']) {
       $(field).textContent = b[field];
       $('count-' + field).textContent = b[field].length + ' / ' + Forge.SUNO.limits[field];

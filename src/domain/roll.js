@@ -6,9 +6,14 @@
 const { createRng, toSeed, randomSeed } = require('../core/rng');
 const { SOUNDS } = require('../data/sounds');
 const shared = require('../data/shared');
+const { SUNO } = require('../data/suno');
+const { renderStyle } = require('./render');
 
 const SOUND_BY_ID = new Map(SOUNDS.map((s) => [s.id, s]));
 const DEFAULT_SPARSE_SHARE = 0.4;
+
+/** A hook that is a sample of a record: it has a source, so it can have a voice and a feeling of its own. */
+const isSample = (hook) => hook.kind === 'sample' || hook.kind === 'sped' || !!hook.voice;
 
 /**
  * @typedef {Object} RollOptions
@@ -21,7 +26,7 @@ const DEFAULT_SPARSE_SHARE = 0.4;
 
 /**
  * @param {RollOptions} [options]
- * @returns {{seed: number, sound: object, bpm: number, halfTime: boolean, density: 'sparse'|'full',
+ * @returns {{seed: number, sound: object, bpm: number, halfTime: boolean, tonic: string, density: 'sparse'|'full',
  *   parts: Record<string, {id: string, text: string}>, picks: Record<string, string>}}
  */
 function roll(options = {}) {
@@ -60,20 +65,35 @@ function roll(options = {}) {
   };
   // A hook whose text already says how it is processed takes no treatment.
   if (!hook.treated) parts.treatment = choose('treatment', shared.TREATMENTS.filter((t) => t.fits.includes(hook.kind)));
+  // A sample gets a feeling of its own, and a sampled voice gets a person or a group behind it.
+  if (hook.voice) parts.voice = choose('voice', shared.VOICES.filter((v) => v.fits.includes(hook.voice)));
+  if (isSample(hook)) parts.emotion = choose('emotion', shared.EMOTIONS);
   // A beat switch describes its own drums; every other roll says its drums are one loop.
   if (!parts.structure.styleNote) parts.steady = choose('steady', shared.STEADY);
-  // About a third of rolls carry one odd percussion sound with a cadence of its own.
-  if (rng.chance(shared.PERC_SHARE)) parts.perc = choose('perc', shared.PERCS);
   // A sparse roll is few sounds: it carries no hats and no second idea.
-  if (density === 'full') {
-    parts.hats = choose('hats', shared.HATS);
-    parts.signature = choose('signature', sound.signatures);
-  }
+  if (density === 'full') parts.hats = choose('hats', shared.HATS);
 
-  const picks = { sound: sound.id, density };
-  for (const [slot, item] of Object.entries(parts)) picks[slot] = item.id;
+  const recipe = {
+    seed, sound, bpm: rng.int(tempo.bpm[0], tempo.bpm[1]), halfTime: tempo.halfTime, tonic: rng.pick(shared.TONICS), density, parts,
+    titleSeed: rng.int(0, 1e9),
+  };
+  // Extras, each kept only while the Style field stays short. A full roll carries a second idea
+  // (left out only in the rare roll that is already long); most rolls say the drums sit off the
+  // grid; a little under half carry one odd percussion sound with a cadence of its own.
+  if (density === 'full') addIfShort(recipe, 'signature', choose('signature', sound.signatures));
+  addIfShort(recipe, 'timing', rng.chance(shared.TIMING_SHARE) && choose('timing', shared.TIMINGS));
+  addIfShort(recipe, 'perc', rng.chance(shared.PERC_SHARE) && choose('perc', shared.PERCS));
 
-  return { seed, sound, bpm: rng.int(tempo.bpm[0], tempo.bpm[1]), halfTime: tempo.halfTime, density, parts, picks, titleSeed: rng.int(0, 1e9) };
+  recipe.picks = { sound: sound.id, density };
+  for (const [slot, item] of Object.entries(parts)) recipe.picks[slot] = item.id;
+  return recipe;
+}
+
+/** Adds an optional part unless it would push the Style field past its target length. */
+function addIfShort(recipe, slot, item) {
+  if (!item) return;
+  recipe.parts[slot] = item;
+  if (renderStyle(recipe).length > SUNO.styleTarget.maxChars) delete recipe.parts[slot];
 }
 
 function pickSound(requested, choose) {

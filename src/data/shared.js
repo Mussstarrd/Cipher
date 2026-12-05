@@ -26,6 +26,51 @@ const TREATMENTS = [
   { id: 'dry', text: 'dry and loud up front', fits: ['sped', 'hit', 'line'] },
 ];
 
+/**
+ * Who is on the record that was sampled. The owner heard every sample come back as the same voice,
+ * so a sampled-voice hook that does not already say whose voice it is rolls one of these (`fits`
+ * matches the hook's `voice`: one person or a group). A fragment: the renderer writes
+ * "the sample is <voice> sounding <emotion>". Singer words (baritone, tenor, falsetto) stay banned;
+ * a voice is described by who it is and how high it sits.
+ */
+const VOICES = [
+  { id: 'woman-high', text: "a high clear woman's voice", fits: ['solo'] },
+  { id: 'woman-low', text: "a low husky woman's voice", fits: ['solo'] },
+  { id: 'man-deep', text: "a deep rough man's voice", fits: ['solo'] },
+  { id: 'man-old', text: "a hoarse old man's voice", fits: ['solo'] },
+  { id: 'man-high', text: "a high strained man's voice", fits: ['solo'] },
+  { id: 'woman-whisper', text: "a young woman's near whisper", fits: ['solo'] },
+  { id: 'men-low', text: 'a choir of low men', fits: ['group'] },
+  { id: 'women', text: 'a choir of women', fits: ['group'] },
+  { id: 'mixed', text: 'a mixed choir of men and women', fits: ['group'] },
+  { id: 'women-few', text: 'a small group of women', fits: ['group'] },
+  { id: 'men-crowd', text: 'a huge crowd of men', fits: ['group'] },
+];
+
+/**
+ * What the sample feels like, apart from the mood of the beat: a sad record under hard drums is the
+ * oldest trick there is. Rolled for every hook that is a sample. A fragment: "the sample sounds
+ * <emotion>". "Haunting", "eerie" and "cold" are trap words in research/11; the rest are plain
+ * feeling words the lexicon has no count for, so the ratings decide.
+ */
+const EMOTIONS = [
+  { id: 'mournful', text: 'mournful and heavy' },
+  { id: 'pleading', text: 'pleading and desperate' },
+  { id: 'haunting', text: 'haunting and far away' },
+  { id: 'eerie', text: 'eerie and hollow' },
+  { id: 'aching', text: 'aching and raw' },
+  { id: 'furious', text: 'furious and strained' },
+  { id: 'weary', text: 'weary and worn down' },
+  { id: 'regal', text: 'regal and unhurried' },
+  { id: 'cold', text: 'cold and detached' },
+  { id: 'unbroken', text: 'proud and unbroken' },
+  { id: 'warning', text: 'like a warning' },
+  { id: 'lament', text: 'like a lament' },
+];
+
+/** Tonics, written in front of "minor key" or "major key". Not rated: Suno treats a written key as a hint at most (research/07 3.3). */
+const TONICS = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'];
+
 const KICKS = [
   { id: 'knock', text: 'hard knocking kick' },
   { id: 'punch', text: 'hard punchy kick' },
@@ -40,8 +85,8 @@ const KICKS = [
  */
 const SNARES = [
   { id: 'military', text: 'snappy military snare with one dry crack', weight: 1.5, avoidWith: ['brass'] },
-  { id: 'military-twitch', text: 'snappy military snare with a ghost tap beside each hit', avoidWith: ['brass'] },
-  { id: 'twitch', text: 'tight snare with a quiet second tap right beside each hit' },
+  { id: 'military-twitch', text: 'snappy military snare with a ghost tap beside each hit', weight: 1.5, avoidWith: ['brass'] },
+  { id: 'twitch', text: 'tight snare with a quiet second tap right beside each hit', weight: 1.5 },
   { id: 'snappy', text: 'crisp snappy snare' },
   { id: 'crack', text: 'tight hard snare crack' },
   { id: 'clap-snare', text: 'sharp clap layered with a tight snare' },
@@ -61,20 +106,38 @@ const FEELS = [
   { id: 'late-808', text: 'the 808 lands late and holds' },
   { id: 'hook-kick-turns', text: 'the hook and the kick take turns' },
   { id: 'hook-between', text: 'the hook lands between the kicks' },
-  { id: 'off-grid', text: 'off-grid broken kick placement' },
-  { id: 'late-snare', text: 'the snare always a hair late' },
   { id: 'stutter-step', text: 'stutter-step drum pattern' },
-  { id: 'straight-hard', text: 'hard straight drums dead on the grid' },
+  { id: 'kick-skips', text: 'the kick skips a beat then doubles up' },
   { id: 'threes-over-four', text: 'the kick counts in threes while the snare counts in fours' },
 ];
 
 /**
- * One odd percussion sound with a cadence of its own, on about a third of rolls: the owner's "off
+ * Micro-timing: the owner's "twitchy, non-quantized, slurs off the beat and back on, a third-beat
+ * or waltz cadence". The feel above says which voice moves; this says the hits do not sit on the
+ * grid. Written straight after the tempo, where Suno weighs it most, on about seven rolls in ten.
+ * "Off-grid" and "unquantized" are the only published words for this (research/11, one source);
+ * "swing", "shuffle" and "bounce" are jazz and funk words and stay banned.
+ */
+const TIMING_SHARE = 0.7;
+const TIMINGS = [
+  { id: 'unquantized', text: 'unquantized drums a little off the grid' },
+  { id: 'off-grid', text: 'off-grid broken kick placement' },
+  { id: 'late-snare', text: 'the snare always a hair late' },
+  { id: 'drag-snap', text: 'the snare drags late then jumps back on the beat' },
+  { id: 'kick-early', text: 'the kick jumps in early then lands dead on the one' },
+  { id: 'lean-catch', text: 'the drum loop leans late then catches up every bar' },
+  { id: 'third-early', text: 'every third drum hit lands a little early' },
+  { id: 'three-count', text: 'a limping three-count cadence over the four-beat bar' },
+  { id: 'twitch-kick', text: 'a twitchy double kick that stumbles into the beat' },
+];
+
+/**
+ * One odd percussion sound with a cadence of its own, on a little under half of rolls: the owner's "off
  * the beat but on the beat, hopping on and off". It is a constant part of the loop, like the snare
  * twitch, and never marks a section. Words from published trap prompts (research/11): "syncopated
  * percussion", "percussion accents", "metallic hits". "Rim" is a jazz-rap word and stays out.
  */
-const PERC_SHARE = 0.35;
+const PERC_SHARE = 0.45;
 const PERCS = [
   { id: 'hop', text: 'one odd percussion hit hopping on and off the beat' },
   { id: 'threes', text: 'a dry click counting in threes over the four-beat drums' },
@@ -174,4 +237,4 @@ const EXCLUDE_VOCALS = { instrumental: ['vocals'], vocalHook: ['lead vocals', 'r
 const TITLE_A = ['Cold', 'Iron', 'Heavy', 'Last', 'Late', 'Black', 'Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Hard', 'Bare', 'Slow', 'Blood', 'Burnt', 'Steel', 'Dead', 'High', 'Low'];
 const TITLE_B = ['Crown', 'Verdict', 'Ledger', 'Altar', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Curfew', 'Oath', 'Furnace', 'Marble', 'Hunger', 'Rival', 'Sentence', 'Pulpit', 'Vault', 'Warning', 'Throne', 'Proof'];
 
-module.exports = { TREATMENTS, KICKS, SNARES, FEELS, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
+module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, KICKS, SNARES, FEELS, TIMINGS, TIMING_SHARE, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };

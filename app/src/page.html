@@ -216,6 +216,10 @@
       <div class="field-head"><span class="label">Exclude Styles</span><span class="count" id="count-exclude"></span><button type="button" class="copy" data-copy="exclude">Copy</button></div>
       <pre class="well" id="exclude"></pre>
     </div>
+    <div class="field">
+      <div class="field-head"><span class="label">Sliders, under Exclude Styles</span></div>
+      <ul class="chips" id="sliders"></ul>
+    </div>
   </main>
 
   <section class="rate" aria-labelledby="rate-title">
@@ -542,11 +546,12 @@
     $('title').textContent = b.title;
     $('meta').textContent = [b.sound.name, b.bpm + ' BPM' + (b.halfTime ? ' half-time' : ''), b.density, 'seed ' + b.seed].join('  /  ');
     const s = b.settings;
-    const chips = [
-      ['Model', s.model], ['Mode', s.mode], ['Instrumental', s.instrumental ? 'On' : 'Off'], ['Variety', s.variety], ['Max Mode', s.maxMode ? 'On' : 'Off'],
-      ['Weirdness', b.sliders.weirdness], ['Style Influence', b.sliders.styleInfluence], ['Duration', s.duration],
-    ];
-    $('settings').replaceChildren(...chips.map(([name, value]) => el('li', {}, [name + ' ', el('b', { text: String(value) })])));
+    // Suno's own order: the switches sit above the text fields, the sliders under Exclude Styles.
+    const chip = ([name, value]) => el('li', {}, [name + ' ', el('b', { text: String(value) })]);
+    const above = [['Model', s.model], ['Mode', s.mode], ['Instrumental', s.instrumental ? 'On' : 'Off'], ['Max Mode', s.maxMode ? 'On' : 'Off'], ['Duration', s.duration]];
+    const below = [['Weirdness', b.sliders.weirdness], ['Style Influence', b.sliders.styleInfluence], ['Variety', s.variety]];
+    $('settings').replaceChildren(...above.map(chip));
+    $('sliders').replaceChildren(...below.map(chip));
     for (const field of ['lyrics', 'style', 'exclude']) {
       $(field).textContent = b[field];
       $('count-' + field).textContent = b[field].length + ' / ' + Forge.SUNO.limits[field];

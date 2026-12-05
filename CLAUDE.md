@@ -4,7 +4,7 @@ A Suno prompt generator for label-quality hip hop **instrumentals**, rebuilt fro
 
 ## What the owner wants (their words)
 
-Bangers. Unique, syncopated, empty meaningful space, swagger, defiance, triumph, hits, chops, slurs. Choirs, low registers, snappy military snares, a snare that twitches.
+Bangers. Unique, syncopated, empty meaningful space, swagger, defiance, triumph, hits, chops, slurs. Choirs, low registers, snappy military snares, a snare that twitches. Non-quantized drums that slur off the beat and back on, a third-beat or waltz cadence. Tempo baseline 85 to 95 BPM or its double. Samples that differ: other records, other voices, other feelings.
 
 Never: jazz, funk, EDM, techno, Disney or party pop, reggae, elevator music, church feel, guitars, drum fills, tom lead-ins, reversed-kick lead-ins, DJ scratches, predictable transitions, everything sounding the same.
 
@@ -15,7 +15,7 @@ Never: jazz, funk, EDM, techno, Disney or party pop, reggae, elevator music, chu
 3. **Negatives go in Exclude Styles, never inline.** "no X" plants X. Say what is there.
 4. **No audio references, ever.** No uploads, Audio Influence, Cover or MIDI. All steering is the Styles, Lyrics and Exclude fields plus the sliders.
 5. **Say it in Suno's dialect.** A word is judged by the company it keeps in published prompts (`research/11-suno-lexicon.md`), not by what it means to us. "Swagger", "defiant", "tuba", "baritone", "riff", "boom bap" and "off-beat" are banned from prompts for that reason; `docs/DESIGN.md` has the translation table.
-6. **Short prompts.** A Styles field is a list of decisions, most important first, about 300 to 560 characters. One decision per phrase, no commas inside a phrase. Lyrics are at most four section tags: only `Hook`, `Verse` and `Beat Switch`; about four rolls in ten are a single section, because every section change is a place for a lead-in. Arrangement is by muting, never by building; the drums never drop out, and every roll without a beat switch says its drums are one unchanged loop.
+6. **Short prompts.** A Styles field is a list of decisions, most important first, about 330 to 640 characters. One decision per phrase, no commas inside a phrase. Lyrics are at most four section tags: only `Hook`, `Verse` and `Beat Switch`; about four rolls in ten are a single section, because every section change is a place for a lead-in. Arrangement is by muting, never by building; the drums never drop out, and every roll without a beat switch says its drums are one unchanged loop.
 7. **One hook object.** Every roll has one hook sound, three or four elements in total, drums loudest and driest (`research/10-hit-anatomy.md`).
 8. **Nothing is proven until the owner rates it.** Research here is community-grade and nothing was rendered by us. Change one thing at a time and judge on four or more takes; the ratings are the evidence.
 9. **Current Suno facts live in `src/data/suno.js`**, each with a source in `research/`.
@@ -26,7 +26,7 @@ Never: jazz, funk, EDM, techno, Disney or party pop, reggae, elevator music, chu
 |---|---|
 | `src/core/rng.js` | Seeded randomness |
 | `src/data/sounds.js` | The four sounds: scenes, tempos, key colours, moods, hooks, signatures |
-| `src/data/shared.js` | Shared pools: treatments, kicks, snares, feels, hats, bass, space, mix, structures, Exclude |
+| `src/data/shared.js` | Shared pools: treatments, sampled voices, sample feelings, tonics, kicks, snares, feels, timings, percussion, hats, bass, space, mix, structures, Exclude |
 | `src/data/banned.js` | Drift word families and the names list |
 | `src/data/suno.js` | Suno facts: models, limits, settings |
 | `src/domain/guard.js` | `findDrift(text)`: every banned word in a text |
@@ -59,6 +59,8 @@ Published page: https://claude.ai/artifact/MJmFrji2UxV1aCb5s4JbD4 (publish `app/
 - An entry is `{ id, text }`. The id is permanent: ratings are stored against `slot:id`. Reword a text freely; give a new sound a new id.
 - The same id in two sounds must have the same text (ratings are pooled).
 - A text is one decision: no comma, 6 to 72 characters, no negation, guard-clean.
-- Give a hook a `kind` (hit, line, sample, sped, pad), `vocal: true` if it is a sampled voice, `treated: true` if its text already says how it is processed, `tags` if something should stay away from it.
+- Give a hook a `kind` (hit, line, sample, sped, pad), `vocal: true` if it is a sampled voice, `voice: 'solo'` or `'group'` if its text does not already say whose voice it is, `treated: true` if its text already says how it is processed, `tags` if something should stay away from it.
+- `VOICES` and `EMOTIONS` are fragments: the renderer writes "the sample is <voice> sounding <emotion>" or "the sample sounds <emotion>". A key colour must contain "minor key" or "major key"; the tonic goes in front.
+- In Suno's form the switches sit above the text fields and the sliders (Weirdness, Style Influence, Variety) under Exclude Styles. The page and `formatBlock` follow that order.
 - When the owner's ear finds a problem, turn it into a banned word, an `avoidWith` rule or a vocabulary change, and add a test.
 - Do not add a word because it sounds right to us. Check `research/11-lexicon.json` for the company it keeps.

@@ -9,8 +9,8 @@ No artist names in any prompt, no audio uploads, no dependencies.
 **The page.** Open `app/index.html` (double-click; no server, no install) or the published copy.
 
 1. Hit a pad: **Boss**, **Triumph**, **Dark technical**, **Moody 808**, or **Surprise me**. Hit it again for another.
-2. In Suno set what the page shows under *Set in Suno*: Custom mode, Instrumental On, Variety Off, Max Mode On, the two sliders, the duration.
-3. Copy **Lyrics**, **Styles** and **Exclude Styles** into the fields of the same name.
+2. In Suno set what the page shows under *Set in Suno*: Custom mode, Instrumental On, Max Mode On, the duration.
+3. Copy **Lyrics**, **Styles** and **Exclude Styles** into the fields of the same name, then set the sliders shown under Exclude Styles (Weirdness, Style Influence, Variety Off), where Suno has them.
 4. Make two takes. Then rate the prompt. For Trash, tap what was wrong.
 
 Ratings save to your Claude account when the page is opened in a browser. The pop-up inside the Claude phone app does not keep them: the page warns you, and **Copy my ratings** at the bottom gives you every rating as text to keep in a note, restore later, or paste to Claude.
@@ -33,14 +33,14 @@ node cli.js sounds
 
 | Pad | What it is | Written tempo |
 |---|---|---|
-| **Boss** | Southern boss trap: synth brass, orchestral hits, a one-word chop, a booming 808 | 124-158 half-time, or 90-104 |
-| **Triumph** | Pitched-up soul samples and low choir hits over hard drums; victory with grit on it | 86-100, or 126-150 half-time |
-| **Dark technical** | Chopped chants, eerie piano, low strings, syncopated drums, often a hard cut into a second beat | 130-168 half-time, or 88-100 |
-| **Moody 808** | Few sounds, a muffled hook, long 808s, lots of space | 138-170 half-time, or 88-100 |
+| **Boss** | Southern boss trap: synth brass, orchestral hits, a one-word chop, a booming 808 | 85-95 or 170-190 half-time; sometimes 124-158 half-time |
+| **Triumph** | Chopped samples (soul, work-song chants, old records) and low choir hits over hard drums; victory with grit on it | 85-95 or 170-190 half-time; sometimes 126-150 half-time |
+| **Dark technical** | Chopped chants and choirs, eerie piano, low strings, syncopated drums, often a hard cut into a second beat | 85-95 or 170-190 half-time; sometimes 130-168 half-time |
+| **Moody 808** | Few sounds, a muffled hook, long 808s, lots of space | 85-95 or 170-190 half-time; sometimes 138-168 half-time |
 
 ## How it works
 
-Each sound is a set of small pools: scenes, tempos, moods, hooks, and so on. A roll takes one entry from each and writes a short Styles field (about 300 to 560 characters), a Lyrics field of one to four section tags, and a short Exclude list.
+Each sound is a set of small pools: scenes, tempos, moods, hooks, and so on. A roll takes one entry from each and writes a short Styles field (about 330 to 640 characters), a Lyrics field of one to four section tags, and a short Exclude list.
 
 The words come from two research passes: what is on 56 hit records by ten artists (`research/10-hit-anatomy.md`), and what those sounds are called in published Suno prompts (`research/11-suno-lexicon.md`). The second one explains why earlier versions drifted: words like "swagger", "defiant" and "tuba" sit in funk, rock and brass-band prompts. `docs/DESIGN.md` has the full reasoning and the rating math.
 

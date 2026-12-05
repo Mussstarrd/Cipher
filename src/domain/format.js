@@ -9,16 +9,18 @@ const { REASONS } = require('./learn');
 const fence = (text) => ['```', text, '```'].join('\n');
 const onOff = (value) => (value ? 'On' : 'Off');
 
-/** One line of everything to set in Suno outside the three text fields. */
+/** What is set at the top of Suno's Create form, before the text fields. */
 function settingsLine(block) {
   const s = block.settings;
-  return [
-    `Model ${s.model}`, `${s.mode} mode`, `Instrumental ${onOff(s.instrumental)}`, `Variety ${s.variety}`, `Max Mode ${onOff(s.maxMode)}`,
-    `Weirdness ${block.sliders.weirdness}`, `Style Influence ${block.sliders.styleInfluence}`, `Duration ${s.duration}`,
-  ].join(' | ');
+  return [`Model ${s.model}`, `${s.mode} mode`, `Instrumental ${onOff(s.instrumental)}`, `Max Mode ${onOff(s.maxMode)}`, `Duration ${s.duration}`].join(' | ');
 }
 
-/** A copy-ready block: title, settings, then Lyrics, Styles and Exclude Styles each in its own fence. */
+/** The sliders, which Suno shows under Exclude Styles. */
+function slidersLine(block) {
+  return [`Weirdness ${block.sliders.weirdness}`, `Style Influence ${block.sliders.styleInfluence}`, `Variety ${block.settings.variety}`].join(' | ');
+}
+
+/** A copy-ready block in the order Suno lays it out: settings, Lyrics, Styles, Exclude Styles, then the sliders. */
 function formatBlock(block) {
   const lines = [
     `# ${block.title}`,
@@ -28,7 +30,8 @@ function formatBlock(block) {
     '',
     'LYRICS', fence(block.lyrics), '',
     `STYLES (${block.style.length} characters)`, fence(block.style), '',
-    'EXCLUDE STYLES', fence(block.exclude),
+    'EXCLUDE STYLES', fence(block.exclude), '',
+    `SLIDERS: ${slidersLine(block)}`,
   ];
   if (!block.qa.ok) lines.push('', 'QA ERRORS', ...block.qa.errors.map((e) => `- ${e}`));
   if (block.qa.warnings.length) lines.push('', 'QA WARNINGS', ...block.qa.warnings.map((w) => `- ${w}`));
@@ -50,4 +53,4 @@ function formatSummary(summary) {
   return lines.join('\n');
 }
 
-module.exports = { formatBlock, formatSummary, settingsLine };
+module.exports = { formatBlock, formatSummary, settingsLine, slidersLine };

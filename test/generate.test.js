@@ -38,7 +38,7 @@ test('a sparse roll is few sounds and says its space; a full roll carries hats a
       assert.ok(!b.picks.hats && !b.picks.signature && !/hi-hats|hats\b/.test(b.style), b.style);
       assert.ok(/empty space|pockets of silence|negative space|air between|rests for half/.test(b.style), b.style);
     } else {
-      assert.ok(b.picks.hats && b.picks.signature, JSON.stringify(b.picks));
+      assert.ok(b.picks.hats && (b.picks.signature || b.style.length > 590), JSON.stringify(b.picks)); // the signature yields only in a roll that is already long
     }
   }
   assert.ok(sparse > SEEDS.length * 0.3 && sparse < SEEDS.length * 0.65, `${sparse}/${SEEDS.length} sparse`);
@@ -97,12 +97,61 @@ test('a hook that already says how it is processed takes no treatment', () => {
   assert.ok(treated > 50);
 });
 
-test('tempos sit in the two zones the hit records use: half-time written 120-170, straight 86-104', () => {
-  for (let seed = 0; seed < 800; seed += 1) {
-    const b = generate({ seed });
-    if (b.halfTime) assert.ok(b.bpm >= 120 && b.bpm <= 170, `${b.sound.id} ${b.bpm} half-time`);
-    else assert.ok(b.bpm >= 86 && b.bpm <= 104, `${b.sound.id} ${b.bpm}`);
+test('tempo: the owner\'s baseline (85-95, or 170-190 written half-time) on most rolls of every sound, the hit-record zones on the rest', () => {
+  const N = 800;
+  for (const sound of SOUND_IDS) {
+    let baseline = 0;
+    for (let seed = 0; seed < N; seed += 1) {
+      const b = generate({ sound, seed });
+      if (b.halfTime) assert.ok(b.bpm >= 120 && b.bpm <= 190, `${b.sound.id} ${b.bpm} half-time`);
+      else assert.ok(b.bpm >= 85 && b.bpm <= 95, `${b.sound.id} ${b.bpm}`);
+      if (!b.halfTime || b.bpm >= 170) baseline += 1;
+      assert.match(b.style, new RegExp(`, ${b.bpm} BPM${b.halfTime ? ' half-time' : ''}, `));
+    }
+    assert.ok(baseline > N * 0.58 && baseline < N * 0.78, `${sound}: ${baseline}/${N} on the baseline`);
   }
+});
+
+test('a sample hook says what the sample feels like, and a sampled voice says whose it is', () => {
+  const voices = new Set(), emotions = new Set();
+  let samples = 0;
+  for (const sound of SOUND_IDS) for (let seed = 0; seed < 400; seed += 1) {
+    const b = generate({ sound, seed });
+    const hook = SOUNDS.find((s) => s.id === sound).hooks.find((h) => h.id === b.picks.hook);
+    const isSample = hook.kind === 'sample' || hook.kind === 'sped' || !!hook.voice;
+    assert.equal(!!b.picks.emotion, isSample, b.style);
+    assert.equal(!!b.picks.voice, !!hook.voice, b.style);
+    if (!isSample) { assert.doesNotMatch(b.style, /the sample (is|sounds)/); continue; }
+    samples += 1;
+    assert.match(b.style, hook.voice ? / as the hook, the sample is .+ sounding / : / as the hook, the sample sounds /, b.style);
+    emotions.add(b.picks.emotion);
+    if (b.picks.voice) voices.add(b.picks.voice);
+  }
+  assert.ok(samples > 400 && voices.size >= 10 && emotions.size >= 10, `${samples} samples, ${voices.size} voices, ${emotions.size} feelings`);
+});
+
+test('every roll names a tonic, and the twelve keys all come up', () => {
+  const tonics = new Set();
+  for (let seed = 0; seed < 400; seed += 1) {
+    const b = generate({ seed });
+    assert.match(b.style, new RegExp(`\\b${b.tonic.replace('#', '\\#')} (minor|major) key\\b`), b.style);
+    tonics.add(b.tonic);
+  }
+  assert.equal(tonics.size, 12);
+});
+
+test('most rolls say the drums sit off the grid, straight after the tempo', () => {
+  let timing = 0;
+  const N = 1000;
+  for (let seed = 0; seed < N; seed += 1) {
+    const b = generate({ seed });
+    if (!b.picks.timing) continue;
+    timing += 1;
+    assert.ok(/\d+ BPM/.test(b.style.split(', ')[1]) && b.style.split(', ').length > 3);
+    assert.match(b.style.split(', ')[3], /grid|late|early|three-count|twitchy/, b.style);
+  }
+  assert.ok(timing > N * 0.6 && timing < N * 0.76, `${timing}/${N}`);
+  assert.doesNotMatch(generate({ seed: 1 }).style + JSON.stringify(require('../src/data/shared').FEELS), /dead on the grid/);
 });
 
 test('the drums are stated as one loop unless the roll is a beat switch, and half the rolls have one section', () => {
@@ -118,9 +167,9 @@ test('the drums are stated as one loop unless the roll is a beat switch, and hal
   assert.ok(oneSection > N * 0.38 && oneSection < N * 0.6, `${oneSection}/${N} single-section rolls`);
 });
 
-test('about a third of rolls carry one odd percussion sound', () => {
+test('a little under half of rolls carry one odd percussion sound', () => {
   let perc = 0;
   const N = 1000;
   for (let seed = 0; seed < N; seed += 1) if (generate({ seed }).picks.perc) perc += 1;
-  assert.ok(perc > N * 0.27 && perc < N * 0.43, `${perc}/${N}`);
+  assert.ok(perc > N * 0.34 && perc < N * 0.5, `${perc}/${N}`);
 });

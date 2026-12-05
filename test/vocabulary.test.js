@@ -10,7 +10,7 @@ function* entries() {
   for (const sound of SOUNDS) {
     for (const slot of ['scenes', 'tempos', 'colours', 'moods', 'hooks', 'signatures']) for (const item of sound[slot]) yield { where: `${sound.id}.${slot}`, item };
   }
-  for (const slot of ['TREATMENTS', 'KICKS', 'SNARES', 'FEELS', 'PERCS', 'STEADY', 'HATS', 'BASS', 'MIXES']) for (const item of shared[slot]) yield { where: slot, item };
+  for (const slot of ['TREATMENTS', 'VOICES', 'EMOTIONS', 'KICKS', 'SNARES', 'FEELS', 'TIMINGS', 'PERCS', 'STEADY', 'HATS', 'BASS', 'MIXES']) for (const item of shared[slot]) yield { where: slot, item };
   for (const [density, items] of Object.entries(shared.SPACES)) for (const item of items) yield { where: `SPACES.${density}`, item };
 }
 
@@ -47,6 +47,30 @@ test('ids are unique inside each pool, and pools are deep enough to vary', () =>
     }
   }
   for (const slot of ['TREATMENTS', 'KICKS', 'SNARES', 'FEELS', 'HATS', 'BASS', 'MIXES', 'STRUCTURES']) check(slot, shared[slot], 4);
+  check('TIMINGS', shared.TIMINGS, 8);
+  check('EMOTIONS', shared.EMOTIONS, 10);
+  check('VOICES', shared.VOICES, 10);
+});
+
+test('a sampled voice has someone behind it: five solo voices, five groups, each a short clean phrase with any feeling', () => {
+  for (const kind of ['solo', 'group']) assert.ok(shared.VOICES.filter((v) => v.fits.includes(kind)).length >= 5, kind);
+  for (const voice of shared.VOICES) for (const emotion of shared.EMOTIONS) {
+    const phrase = `the sample is ${voice.text} sounding ${emotion.text}`;
+    assert.ok(phrase.length <= 80, `${phrase.length}: ${phrase}`);
+    assert.deepEqual(findDrift(phrase), [], phrase);
+  }
+  for (const sound of SOUNDS) for (const h of sound.hooks) {
+    if (h.voice === undefined) continue;
+    assert.ok(['solo', 'group'].includes(h.voice) && h.vocal, `${sound.id}/${h.id}: only a sampled-voice hook has a voice`);
+  }
+});
+
+test('samples come from more than one kind of record, and every key colour can take a tonic', () => {
+  for (const sound of SOUNDS) for (const c of sound.colours) assert.match(c.text, /\b(minor|major) key\b/, `${sound.id}/${c.id}`);
+  const samples = new Set(SOUNDS.flatMap((s) => s.hooks).filter((h) => h.kind === 'sample' || h.kind === 'sped').map((h) => h.id));
+  assert.ok(samples.size >= 16, `${samples.size} sample hooks`);
+  const triumph = SOUNDS.find((s) => s.id === 'triumph').hooks.filter((h) => h.kind === 'sample' || h.kind === 'sped');
+  assert.ok(triumph.filter((h) => !/soul/.test(h.text)).length >= 3, 'Triumph needs samples that are not soul records');
 });
 
 test('structures use only steady section tags and name the hook', () => {
@@ -63,7 +87,7 @@ test('structures use only steady section tags and name the hook', () => {
 
 test('the owner\'s sounds are in the vocabulary', () => {
   const all = [...entries()].map((e) => e.item.text).join(' | ');
-  for (const word of ['choir', 'low male choir', 'chopped', 'slurs', 'military snare', 'empty space', 'syncopated', 'triumphant', 'stutter', 'silence']) {
+  for (const word of ['choir', 'low male choir', 'chopped', 'slurs', 'military snare', 'empty space', 'syncopated', 'triumphant', 'stutter', 'silence', 'unquantized', 'off the grid', 'three-count', 'twitchy']) {
     assert.ok(all.includes(word), `"${word}" is missing from the vocabulary`);
   }
 });
