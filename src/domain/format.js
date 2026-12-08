@@ -20,7 +20,7 @@ function slidersLine(block) {
   return [`Weirdness ${block.sliders.weirdness}`, `Style Influence ${block.sliders.styleInfluence}`, `Variety ${block.settings.variety}`].join(' | ');
 }
 
-/** A copy-ready block in the order Suno lays it out: settings, Lyrics, Styles, Exclude Styles, then the sliders. */
+/** A copy-ready block in the order Suno lays it out: settings, Lyrics (when the roll has any), Styles, Exclude Styles, then the sliders. */
 function formatBlock(block) {
   const lines = [
     `# ${block.title}`,
@@ -28,7 +28,7 @@ function formatBlock(block) {
     '',
     `SETTINGS: ${settingsLine(block)}`,
     '',
-    'LYRICS', fence(block.lyrics), '',
+    ...(block.lyrics ? ['LYRICS', fence(block.lyrics)] : ['LYRICS: none. Instrumental is on and Suno hides the box.']), '',
     `STYLES (${block.style.length} characters)`, fence(block.style), '',
     'EXCLUDE STYLES', fence(block.exclude), '',
     `SLIDERS: ${slidersLine(block)}`,

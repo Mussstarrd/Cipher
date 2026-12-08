@@ -33,13 +33,17 @@ test('an unknown key falls back to its id instead of throwing', () => {
 });
 
 test('a formatted block follows Suno\'s layout: settings, three fenced fields, then the sliders under Exclude', () => {
-  const block = generate({ seed: 5, sound: 'boss' });
+  const block = [5, 6, 7, 8, 9, 10].map((seed) => generate({ seed, sound: 'boss' })).find((b) => b.lyrics);
   const out = format.formatBlock(block);
   const order = ['SETTINGS', 'LYRICS', 'STYLES', 'EXCLUDE STYLES', 'SLIDERS'].map((label) => out.indexOf(`\n${label}`));
   assert.ok(order.every((at) => at > 0) && order.every((at, i) => i === 0 || order[i - 1] < at), out);
   assert.equal(out.match(/```/g).length, 6);
   for (const field of [block.lyrics, block.style, block.exclude]) assert.ok(out.includes(field));
-  assert.match(out, /SETTINGS: Model v6 \| Custom mode \| Instrumental On \| Max Mode On \| Duration /);
+  assert.match(out, /SETTINGS: Model v6 \| Custom mode \| Instrumental Off \| Max Mode On \| Duration /);
+  const loop = format.formatBlock([5, 6, 7, 8, 9, 10, 11, 12].map((seed) => generate({ seed, sound: 'boss' })).find((b) => !b.lyrics));
+  assert.match(loop, /Instrumental On/);
+  assert.match(loop, /\nLYRICS: none\. Instrumental is on/);
+  assert.equal(loop.match(/```/g).length, 4);
   assert.match(out, /SLIDERS: Weirdness \d+ \| Style Influence \d+ \| Variety Off$/m);
   assert.doesNotMatch(out.slice(0, out.indexOf('\nLYRICS')), /Weirdness|Style Influence|Variety/);
 });

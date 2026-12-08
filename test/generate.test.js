@@ -162,6 +162,12 @@ test('the drums are stated as one loop unless the roll is a beat switch, and hal
     const isSwitch = /^switch-/.test(b.picks.structure);
     assert.equal(!!b.picks.steady, !isSwitch, b.style);
     assert.equal(/Beat Switch/.test(b.lyrics), isSwitch);
+    // Suno hides the Lyrics box when Instrumental is on: a one-loop roll uses the switch, a roll with sections uses tags.
+    const oneLoop = b.picks.structure === 'one-loop';
+    assert.equal(b.settings.instrumental, oneLoop, b.picks.structure);
+    if (oneLoop) assert.equal(b.lyrics, '');
+    else assert.match(b.lyrics, /^\[Instrumental\]\n\n\[(Hook|Verse) \| [^\]]+\]\n\n[\s\S]*\n\n\[End\]$/);
+    assert.match(b.exclude, /(^|, )(lead )?vocals(,|$)/);
     if (b.picks.structure === 'one-loop') oneSection += 1;
   }
   assert.ok(oneSection > N * 0.38 && oneSection < N * 0.6, `${oneSection}/${N} single-section rolls`);

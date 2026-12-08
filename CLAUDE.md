@@ -11,7 +11,7 @@ Never: jazz, funk, EDM, techno, Disney or party pop, reggae, elevator music, chu
 ## Rules
 
 1. **No artist names in a prompt.** `src/data/banned.js` holds the names list. Records and artists appear only in `research/` and docs.
-2. **Instrumental.** Custom mode, Instrumental On, `[Instrumental]` first line, `[End]` last, bracket tags only, no parentheses. A chopped vocal or choir is allowed only as a sample used as an instrument (`vocal: true` on the hook); the page has a switch to turn those off.
+2. **Instrumental.** Suno hides the Lyrics box when its Instrumental switch is on (seen 2026-12-08, `research/12-owner-takes.md`), so a roll is one or the other. A single-section roll: Instrumental On, no Lyrics. A roll with sections: Instrumental Off, and Lyrics of `[Instrumental]` first line, `[End]` last, bracket tags only, no parentheses. A chopped vocal or choir is allowed only as a sample used as an instrument (`vocal: true` on the hook); the page has a switch to turn those off.
 3. **Negatives go in Exclude Styles, never inline.** "no X" plants X. Say what is there.
 4. **No audio references, ever.** No uploads, Audio Influence, Cover or MIDI. All steering is the Styles, Lyrics and Exclude fields plus the sliders.
 5. **Say it in Suno's dialect.** A word is judged by the company it keeps in published prompts (`research/11-suno-lexicon.md`), not by what it means to us. "Swagger", "defiant", "tuba", "baritone", "riff", "boom bap" and "off-beat" are banned from prompts for that reason; `docs/DESIGN.md` has the translation table.
@@ -39,8 +39,9 @@ Never: jazz, funk, EDM, techno, Disney or party pop, reggae, elevator music, chu
 | `cli.js` | Terminal shell over `generate` |
 | `app/src/page.html` | The page source; `scripts/build.js` bundles `src/` into `app/artifact.html` (published) and `app/index.html` (opens from disk) |
 | `scripts/audit.js` | How varied the rolls are |
+| `scripts/take.js` | Reads a take's record (Styles, Lyrics, Exclude, sliders, length, Instrumental) from a Suno share link |
 | `test/` | `node --test`: guard, vocabulary rules, generation invariants, learning, bundle, CLI |
-| `research/` | `10` hit anatomy and `11` Suno lexicon drive this version; `07`, `08` are still used; `01`-`06` and `handoff/` are history |
+| `research/` | `10` hit anatomy and `11` Suno lexicon drive this version; `12` is the log of the owner's own takes; `07`, `08` are still used; `01`-`06` and `handoff/` are history |
 
 ## Workflow
 
@@ -53,6 +54,8 @@ node cli.js report ratings.json
 ```
 
 Published page: https://claude.ai/artifact/MJmFrji2UxV1aCb5s4JbD4 (publish `app/artifact.html`, capability `db`). The owner's ratings live in that page's `ratings` collection; read them with the `ArtifactData` tool and see `.claude/skills/suno-tune/SKILL.md` for what to do with them. The owner works from a phone: the Claude app's pop-up viewer does not keep ratings, so they may instead paste the text from the page's **Copy my ratings** button; save it to a file and `node cli.js report <file>` reads it as it is.
+
+The owner also shares takes as Suno links with a line about what they heard. `node scripts/take.js <link>` prints what was typed and how it was set (the `Cipher` cloud environment allows `suno.com`). The audio of a non-public song cannot be fetched from a link; log the record and the owner's words in `research/12-owner-takes.md`, without the link or song id.
 
 ## Editing vocabulary
 

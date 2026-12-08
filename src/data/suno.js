@@ -14,6 +14,13 @@ const SUNO = {
   limits: { style: 1000, lyrics: 5000, exclude: 1000, title: 80 },
   /** A Style field is a list of decisions. Nobody recommends filling the 1000 characters. */
   styleTarget: { minChars: 260, maxChars: 640, minDecisions: 10, maxDecisions: 18 },
+  /**
+   * Seen in the owner's own takes, 2026-12-08 (research/12-owner-takes.md): with the Instrumental
+   * switch on, Suno hides the Lyrics box and sends an empty one. So a roll is one or the other:
+   * a single-section loop has nothing to say in Lyrics and uses the switch; a roll with sections
+   * leaves the switch off and carries its structure as bracket tags.
+   */
+  instrumentalHidesLyrics: true,
   settings: {
     mode: 'Custom',
     instrumental: true,

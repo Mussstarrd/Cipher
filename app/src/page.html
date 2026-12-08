@@ -177,7 +177,7 @@
 <div class="wrap">
   <header class="top">
     <h1>Suno Forge</h1>
-    <p class="muted">Hip hop instrumental prompts for Suno. Hit a pad, paste three fields, then tell it what you heard. It rolls more of what you call a banger.</p>
+    <p class="muted">Hip hop instrumental prompts for Suno. Hit a pad, set the switches, paste the fields, then tell it what you heard. It rolls more of what you call a banger.</p>
   </header>
 
   <section class="deck" aria-label="Sounds">
@@ -205,8 +205,9 @@
       <ul class="chips" id="settings"></ul>
     </div>
     <div class="field">
-      <div class="field-head"><span class="label">Lyrics</span><span class="count" id="count-lyrics"></span><button type="button" class="copy" data-copy="lyrics">Copy</button></div>
+      <div class="field-head"><span class="label">Lyrics</span><span class="count" id="count-lyrics"></span><button type="button" class="copy" id="copy-lyrics" data-copy="lyrics">Copy</button></div>
       <pre class="well" id="lyrics"></pre>
+      <p class="muted" id="lyrics-hint"></p>
     </div>
     <div class="field">
       <div class="field-head"><span class="label">Styles</span><span class="count" id="count-style"></span><button type="button" class="copy" data-copy="style">Copy</button></div>
@@ -395,7 +396,8 @@
     id: rating.id, seed: rating.take.seed, sound: { id: rating.picks.sound, name: rating.take.soundName }, bpm: rating.take.bpm,
     halfTime: rating.take.halfTime, density: rating.take.density, hook: { id: rating.picks.hook, vocal: rating.take.hookVocal },
     picks: rating.picks, style: rating.take.style, lyrics: rating.take.lyrics, exclude: rating.take.exclude, title: rating.take.title,
-    sliders: rating.take.sliders, settings: Object.assign({ model: Forge.SUNO.models.default }, Forge.SUNO.settings), qa: { ok: true, errors: [], warnings: [] },
+    sliders: rating.take.sliders, settings: Object.assign({ model: Forge.SUNO.models.default }, Forge.SUNO.settings, { instrumental: !rating.take.lyrics }),
+    qa: { ok: true, errors: [], warnings: [] },
   });
 
   function putRating(rating) {
@@ -556,6 +558,14 @@
       $(field).textContent = b[field];
       $('count-' + field).textContent = b[field].length + ' / ' + Forge.SUNO.limits[field];
     }
+    // Suno hides the Lyrics box when Instrumental is on, so a roll is one or the other.
+    const tags = !!b.lyrics;
+    $('lyrics').hidden = !tags;
+    $('copy-lyrics').hidden = !tags;
+    $('count-lyrics').hidden = !tags;
+    $('lyrics-hint').textContent = tags
+      ? 'This roll has sections. Leave Instrumental off so the Lyrics box stays; the tags keep it instrumental.'
+      : 'Nothing to paste. This roll is one loop: switch Instrumental on and Suno hides the Lyrics box.';
     $('qa').hidden = b.qa.ok;
     $('qa').textContent = b.qa.ok ? '' : 'This roll failed its own checks; hit the pad again. ' + b.qa.errors.join(' ');
     $('lcd').dataset.fresh = 'true';

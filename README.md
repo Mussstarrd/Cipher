@@ -9,8 +9,8 @@ No artist names in any prompt, no audio uploads, no dependencies.
 **The page.** Open `app/index.html` (double-click; no server, no install) or the published copy.
 
 1. Hit a pad: **Boss**, **Triumph**, **Dark technical**, **Moody 808**, or **Surprise me**. Hit it again for another.
-2. In Suno set what the page shows under *Set in Suno*: Custom mode, Instrumental On, Max Mode On, the duration.
-3. Copy **Lyrics**, **Styles** and **Exclude Styles** into the fields of the same name, then set the sliders shown under Exclude Styles (Weirdness, Style Influence, Variety Off), where Suno has them.
+2. In Suno set what the page shows under *Set in Suno*: Custom mode, Max Mode On, the duration, and Instrumental the way that roll says. Suno hides the Lyrics box when Instrumental is on, so a one-loop roll uses the switch and has no Lyrics, and a roll with sections leaves it off.
+3. Copy **Lyrics** (when the roll has any), **Styles** and **Exclude Styles** into the fields of the same name, then set the sliders shown under Exclude Styles (Weirdness, Style Influence, Variety Off), where Suno has them.
 4. Make two takes. Then rate the prompt. For Trash, tap what was wrong.
 
 Ratings save to your Claude account when the page is opened in a browser. The pop-up inside the Claude phone app does not keep them: the page warns you, and **Copy my ratings** at the bottom gives you every rating as text to keep in a note, restore later, or paste to Claude.

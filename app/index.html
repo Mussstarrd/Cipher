@@ -185,7 +185,7 @@
 <div class="wrap">
   <header class="top">
     <h1>Suno Forge</h1>
-    <p class="muted">Hip hop instrumental prompts for Suno. Hit a pad, paste three fields, then tell it what you heard. It rolls more of what you call a banger.</p>
+    <p class="muted">Hip hop instrumental prompts for Suno. Hit a pad, set the switches, paste the fields, then tell it what you heard. It rolls more of what you call a banger.</p>
   </header>
 
   <section class="deck" aria-label="Sounds">
@@ -213,8 +213,9 @@
       <ul class="chips" id="settings"></ul>
     </div>
     <div class="field">
-      <div class="field-head"><span class="label">Lyrics</span><span class="count" id="count-lyrics"></span><button type="button" class="copy" data-copy="lyrics">Copy</button></div>
+      <div class="field-head"><span class="label">Lyrics</span><span class="count" id="count-lyrics"></span><button type="button" class="copy" id="copy-lyrics" data-copy="lyrics">Copy</button></div>
       <pre class="well" id="lyrics"></pre>
+      <p class="muted" id="lyrics-hint"></p>
     </div>
     <div class="field">
       <div class="field-head"><span class="label">Styles</span><span class="count" id="count-style"></span><button type="button" class="copy" data-copy="style">Copy</button></div>
@@ -313,7 +314,7 @@ const { SUNO } = require('src/data/suno.js');
 function generate(options = {}) {
   const weight = options.weight || (options.ratings && options.ratings.length ? learn.weightsFrom(options.ratings) : undefined);
   const recipe = roll({ ...options, weight });
-  const fields = render(recipe);
+  const { instrumental, ...fields } = render(recipe);
   const block = {
     id: `${recipe.sound.id}-${recipe.seed.toString(36)}`,
     seed: recipe.seed,
@@ -325,7 +326,7 @@ function generate(options = {}) {
     hook: { id: recipe.parts.hook.id, name: recipe.parts.hook.name, vocal: !!recipe.parts.hook.vocal },
     picks: recipe.picks,
     ...fields,
-    settings: { model: SUNO.models.default, ...SUNO.settings },
+    settings: { model: SUNO.models.default, ...SUNO.settings, instrumental },
   };
   block.qa = check(block);
   return block;
@@ -1044,6 +1045,13 @@ const SUNO = {
   limits: { style: 1000, lyrics: 5000, exclude: 1000, title: 80 },
   /** A Style field is a list of decisions. Nobody recommends filling the 1000 characters. */
   styleTarget: { minChars: 260, maxChars: 640, minDecisions: 10, maxDecisions: 18 },
+  /**
+   * Seen in the owner's own takes, 2026-12-08 (research/12-owner-takes.md): with the Instrumental
+   * switch on, Suno hides the Lyrics box and sends an empty one. So a roll is one or the other:
+   * a single-section loop has nothing to say in Lyrics and uses the switch; a roll with sections
+   * leaves the switch off and carries its structure as bracket tags.
+   */
+  instrumentalHidesLyrics: true,
   settings: {
     mode: 'Custom',
     instrumental: true,
@@ -1110,7 +1118,11 @@ function renderStyle(recipe) {
   ]);
 }
 
+/** A single-section roll has no structure to state: it uses Suno's Instrumental switch, which hides the Lyrics box. */
+const usesInstrumentalSwitch = (recipe) => recipe.parts.structure.lines.length === 1;
+
 function renderLyrics(recipe) {
+  if (usesInstrumentalSwitch(recipe)) return '';
   const lines = recipe.parts.structure.lines.map((line) => line.replace(/\{HOOK\}/g, recipe.parts.hook.name));
   return ['[Instrumental]', ...lines, '[End]'].join('\n\n');
 }
@@ -1131,9 +1143,12 @@ function renderSliders(recipe) {
   return { weirdness: rng.int(weirdness[0], weirdness[1]), styleInfluence: rng.int(styleInfluence[0], styleInfluence[1]) };
 }
 
-/** @returns {{style: string, lyrics: string, exclude: string, title: string, sliders: {weirdness: number, styleInfluence: number}}} */
+/** @returns {{style: string, lyrics: string, exclude: string, title: string, instrumental: boolean, sliders: {weirdness: number, styleInfluence: number}}} */
 function render(recipe) {
-  return { style: renderStyle(recipe), lyrics: renderLyrics(recipe), exclude: renderExclude(recipe), title: renderTitle(recipe), sliders: renderSliders(recipe) };
+  return {
+    style: renderStyle(recipe), lyrics: renderLyrics(recipe), exclude: renderExclude(recipe), title: renderTitle(recipe),
+    instrumental: usesInstrumentalSwitch(recipe), sliders: renderSliders(recipe),
+  };
 }
 
 module.exports = { render, renderStyle };
@@ -1154,6 +1169,14 @@ function check(block) {
   const { style, lyrics, exclude, title } = block;
   const { limits, styleTarget } = SUNO;
 
+  const finish = () => {
+    const decisions = style.split(', ').length;
+    if (style.length > styleTarget.maxChars) warnings.push(`Style is ${style.length} characters; the target is under ${styleTarget.maxChars}.`);
+    if (style.length < styleTarget.minChars) warnings.push(`Style is only ${style.length} characters.`);
+    if (decisions > styleTarget.maxDecisions + 6) warnings.push(`Style makes ${decisions} decisions; fewer land harder.`);
+    return { ok: errors.length === 0, errors, warnings };
+  };
+
   if (style.length > limits.style) errors.push(`Style is ${style.length} characters; the limit is ${limits.style}.`);
   if (lyrics.length > limits.lyrics) errors.push(`Lyrics is ${lyrics.length} characters; the limit is ${limits.lyrics}.`);
   if (exclude.length > limits.exclude) errors.push(`Exclude is ${exclude.length} characters; the limit is ${limits.exclude}.`);
@@ -1166,19 +1189,19 @@ function check(block) {
 
   if (!/\binstrumental\b/.test(style)) errors.push('Style must say "instrumental".');
   if (!/\b\d{2,3} BPM\b/.test(style)) errors.push('Style must state the tempo.');
+  if (!/\bvocals\b/.test(exclude)) errors.push('Exclude must ban vocals (or lead vocals when the hook is a sampled voice).');
+  // Instrumental on hides the Lyrics box: such a roll must carry none. Otherwise the tags are the structure.
+  if (block.settings.instrumental) {
+    if (lyrics) errors.push('A roll that uses the Instrumental switch must leave Lyrics empty: Suno hides the box.');
+    return finish();
+  }
   const lines = lyrics.split('\n').filter((l) => l.trim());
   if (lines[0] !== '[Instrumental]') errors.push('Lyrics must begin with [Instrumental].');
   if (lines[lines.length - 1] !== '[End]') errors.push('Lyrics must end with [End].');
   if (lines.some((l) => !/^\[[^\]]+\]$/.test(l))) errors.push('Every Lyrics line must be one bracket tag; bare text gets sung.');
   if (/[()]/.test(lyrics)) errors.push('Lyrics must not contain parentheses; Suno sings them.');
-  if (!/\bvocals\b/.test(exclude)) errors.push('Exclude must ban vocals (or lead vocals when the hook is a sampled voice).');
 
-  const decisions = style.split(', ').length;
-  if (style.length > styleTarget.maxChars) warnings.push(`Style is ${style.length} characters; the target is under ${styleTarget.maxChars}.`);
-  if (style.length < styleTarget.minChars) warnings.push(`Style is only ${style.length} characters.`);
-  if (decisions > styleTarget.maxDecisions + 6) warnings.push(`Style makes ${decisions} decisions; fewer land harder.`);
-
-  return { ok: errors.length === 0, errors, warnings };
+  return finish();
 }
 
 module.exports = { check };
@@ -1437,7 +1460,7 @@ function slidersLine(block) {
   return [`Weirdness ${block.sliders.weirdness}`, `Style Influence ${block.sliders.styleInfluence}`, `Variety ${block.settings.variety}`].join(' | ');
 }
 
-/** A copy-ready block in the order Suno lays it out: settings, Lyrics, Styles, Exclude Styles, then the sliders. */
+/** A copy-ready block in the order Suno lays it out: settings, Lyrics (when the roll has any), Styles, Exclude Styles, then the sliders. */
 function formatBlock(block) {
   const lines = [
     `# ${block.title}`,
@@ -1445,7 +1468,7 @@ function formatBlock(block) {
     '',
     `SETTINGS: ${settingsLine(block)}`,
     '',
-    'LYRICS', fence(block.lyrics), '',
+    ...(block.lyrics ? ['LYRICS', fence(block.lyrics)] : ['LYRICS: none. Instrumental is on and Suno hides the box.']), '',
     `STYLES (${block.style.length} characters)`, fence(block.style), '',
     'EXCLUDE STYLES', fence(block.exclude), '',
     `SLIDERS: ${slidersLine(block)}`,
@@ -1598,7 +1621,8 @@ window.SunoForge = load('src/index.js');
     id: rating.id, seed: rating.take.seed, sound: { id: rating.picks.sound, name: rating.take.soundName }, bpm: rating.take.bpm,
     halfTime: rating.take.halfTime, density: rating.take.density, hook: { id: rating.picks.hook, vocal: rating.take.hookVocal },
     picks: rating.picks, style: rating.take.style, lyrics: rating.take.lyrics, exclude: rating.take.exclude, title: rating.take.title,
-    sliders: rating.take.sliders, settings: Object.assign({ model: Forge.SUNO.models.default }, Forge.SUNO.settings), qa: { ok: true, errors: [], warnings: [] },
+    sliders: rating.take.sliders, settings: Object.assign({ model: Forge.SUNO.models.default }, Forge.SUNO.settings, { instrumental: !rating.take.lyrics }),
+    qa: { ok: true, errors: [], warnings: [] },
   });
 
   function putRating(rating) {
@@ -1759,6 +1783,14 @@ window.SunoForge = load('src/index.js');
       $(field).textContent = b[field];
       $('count-' + field).textContent = b[field].length + ' / ' + Forge.SUNO.limits[field];
     }
+    // Suno hides the Lyrics box when Instrumental is on, so a roll is one or the other.
+    const tags = !!b.lyrics;
+    $('lyrics').hidden = !tags;
+    $('copy-lyrics').hidden = !tags;
+    $('count-lyrics').hidden = !tags;
+    $('lyrics-hint').textContent = tags
+      ? 'This roll has sections. Leave Instrumental off so the Lyrics box stays; the tags keep it instrumental.'
+      : 'Nothing to paste. This roll is one loop: switch Instrumental on and Suno hides the Lyrics box.';
     $('qa').hidden = b.qa.ok;
     $('qa').textContent = b.qa.ok ? '' : 'This roll failed its own checks; hit the pad again. ' + b.qa.errors.join(' ');
     $('lcd').dataset.fresh = 'true';

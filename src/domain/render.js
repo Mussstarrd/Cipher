@@ -51,7 +51,11 @@ function renderStyle(recipe) {
   ]);
 }
 
+/** A single-section roll has no structure to state: it uses Suno's Instrumental switch, which hides the Lyrics box. */
+const usesInstrumentalSwitch = (recipe) => recipe.parts.structure.lines.length === 1;
+
 function renderLyrics(recipe) {
+  if (usesInstrumentalSwitch(recipe)) return '';
   const lines = recipe.parts.structure.lines.map((line) => line.replace(/\{HOOK\}/g, recipe.parts.hook.name));
   return ['[Instrumental]', ...lines, '[End]'].join('\n\n');
 }
@@ -72,9 +76,12 @@ function renderSliders(recipe) {
   return { weirdness: rng.int(weirdness[0], weirdness[1]), styleInfluence: rng.int(styleInfluence[0], styleInfluence[1]) };
 }
 
-/** @returns {{style: string, lyrics: string, exclude: string, title: string, sliders: {weirdness: number, styleInfluence: number}}} */
+/** @returns {{style: string, lyrics: string, exclude: string, title: string, instrumental: boolean, sliders: {weirdness: number, styleInfluence: number}}} */
 function render(recipe) {
-  return { style: renderStyle(recipe), lyrics: renderLyrics(recipe), exclude: renderExclude(recipe), title: renderTitle(recipe), sliders: renderSliders(recipe) };
+  return {
+    style: renderStyle(recipe), lyrics: renderLyrics(recipe), exclude: renderExclude(recipe), title: renderTitle(recipe),
+    instrumental: usesInstrumentalSwitch(recipe), sliders: renderSliders(recipe),
+  };
 }
 
 module.exports = { render, renderStyle };

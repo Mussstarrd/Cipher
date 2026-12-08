@@ -47,7 +47,9 @@ Scene words changed for the same reason: "boom bap" carries jazz and scratches i
 
 **Styles**: scene, tempo, tempo feel, off-grid timing (about seven rolls in ten), key colour with a tonic, mood, `instrumental`, the hook, who and what the sample is (sample hooks), its treatment, a signature (full rolls only), a beat-switch note (when rolled), bass, kick, snare, rhythmic feel, a statement that the drums are one loop (every roll without a beat switch), one odd percussion sound with its own cadence (a little under half of rolls), hats (full rolls only), space, mix. Most important first, because the head of the field carries the most weight. The field stays at or under 640 characters: the timing and percussion extras are left out of a roll they would push past that.
 
-**Lyrics**: `[Instrumental]`, one to four section tags, `[End]`. Only `Hook`, `Verse` and `Beat Switch`. `Intro`, `Bridge`, `Break`, `Pre-Chorus` and `Outro` are never written: published layouts use them for risers, dropouts and re-entries.
+**Instrumental switch and Lyrics**: Suno hides the Lyrics box when Instrumental is on (research/12), so a single-section roll uses the switch and carries no Lyrics, and a roll with sections leaves the switch off and carries tags. The page says which, per roll.
+
+**Lyrics** (rolls with sections): `[Instrumental]`, three or four section tags, `[End]`. Only `Hook`, `Verse` and `Beat Switch`. `Intro`, `Bridge`, `Break`, `Pre-Chorus` and `Outro` are never written: published layouts use them for risers, dropouts and re-entries.
 
 **Exclude Styles**: the vocal terms, then `drum fills, snare rolls, toms, reverse cymbal, risers, DJ scratches, jazz, funk, EDM, pop, country, guitar, banjo`, then one term for the sound. `reverse cymbal`, `risers`, `country` and `banjo` were added on 2026-12-08 from the first take the owner shared by link: a Boss roll ("dark southern trap ... raw and proud") came back with a tom-and-reversed lead-in on bar three, and its second take had banjos. "Southern" beside "proud" may be pulling country. No published Exclude list names fills, toms or scratches, so this is our own hypothesis.
 
