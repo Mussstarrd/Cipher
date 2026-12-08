@@ -24,7 +24,7 @@ test('every roll of every sound is clean, short and well-formed', () => {
     assert.ok(decisions.findIndex((d) => /\d+ BPM/.test(d)) === 1, `${sound}/${seed}: the tempo follows the scene`);
     assert.ok(b.style.indexOf(' as the hook') < 260, `${sound}/${seed}: the hook must sit in the front of the field\n${b.style}`);
     assert.equal(new Set(decisions).size, decisions.length, `${sound}/${seed}: a decision repeats\n${b.style}`);
-    assert.ok(b.exclude.split(', ').length <= 13 && /snare rolls/.test(b.exclude) && /jazz/.test(b.exclude) && /funk/.test(b.exclude) && /EDM/.test(b.exclude) && /pop/.test(b.exclude) && /toms/.test(b.exclude) && /guitar/.test(b.exclude), b.exclude);
+    assert.ok(b.exclude.split(', ').length <= 17 && /reverse cymbal, risers/.test(b.exclude) && /country/.test(b.exclude) && /banjo/.test(b.exclude) && /snare rolls/.test(b.exclude) && /jazz/.test(b.exclude) && /funk/.test(b.exclude) && /EDM/.test(b.exclude) && /pop/.test(b.exclude) && /toms/.test(b.exclude) && /guitar/.test(b.exclude), b.exclude);
     assert.ok(/^[A-Z]\w+ [A-Z]\w+$/.test(b.title) && findDrift(b.title).length === 0, b.title);
   }
 });

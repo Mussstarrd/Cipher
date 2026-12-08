@@ -49,7 +49,7 @@ Scene words changed for the same reason: "boom bap" carries jazz and scratches i
 
 **Lyrics**: `[Instrumental]`, one to four section tags, `[End]`. Only `Hook`, `Verse` and `Beat Switch`. `Intro`, `Bridge`, `Break`, `Pre-Chorus` and `Outro` are never written: published layouts use them for risers, dropouts and re-entries.
 
-**Exclude Styles**: the vocal terms, then `drum fills, toms, DJ scratches, jazz, funk, EDM, pop, guitar`, then one term for the sound. No published Exclude list names fills, toms or scratches, so this is our own hypothesis.
+**Exclude Styles**: the vocal terms, then `drum fills, snare rolls, toms, reverse cymbal, risers, DJ scratches, jazz, funk, EDM, pop, country, guitar, banjo`, then one term for the sound. `reverse cymbal`, `risers`, `country` and `banjo` were added on 2026-12-08 from the first take the owner shared by link: a Boss roll ("dark southern trap ... raw and proud") came back with a tom-and-reversed lead-in on bar three, and its second take had banjos. "Southern" beside "proud" may be pulling country. No published Exclude list names fills, toms or scratches, so this is our own hypothesis.
 
 **Lead-ins** (owner's ear, 2026-12-01: "lead in DJ like rimshot rolls or scratches" at the section changes of the first v3 takes). Every section change is a place for Suno to stage one, and no published prompt shows a way to remove them. So: the single-section loop is rolled about four times in ten, the drums are stated positively as one unchanged loop, and `snare rolls` joined the Exclude list. "Military snare" may itself invite snare runs; it is kept because the owner asked for it by name, and the "Fills, lead-ins, scratches" reason blames the snare so the ratings can settle it.
 
@@ -78,6 +78,8 @@ Ratings are stored in the browser and mirrored to the page's `ratings` collectio
 - One take says little. Suno's takes differ more than small prompt edits do. Rate after two or more takes of the same prompt.
 - A vote is shared by every pick in the roll, so early weights are noisy. They settle after a few dozen ratings.
 - A vocal chop or choir hook may come back sung. That is what the page's switch and the "Singing or rapping" reason are for.
+- A Suno share link carries the take's whole record (Styles, Lyrics, Exclude, sliders, model), so a shared take can be matched to its prompt without a rating. The audio of a non-public song is not served in a playable form to a link, so listening needs the song made public or the file itself.
+- That first shared take was generated with Suno's Instrumental switch off (`make_instrumental: false`) and the bracket tags in the Lyrics box. Whether the switch changes how many lead-ins Suno stages is untested, and is the first A/B to run.
 - Key is nearly ignored by Suno and BPM is a soft hint: a tempo written 180 half-time and one written 90 may come back the same.
 - The first four ratings (2026-12-05) were all Bangers and all Triumph: three on the low-mids soul sample, three at 86 to 89 BPM. Good news, thin evidence.
 - MIDI in Create exists (2026-11-04) but takes no Styles, Lyrics or Exclude text and counts as a reference, so it is not used.
