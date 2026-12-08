@@ -30,8 +30,11 @@ All four were made before `reverse cymbal`, `risers`, `country` and `banjo` join
 ## What followed
 
 - Exclude gained `reverse cymbal`, `risers`, `country`, `banjo` (the first row).
-- A single-section roll now uses the Instrumental switch and carries no Lyrics; a roll with sections
-  leaves the switch off and carries its tags (fact 1).
-- Open: whether the switch changes how many lead-ins Suno stages; why takes are short; whether
+- For an hour a single-section roll used the Instrumental switch and carried no Lyrics. The owner
+  objected the same day: the Lyrics field is where a track gets its structure. Every roll now leaves
+  the switch off and carries a full form of six to eight section tags (facts 1 and 2; research/07
+  5.13 says section count is the main lever on length).
+- Open: whether six to eight sections bring the length to about three minutes, and whether they
+  bring more lead-ins; whether
   "southern" beside "proud" pulls country; whether the timing phrases that describe an event
   ("stumbles into the beat", "skips a beat then doubles up") are heard as fills.

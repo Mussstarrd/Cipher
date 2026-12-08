@@ -16,14 +16,14 @@ const SUNO = {
   styleTarget: { minChars: 260, maxChars: 640, minDecisions: 10, maxDecisions: 18 },
   /**
    * Seen in the owner's own takes, 2026-12-08 (research/12-owner-takes.md): with the Instrumental
-   * switch on, Suno hides the Lyrics box and sends an empty one. So a roll is one or the other:
-   * a single-section loop has nothing to say in Lyrics and uses the switch; a roll with sections
-   * leaves the switch off and carries its structure as bracket tags.
+   * switch on, Suno hides the Lyrics box and sends an empty one. The Lyrics tags are the track's
+   * structure and its length, so the switch stays off; the track is kept instrumental by the
+   * [Instrumental] first line, tags with no bare text, and "vocals" in Exclude.
    */
   instrumentalHidesLyrics: true,
   settings: {
     mode: 'Custom',
-    instrumental: true,
+    instrumental: false,
     variety: 'Off',
     maxMode: true,
     duration: 'Custom, about 3:00',

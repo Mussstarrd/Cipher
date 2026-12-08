@@ -19,7 +19,7 @@ const { SUNO } = require('./data/suno');
 function generate(options = {}) {
   const weight = options.weight || (options.ratings && options.ratings.length ? learn.weightsFrom(options.ratings) : undefined);
   const recipe = roll({ ...options, weight });
-  const { instrumental, ...fields } = render(recipe);
+  const fields = render(recipe);
   const block = {
     id: `${recipe.sound.id}-${recipe.seed.toString(36)}`,
     seed: recipe.seed,
@@ -31,7 +31,7 @@ function generate(options = {}) {
     hook: { id: recipe.parts.hook.id, name: recipe.parts.hook.name, vocal: !!recipe.parts.hook.vocal },
     picks: recipe.picks,
     ...fields,
-    settings: { model: SUNO.models.default, ...SUNO.settings, instrumental },
+    settings: { model: SUNO.models.default, ...SUNO.settings },
   };
   block.qa = check(block);
   return block;

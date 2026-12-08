@@ -193,9 +193,8 @@ const MIXES = [
 ];
 
 /**
- * The owner keeps hearing lead-ins at section changes (fills, snare runs, scratches). Two levers:
- * fewer section changes (see the structure weights below) and one positive statement that the
- * drums are a single loop. Rolled on every roll whose structure has no beat switch.
+ * The owner keeps hearing lead-ins at section changes (fills, snare runs, scratches). One positive
+ * statement that the drums are a single loop, on every roll whose structure has no beat switch.
  */
 const STEADY = [
   { id: 'one-loop-drums', text: 'one drum loop unchanged from start to finish' },
@@ -204,25 +203,71 @@ const STEADY = [
 ];
 
 /**
- * Lyrics-field structures. `name` is for people (the page and reports); `lines` are bracket tags;
- * {HOOK} is the hook sound's short name. `styleNote` is an extra Style decision for structures
- * that change state halfway.
+ * Lyrics-field structures: the arrangement of the whole track. `name` is for people (the page and
+ * reports); `lines` are bracket tags; {HOOK} is the hook sound's short name. `styleNote` is an
+ * extra Style decision for structures that change state halfway.
  *
- * The hit records arrange by muting (the hook sits out, the 808 leaves), never by building, and a
- * beat switch is a hard cut into a second finished beat (research/10). Fewer sections mean fewer
- * boundaries for Suno to decorate, so every structure is short, the drums never drop out (a drum
- * re-entry invites a lead-in). Every section change is a place for Suno to put a lead-in, and the
- * owner hears them, so the single-section loop is rolled about half the time, and the two switches
- * half as often as a plain structure unless a sound raises them with `structureBias`. A structure
- * with `styleNote` describes its own drums; every other roll takes a STEADY phrase.
+ * Section count is what sets a track's length (research/07 5.13). The first v3 structures had one
+ * to four tags, to give Suno fewer boundaries to decorate; the owner's takes came back 1:11 to 2:43
+ * with lead-ins anyway (research/12), and the owner asked for real song structure. So every
+ * structure is now a full form of six to eight sections: Intro, Verse, Hook, Bridge, Beat Switch,
+ * Outro.
+ *
+ * What is kept from the hit records (research/10): a section is written as a state, what is
+ * playing in it, and the arrangement moves by muting (the hook sits out, the 808 leaves) or by a
+ * hard cut into a second beat. A tag never names a build, a riser or a fill, because naming one
+ * produces one (research/07 5.1), and there is no Build or Pre-Chorus tag for the same reason. The
+ * two switches are rolled half as often as a plain structure unless a sound raises them with
+ * `structureBias`. A structure with `styleNote` describes its own drums; every other roll takes a
+ * STEADY phrase.
  */
 const STRUCTURES = [
-  { id: 'hook-verse', name: 'hook, verse, hook', lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Hook | full beat, {HOOK} up front]'] },
-  { id: 'verse-hook', name: 'verse first, then the hook', weight: 0.5, lines: ['[Verse | drums and 808, {HOOK} muted]', '[Hook | same drums, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Hook | same drums, {HOOK} up front]'] },
-  { id: 'one-loop', name: 'one loop all song', weight: 3, lines: ['[Hook | the same loop all song, {HOOK} up front]'] },
-  { id: 'bass-out', name: 'the 808 leaves for the verse', lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, the 808 muted, {HOOK} quieter]', '[Hook | full beat, the 808 back, {HOOK} up front]'] },
-  { id: 'switch-half', name: 'hard cut into a slower second beat', weight: 0.5, lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Beat Switch | hard cut to slower heavier drums, {HOOK} pitched down]', '[Hook | slower heavier drums, {HOOK} pitched down]'], styleNote: 'a hard cut halfway into a second slower heavier beat' },
-  { id: 'switch-key', name: 'hard cut into a second beat a minor third lower', weight: 0.5, lines: ['[Hook | full beat, {HOOK} up front]', '[Verse | same drums, {HOOK} muted]', '[Beat Switch | hard cut, everything a minor third lower]', '[Hook | a minor third lower, {HOOK} up front]'], styleNote: 'a hard cut halfway into a second beat a minor third lower' },
+  {
+    id: 'hook-verse', name: 'hook, verse, hook', lines: [
+      '[Hook | full beat, {HOOK} up front]', '[Verse 1 | same drums, {HOOK} muted]', '[Hook | full beat, {HOOK} up front]',
+      '[Verse 2 | same drums, {HOOK} quieter]', '[Hook | full beat, {HOOK} up front]', '[Outro | {HOOK} alone]',
+    ],
+  },
+  {
+    id: 'verse-hook', name: 'verse first, then the hook', weight: 0.5, lines: [
+      '[Verse 1 | drums and 808, {HOOK} muted]', '[Hook | same drums, {HOOK} up front]', '[Verse 2 | same drums, {HOOK} muted]',
+      '[Hook | same drums, {HOOK} up front]', '[Bridge | same drums, the 808 alone under them]', '[Hook | same drums, {HOOK} up front]',
+    ],
+  },
+  {
+    id: 'one-loop', name: 'one loop all song', weight: 2, lines: [
+      '[Verse 1 | the full loop, {HOOK} up front]', '[Hook | the same loop]', '[Verse 2 | the same loop]',
+      '[Hook | the same loop]', '[Verse 3 | the same loop]', '[Hook | the same loop]',
+    ],
+  },
+  {
+    id: 'bass-out', name: 'the 808 leaves for the verses', lines: [
+      '[Intro | {HOOK} alone]', '[Hook | full beat, {HOOK} up front]', '[Verse 1 | same drums, the 808 muted, {HOOK} quieter]',
+      '[Hook | full beat, the 808 back, {HOOK} up front]', '[Verse 2 | same drums, the 808 muted, {HOOK} quieter]',
+      '[Hook | full beat, the 808 back, {HOOK} up front]', '[Outro | {HOOK} alone]',
+    ],
+  },
+  {
+    id: 'drums-bridge', name: 'a bridge of drums alone', lines: [
+      '[Intro | {HOOK} alone]', '[Verse 1 | full drums and 808, {HOOK} quieter]', '[Hook | full beat, {HOOK} up front]',
+      '[Verse 2 | same drums, {HOOK} quieter]', '[Hook | full beat, {HOOK} up front]', '[Bridge | the drums alone, everything else muted]',
+      '[Hook | full beat, {HOOK} up front]', '[Outro | {HOOK} alone]',
+    ],
+  },
+  {
+    id: 'switch-half', name: 'hard cut into a slower second beat', weight: 0.5, styleNote: 'a hard cut halfway into a second slower heavier beat', lines: [
+      '[Hook | full beat, {HOOK} up front]', '[Verse 1 | same drums, {HOOK} muted]', '[Hook | full beat, {HOOK} up front]',
+      '[Beat Switch | hard cut to slower heavier drums, {HOOK} pitched down]', '[Verse 2 | slower heavier drums, {HOOK} muted]',
+      '[Hook | slower heavier drums, {HOOK} pitched down]', '[Outro | {HOOK} pitched down and alone]',
+    ],
+  },
+  {
+    id: 'switch-key', name: 'hard cut into a second beat a minor third lower', weight: 0.5, styleNote: 'a hard cut halfway into a second beat a minor third lower', lines: [
+      '[Hook | full beat, {HOOK} up front]', '[Verse 1 | same drums, {HOOK} muted]', '[Hook | full beat, {HOOK} up front]',
+      '[Beat Switch | hard cut, everything a minor third lower]', '[Verse 2 | a minor third lower, same drums, {HOOK} muted]',
+      '[Hook | a minor third lower, {HOOK} up front]', '[Outro | {HOOK} alone a minor third lower]',
+    ],
+  },
 ];
 
 /**

@@ -396,7 +396,7 @@
     id: rating.id, seed: rating.take.seed, sound: { id: rating.picks.sound, name: rating.take.soundName }, bpm: rating.take.bpm,
     halfTime: rating.take.halfTime, density: rating.take.density, hook: { id: rating.picks.hook, vocal: rating.take.hookVocal },
     picks: rating.picks, style: rating.take.style, lyrics: rating.take.lyrics, exclude: rating.take.exclude, title: rating.take.title,
-    sliders: rating.take.sliders, settings: Object.assign({ model: Forge.SUNO.models.default }, Forge.SUNO.settings, { instrumental: !rating.take.lyrics }),
+    sliders: rating.take.sliders, settings: Object.assign({ model: Forge.SUNO.models.default }, Forge.SUNO.settings),
     qa: { ok: true, errors: [], warnings: [] },
   });
 
@@ -558,14 +558,7 @@
       $(field).textContent = b[field];
       $('count-' + field).textContent = b[field].length + ' / ' + Forge.SUNO.limits[field];
     }
-    // Suno hides the Lyrics box when Instrumental is on, so a roll is one or the other.
-    const tags = !!b.lyrics;
-    $('lyrics').hidden = !tags;
-    $('copy-lyrics').hidden = !tags;
-    $('count-lyrics').hidden = !tags;
-    $('lyrics-hint').textContent = tags
-      ? 'This roll has sections. Leave Instrumental off so the Lyrics box stays; the tags keep it instrumental.'
-      : 'Nothing to paste. This roll is one loop: switch Instrumental on and Suno hides the Lyrics box.';
+    $('lyrics-hint').textContent = 'Leave Instrumental off: Suno hides the Lyrics box when it is on. These tags are the structure and the length of the track, and they keep it instrumental.';
     $('qa').hidden = b.qa.ok;
     $('qa').textContent = b.qa.ok ? '' : 'This roll failed its own checks; hit the pad again. ' + b.qa.errors.join(' ');
     $('lcd').dataset.fresh = 'true';

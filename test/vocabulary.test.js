@@ -73,13 +73,18 @@ test('samples come from more than one kind of record, and every key colour can t
   assert.ok(triumph.filter((h) => !/soul/.test(h.text)).length >= 3, 'Triumph needs samples that are not soul records');
 });
 
-test('structures use only steady section tags and name the hook', () => {
+test('a structure is a full song form of six to eight sections, each written as a state, never a build', () => {
   for (const s of shared.STRUCTURES) {
     for (const line of s.lines) {
-      assert.match(line, /^\[(Hook|Verse|Beat Switch) \| [^\]]+\]$/, `${s.id}: ${line}`);
-      assert.deepEqual(findDrift(line), [], `${s.id}: ${line}`);
+      const tag = line.match(/^\[(Intro|Verse [123]|Hook|Bridge|Beat Switch|Outro) \| ([^\]]+)\]$/);
+      assert.ok(tag, `${s.id}: ${line}`);
+      // The section name is a label; what the section is said to contain is guarded like any prompt text.
+      assert.deepEqual(findDrift(tag[2]), [], `${s.id}: ${line}`);
+      assert.doesNotMatch(tag[2], /build|rise|swell|enters|comes in|drop|fade/i, `${s.id}: a section is a state, not an event: ${line}`);
     }
-    assert.ok(s.lines.length <= 4, `${s.id}: more than four sections`);
+    assert.ok(s.lines.length >= 6 && s.lines.length <= 8, `${s.id}: ${s.lines.length} sections`);
+    assert.ok(s.lines.filter((l) => /^\[Hook /.test(l)).length >= 2, `${s.id}: the hook must come round at least twice`);
+    assert.ok(s.lines.filter((l) => /^\[(Intro|Outro) /.test(l)).length <= 2 && s.lines.filter((l) => /^\[Outro /.test(l)).length <= 1, `${s.id}: one outro at most`);
     assert.ok(s.lines.some((l) => l.includes('{HOOK}')), `${s.id}: never names the hook`);
     if (s.styleNote) assert.deepEqual(findDrift(s.styleNote), []);
   }

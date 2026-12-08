@@ -154,7 +154,7 @@ test('most rolls say the drums sit off the grid, straight after the tempo', () =
   assert.doesNotMatch(generate({ seed: 1 }).style + JSON.stringify(require('../src/data/shared').FEELS), /dead on the grid/);
 });
 
-test('the drums are stated as one loop unless the roll is a beat switch, and half the rolls have one section', () => {
+test('the drums are stated as one loop unless the roll is a beat switch; every roll carries a full structure in Lyrics', () => {
   let oneSection = 0;
   const N = 1000;
   for (let seed = 0; seed < N; seed += 1) {
@@ -162,15 +162,17 @@ test('the drums are stated as one loop unless the roll is a beat switch, and hal
     const isSwitch = /^switch-/.test(b.picks.structure);
     assert.equal(!!b.picks.steady, !isSwitch, b.style);
     assert.equal(/Beat Switch/.test(b.lyrics), isSwitch);
-    // Suno hides the Lyrics box when Instrumental is on: a one-loop roll uses the switch, a roll with sections uses tags.
-    const oneLoop = b.picks.structure === 'one-loop';
-    assert.equal(b.settings.instrumental, oneLoop, b.picks.structure);
-    if (oneLoop) assert.equal(b.lyrics, '');
-    else assert.match(b.lyrics, /^\[Instrumental\]\n\n\[(Hook|Verse) \| [^\]]+\]\n\n[\s\S]*\n\n\[End\]$/);
+    // Suno hides the Lyrics box when Instrumental is on, and the tags are the structure and the length: the switch stays off.
+    assert.equal(b.settings.instrumental, false);
+    const sections = b.lyrics.split('\n\n');
+    assert.ok(sections.length >= 8 && sections.length <= 10, `${sections.length} lines\n${b.lyrics}`);
+    assert.equal(sections[0], '[Instrumental]');
+    assert.equal(sections[sections.length - 1], '[End]');
+    assert.doesNotMatch(b.lyrics, /\{HOOK\}|[()]/);
     assert.match(b.exclude, /(^|, )(lead )?vocals(,|$)/);
     if (b.picks.structure === 'one-loop') oneSection += 1;
   }
-  assert.ok(oneSection > N * 0.38 && oneSection < N * 0.6, `${oneSection}/${N} single-section rolls`);
+  assert.ok(oneSection > N * 0.2 && oneSection < N * 0.4, `${oneSection}/${N} one-loop rolls`);
 });
 
 test('a little under half of rolls carry one odd percussion sound', () => {
