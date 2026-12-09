@@ -4,7 +4,7 @@ A Suno prompt generator for label-quality hip hop **instrumentals**, rebuilt fro
 
 ## What the owner wants (their words)
 
-Bangers. Unique, syncopated, empty meaningful space, swagger, defiance, triumph, hits, chops, slurs. Choirs, low registers, snappy military snares, a snare that twitches. Non-quantized drums that slur off the beat and back on, a third-beat or waltz cadence. Tempo baseline 85 to 95 BPM or its double. Samples that differ: other records, other voices, other feelings.
+Bangers. Unique, syncopated, empty meaningful space, swagger, defiance, triumph, hits, chops, slurs. Choirs, low registers, snappy military snares, a snare that twitches. Non-quantized drums that slur off the beat and back on, a third-beat or waltz cadence. Tempo baseline 85 to 95 BPM or its double. Samples that differ: other records, other voices, other feelings. Sounds that do not all sit in the same octave: a hook pitched up on one roll and down on the next, a snare tuned high or low.
 
 Never: jazz, funk, EDM, techno, Disney or party pop, reggae, elevator music, church feel, guitars, drum fills, tom lead-ins, reversed-kick lead-ins, DJ scratches, predictable transitions, everything sounding the same.
 
@@ -63,6 +63,7 @@ The owner also shares takes as Suno links with a line about what they heard. `no
 - The same id in two sounds must have the same text (ratings are pooled).
 - A text is one decision: no comma, 6 to 72 characters, no negation, guard-clean.
 - Give a hook a `kind` (hit, line, sample, sped, pad), `vocal: true` if it is a sampled voice, `voice: 'solo'` or `'group'` if its text does not already say whose voice it is, `treated: true` if its text already says how it is processed, `tags` if something should stay away from it.
+- `REGISTERS` and `SNARE_PITCHES` are fragments too: "<hook> pitched up an octave as the hook", "<snare> tuned low and fat". A hook whose text already says where it sits (low, deep, high, pitched-up, pitched-down) or that has a `voice` takes no register, so think before writing "low" into a new hook.
 - `VOICES` and `EMOTIONS` are fragments: the renderer writes "the sample is <voice> sounding <emotion>" or "the sample sounds <emotion>". A key colour must contain "minor key" or "major key"; the tonic goes in front.
 - In Suno's form the switches sit above the text fields and the sliders (Weirdness, Style Influence, Variety) under Exclude Styles. The page and `formatBlock` follow that order.
 - When the owner's ear finds a problem, turn it into a banned word, an `avoidWith` rule or a vocabulary change, and add a test.

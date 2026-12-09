@@ -22,7 +22,7 @@ test('every roll of every sound is clean, short and well-formed', () => {
     const decisions = b.style.split(', ');
     assert.ok(decisions.includes('instrumental'));
     assert.ok(decisions.findIndex((d) => /\d+ BPM/.test(d)) === 1, `${sound}/${seed}: the tempo follows the scene`);
-    assert.ok(b.style.indexOf(' as the hook') < 260, `${sound}/${seed}: the hook must sit in the front of the field\n${b.style}`);
+    assert.ok(b.style.indexOf(' as the hook') < 300, `${sound}/${seed}: the hook must sit in the front of the field\n${b.style}`);
     assert.equal(new Set(decisions).size, decisions.length, `${sound}/${seed}: a decision repeats\n${b.style}`);
     assert.ok(b.exclude.split(', ').length <= 17 && /reverse cymbal, risers/.test(b.exclude) && /country/.test(b.exclude) && /banjo/.test(b.exclude) && /snare rolls/.test(b.exclude) && /jazz/.test(b.exclude) && /funk/.test(b.exclude) && /EDM/.test(b.exclude) && /pop/.test(b.exclude) && /toms/.test(b.exclude) && /guitar/.test(b.exclude), b.exclude);
     assert.ok(/^[A-Z]\w+ [A-Z]\w+$/.test(b.title) && findDrift(b.title).length === 0, b.title);
@@ -128,6 +128,32 @@ test('a sample hook says what the sample feels like, and a sampled voice says wh
     if (b.picks.voice) voices.add(b.picks.voice);
   }
   assert.ok(samples > 400 && voices.size >= 10 && emotions.size >= 10, `${samples} samples, ${voices.size} voices, ${emotions.size} feelings`);
+});
+
+test('the hook and the snare do not sit in the same place every time', () => {
+  const N = 1200;
+  let high = 0, low = 0, stated = 0, snareHigh = 0, snareLow = 0;
+  const shared = require('../src/data/shared');
+  for (let seed = 0; seed < N; seed += 1) {
+    const b = generate({ seed });
+    const hook = SOUNDS.find((s) => s.id === b.sound.id).hooks.find((h) => h.id === b.picks.hook);
+    const fixed = !!hook.voice || shared.STATES_REGISTER.test(hook.text);
+    assert.equal(!!b.picks.register, !fixed, b.style);
+    if (b.picks.register) {
+      const text = shared.REGISTERS.find((r) => r.id === b.picks.register).text;
+      assert.ok(b.style.includes(`${hook.text} ${text} as the hook`), b.style);
+      // A hook pitched up is never also slowed and pitched down.
+      if (/^(up-octave|high-thin)$/.test(b.picks.register)) { high += 1; assert.notEqual(b.picks.treatment, 'screwed', b.style); }
+      if (/^(down-octave|low-heavy)$/.test(b.picks.register)) low += 1;
+    } else if (!hook.voice) stated += 1;
+    if (b.picks.snarePitch) {
+      assert.match(b.style, /(snare|clap|crack|hit) tuned (high|low)/, b.style);
+      if (/^high/.test(b.picks.snarePitch)) snareHigh += 1; else snareLow += 1;
+    }
+  }
+  assert.ok(high > N * 0.15, `${high}/${N} hooks pitched up`);
+  assert.ok(low > N * 0.1 && low + stated < N * 0.55, `${low} pitched down, ${stated} with a register of their own`);
+  assert.ok(snareHigh > N * 0.28 && snareLow > N * 0.28 && snareHigh + snareLow < N * 0.82, `${snareHigh} high, ${snareLow} low`);
 });
 
 test('every roll names a tonic, and the twelve keys all come up', () => {

@@ -27,6 +27,12 @@ song ids are left out on purpose.
 
 All four were made before `reverse cymbal`, `risers`, `country` and `banjo` joined the Exclude list.
 
+## What the owner said next (2026-12-08)
+
+"Everything sounds so similar because everything is always generated in the same octave. It's always
+the same voice at the same key in the same octave, it's always the same piano keys in the same octave.
+Snares even are always the same note in the same octave. Changing the freq changes everything."
+
 ## What followed
 
 - Exclude gained `reverse cymbal`, `risers`, `country`, `banjo` (the first row).
@@ -34,6 +40,8 @@ All four were made before `reverse cymbal`, `risers`, `country` and `banjo` join
   objected the same day: the Lyrics field is where a track gets its structure. Every roll now leaves
   the switch off and carries a full form of six to eight section tags (facts 1 and 2; research/07
   5.13 says section count is the main lever on length).
+- Every roll now says where the hook sits (a register inside the hook phrase) unless the hook's own
+  text does, and three in four say where the snare is tuned.
 - Open: whether six to eight sections bring the length to about three minutes, and whether they
   bring more lead-ins; whether
   "southern" beside "proud" pulls country; whether the timing phrases that describe an event

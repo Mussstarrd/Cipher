@@ -10,7 +10,7 @@ function* entries() {
   for (const sound of SOUNDS) {
     for (const slot of ['scenes', 'tempos', 'colours', 'moods', 'hooks', 'signatures']) for (const item of sound[slot]) yield { where: `${sound.id}.${slot}`, item };
   }
-  for (const slot of ['TREATMENTS', 'VOICES', 'EMOTIONS', 'KICKS', 'SNARES', 'FEELS', 'TIMINGS', 'PERCS', 'STEADY', 'HATS', 'BASS', 'MIXES']) for (const item of shared[slot]) yield { where: slot, item };
+  for (const slot of ['TREATMENTS', 'VOICES', 'EMOTIONS', 'REGISTERS', 'SNARE_PITCHES', 'KICKS', 'SNARES', 'FEELS', 'TIMINGS', 'PERCS', 'STEADY', 'HATS', 'BASS', 'MIXES']) for (const item of shared[slot]) yield { where: slot, item };
   for (const [density, items] of Object.entries(shared.SPACES)) for (const item of items) yield { where: `SPACES.${density}`, item };
 }
 
@@ -48,6 +48,8 @@ test('ids are unique inside each pool, and pools are deep enough to vary', () =>
   }
   for (const slot of ['TREATMENTS', 'KICKS', 'SNARES', 'FEELS', 'HATS', 'BASS', 'MIXES', 'STRUCTURES']) check(slot, shared[slot], 4);
   check('TIMINGS', shared.TIMINGS, 8);
+  check('REGISTERS', shared.REGISTERS, 5);
+  check('SNARE_PITCHES', shared.SNARE_PITCHES, 4);
   check('EMOTIONS', shared.EMOTIONS, 10);
   check('VOICES', shared.VOICES, 10);
 });

@@ -377,7 +377,10 @@ function roll(options = {}) {
 
   // The hook comes first: everything else is chosen to leave it alone.
   const hook = choose('hook', hooks);
-  const besideHook = (pool) => pool.filter((item) => !(item.avoidWith || []).some((tag) => (hook.tags || []).includes(tag)));
+  // Where the hook sits in pitch, unless its text already says or it is a voice that gets described.
+  const register = !hook.voice && !shared.STATES_REGISTER.test(hook.text) ? choose('register', shared.REGISTERS) : null;
+  const tags = [...(hook.tags || []), ...((register && register.tags) || [])];
+  const besideHook = (pool) => pool.filter((item) => !(item.avoidWith || []).some((tag) => tags.includes(tag)));
   const tempo = choose('tempo', sound.tempos);
   const parts = {
     scene: choose('scene', sound.scenes),
@@ -394,7 +397,10 @@ function roll(options = {}) {
     structure: choose('structure', shared.STRUCTURES, sound.structureBias),
   };
   // A hook whose text already says how it is processed takes no treatment.
-  if (!hook.treated) parts.treatment = choose('treatment', shared.TREATMENTS.filter((t) => t.fits.includes(hook.kind)));
+  if (register) parts.register = register;
+  if (!hook.treated) parts.treatment = choose('treatment', besideHook(shared.TREATMENTS).filter((t) => t.fits.includes(hook.kind)));
+  // Most rolls say where the snare is tuned, so it is not the same note every time.
+  if (rng.chance(shared.SNARE_PITCH_SHARE)) parts.snarePitch = choose('snarePitch', shared.SNARE_PITCHES);
   // A sample gets a feeling of its own, and a sampled voice gets a person or a group behind it.
   if (hook.voice) parts.voice = choose('voice', shared.VOICES.filter((v) => v.fits.includes(hook.voice)));
   if (isSample(hook)) parts.emotion = choose('emotion', shared.EMOTIONS);
@@ -798,7 +804,7 @@ module.exports = { SOUNDS };
 const TREATMENTS = [
   { id: 'chopped', text: 'chopped and rearranged', fits: ['sample', 'sped', 'line'] },
   { id: 'chop-stabs', text: 'chopped into short stabs', fits: ['sample', 'sped', 'pad'] },
-  { id: 'screwed', text: 'slowed and pitched down until it slurs', fits: ['sample', 'hit', 'line', 'pad'] },
+  { id: 'screwed', text: 'slowed and pitched down until it slurs', fits: ['sample', 'hit', 'line', 'pad'], avoidWith: ['high'] },
   { id: 'retrigger', text: 'retriggered so its first note stutters', fits: ['sample', 'sped', 'hit', 'line'] },
   { id: 'filtered', text: 'low-pass filtered and distant', fits: ['sample', 'sped', 'line', 'pad'] },
   { id: 'splice', text: 'looped with the splice left audible', fits: ['sample', 'sped'] },
@@ -850,6 +856,37 @@ const EMOTIONS = [
 
 /** Tonics, written in front of "minor key" or "major key". Not rated: Suno treats a written key as a hint at most (research/07 3.3). */
 const TONICS = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'];
+
+/**
+ * Where the hook sits in pitch. The owner (2026-12-08): "everything is always generated in the same
+ * octave ... changing the freq changes everything." Most hook texts said "low" or "deep" and the
+ * rest said nothing, so Suno put them all in the same place. A hook whose text does not already
+ * fix its register, and is not a described voice, takes one of these, written inside the hook
+ * phrase: "a soul piano sample pitched up an octave as the hook". "Pitched up", "pitched down" and
+ * "a lower octave" are the published words (research/11). Weighted toward high, because the hooks
+ * that state their own register are nearly all low.
+ */
+const REGISTERS = [
+  { id: 'up-octave', text: 'pitched up an octave', weight: 1.2, tags: ['high'] },
+  { id: 'high-thin', text: 'pitched up high and thin', tags: ['high'] },
+  { id: 'natural', text: 'left at its natural pitch' },
+  { id: 'down-octave', text: 'pitched down an octave', weight: 0.9 },
+  { id: 'low-heavy', text: 'at a lower octave than expected', weight: 0.8 },
+];
+/** A hook text that already says where it sits. */
+const STATES_REGISTER = /\b(low|deep|high|pitched-up|pitched-down)\b/;
+
+/**
+ * Where the snare is tuned, written after the snare on about three rolls in four: the owner hears
+ * the same snare note on every take. Not a published wording; the ratings decide.
+ */
+const SNARE_PITCH_SHARE = 0.75;
+const SNARE_PITCHES = [
+  { id: 'high-tight', text: 'tuned high and tight' },
+  { id: 'high-ring', text: 'tuned high until it rings' },
+  { id: 'low-fat', text: 'tuned low and fat' },
+  { id: 'low-thud', text: 'tuned low until it thuds' },
+];
 
 const KICKS = [
   { id: 'knock', text: 'hard knocking kick' },
@@ -1062,7 +1099,7 @@ const EXCLUDE_VOCALS = { instrumental: ['vocals'], vocalHook: ['lead vocals', 'r
 const TITLE_A = ['Cold', 'Iron', 'Heavy', 'Last', 'Late', 'Black', 'Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Hard', 'Bare', 'Slow', 'Blood', 'Burnt', 'Steel', 'Dead', 'High', 'Low'];
 const TITLE_B = ['Crown', 'Verdict', 'Ledger', 'Altar', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Curfew', 'Oath', 'Furnace', 'Marble', 'Hunger', 'Rival', 'Sentence', 'Pulpit', 'Vault', 'Warning', 'Throne', 'Proof'];
 
-module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, KICKS, SNARES, FEELS, TIMINGS, TIMING_SHARE, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
+module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, FEELS, TIMINGS, TIMING_SHARE, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
 
 },
 'src/data/suno.js': function (module, exports, require) {
@@ -1109,7 +1146,7 @@ module.exports = { SUNO };
  * The Style field is a list of decisions, most important first (research/07: the model listens to
  * the genre, mood and era words and a few named sounds; long descriptions get averaged away):
  *   scene, tempo and feel, the off-grid timing (most rolls), key colour with its tonic, mood,
- *   "instrumental", the hook, who and what the sample is (sample hooks), its treatment, the
+ *   "instrumental", the hook with its register, who and what the sample is (sample hooks), its treatment, the
  *   signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd percussion
  *   sound (some rolls), hats, space, mix.
  */
@@ -1138,14 +1175,14 @@ function renderStyle(recipe) {
     withTonic(p.colour.text, recipe.tonic),
     p.mood.text,
     'instrumental',
-    `${p.hook.text} as the hook`,
+    `${p.hook.text}${p.register ? ` ${p.register.text}` : ''} as the hook`,
     sampleCharacter(p),
     p.treatment && p.treatment.text,
     p.signature && p.signature.text,
     p.structure.styleNote,
     p.bass.text,
     p.kick.text,
-    p.snare.text,
+    p.snarePitch ? `${p.snare.text} ${p.snarePitch.text}` : p.snare.text,
     p.feel.text,
     p.steady && p.steady.text,
     p.perc && p.perc.text,
@@ -1333,11 +1370,11 @@ module.exports = { DRIFT, NAMES };
 const REASONS = {
   jazzy: { label: 'Jazzy or funky', blames: ['hook', 'scene', 'signature', 'colour'] },
   edm: { label: 'EDM or techno', blames: ['hook', 'scene', 'hats', 'mix'] },
-  pop: { label: 'Pop or Disney', blames: ['hook', 'scene', 'colour', 'mood', 'emotion'] },
+  pop: { label: 'Pop or Disney', blames: ['hook', 'register', 'scene', 'colour', 'mood', 'emotion'] },
   fills: { label: 'Fills, lead-ins, scratches', blames: ['structure', 'steady', 'hats', 'feel', 'snare', 'perc', 'timing'] },
-  generic: { label: 'Generic, heard it before', blames: ['hook', 'voice', 'emotion', 'treatment', 'signature', 'feel', 'perc'] },
+  generic: { label: 'Generic, heard it before', blames: ['hook', 'register', 'voice', 'emotion', 'treatment', 'signature', 'feel', 'perc', 'snarePitch'] },
   busy: { label: 'Too busy, no space', blames: ['density', 'space', 'hats', 'signature', 'perc'] },
-  drums: { label: 'Weak drums', blames: ['kick', 'snare', 'mix', 'feel', 'timing'] },
+  drums: { label: 'Weak drums', blames: ['kick', 'snare', 'snarePitch', 'mix', 'feel', 'timing'] },
   vocals: { label: 'Singing or rapping', blames: ['hook', 'voice'] },
   vibe: { label: 'Wrong vibe', blames: ['sound', 'mood', 'scene', 'tempo', 'emotion'] },
 };
@@ -1422,7 +1459,7 @@ const shared = require('src/data/shared.js');
 
 const SLOT_LABELS = {
   sound: 'Sound', density: 'Density', scene: 'Scene', tempo: 'Tempo', colour: 'Key colour', mood: 'Mood',
-  hook: 'Hook', voice: 'Sampled voice', emotion: 'Sample feeling', treatment: 'Treatment', timing: 'Timing', signature: 'Signature', structure: 'Structure', bass: 'Bass',
+  hook: 'Hook', register: 'Hook register', snarePitch: 'Snare tuning', voice: 'Sampled voice', emotion: 'Sample feeling', treatment: 'Treatment', timing: 'Timing', signature: 'Signature', structure: 'Structure', bass: 'Bass',
   kick: 'Kick', snare: 'Snare', feel: 'Rhythm', steady: 'Drum loop', perc: 'Percussion', hats: 'Hi-hats', space: 'Space', mix: 'Mix',
 };
 
@@ -1430,7 +1467,7 @@ const SLOT_LABELS = {
 const SOUND_POOLS = { scene: 'scenes', tempo: 'tempos', colour: 'colours', mood: 'moods', hook: 'hooks', signature: 'signatures' };
 /** Slots every sound shares. */
 const SHARED_POOLS = {
-  treatment: shared.TREATMENTS, voice: shared.VOICES, emotion: shared.EMOTIONS, timing: shared.TIMINGS, bass: shared.BASS, kick: shared.KICKS, snare: shared.SNARES, feel: shared.FEELS,
+  treatment: shared.TREATMENTS, register: shared.REGISTERS, snarePitch: shared.SNARE_PITCHES, voice: shared.VOICES, emotion: shared.EMOTIONS, timing: shared.TIMINGS, bass: shared.BASS, kick: shared.KICKS, snare: shared.SNARES, feel: shared.FEELS,
   hats: shared.HATS, mix: shared.MIXES, steady: shared.STEADY, perc: shared.PERCS, space: [...shared.SPACES.sparse, ...shared.SPACES.full],
   structure: shared.STRUCTURES.map((s) => ({ id: s.id, text: s.name })),
   density: [{ id: 'sparse', text: 'sparse, with empty space' }, { id: 'full', text: 'full' }],

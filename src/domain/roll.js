@@ -47,7 +47,10 @@ function roll(options = {}) {
 
   // The hook comes first: everything else is chosen to leave it alone.
   const hook = choose('hook', hooks);
-  const besideHook = (pool) => pool.filter((item) => !(item.avoidWith || []).some((tag) => (hook.tags || []).includes(tag)));
+  // Where the hook sits in pitch, unless its text already says or it is a voice that gets described.
+  const register = !hook.voice && !shared.STATES_REGISTER.test(hook.text) ? choose('register', shared.REGISTERS) : null;
+  const tags = [...(hook.tags || []), ...((register && register.tags) || [])];
+  const besideHook = (pool) => pool.filter((item) => !(item.avoidWith || []).some((tag) => tags.includes(tag)));
   const tempo = choose('tempo', sound.tempos);
   const parts = {
     scene: choose('scene', sound.scenes),
@@ -64,7 +67,10 @@ function roll(options = {}) {
     structure: choose('structure', shared.STRUCTURES, sound.structureBias),
   };
   // A hook whose text already says how it is processed takes no treatment.
-  if (!hook.treated) parts.treatment = choose('treatment', shared.TREATMENTS.filter((t) => t.fits.includes(hook.kind)));
+  if (register) parts.register = register;
+  if (!hook.treated) parts.treatment = choose('treatment', besideHook(shared.TREATMENTS).filter((t) => t.fits.includes(hook.kind)));
+  // Most rolls say where the snare is tuned, so it is not the same note every time.
+  if (rng.chance(shared.SNARE_PITCH_SHARE)) parts.snarePitch = choose('snarePitch', shared.SNARE_PITCHES);
   // A sample gets a feeling of its own, and a sampled voice gets a person or a group behind it.
   if (hook.voice) parts.voice = choose('voice', shared.VOICES.filter((v) => v.fits.includes(hook.voice)));
   if (isSample(hook)) parts.emotion = choose('emotion', shared.EMOTIONS);

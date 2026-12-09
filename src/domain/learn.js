@@ -13,11 +13,11 @@
 const REASONS = {
   jazzy: { label: 'Jazzy or funky', blames: ['hook', 'scene', 'signature', 'colour'] },
   edm: { label: 'EDM or techno', blames: ['hook', 'scene', 'hats', 'mix'] },
-  pop: { label: 'Pop or Disney', blames: ['hook', 'scene', 'colour', 'mood', 'emotion'] },
+  pop: { label: 'Pop or Disney', blames: ['hook', 'register', 'scene', 'colour', 'mood', 'emotion'] },
   fills: { label: 'Fills, lead-ins, scratches', blames: ['structure', 'steady', 'hats', 'feel', 'snare', 'perc', 'timing'] },
-  generic: { label: 'Generic, heard it before', blames: ['hook', 'voice', 'emotion', 'treatment', 'signature', 'feel', 'perc'] },
+  generic: { label: 'Generic, heard it before', blames: ['hook', 'register', 'voice', 'emotion', 'treatment', 'signature', 'feel', 'perc', 'snarePitch'] },
   busy: { label: 'Too busy, no space', blames: ['density', 'space', 'hats', 'signature', 'perc'] },
-  drums: { label: 'Weak drums', blames: ['kick', 'snare', 'mix', 'feel', 'timing'] },
+  drums: { label: 'Weak drums', blames: ['kick', 'snare', 'snarePitch', 'mix', 'feel', 'timing'] },
   vocals: { label: 'Singing or rapping', blames: ['hook', 'voice'] },
   vibe: { label: 'Wrong vibe', blames: ['sound', 'mood', 'scene', 'tempo', 'emotion'] },
 };

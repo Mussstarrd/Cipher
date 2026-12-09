@@ -18,7 +18,7 @@
 const TREATMENTS = [
   { id: 'chopped', text: 'chopped and rearranged', fits: ['sample', 'sped', 'line'] },
   { id: 'chop-stabs', text: 'chopped into short stabs', fits: ['sample', 'sped', 'pad'] },
-  { id: 'screwed', text: 'slowed and pitched down until it slurs', fits: ['sample', 'hit', 'line', 'pad'] },
+  { id: 'screwed', text: 'slowed and pitched down until it slurs', fits: ['sample', 'hit', 'line', 'pad'], avoidWith: ['high'] },
   { id: 'retrigger', text: 'retriggered so its first note stutters', fits: ['sample', 'sped', 'hit', 'line'] },
   { id: 'filtered', text: 'low-pass filtered and distant', fits: ['sample', 'sped', 'line', 'pad'] },
   { id: 'splice', text: 'looped with the splice left audible', fits: ['sample', 'sped'] },
@@ -70,6 +70,37 @@ const EMOTIONS = [
 
 /** Tonics, written in front of "minor key" or "major key". Not rated: Suno treats a written key as a hint at most (research/07 3.3). */
 const TONICS = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'];
+
+/**
+ * Where the hook sits in pitch. The owner (2026-12-08): "everything is always generated in the same
+ * octave ... changing the freq changes everything." Most hook texts said "low" or "deep" and the
+ * rest said nothing, so Suno put them all in the same place. A hook whose text does not already
+ * fix its register, and is not a described voice, takes one of these, written inside the hook
+ * phrase: "a soul piano sample pitched up an octave as the hook". "Pitched up", "pitched down" and
+ * "a lower octave" are the published words (research/11). Weighted toward high, because the hooks
+ * that state their own register are nearly all low.
+ */
+const REGISTERS = [
+  { id: 'up-octave', text: 'pitched up an octave', weight: 1.2, tags: ['high'] },
+  { id: 'high-thin', text: 'pitched up high and thin', tags: ['high'] },
+  { id: 'natural', text: 'left at its natural pitch' },
+  { id: 'down-octave', text: 'pitched down an octave', weight: 0.9 },
+  { id: 'low-heavy', text: 'at a lower octave than expected', weight: 0.8 },
+];
+/** A hook text that already says where it sits. */
+const STATES_REGISTER = /\b(low|deep|high|pitched-up|pitched-down)\b/;
+
+/**
+ * Where the snare is tuned, written after the snare on about three rolls in four: the owner hears
+ * the same snare note on every take. Not a published wording; the ratings decide.
+ */
+const SNARE_PITCH_SHARE = 0.75;
+const SNARE_PITCHES = [
+  { id: 'high-tight', text: 'tuned high and tight' },
+  { id: 'high-ring', text: 'tuned high until it rings' },
+  { id: 'low-fat', text: 'tuned low and fat' },
+  { id: 'low-thud', text: 'tuned low until it thuds' },
+];
 
 const KICKS = [
   { id: 'knock', text: 'hard knocking kick' },
@@ -282,4 +313,4 @@ const EXCLUDE_VOCALS = { instrumental: ['vocals'], vocalHook: ['lead vocals', 'r
 const TITLE_A = ['Cold', 'Iron', 'Heavy', 'Last', 'Late', 'Black', 'Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Hard', 'Bare', 'Slow', 'Blood', 'Burnt', 'Steel', 'Dead', 'High', 'Low'];
 const TITLE_B = ['Crown', 'Verdict', 'Ledger', 'Altar', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Curfew', 'Oath', 'Furnace', 'Marble', 'Hunger', 'Rival', 'Sentence', 'Pulpit', 'Vault', 'Warning', 'Throne', 'Proof'];
 
-module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, KICKS, SNARES, FEELS, TIMINGS, TIMING_SHARE, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
+module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, FEELS, TIMINGS, TIMING_SHARE, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
