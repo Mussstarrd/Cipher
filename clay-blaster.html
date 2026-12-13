@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Clay Blaster</title>
+<meta name="claude:search" content="Clay Blaster is a first-person clay pigeon shooting game for phones. Clay discs launch in arcs around the player, who turns the phone or drags to aim and taps Fire with a toy blaster, scoring streak multipliers across waves. Bright arcade look with a drawn sky or the live camera as the backdrop. Also called a skeet shooter or light-gun style target game.">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b1020;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+  #cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#000}
+  #c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+  .btn{position:fixed;border-radius:50%;border:3px solid #fff;color:#fff;font-weight:800;letter-spacing:.08em;
+    display:none;align-items:center;justify-content:center;touch-action:none;-webkit-tap-highlight-color:transparent;padding:0}
+  #fire{right:calc(5vmin + env(safe-area-inset-right));bottom:calc(7vmin + env(safe-area-inset-bottom));width:27vmin;height:27vmin;
+    max-width:150px;max-height:150px;font-size:min(5vmin,26px);background:rgba(255,90,40,.55)}
+  #fire:active{background:rgba(255,140,60,.9);transform:scale(.94)}
+  #reload{left:calc(5vmin + env(safe-area-inset-left));bottom:calc(9vmin + env(safe-area-inset-bottom));width:19vmin;height:19vmin;
+    max-width:105px;max-height:105px;font-size:min(3vmin,15px);background:rgba(40,160,255,.5)}
+  #reload:active{background:rgba(90,190,255,.9)}
+  #pause{left:calc(3vmin + env(safe-area-inset-left));top:calc(3vmin + env(safe-area-inset-top));width:11vmin;height:11vmin;
+    max-width:54px;max-height:54px;font-size:min(4vmin,20px);background:rgba(0,0,0,.4);border-width:2px}
+  body.playing .btn{display:flex}
+  .overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,12,30,.82);
+    padding:5vmin;box-sizing:border-box;text-align:center;overflow:auto}
+  .overlay.show{display:flex}
+  .card{max-width:440px;width:100%}
+  h1{font-size:min(13vmin,64px);margin:0 0 .1em;line-height:1;letter-spacing:.02em;
+    background:linear-gradient(180deg,#ffd34d,#ff6a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:min(9vmin,44px);margin:0 0 .3em}
+  p{margin:.5em 0;font-size:min(4.2vmin,18px);line-height:1.4;color:#d6dcf5}
+  .small{font-size:min(3.5vmin,14px);color:#9aa3c7}
+  .go{margin-top:1em;padding:.7em 1.6em;font-size:min(6vmin,26px);font-weight:800;border:0;border-radius:999px;color:#201000;
+    background:linear-gradient(180deg,#ffd34d,#ff8a1a);box-shadow:0 6px 0 #a34a00;letter-spacing:.05em}
+  .go:active{transform:translateY(4px);box-shadow:0 2px 0 #a34a00}
+  label{display:block;margin-top:1em;font-size:min(4vmin,17px)}
+  input[type=checkbox]{width:1.2em;height:1.2em;vertical-align:-.2em}
+  table{margin:.6em auto;border-collapse:collapse;font-size:min(4.6vmin,20px)}
+  td{padding:.15em .6em;text-align:left}td:last-child{text-align:right;font-weight:800}
+  .big{font-size:min(14vmin,70px);font-weight:900;color:#ffd34d;line-height:1}
+</style>
+</head>
+<body>
+<video id="cam" playsinline muted autoplay></video>
+<canvas id="c"></canvas>
+<button class="btn" id="pause" aria-label="Pause">II</button>
+<button class="btn" id="reload">RELOAD</button>
+<button class="btn" id="fire">FIRE</button>
+
+<div class="overlay show" id="menu"><div class="card">
+  <h1>CLAY BLASTER</h1>
+  <p>Clay discs fly through your room. Turn your phone to aim, tap <b>FIRE</b> to blast them.</p>
+  <p class="small">Orange = 100 &nbsp;•&nbsp; Gold = 300 &nbsp;•&nbsp; Purple ✕ = don't shoot!<br>Hit streaks multiply your score. Let 5 clays escape and it's over.</p>
+  <label><input type="checkbox" id="usecam" checked> Use my camera as the background</label>
+  <button class="go" id="start">PLAY</button>
+  <p class="small" id="best"></p>
+  <p class="small">Stand in a clear space and stay put while you play — look around, don't walk around. The camera picture stays on your phone and is never saved or sent anywhere.</p>
+</div></div>
+
+<div class="overlay" id="paused"><div class="card">
+  <h2>Paused</h2>
+  <button class="go" id="resume">RESUME</button><br>
+  <button class="go" id="quit" style="font-size:min(4.5vmin,18px);background:#39406b;color:#fff;box-shadow:0 6px 0 #1c2140">QUIT</button>
+</div></div>
+
+<div class="overlay" id="over"><div class="card">
+  <h2>Game over</h2>
+  <div class="big" id="oscore">0</div>
+  <p id="onew"></p>
+  <table>
+    <tr><td>Wave reached</td><td id="owave"></td></tr>
+    <tr><td>Accuracy</td><td id="oacc"></td></tr>
+    <tr><td>Best streak</td><td id="ocombo"></td></tr>
+    <tr><td>High score</td><td id="obest"></td></tr>
+  </table>
+  <button class="go" id="again">PLAY AGAIN</button>
+</div></div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const cv = $('c'), ctx = cv.getContext('2d'), video = $('cam');
+const D = Math.PI / 180, TAU = Math.PI * 2;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const wrap = a => { a = (a + Math.PI) % TAU; if (a < 0) a += TAU; return a - Math.PI; };
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+// ---------- tuning (all game numbers live here) ----------
+const CFG = {
+  ammo: 6, reloadTime: 0.9, lives: 5, gravity: 30 * D, maxMult: 5, streakPerMult: 3,
+  types: {
+    clay: { r: 4.6 * D, pts: 100, fill: '#ff7a1a', rim: '#b84300', hi: '#ffc08a' },
+    gold: { r: 3.2 * D, pts: 300, fill: '#ffd21f', rim: '#b88600', hi: '#fff6b8' },
+    dud:  { r: 4.6 * D, pts: -150, fill: '#8a3ff0', rim: '#4a1a96', hi: '#d1b3ff' }
+  },
+  wave: n => ({
+    count: 5 + 2 * n,
+    gap: Math.max(0.55, 1.7 - 0.13 * n),
+    speed: 1 + 0.07 * (n - 1),
+    gold: Math.min(0.3, 0.08 + 0.03 * n),
+    dud: n >= 2 ? Math.min(0.25, 0.08 + 0.02 * n) : 0
+  })
+};
+
+// ---------- state ----------
+const G = { state: 'menu', yaw: 0, pitch: 0.12, tyaw: 0, tpitch: 0, gyro: false, cam: false, fwd: 0,
+  targets: [], parts: [], texts: [], recoil: 0, flash: 0, flashColor: '255,40,40', banner: '', bannerT: 0, t: 0 };
+window.game = G;
+let W = 0, H = 0, F = 500, dpr = 1;
+
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  F = Math.max(W, H) / (2 * Math.tan(33 * D));   // pixels per radian, ~66° along the long side
+}
+addEventListener('resize', resize); resize();
+
+let best = 0;
+try { best = +localStorage.getItem('clayblaster.best') || 0; } catch (e) {}
+const showBest = () => { $('best').textContent = best ? 'High score: ' + best.toLocaleString() : ''; };
+showBest();
+
+// ---------- audio (synthesised, no files) ----------
+let ac = null;
+function initAudio() {
+  if (ac) { ac.resume && ac.resume(); return; }
+  try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; }
+}
+function tone(f0, f1, dur, type, vol, delay) {
+  if (!ac) return;
+  const t = ac.currentTime + (delay || 0), o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+function noise(dur, vol, hp, delay) {
+  if (!ac) return;
+  const t = ac.currentTime + (delay || 0), n = Math.floor(ac.sampleRate * dur);
+  const buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = buf; f.type = 'highpass'; f.frequency.value = hp; g.gain.value = vol;
+  s.connect(f).connect(g).connect(ac.destination); s.start(t);
+}
+const SFX = {
+  shot() { tone(1100, 140, 0.14, 'sawtooth', 0.16); noise(0.07, 0.12, 1500); },
+  hit() { noise(0.22, 0.3, 2500); tone(900, 1500, 0.08, 'triangle', 0.15); },
+  gold() { noise(0.2, 0.25, 3000); tone(1200, 1200, 0.09, 'triangle', 0.16); tone(1800, 1800, 0.16, 'triangle', 0.16, 0.08); },
+  dud() { tone(220, 60, 0.4, 'square', 0.16); },
+  escape() { tone(300, 120, 0.25, 'sine', 0.18); },
+  empty() { tone(180, 160, 0.05, 'square', 0.08); },
+  reload() { noise(0.04, 0.2, 800); noise(0.05, 0.25, 500, 0.35); tone(500, 900, 0.1, 'sine', 0.1, 0.75); },
+  wave() { [523, 659, 784].forEach((f, i) => tone(f, f, 0.16, 'triangle', 0.14, i * 0.11)); },
+  over() { [392, 330, 262, 196].forEach((f, i) => tone(f, f, 0.28, 'triangle', 0.16, i * 0.2)); }
+};
+const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+
+// ---------- aiming: gyro when available, drag otherwise ----------
+addEventListener('deviceorientation', e => {
+  if (e.alpha == null || e.beta == null || e.gamma == null) return;
+  const a = e.alpha * D, b = e.beta * D, g = e.gamma * D;
+  // direction the back camera points, in world space (x east, y north, z up)
+  const dx = -(Math.sin(g) * Math.cos(a) + Math.cos(g) * Math.sin(b) * Math.sin(a));
+  const dy = -(Math.sin(g) * Math.sin(a) - Math.cos(g) * Math.sin(b) * Math.cos(a));
+  const dz = -Math.cos(g) * Math.cos(b);
+  G.tyaw = Math.atan2(dx, dy); G.tpitch = Math.asin(clamp(dz, -1, 1));
+  if (!G.gyro) {                       // first reading: snap, and face the action forward
+    G.gyro = true; G.yaw = G.tyaw; G.pitch = G.tpitch; recenter();
+  }
+});
+function recenter() {
+  const shift = G.yaw - G.fwd; G.fwd = G.yaw;
+  for (const o of G.targets) o.yaw += shift;
+}
+let drag = null;
+cv.addEventListener('pointerdown', e => { if (!G.gyro) { drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; } });
+addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id || G.gyro || G.state !== 'playing') return;
+  G.yaw = wrap(G.yaw + (e.clientX - drag.x) / F);
+  G.pitch = clamp(G.pitch - (e.clientY - drag.y) / F, -60 * D, 80 * D);
+  drag.x = e.clientX; drag.y = e.clientY;
+});
+addEventListener('pointerup', e => { if (drag && e.pointerId === drag.id) drag = null; });
+addEventListener('pointercancel', () => { drag = null; });
+addEventListener('keydown', e => {
+  if (e.code === 'Space' || e.code === 'KeyF') { e.preventDefault(); fire(); }
+  if (e.code === 'KeyR') startReload();
+  if (e.code === 'Escape' || e.code === 'KeyP') G.state === 'playing' ? pause() : G.state === 'paused' && resume();
+});
+const press = (el, fn) => el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); fn(); });
+press($('fire'), fire); press($('reload'), startReload); press($('pause'), pause);
+addEventListener('contextmenu', e => e.preventDefault());
+
+// ---------- camera ----------
+async function startCamera() {
+  if (G.cam) return true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+    video.srcObject = s; video.style.display = 'block'; await video.play().catch(() => {});
+    G.cam = true; return true;
+  } catch (e) { return false; }
+}
+function stopCamera() {
+  if (video.srcObject) video.srcObject.getTracks().forEach(t => t.stop());
+  video.srcObject = null; video.style.display = 'none'; G.cam = false;
+}
+
+// ---------- game flow ----------
+async function begin() {
+  initAudio();
+  try {   // iOS needs an explicit tap-triggered permission for motion sensors
+    if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission();
+  } catch (e) {}
+  G.note = '';
+  if ($('usecam').checked) { if (!(await startCamera())) G.note = 'Camera not available here — using the sky'; } else stopCamera();
+  Object.assign(G, { state: 'playing', score: 0, combo: 0, bestCombo: 0, shots: 0, hits: 0, lives: CFG.lives,
+    ammo: CFG.ammo, reloadT: 0, wave: 0, toSpawn: 0, spawnT: 0, introT: 0, targets: [], parts: [], texts: [], recoil: 0, flash: 0 });
+  if (!G.gyro) { G.yaw = 0; G.pitch = 0.12; }
+  G.fwd = G.yaw;
+  for (const id of ['menu', 'over', 'paused']) $(id).classList.remove('show');
+  document.body.classList.add('playing');
+  nextWave();
+}
+function nextWave() {
+  G.wave++; G.spec = CFG.wave(G.wave); G.toSpawn = G.spec.count; G.introT = 2; G.spawnT = 0;
+  G.banner = 'WAVE ' + G.wave; G.bannerT = 2; SFX.wave();
+}
+function pause() {
+  if (G.state !== 'playing') return;
+  G.state = 'paused'; $('paused').classList.add('show'); document.body.classList.remove('playing');
+}
+function resume() {
+  if (G.state !== 'paused') return;
+  G.state = 'playing'; $('paused').classList.remove('show'); document.body.classList.add('playing'); last = performance.now();
+}
+function toMenu() {
+  G.state = 'menu'; stopCamera(); showBest();
+  for (const id of ['over', 'paused']) $(id).classList.remove('show');
+  $('menu').classList.add('show'); document.body.classList.remove('playing');
+}
+function gameOver() {
+  G.state = 'over'; SFX.over(); document.body.classList.remove('playing');
+  const isNew = G.score > best;
+  if (isNew) { best = G.score; try { localStorage.setItem('clayblaster.best', best); } catch (e) {} }
+  $('oscore').textContent = G.score.toLocaleString();
+  $('onew').textContent = isNew ? 'New high score!' : '';
+  $('owave').textContent = G.wave;
+  $('oacc').textContent = G.shots ? Math.round(100 * G.hits / G.shots) + '%' : '–';
+  $('ocombo').textContent = G.bestCombo;
+  $('obest').textContent = best.toLocaleString();
+  setTimeout(() => { if (G.state === 'over') $('over').classList.add('show'); }, 900);
+}
+$('start').onclick = begin; $('again').onclick = begin; $('resume').onclick = resume; $('quit').onclick = toMenu;
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+
+function spawn() {
+  const s = G.spec, r = Math.random();
+  const type = r < s.dud ? 'dud' : r < s.dud + s.gold ? 'gold' : 'clay';
+  const side = Math.random() < 0.25 ? 0 : (Math.random() < 0.5 ? -1 : 1);
+  const o = { type, spin: rnd(0, TAU), spinV: rnd(5, 9), age: 0 };
+  if (side === 0) { o.yaw = G.fwd + rnd(-28, 28) * D; o.vyaw = rnd(-8, 8) * D * s.speed; }
+  else { o.yaw = G.fwd + side * rnd(30, 48) * D; o.vyaw = -side * rnd(12, 26) * D * s.speed; }
+  o.pitch = -14 * D; o.vpitch = rnd(38, 52) * D * Math.sqrt(s.speed);
+  o.g = CFG.gravity * s.speed;
+  G.targets.push(o);
+}
+function startReload() {
+  if (G.state !== 'playing' || G.reloadT > 0 || G.ammo === CFG.ammo) return;
+  G.reloadT = CFG.reloadTime; SFX.reload();
+}
+function addText(yaw, pitch, str, color, size) { G.texts.push({ yaw, pitch, str, color, size: size || 1, t: 0 }); }
+function burst(o, color, n) {
+  for (let i = 0; i < n; i++) {
+    const a = rnd(0, TAU), v = rnd(8, 34) * D;
+    G.parts.push({ yaw: o.yaw, pitch: o.pitch, vy: Math.cos(a) * v + o.vyaw * 0.5, vp: Math.sin(a) * v + 6 * D,
+      t: 0, life: rnd(0.4, 0.8), color, size: rnd(0.5, 1.2), rot: rnd(0, TAU) });
+  }
+}
+function fire() {
+  if (G.state !== 'playing' || G.reloadT > 0) return;
+  if (G.ammo <= 0) { SFX.empty(); startReload(); return; }
+  G.ammo--; G.shots++; G.recoil = 1; SFX.shot(); buzz(18);
+  let hit = null, hd = 1e9;
+  for (const o of G.targets) {
+    const d = Math.hypot(wrap(o.yaw - G.yaw) * Math.cos(G.pitch), o.pitch - G.pitch);
+    if (d < CFG.types[o.type].r * 1.2 + 0.6 * D && d < hd) { hit = o; hd = d; }
+  }
+  if (!hit) { G.combo = 0; }
+  else {
+    const T = CFG.types[hit.type];
+    G.targets.splice(G.targets.indexOf(hit), 1);
+    if (hit.type === 'dud') {
+      G.score = Math.max(0, G.score + T.pts); G.combo = 0; G.flash = 0.5; G.flashColor = '150,60,255';
+      SFX.dud(); buzz(120); burst(hit, T.fill, 10); addText(hit.yaw, hit.pitch, String(T.pts), '#c9a2ff', 1.1);
+    } else {
+      G.hits++; G.combo++; G.bestCombo = Math.max(G.bestCombo, G.combo);
+      const mult = Math.min(CFG.maxMult, 1 + Math.floor((G.combo - 1) / CFG.streakPerMult));
+      const bull = hd < T.r * 0.4;
+      const pts = Math.round(T.pts * mult * (bull ? 1.5 : 1));
+      G.score += pts;
+      hit.type === 'gold' ? SFX.gold() : SFX.hit();
+      burst(hit, T.fill, 14); burst(hit, T.hi, 6);
+      addText(hit.yaw, hit.pitch, '+' + pts, hit.type === 'gold' ? '#ffe45c' : '#fff', bull ? 1.4 : 1);
+      if (bull) addText(hit.yaw, hit.pitch + 5 * D, 'BULLSEYE', '#7dffb0', 0.75);
+    }
+  }
+  if (G.ammo === 0) startReload();
+}
+
+function update(dt) {
+  G.t += dt;
+  if (G.gyro) {
+    const k = Math.min(1, dt * 20);
+    G.yaw = wrap(G.yaw + wrap(G.tyaw - G.yaw) * k); G.pitch += (G.tpitch - G.pitch) * k;
+  }
+  G.recoil = Math.max(0, G.recoil - dt * 6);
+  G.flash = Math.max(0, G.flash - dt * 1.6);
+  G.bannerT = Math.max(0, G.bannerT - dt);
+  for (const p of G.parts) { p.t += dt; p.yaw += p.vy * dt; p.pitch += p.vp * dt; p.vp -= 60 * D * dt; }
+  G.parts = G.parts.filter(p => p.t < p.life);
+  for (const x of G.texts) { x.t += dt; x.pitch += 7 * D * dt; }
+  G.texts = G.texts.filter(x => x.t < 1);
+  if (G.state !== 'playing') return;
+
+  if (G.reloadT > 0) { G.reloadT -= dt; if (G.reloadT <= 0) { G.reloadT = 0; G.ammo = CFG.ammo; } }
+  if (G.introT > 0) G.introT -= dt;
+  else if (G.toSpawn > 0) {
+    G.spawnT -= dt;
+    if (G.spawnT <= 0) { spawn(); G.toSpawn--; G.spawnT = G.spec.gap * rnd(0.7, 1.3); }
+  } else if (!G.targets.length) {
+    nextWave();
+  }
+  for (const o of G.targets) {
+    o.age += dt; o.spin += o.spinV * dt;
+    o.yaw += o.vyaw * dt; o.pitch += o.vpitch * dt; o.vpitch -= o.g * dt;
+    if (o.pitch < -20 * D && o.vpitch < 0) {
+      o.dead = true;
+      if (o.type === 'clay') {
+        G.lives--; G.combo = 0; G.flash = 0.45; G.flashColor = '255,40,40'; SFX.escape(); buzz(60);
+        addText(o.yaw, -8 * D, 'MISSED', '#ff8080', 0.8);
+        if (G.lives <= 0) { gameOver(); break; }
+      }
+    }
+  }
+  G.targets = G.targets.filter(o => !o.dead);
+}
+
+// ---------- drawing ----------
+function proj(yaw, pitch) {
+  const dy = wrap(yaw - G.yaw);
+  return { x: W / 2 + F * dy, y: H / 2 - F * (pitch - G.pitch), front: Math.abs(dy) < 1.4 };
+}
+function drawSky() {
+  const hy = H / 2 + F * G.pitch;
+  const g = ctx.createLinearGradient(0, hy - F * 1.2, 0, hy);
+  g.addColorStop(0, '#1b3fa8'); g.addColorStop(0.6, '#4f9df0'); g.addColorStop(1, '#bfe6ff');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, Math.max(0, hy) + 1);
+  const sun = proj(G.fwd + 0.7, 0.55);
+  if (sun.front) {
+    const sg = ctx.createRadialGradient(sun.x, sun.y, 0, sun.x, sun.y, F * 0.22);
+    sg.addColorStop(0, 'rgba(255,250,210,1)'); sg.addColorStop(0.25, 'rgba(255,240,170,.9)'); sg.addColorStop(1, 'rgba(255,240,170,0)');
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sun.x, sun.y, F * 0.22, 0, TAU); ctx.fill();
+  }
+  ctx.fillStyle = 'rgba(255,255,255,.85)';
+  for (let i = 0; i < 9; i++) {
+    const c = proj(G.fwd + i * 0.7 + Math.sin(i * 9.1) * 0.2 + G.t * 0.004, 0.22 + 0.16 * Math.sin(i * 4.7));
+    if (!c.front) continue;
+    const s = F * (0.05 + 0.02 * Math.sin(i * 2.3));
+    for (const [ox, oy, r] of [[0, 0, 1], [-1.1, 0.25, 0.7], [1.1, 0.2, 0.8], [0.4, -0.45, 0.75]]) {
+      ctx.beginPath(); ctx.ellipse(c.x + ox * s, c.y + oy * s, r * s * 1.2, r * s * 0.8, 0, 0, TAU); ctx.fill();
+    }
+  }
+  const hill = (amp, k1, k2, ph, col) => {
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, H + 2);
+    for (let x = 0; x <= W + 8; x += 8) {
+      const yw = G.yaw + (x - W / 2) / F;
+      ctx.lineTo(x, hy - F * amp * (1.3 + Math.sin(yw * k1 + ph) + 0.5 * Math.sin(yw * k2 + ph * 2)));
+    }
+    ctx.lineTo(W, H + 2); ctx.fill();
+  };
+  hill(0.035, 3, 7, 0.5, '#5d8fb5'); hill(0.02, 5, 11, 2.1, '#3f8a55');
+  const gg = ctx.createLinearGradient(0, hy, 0, hy + F * 0.6);
+  gg.addColorStop(0, '#4fae5c'); gg.addColorStop(1, '#236b38');
+  ctx.fillStyle = gg; ctx.fillRect(0, hy, W, Math.max(0, H - hy) + 2);
+  for (let i = 0; i < 24; i++) {            // fence posts give a sense of turning
+    const p = proj(i * TAU / 24, 0); if (!p.front) continue;
+    ctx.fillStyle = '#e9dcc0'; ctx.fillRect(p.x - F * 0.006, hy - F * 0.05, F * 0.012, F * 0.075);
+  }
+}
+function drawTarget(o) {
+  const T = CFG.types[o.type], p = proj(o.yaw, o.pitch);
+  if (!p.front) return;
+  const r = T.r * F, sq = 0.38 + 0.3 * Math.abs(Math.sin(o.spin * 0.5));
+  ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(Math.sin(o.spin * 0.3) * 0.35);
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(r * 0.08, r * 0.14, r, r * sq, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = T.rim; ctx.beginPath(); ctx.ellipse(0, r * 0.1, r, r * sq, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = T.fill; ctx.beginPath(); ctx.ellipse(0, 0, r, r * sq, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = T.hi; ctx.beginPath(); ctx.ellipse(0, -r * sq * 0.15, r * 0.55, r * sq * 0.5, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = T.fill; ctx.beginPath(); ctx.ellipse(0, -r * sq * 0.05, r * 0.4, r * sq * 0.36, 0, 0, TAU); ctx.fill();
+  if (o.type === 'dud') {
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = r * 0.16; ctx.lineCap = 'round'; const k = r * 0.3;
+    ctx.beginPath(); ctx.moveTo(-k, -k * sq * 1.6); ctx.lineTo(k, k * sq * 1.6); ctx.moveTo(k, -k * sq * 1.6); ctx.lineTo(-k, k * sq * 1.6); ctx.stroke();
+  }
+  if (o.type === 'gold') {
+    ctx.fillStyle = '#fff'; const a = o.spin * 1.3, sx = Math.cos(a) * r * 0.9, sy = Math.sin(a) * r * sq * 0.9, s = r * 0.16;
+    ctx.beginPath(); ctx.moveTo(sx, sy - s * 2); ctx.lineTo(sx + s * 0.5, sy); ctx.lineTo(sx, sy + s * 2); ctx.lineTo(sx - s * 0.5, sy); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(sx - s * 2, sy); ctx.lineTo(sx, sy + s * 0.5); ctx.lineTo(sx + s * 2, sy); ctx.lineTo(sx, sy - s * 0.5); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawArrows() {
+  const m = 34;
+  for (const o of G.targets) {
+    const p = proj(o.yaw, o.pitch);
+    if (p.front && p.x > 0 && p.x < W && p.y > 0 && p.y < H) continue;
+    const dy = wrap(o.yaw - G.yaw);
+    const x = p.front ? clamp(p.x, m, W - m) : (dy > 0 ? W - m : m), y = clamp(p.y, m + 60, H - m - 60);
+    const a = Math.atan2(p.y - y, (p.front ? p.x : (dy > 0 ? W + 500 : -500)) - x);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(a);
+    ctx.fillStyle = CFG.types[o.type].fill; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-10, -12); ctx.lineTo(-4, 0); ctx.lineTo(-10, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+}
+function drawCrosshair() {
+  const x = W / 2, y = H / 2, r = Math.max(16, F * 0.035) + G.recoil * 8;
+  let hot = false;
+  for (const o of G.targets) if (o.type !== 'dud' &&
+    Math.hypot(wrap(o.yaw - G.yaw) * Math.cos(G.pitch), o.pitch - G.pitch) < CFG.types[o.type].r * 1.2) hot = true;
+  for (const [col, lw] of [['rgba(0,0,0,.55)', 5], [hot ? '#7dffb0' : '#fff', 2.5]]) {
+    ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU);
+    for (const [ax, ay] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { ctx.moveTo(x + ax * r * 0.6, y + ay * r * 0.6); ctx.lineTo(x + ax * r * 1.5, y + ay * r * 1.5); }
+    ctx.stroke();
+  }
+  ctx.fillStyle = hot ? '#7dffb0' : '#fff'; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, TAU); ctx.fill();
+}
+function rr(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function drawBlaster() {
+  const s = Math.min(Math.min(W, H) / 400, H * 0.36 / 195), k = G.recoil;
+  if (k > 0.55) {                                   // bolt from muzzle to crosshair
+    const a = (k - 0.55) / 0.45;
+    ctx.strokeStyle = `rgba(120,255,255,${a})`; ctx.lineWidth = 7 * s; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(W / 2, H - 170 * s); ctx.lineTo(W / 2, H / 2); ctx.stroke();
+    ctx.strokeStyle = `rgba(255,255,255,${a})`; ctx.lineWidth = 2.5 * s; ctx.stroke();
+  }
+  ctx.save(); ctx.translate(W / 2, H + (18 * k + (G.reloadT > 0 ? 40 * Math.sin(Math.PI * (1 - G.reloadT / CFG.reloadTime)) : 0)) * s); ctx.scale(s, s);
+  // fins
+  ctx.fillStyle = '#ffd21f';
+  ctx.beginPath(); ctx.moveTo(-52, -20); ctx.lineTo(-86, 0); ctx.lineTo(-56, 0); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(52, -20); ctx.lineTo(86, 0); ctx.lineTo(56, 0); ctx.fill();
+  // body
+  const g = ctx.createLinearGradient(-60, 0, 60, 0);
+  g.addColorStop(0, '#0e8f8a'); g.addColorStop(0.5, '#25d6c8'); g.addColorStop(1, '#0e8f8a');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-62, 4); ctx.lineTo(-28, -150); ctx.lineTo(28, -150); ctx.lineTo(62, 4); ctx.fill();
+  ctx.fillStyle = '#0b5f66'; ctx.beginPath(); ctx.moveTo(-20, 4); ctx.lineTo(-10, -150); ctx.lineTo(10, -150); ctx.lineTo(20, 4); ctx.fill();
+  // ammo lights along the rail
+  for (let i = 0; i < CFG.ammo; i++) {
+    const y = -18 - i * 21, on = i < G.ammo && G.reloadT <= 0;
+    ctx.fillStyle = on ? '#b6ff3c' : '#123b3f'; ctx.shadowColor = '#b6ff3c'; ctx.shadowBlur = on ? 10 : 0;
+    ctx.beginPath(); ctx.arc(0, y, 6 - i * 0.4, 0, TAU); ctx.fill();
+  }
+  ctx.shadowBlur = 0;
+  // orange safety tip + sight
+  ctx.fillStyle = '#ff6a1a'; rr(-33, -176, 66, 30, 9); ctx.fill();
+  ctx.fillStyle = '#c44d00'; rr(-20, -170, 40, 10, 5); ctx.fill();
+  ctx.fillStyle = '#ffd21f'; rr(-4, -192, 8, 18, 3); ctx.fill();
+  if (k > 0.5) {
+    const a = (k - 0.5) * 2; ctx.fillStyle = `rgba(190,255,255,${a})`;
+    ctx.beginPath(); ctx.arc(0, -182, 34 * a + 10, 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+}
+function label(str, x, y, size, color, align, weight) {
+  ctx.font = `${weight || 800} ${size}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle';
+  ctx.lineWidth = Math.max(3, size * 0.16); ctx.strokeStyle = 'rgba(0,0,0,.65)'; ctx.lineJoin = 'round';
+  ctx.strokeText(str, x, y); ctx.fillStyle = color || '#fff'; ctx.fillText(str, x, y);
+}
+function drawHUD() {
+  const u = Math.min(W, H) / 100, top = 3 * u + Math.min(11 * u, 54) / 2 + 4;
+  label(G.score.toLocaleString(), W / 2, top, 7.5 * u, '#fff', 'center', 900);
+  label('WAVE ' + G.wave, 3 * u + Math.min(11 * u, 54) + 2.5 * u, top, 3.6 * u, '#cfe0ff', 'left');
+  for (let i = 0; i < CFG.lives; i++) {            // lives as little clay discs
+    const x = W - 4 * u - i * 5.2 * u, on = i < G.lives;
+    ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.beginPath(); ctx.ellipse(x, top + 1, 2.4 * u, 1.5 * u, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = on ? '#ff7a1a' : 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.ellipse(x, top, 2 * u, 1.2 * u, 0, 0, TAU); ctx.fill();
+  }
+  const mult = Math.min(CFG.maxMult, 1 + Math.floor(Math.max(0, G.combo - 1) / CFG.streakPerMult));
+  if (G.combo >= 2) label(`STREAK ${G.combo}` + (mult > 1 ? `  ×${mult}` : ''), W / 2, top + 7.5 * u, 4 * u, mult > 1 ? '#ffe45c' : '#fff', 'center');
+  if (G.reloadT > 0) label('RELOADING…', W / 2, H / 2 + 14 * u, 4.2 * u, '#8fd0ff', 'center');
+  else if (G.ammo <= 2 && G.state === 'playing') label('LOW CHARGE', W / 2, H / 2 + 14 * u, 3.6 * u, '#ffb27d', 'center');
+  if (G.bannerT > 0) {
+    ctx.globalAlpha = Math.min(1, G.bannerT * 2, (2 - G.bannerT) * 4);
+    label(G.banner, W / 2, H * 0.3, 13 * u, '#ffd34d', 'center', 900);
+    if (G.wave === 1) label(G.gyro ? 'Turn your phone to aim' : 'Drag to aim', W / 2, H * 0.3 + 11 * u, 4.4 * u, '#fff', 'center');
+    if (G.wave === 1 && G.note) label(G.note, W / 2, H * 0.3 + 17 * u, 3.2 * u, '#cfe0ff', 'center', 600);
+    ctx.globalAlpha = 1;
+  }
+}
+function draw() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  if (!G.cam) drawSky();
+  else { ctx.fillStyle = 'rgba(0,10,40,.12)'; ctx.fillRect(0, 0, W, H); }
+  if (G.state === 'menu') return;
+  G.targets.forEach(drawTarget);
+  for (const p of G.parts) {
+    const q = proj(p.yaw, p.pitch); if (!q.front) continue;
+    const s = p.size * F * 0.012;
+    ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(p.rot + p.t * 9); ctx.globalAlpha = 1 - p.t / p.life;
+    ctx.fillStyle = p.color; ctx.beginPath(); ctx.moveTo(-s, -s * 0.6); ctx.lineTo(s, 0); ctx.lineTo(-s * 0.4, s); ctx.fill(); ctx.restore();
+  }
+  for (const x of G.texts) {
+    const q = proj(x.yaw, x.pitch); if (!q.front) continue;
+    ctx.globalAlpha = 1 - x.t * x.t;
+    label(x.str, q.x, q.y, Math.min(W, H) * 0.075 * x.size * (1 + 0.3 * Math.max(0, 0.15 - x.t) / 0.15), x.color, 'center', 900);
+    ctx.globalAlpha = 1;
+  }
+  drawArrows(); drawBlaster(); drawCrosshair(); drawHUD();
+  if (G.flash > 0) {
+    const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.25, W / 2, H / 2, Math.max(W, H) * 0.75);
+    g.addColorStop(0, `rgba(${G.flashColor},0)`); g.addColorStop(1, `rgba(${G.flashColor},${G.flash * 1.4})`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+}
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (G.state !== 'paused') update(dt);
+  draw();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
