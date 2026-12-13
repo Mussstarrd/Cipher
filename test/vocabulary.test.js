@@ -10,7 +10,7 @@ function* entries() {
   for (const sound of SOUNDS) {
     for (const slot of ['scenes', 'tempos', 'colours', 'moods', 'hooks', 'signatures']) for (const item of sound[slot]) yield { where: `${sound.id}.${slot}`, item };
   }
-  for (const slot of ['TREATMENTS', 'VOICES', 'EMOTIONS', 'REGISTERS', 'SNARE_PITCHES', 'KICKS', 'SNARES', 'FEELS', 'TIMINGS', 'PERCS', 'STEADY', 'HATS', 'BASS', 'MIXES']) for (const item of shared[slot]) yield { where: slot, item };
+  for (const slot of ['TREATMENTS', 'VOICES', 'EMOTIONS', 'REGISTERS', 'SNARE_PITCHES', 'KICKS', 'SNARES', 'FEELS', 'NODS', 'ANTHEMS', 'TIMINGS', 'PERCS', 'STEADY', 'HATS', 'BASS', 'MIXES']) for (const item of shared[slot]) yield { where: slot, item };
   for (const [density, items] of Object.entries(shared.SPACES)) for (const item of items) yield { where: `SPACES.${density}`, item };
 }
 
@@ -48,6 +48,10 @@ test('ids are unique inside each pool, and pools are deep enough to vary', () =>
   }
   for (const slot of ['TREATMENTS', 'KICKS', 'SNARES', 'FEELS', 'HATS', 'BASS', 'MIXES', 'STRUCTURES']) check(slot, shared[slot], 4);
   check('TIMINGS', shared.TIMINGS, 8);
+  check('NODS', shared.NODS, 5);
+  check('ANTHEMS', shared.ANTHEMS, 4);
+  assert.ok(shared.STRUCTURES.filter((s) => s.anthem).every((s) => /^\[Hook /.test(s.lines[0])) && shared.STRUCTURES.filter((s) => s.anthem).length >= 2, 'an anthem structure opens on the hook');
+  for (const sound of SOUNDS) if (sound.anthemShare) assert.ok(sound.hooks.filter((h) => h.big && !h.vocal).length >= 3, `${sound.id}: needs three big hooks that are not a sampled voice`);
   check('REGISTERS', shared.REGISTERS, 5);
   check('SNARE_PITCHES', shared.SNARE_PITCHES, 4);
   check('EMOTIONS', shared.EMOTIONS, 10);
@@ -94,14 +98,14 @@ test('a structure is a full song form of six to eight sections, each written as 
 
 test('the owner\'s sounds are in the vocabulary', () => {
   const all = [...entries()].map((e) => e.item.text).join(' | ');
-  for (const word of ['choir', 'low male choir', 'chopped', 'slurs', 'military snare', 'empty space', 'syncopated', 'triumphant', 'stutter', 'silence', 'unquantized', 'off the grid', 'three-count', 'twitchy']) {
+  for (const word of ['choir', 'low male choir', 'chopped', 'slurs', 'military snare', 'empty space', 'syncopated', 'triumphant', 'stutter', 'silence', 'unquantized', 'off the grid', 'three-count', 'twitchy', 'head-nod', 'backbeat', 'anthem', 'odd noises']) {
     assert.ok(all.includes(word), `"${word}" is missing from the vocabulary`);
   }
 });
 
 test('the owner\'s words that drift in Suno are said another way, never verbatim', () => {
   // research/11: these keep the wrong company in published prompts (funk, rock, brass band, reggae).
-  for (const word of ['swagger', 'defiant', 'tuba', 'trombones', 'marching snares', 'a piano riff', 'off-beat stabs', 'boom bap', 'glitchy', 'a baritone choir']) {
+  for (const word of ['swagger', 'defiant', 'tuba', 'trombones', 'marching snares', 'a piano riff', 'off-beat stabs', 'boom bap', 'glitchy', 'a baritone choir', 'a bouncy beat', 'funky noises', 'electronic bleeps']) {
     assert.notDeepEqual(findDrift(`a beat with ${word}`), [], `"${word}" should be caught by the guard`);
   }
 });

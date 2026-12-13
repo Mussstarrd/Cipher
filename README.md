@@ -8,7 +8,7 @@ No artist names in any prompt, no audio uploads, no dependencies.
 
 **The page.** Open `app/index.html` (double-click; no server, no install) or the published copy.
 
-1. Hit a pad: **Boss**, **Triumph**, **Dark technical**, **Moody 808**, or **Surprise me**. Hit it again for another.
+1. Hit a pad: **Boss**, **Triumph**, **Dark technical**, **Moody 808**, **Odd**, or **Surprise me**. Hit it again for another. Tick **Anthems only** when you want every roll big from the first bar.
 2. In Suno set what the page shows under *Set in Suno*: Custom mode, Instrumental **Off**, Max Mode On, the duration. Suno hides the Lyrics box when Instrumental is on, and the Lyrics tags are the track's structure and length.
 3. Copy **Lyrics**, **Styles** and **Exclude Styles** into the fields of the same name, then set the sliders shown under Exclude Styles (Weirdness, Style Influence, Variety Off), where Suno has them.
 4. Make two takes. Then rate the prompt. For Trash, tap what was wrong.
@@ -24,12 +24,13 @@ node cli.js                              # one prompt, any sound
 node cli.js --sound boss --count 4       # four Boss prompts
 node cli.js --seed 42 --density sparse   # reproducible
 node cli.js --no-vocal-chops
+node cli.js --anthem --count 4           # four anthems
 node cli.js --ratings ratings.json       # lean toward your bangers
 node cli.js report ratings.json          # what the ratings have taught it
 node cli.js sounds
 ```
 
-## The four sounds
+## The five sounds
 
 | Pad | What it is | Written tempo |
 |---|---|---|
@@ -37,6 +38,9 @@ node cli.js sounds
 | **Triumph** | Chopped samples (soul, work-song chants, old records) and low choir hits over hard drums; victory with grit on it | 85-95 or 170-190 half-time; sometimes 126-150 half-time |
 | **Dark technical** | Chopped chants and choirs, eerie piano, low strings, syncopated drums, often a hard cut into a second beat | 85-95 or 170-190 half-time; sometimes 130-168 half-time |
 | **Moody 808** | Few sounds, a muffled hook, long 808s, lots of space | 85-95 or 170-190 half-time; sometimes 138-168 half-time |
+| **Odd** | A noise for a hook (tuned pipe hits, a squeaking hinge, mouth clicks, a synth squelch), a second noise answering it, stop-start drums | 85-95 or 170-190 half-time; sometimes 96-104 |
+
+Every roll says what the head nods to, straight after the tempo. About one Boss or Triumph roll in five (one Dark roll in ten) comes out as an **anthem**: a big hook, a full beat, a structure that opens on the hook.
 
 ## How it works
 

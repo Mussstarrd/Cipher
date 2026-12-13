@@ -24,7 +24,7 @@ function slidersLine(block) {
 function formatBlock(block) {
   const lines = [
     `# ${block.title}`,
-    `${block.sound.name} | ${block.bpm} BPM${block.halfTime ? ' half-time' : ''} | ${block.density} | seed ${block.seed}`,
+    `${block.sound.name}${block.anthem ? ' anthem' : ''} | ${block.bpm} BPM${block.halfTime ? ' half-time' : ''} | ${block.density} | seed ${block.seed}`,
     '',
     `SETTINGS: ${settingsLine(block)}`,
     '',

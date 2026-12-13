@@ -1,10 +1,10 @@
 # suno-forge
 
-A Suno prompt generator for label-quality hip hop **instrumentals**, rebuilt from scratch on 2026-11-30 (version 3). Four sounds, one pad each; a short prompt in Suno's own dialect; and a rating loop so the generator learns from the owner's ear. Read `docs/DESIGN.md` before changing vocabulary.
+A Suno prompt generator for label-quality hip hop **instrumentals**, rebuilt from scratch on 2026-11-30 (version 3). Five sounds, one pad each; a short prompt in Suno's own dialect; and a rating loop so the generator learns from the owner's ear. Read `docs/DESIGN.md` before changing vocabulary.
 
 ## What the owner wants (their words)
 
-Bangers. Unique, syncopated, empty meaningful space, swagger, defiance, triumph, hits, chops, slurs. Choirs, low registers, snappy military snares, a snare that twitches. Non-quantized drums that slur off the beat and back on, a third-beat or waltz cadence. Tempo baseline 85 to 95 BPM or its double. Samples that differ: other records, other voices, other feelings. Sounds that do not all sit in the same octave: a hook pitched up on one roll and down on the next, a snare tuned high or low.
+Bangers. Unique, syncopated, empty meaningful space, swagger, defiance, triumph, hits, chops, slurs. Choirs, low registers, snappy military snares, a snare that twitches. Non-quantized drums that slur off the beat and back on, a third-beat or waltz cadence. Tempo baseline 85 to 95 BPM or its double. Samples that differ: other records, other voices, other feelings. Sounds that do not all sit in the same octave: a hook pitched up on one roll and down on the next, a snare tuned high or low. Head nod on everything: a beat with "no head nod or bounce or step" is a failure. Now and then an anthem, a take that is huge the moment it comes on. And some rolls made of "experimental funky noises mixed together that just create magic" (the Odd pad). The classic keys, horns and chopped-sample rolls are loved as they are. A little jazz or funk colour inside hip hop is welcome; elevator jazz is not. Low, sad and slow together is "funeral music".
 
 Never: jazz, funk, EDM, techno, Disney or party pop, reggae, elevator music, church feel, guitars, drum fills, tom lead-ins, reversed-kick lead-ins, DJ scratches, predictable transitions, everything sounding the same.
 
@@ -14,9 +14,9 @@ Never: jazz, funk, EDM, techno, Disney or party pop, reggae, elevator music, chu
 2. **Instrumental.** Suno hides the Lyrics box when its Instrumental switch is on (seen 2026-12-08, `research/12-owner-takes.md`), and the Lyrics tags are the track's structure and length. So: Custom mode, Instrumental **Off**, and Lyrics of `[Instrumental]` first line, `[End]` last, bracket tags only, no parentheses, no bare text. A chopped vocal or choir is allowed only as a sample used as an instrument (`vocal: true` on the hook); the page has a switch to turn those off.
 3. **Negatives go in Exclude Styles, never inline.** "no X" plants X. Say what is there.
 4. **No audio references, ever.** No uploads, Audio Influence, Cover or MIDI. All steering is the Styles, Lyrics and Exclude fields plus the sliders.
-5. **Say it in Suno's dialect.** A word is judged by the company it keeps in published prompts (`research/11-suno-lexicon.md`), not by what it means to us. "Swagger", "defiant", "tuba", "baritone", "riff", "boom bap" and "off-beat" are banned from prompts for that reason; `docs/DESIGN.md` has the translation table.
+5. **Say it in Suno's dialect.** A word is judged by the company it keeps in published prompts (`research/11-suno-lexicon.md`), not by what it means to us. "Swagger", "defiant", "tuba", "baritone", "riff", "boom bap", "bounce" and "off-beat" are banned from prompts for that reason ("head-nod" and "anthem" were let back in on the owner's word, 2026-12-13, in one small pool each); `docs/DESIGN.md` has the translation table.
 6. **Short prompts.** A Styles field is a list of decisions, most important first, about 330 to 640 characters. One decision per phrase, no commas inside a phrase. Lyrics are a full song form of six to eight section tags (`Intro`, `Verse 1`-`3`, `Hook`, `Bridge`, `Beat Switch`, `Outro`): the owner wants real structure, and section count is what sets the length (three tags gave a 1:11 take). Each tag states what is playing in that section. Arrangement is by muting, never by building: no tag names a build, a riser or a fill, and there is no `Build` or `Pre-Chorus` tag, because naming one produces one. Every roll without a beat switch says its drums are one unchanged loop.
-7. **One hook object.** Every roll has one hook sound, three or four elements in total, drums loudest and driest (`research/10-hit-anatomy.md`).
+7. **One hook object.** Every roll has one hook sound, three or four elements in total, drums loudest and driest (`research/10-hit-anatomy.md`). On the Odd pad the hook is a noise and a second noise answers it.
 8. **Nothing is proven until the owner rates it.** Research here is community-grade and nothing was rendered by us. Change one thing at a time and judge on four or more takes; the ratings are the evidence.
 9. **Current Suno facts live in `src/data/suno.js`**, each with a source in `research/`.
 
@@ -25,8 +25,8 @@ Never: jazz, funk, EDM, techno, Disney or party pop, reggae, elevator music, chu
 | Path | What |
 |---|---|
 | `src/core/rng.js` | Seeded randomness |
-| `src/data/sounds.js` | The four sounds: scenes, tempos, key colours, moods, hooks, signatures |
-| `src/data/shared.js` | Shared pools: treatments, sampled voices, sample feelings, tonics, kicks, snares, feels, timings, percussion, hats, bass, space, mix, structures, Exclude |
+| `src/data/sounds.js` | The five sounds (Boss, Triumph, Dark technical, Moody 808, Odd): scenes, tempos, key colours, moods, hooks, signatures |
+| `src/data/shared.js` | Shared pools: treatments, sampled voices, sample feelings, tonics, kicks, snares, head nods, anthem lines, feels, timings, percussion, hats, bass, space, mix, structures, Exclude |
 | `src/data/banned.js` | Drift word families and the names list |
 | `src/data/suno.js` | Suno facts: models, limits, settings |
 | `src/domain/guard.js` | `findDrift(text)`: every banned word in a text |
@@ -50,6 +50,7 @@ npm test                      # everything; must pass before a commit
 npm run build                 # after any change in src/ or app/src/
 npm run audit                 # variety: most repeated ingredients, Style length
 node cli.js --sound dark -n 4 # four prompts
+node cli.js --anthem -n 4     # four anthems
 node cli.js report ratings.json
 ```
 
@@ -64,6 +65,8 @@ The owner also shares takes as Suno links with a line about what they heard. `no
 - A text is one decision: no comma, 6 to 72 characters, no negation, guard-clean.
 - Give a hook a `kind` (hit, line, sample, sped, pad), `vocal: true` if it is a sampled voice, `voice: 'solo'` or `'group'` if its text does not already say whose voice it is, `treated: true` if its text already says how it is processed, `tags` if something should stay away from it.
 - `REGISTERS` and `SNARE_PITCHES` are fragments too: "<hook> pitched up an octave as the hook", "<snare> tuned low and fat". A hook whose text already says where it sits (low, deep, high, pitched-up, pitched-down) or that has a `voice` takes no register, so think before writing "low" into a new hook.
+- `NODS` is on every roll, straight after the tempo: what stays fixed in the drums. A nod that pins the snare has `tags: ['backbeat']`, and anything that moves the snare needs `avoidWith: ['backbeat']`.
+- An anthem roll (`anthem: true` in the options, or a sound's `anthemShare`) takes a hook with `big: true`, a structure with `anthem: true` (it must open on `[Hook`), one `ANTHEMS` line and no `feel`. Give anything sad, distant or filtered `avoidWith: ['anthem']`.
 - `VOICES` and `EMOTIONS` are fragments: the renderer writes "the sample is <voice> sounding <emotion>" or "the sample sounds <emotion>". A key colour must contain "minor key" or "major key"; the tonic goes in front.
 - In Suno's form the switches sit above the text fields and the sliders (Weirdness, Style Influence, Variety) under Exclude Styles. The page and `formatBlock` follow that order.
 - When the owner's ear finds a problem, turn it into a banned word, an `avoidWith` rule or a vocabulary change, and add a test.

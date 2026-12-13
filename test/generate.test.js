@@ -22,7 +22,7 @@ test('every roll of every sound is clean, short and well-formed', () => {
     const decisions = b.style.split(', ');
     assert.ok(decisions.includes('instrumental'));
     assert.ok(decisions.findIndex((d) => /\d+ BPM/.test(d)) === 1, `${sound}/${seed}: the tempo follows the scene`);
-    assert.ok(b.style.indexOf(' as the hook') < 300, `${sound}/${seed}: the hook must sit in the front of the field\n${b.style}`);
+    assert.ok(b.style.indexOf(' as the hook') < 340, `${sound}/${seed}: the hook must sit in the front of the field\n${b.style}`);
     assert.equal(new Set(decisions).size, decisions.length, `${sound}/${seed}: a decision repeats\n${b.style}`);
     assert.ok(b.exclude.split(', ').length <= 17 && /reverse cymbal, risers/.test(b.exclude) && /country/.test(b.exclude) && /banjo/.test(b.exclude) && /snare rolls/.test(b.exclude) && /jazz/.test(b.exclude) && /funk/.test(b.exclude) && /EDM/.test(b.exclude) && /pop/.test(b.exclude) && /toms/.test(b.exclude) && /guitar/.test(b.exclude), b.exclude);
     assert.ok(/^[A-Z]\w+ [A-Z]\w+$/.test(b.title) && findDrift(b.title).length === 0, b.title);
@@ -38,7 +38,8 @@ test('a sparse roll is few sounds and says its space; a full roll carries hats a
       assert.ok(!b.picks.hats && !b.picks.signature && !/hi-hats|hats\b/.test(b.style), b.style);
       assert.ok(/empty space|pockets of silence|negative space|air between|rests for half/.test(b.style), b.style);
     } else {
-      assert.ok(b.picks.hats && (b.picks.signature || b.style.length > 590), JSON.stringify(b.picks)); // the signature yields only in a roll that is already long
+      // The signature yields only in a roll that is already long, or to the Odd pad's second noise.
+      assert.ok(b.picks.hats && (b.picks.signature || b.style.length > 590 || b.sound.id === 'odd'), JSON.stringify(b.picks));
     }
   }
   assert.ok(sparse > SEEDS.length * 0.3 && sparse < SEEDS.length * 0.65, `${sparse}/${SEEDS.length} sparse`);
@@ -64,7 +65,7 @@ test('a treatment always fits its hook: nothing sped-up is slowed, no pad is dry
   }
 });
 
-test('"any" reaches all four sounds; the wording varies', () => {
+test('"any" reaches every sound; the wording varies', () => {
   const sounds = {}, styles = new Set(), hooks = new Set();
   for (const seed of SEEDS) { const b = generate({ seed }); sounds[b.sound.id] = (sounds[b.sound.id] || 0) + 1; styles.add(b.style); hooks.add(b.picks.hook); }
   for (const id of SOUND_IDS) assert.ok(sounds[id] > SEEDS.length * 0.15, `${id}: ${sounds[id]}`);
@@ -104,8 +105,8 @@ test('tempo: the owner\'s baseline (85-95, or 170-190 written half-time) on most
     for (let seed = 0; seed < N; seed += 1) {
       const b = generate({ sound, seed });
       if (b.halfTime) assert.ok(b.bpm >= 120 && b.bpm <= 190, `${b.sound.id} ${b.bpm} half-time`);
-      else assert.ok(b.bpm >= 85 && b.bpm <= 95, `${b.sound.id} ${b.bpm}`);
-      if (!b.halfTime || b.bpm >= 170) baseline += 1;
+      else assert.ok(b.bpm >= 85 && b.bpm <= (sound === 'odd' ? 104 : 95), `${b.sound.id} ${b.bpm}`);
+      if ((!b.halfTime && b.bpm <= 95) || b.bpm >= 170) baseline += 1;
       assert.match(b.style, new RegExp(`, ${b.bpm} BPM${b.halfTime ? ' half-time' : ''}, `));
     }
     assert.ok(baseline > N * 0.58 && baseline < N * 0.78, `${sound}: ${baseline}/${N} on the baseline`);
@@ -166,7 +167,69 @@ test('every roll names a tonic, and the twelve keys all come up', () => {
   assert.equal(tonics.size, 12);
 });
 
-test('most rolls say the drums sit off the grid, straight after the tempo', () => {
+test('every roll says what the head nods to, straight after the tempo, and nothing moves a pinned snare', () => {
+  const shared = require('../src/data/shared');
+  const nods = new Set();
+  let pinned = 0;
+  for (const sound of SOUND_IDS) for (let seed = 0; seed < 500; seed += 1) {
+    const b = generate({ sound, seed });
+    const nod = shared.NODS.find((n) => n.id === b.picks.nod);
+    assert.ok(nod, b.style);
+    assert.equal(b.style.split(', ')[3], nod.text, b.style);
+    nods.add(nod.id);
+    if ((nod.tags || []).includes('backbeat')) { pinned += 1; assert.ok(!['late-snare', 'drag-snap'].includes(b.picks.timing), b.style); }
+  }
+  assert.equal(nods.size, shared.NODS.length);
+  assert.ok(pinned > 500, `${pinned} rolls pin the snare`);
+});
+
+test('an anthem is a full roll with a big hook that opens on the hook, and comes up by itself now and then', () => {
+  const shared = require('../src/data/shared');
+  const lines = new Set(), sounds = new Set();
+  for (let seed = 0; seed < 600; seed += 1) {
+    const b = generate({ seed, anthem: true });
+    assert.ok(b.qa.ok && b.anthem && b.density === 'full', b.style);
+    const sound = SOUNDS.find((s) => s.id === b.sound.id);
+    assert.ok(sound.anthemShare > 0, `${sound.id} does not carry an anthem`);
+    assert.ok(sound.hooks.find((h) => h.id === b.picks.hook).big, `${b.picks.hook} is not a big hook`);
+    const anthem = shared.ANTHEMS.find((a) => a.id === b.picks.anthem);
+    const decisions = b.style.split(', ');
+    assert.equal(decisions[decisions.indexOf('instrumental') - 1], anthem.text, b.style);
+    assert.equal(b.picks.feel, undefined, 'an anthem carries no second rhythmic idea');
+    // A grieving sample or a far-away hook under slow drums is a funeral, not an anthem.
+    assert.doesNotMatch(b.style, /mournful|lament|weary|haunting|eerie and hollow|aching|cold and detached|distant/, b.style);
+    assert.match(b.lyrics, /^\[Instrumental\]\n\n\[Hook \| full beat/, b.lyrics);
+    assert.match(require('../src').format.formatBlock(b), / anthem \| /);
+    lines.add(anthem.id); sounds.add(sound.id);
+  }
+  assert.equal(lines.size, shared.ANTHEMS.length);
+  assert.ok(sounds.size >= 3);
+  assert.equal(generate({ sound: 'boss', seed: 3, anthem: true, vocalChops: false }).hook.vocal, false);
+  // Left alone: about one roll in five of Boss and Triumph, none of Moody or Odd, none when sparse or switched off.
+  const share = (options) => { let n = 0; for (let seed = 0; seed < 1000; seed += 1) if (generate({ ...options, seed }).anthem) n += 1; return n / 1000; };
+  for (const sound of ['boss', 'triumph']) { const s = share({ sound }); assert.ok(s > 0.14 && s < 0.26, `${sound}: ${s}`); }
+  for (const options of [{ sound: 'moody' }, { sound: 'odd' }, { sound: 'boss', density: 'sparse' }, { sound: 'boss', anthem: false }]) assert.equal(share(options), 0, JSON.stringify(options));
+  for (let seed = 0; seed < 300; seed += 1) { const b = generate({ sound: 'boss', seed }); assert.equal(!!b.picks.feel, !b.anthem); assert.equal(!!b.picks.anthem, b.anthem); }
+});
+
+test('the Odd pad: a noise for a hook, a second noise beside it, and nothing sampled off a record', () => {
+  let second = 0;
+  const hooks = new Set();
+  const N = 600;
+  for (let seed = 0; seed < N; seed += 1) {
+    const b = generate({ sound: 'odd', seed });
+    assert.ok(b.qa.ok, b.qa.errors.join(' | '));
+    if (b.picks.perc) second += 1;
+    if (b.picks.hook !== 'one-word-vox') assert.equal(b.picks.emotion, undefined, b.style);
+    assert.match(b.exclude, /chiptune$/);
+    assert.ok(b.sliders.weirdness >= 55, `weirdness ${b.sliders.weirdness}`);
+    hooks.add(b.picks.hook);
+  }
+  assert.ok(second > N * 0.9, `${second}/${N} carry the second noise`);
+  assert.ok(hooks.size >= 12, `${hooks.size} hooks`);
+});
+
+test('most rolls say the drums sit off the grid, straight after the head nod', () => {
   let timing = 0;
   const N = 1000;
   for (let seed = 0; seed < N; seed += 1) {
@@ -174,9 +237,10 @@ test('most rolls say the drums sit off the grid, straight after the tempo', () =
     if (!b.picks.timing) continue;
     timing += 1;
     assert.ok(/\d+ BPM/.test(b.style.split(', ')[1]) && b.style.split(', ').length > 3);
-    assert.match(b.style.split(', ')[3], /grid|late|early|three-count|twitchy/, b.style);
+    assert.match(b.style.split(', ')[4], /grid|late|early|three-count|twitchy/, b.style);
   }
-  assert.ok(timing > N * 0.6 && timing < N * 0.76, `${timing}/${N}`);
+  // Seven in ten are rolled; the head nod took some of the room, so a little over half keep it.
+  assert.ok(timing > N * 0.47 && timing < N * 0.65, `${timing}/${N}`);
   assert.doesNotMatch(generate({ seed: 1 }).style + JSON.stringify(require('../src/data/shared').FEELS), /dead on the grid/);
 });
 
@@ -201,9 +265,13 @@ test('the drums are stated as one loop unless the roll is a beat switch; every r
   assert.ok(oneSection > N * 0.2 && oneSection < N * 0.4, `${oneSection}/${N} one-loop rolls`);
 });
 
-test('a little under half of rolls carry one odd percussion sound', () => {
-  let perc = 0;
-  const N = 1000;
-  for (let seed = 0; seed < N; seed += 1) if (generate({ seed }).picks.perc) perc += 1;
-  assert.ok(perc > N * 0.34 && perc < N * 0.5, `${perc}/${N}`);
+test('about a third of rolls outside the Odd pad carry one odd percussion sound', () => {
+  let perc = 0, rolls = 0;
+  for (let seed = 0; seed < 1400; seed += 1) {
+    const b = generate({ seed });
+    if (b.sound.id === 'odd') continue;
+    rolls += 1;
+    if (b.picks.perc) perc += 1;
+  }
+  assert.ok(perc > rolls * 0.22 && perc < rolls * 0.45, `${perc}/${rolls}`);
 });

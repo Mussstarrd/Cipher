@@ -83,3 +83,27 @@ asked for one best rewrite with Lyrics, Exclude and sliders. Sent 2026-12-13: th
 snare-late timing, a high twitching snare, one strong beat left empty, and a choir chop pitched
 down an octave as the hook; eight section tags; Exclude without `jazz` or `funk` but with
 `smooth jazz`, `elevator music`, `lounge`, `saxophone`, `gospel`; Weirdness 45, Style Influence 75.
+
+## The rewrite failed (told 2026-12-13)
+
+The owner made the rewrite above and said: "That was a massive failure, it just sounded like
+funeral music, I hated it completely, there's no head nod or bounce or step to it at all so just
+disregard." Not heard by us. What it had that no Banger had: a choir pitched down an octave as the
+hook, a soft kick, "slow" and "laid-back", an empty strong beat and a late snare together. Low,
+sad and slow with nothing pinned in the drums.
+
+The owner went on: "we need to make our shit have more head nod. We need to occasionally have some
+shit that when it comes on, it comes on as an anthem; we don't really have anthems getting
+created. Lots of hip hop classics with lots of classic instruments with the keys and the horns and
+boom bap and it's great, I love it, but we need some that roll experimental funky noises mixed
+together that just create magic."
+
+What followed, the same day, three changes that are rated separately:
+
+- A head-nod line on every roll (`NODS`), and a "No head nod" reason on the page.
+- Anthem rolls: about one Boss or Triumph roll in five, or every roll with the page's Anthems only
+  switch. Big hook, full beat, the hook first, no grieving sample.
+- A fifth pad, Odd: a noise for a hook and a second noise beside it.
+
+Open: none of the three has been heard. "head-nod" and "anthem" came off the banned list for this;
+"bounce" did not.

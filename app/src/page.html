@@ -67,7 +67,7 @@
 
   /* Pads */
   .deck { display: flex; flex-direction: column; gap: 12px; }
-  .pads { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .pads { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
   .pad {
     min-width: 0; min-height: 96px; padding: 12px; border: 0; border-radius: 8px; text-align: left;
     background: var(--pad); color: var(--pad-ink); box-shadow: inset 0 -4px 0 var(--shade);
@@ -163,7 +163,6 @@
 
   @media (max-width: 640px) {
     .pads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pad[data-sound="any"] { grid-column: 1 / -1; min-height: 64px; }
     .cols { grid-template-columns: minmax(0, 1fr); }
     .key { font-size: 1.15rem; padding: 14px 4px; }
   }
@@ -184,6 +183,7 @@
     <div class="pads" id="pads"></div>
     <div class="options">
       <label class="option" for="vocal-chops"><input type="checkbox" id="vocal-chops" checked> Vocal chops and choir hits</label>
+      <label class="option" for="anthem"><input type="checkbox" id="anthem"> Anthems only</label>
       <div class="option"><span id="space-label">Space</span>
         <div class="seg" id="density" role="group" aria-labelledby="space-label">
           <button type="button" data-density="auto" aria-pressed="true">Mixed</button>
@@ -295,7 +295,7 @@
   const state = {
     block: null,
     sound: 'any',
-    prefs: { vocalChops: true, density: 'auto' },
+    prefs: { vocalChops: true, density: 'auto', anthem: false },
     /** id -> rating. A rating with `deleted: true` is a tombstone waiting for the shared store. */
     ratings: new Map(),
     db: null,
@@ -394,7 +394,7 @@
   }
   const blockFromRating = (rating) => ({
     id: rating.id, seed: rating.take.seed, sound: { id: rating.picks.sound, name: rating.take.soundName }, bpm: rating.take.bpm,
-    halfTime: rating.take.halfTime, density: rating.take.density, hook: { id: rating.picks.hook, vocal: rating.take.hookVocal },
+    halfTime: rating.take.halfTime, density: rating.take.density, anthem: !!rating.picks.anthem, hook: { id: rating.picks.hook, vocal: rating.take.hookVocal },
     picks: rating.picks, style: rating.take.style, lyrics: rating.take.lyrics, exclude: rating.take.exclude, title: rating.take.title,
     sliders: rating.take.sliders, settings: Object.assign({ model: Forge.SUNO.models.default }, Forge.SUNO.settings),
     qa: { ok: true, errors: [], warnings: [] },
@@ -533,20 +533,21 @@
 
   function renderPads() {
     const pads = Forge.SOUNDS.map((s) => ({ id: s.id, name: s.name, sub: s.tagline.split(': ')[1] || s.tagline }));
-    pads.push({ id: 'any', name: 'Surprise me', sub: 'any of the four' });
+    pads.push({ id: 'any', name: 'Surprise me', sub: 'any of the ' + ['none', 'one', 'two', 'three', 'four', 'five', 'six'][Forge.SOUNDS.length] });
     $('pads').replaceChildren(...pads.map((p) => el('button', { type: 'button', class: 'pad', 'data-sound': p.id, 'aria-pressed': 'false' }, [
       el('span', { class: 'pad-name', text: p.name }), el('span', { class: 'pad-sub', text: p.sub }),
     ])));
   }
   function renderOptions() {
     $('vocal-chops').checked = state.prefs.vocalChops;
+    $('anthem').checked = state.prefs.anthem;
     for (const button of $('density').children) button.setAttribute('aria-pressed', String(button.dataset.density === state.prefs.density));
     for (const pad of $('pads').children) pad.setAttribute('aria-pressed', String(pad.dataset.sound === state.sound));
   }
   function renderTake() {
     const b = state.block;
     $('title').textContent = b.title;
-    $('meta').textContent = [b.sound.name, b.bpm + ' BPM' + (b.halfTime ? ' half-time' : ''), b.density, 'seed ' + b.seed].join('  /  ');
+    $('meta').textContent = [b.sound.name + (b.anthem ? ' anthem' : ''), b.bpm + ' BPM' + (b.halfTime ? ' half-time' : ''), b.density, 'seed ' + b.seed].join('  /  ');
     const s = b.settings;
     // Suno's own order: the switches sit above the text fields, the sliders under Exclude Styles.
     const chip = ([name, value]) => el('li', {}, [name + ' ', el('b', { text: String(value) })]);
@@ -613,7 +614,8 @@
   function rollTake(sound) {
     state.sound = sound;
     state.block = Forge.generate({
-      sound, vocalChops: state.prefs.vocalChops, density: state.prefs.density === 'auto' ? undefined : state.prefs.density, ratings: liveRatings(),
+      sound, vocalChops: state.prefs.vocalChops, density: state.prefs.density === 'auto' ? undefined : state.prefs.density,
+      anthem: state.prefs.anthem || undefined, ratings: liveRatings(),
     });
     renderOptions();
     renderTake();
@@ -657,6 +659,11 @@
     });
     $('vocal-chops').addEventListener('change', (event) => {
       state.prefs.vocalChops = event.target.checked;
+      writeJson(PREFS_KEY, state.prefs);
+      rollTake(state.sound);
+    });
+    $('anthem').addEventListener('change', (event) => {
+      state.prefs.anthem = event.target.checked;
       writeJson(PREFS_KEY, state.prefs);
       rollTake(state.sound);
     });
@@ -744,6 +751,7 @@
   const savedPrefs = readJson(PREFS_KEY, {});
   if (savedPrefs && typeof savedPrefs === 'object') {
     if (typeof savedPrefs.vocalChops === 'boolean') state.prefs.vocalChops = savedPrefs.vocalChops;
+    if (typeof savedPrefs.anthem === 'boolean') state.prefs.anthem = savedPrefs.anthem;
     if (['auto', 'sparse', 'full'].includes(savedPrefs.density)) state.prefs.density = savedPrefs.density;
   }
   const savedRatings = readJson(RATINGS_KEY, []);

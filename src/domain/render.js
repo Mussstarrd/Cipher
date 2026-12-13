@@ -4,7 +4,8 @@
  *
  * The Style field is a list of decisions, most important first (research/07: the model listens to
  * the genre, mood and era words and a few named sounds; long descriptions get averaged away):
- *   scene, tempo and feel, the off-grid timing (most rolls), key colour with its tonic, mood,
+ *   scene, tempo and feel, the head nod, the off-grid timing (most rolls), key colour with its
+ *   tonic, mood, the anthem line (anthem rolls),
  *   "instrumental", the hook with its register, who and what the sample is (sample hooks), its treatment, the
  *   signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd percussion
  *   sound (some rolls), hats, space, mix.
@@ -30,9 +31,11 @@ function renderStyle(recipe) {
     p.scene.text,
     `${recipe.bpm} BPM${recipe.halfTime ? ' half-time' : ''}`,
     p.tempo.text,
+    p.nod.text,
     p.timing && p.timing.text,
     withTonic(p.colour.text, recipe.tonic),
     p.mood.text,
+    p.anthem && p.anthem.text,
     'instrumental',
     `${p.hook.text}${p.register ? ` ${p.register.text}` : ''} as the hook`,
     sampleCharacter(p),
@@ -42,7 +45,7 @@ function renderStyle(recipe) {
     p.bass.text,
     p.kick.text,
     p.snarePitch ? `${p.snare.text} ${p.snarePitch.text}` : p.snare.text,
-    p.feel.text,
+    p.feel && p.feel.text,
     p.steady && p.steady.text,
     p.perc && p.perc.text,
     p.hats && p.hats.text,

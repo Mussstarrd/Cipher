@@ -6,6 +6,7 @@
  *   node cli.js                              one roll of any sound
  *   node cli.js --sound boss --count 4       four Boss rolls
  *   node cli.js --seed 42 --density sparse   a reproducible sparse roll
+ *   node cli.js --anthem --count 4           four anthems
  *   node cli.js --ratings ratings.json       lean toward what the owner rated a banger
  *   node cli.js sounds                       list the sounds
  *   node cli.js report ratings.json          what the ratings have taught the generator
@@ -20,6 +21,7 @@ const OPTIONS = {
   count: { type: 'string', short: 'n', default: '1' },
   density: { type: 'string' },
   'no-vocal-chops': { type: 'boolean', default: false },
+  anthem: { type: 'boolean', default: false },
   ratings: { type: 'string' },
   json: { type: 'boolean', default: false },
   help: { type: 'boolean', short: 'h', default: false },
@@ -37,6 +39,7 @@ Options
       --seed <value>     reproduce a roll; with --count, seeds run seed, seed+1, ...
       --density <d>      sparse or full (rolled when omitted)
       --no-vocal-chops   leave out chopped-vocal and choir hooks
+      --anthem           every roll an anthem: a big hook at full size from the first bar
       --ratings <file>   ratings JSON exported from the page; rolls lean toward the bangers
       --json             print the blocks as JSON
 `;
@@ -81,7 +84,7 @@ function main(argv) {
     let seed = values.seed;
     if (numericSeed !== null) seed = numericSeed + i;
     else if (seed !== undefined && count > 1) seed = `${seed}#${i}`;
-    blocks.push(generate({ sound: values.sound, seed, density: values.density, vocalChops: !values['no-vocal-chops'], ratings }));
+    blocks.push(generate({ sound: values.sound, seed, density: values.density, vocalChops: !values['no-vocal-chops'], anthem: values.anthem || undefined, ratings }));
   }
   console.log(values.json ? JSON.stringify(blocks, null, 2) : blocks.map(format.formatBlock).join('\n\n---\n\n'));
   if (blocks.some((b) => !b.qa.ok)) process.exitCode = 1;

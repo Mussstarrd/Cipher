@@ -20,7 +20,7 @@ const TREATMENTS = [
   { id: 'chop-stabs', text: 'chopped into short stabs', fits: ['sample', 'sped', 'pad'] },
   { id: 'screwed', text: 'slowed and pitched down until it slurs', fits: ['sample', 'hit', 'line', 'pad'], avoidWith: ['high'] },
   { id: 'retrigger', text: 'retriggered so its first note stutters', fits: ['sample', 'sped', 'hit', 'line'] },
-  { id: 'filtered', text: 'low-pass filtered and distant', fits: ['sample', 'sped', 'line', 'pad'] },
+  { id: 'filtered', text: 'low-pass filtered and distant', fits: ['sample', 'sped', 'line', 'pad'], avoidWith: ['anthem'] },
   { id: 'splice', text: 'looped with the splice left audible', fits: ['sample', 'sped'] },
   { id: 'choked', text: 'every note choked short', fits: ['hit', 'line'] },
   { id: 'dry', text: 'dry and loud up front', fits: ['sped', 'hit', 'line'] },
@@ -54,18 +54,18 @@ const VOICES = [
  * feeling words the lexicon has no count for, so the ratings decide.
  */
 const EMOTIONS = [
-  { id: 'mournful', text: 'mournful and heavy' },
+  { id: 'mournful', text: 'mournful and heavy', avoidWith: ['anthem'] },
   { id: 'pleading', text: 'pleading and desperate' },
-  { id: 'haunting', text: 'haunting and far away' },
-  { id: 'eerie', text: 'eerie and hollow' },
-  { id: 'aching', text: 'aching and raw' },
+  { id: 'haunting', text: 'haunting and far away', avoidWith: ['anthem'] },
+  { id: 'eerie', text: 'eerie and hollow', avoidWith: ['anthem'] },
+  { id: 'aching', text: 'aching and raw', avoidWith: ['anthem'] },
   { id: 'furious', text: 'furious and strained' },
-  { id: 'weary', text: 'weary and worn down' },
+  { id: 'weary', text: 'weary and worn down', avoidWith: ['anthem'] },
   { id: 'regal', text: 'regal and unhurried' },
-  { id: 'cold', text: 'cold and detached' },
+  { id: 'cold', text: 'cold and detached', avoidWith: ['anthem'] },
   { id: 'unbroken', text: 'proud and unbroken' },
   { id: 'warning', text: 'like a warning' },
-  { id: 'lament', text: 'like a lament' },
+  { id: 'lament', text: 'like a lament', avoidWith: ['anthem'] },
 ];
 
 /** Tonics, written in front of "minor key" or "major key". Not rated: Suno treats a written key as a hint at most (research/07 3.3). */
@@ -143,6 +143,40 @@ const FEELS = [
 ];
 
 /**
+ * The head nod, on every roll, written straight after the tempo. The owner (2026-12-13): "we need
+ * to make our shit have more head nod", after a take with "no head nod or bounce or step to it at
+ * all". A nod needs something fixed to push against: the snare stays where the head expects it
+ * and the kick, the 808 and the percussion do the syncopating. "Knock" and "a knocking kick and
+ * snare" are published trap wording and "head-nod" is the boom bap word (research/11); "bounce"
+ * keeps party and pop company there and stays banned. A nod that pins the snare to the two and
+ * four carries the tag `backbeat`, and the timings that move the snare stay away from it.
+ */
+const NODS = [
+  { id: 'backbeat', text: 'the snare dead on every two and four', tags: ['backbeat'] },
+  { id: 'knock-nod', text: 'a kick and snare knock you nod to' },
+  { id: 'head-nod', text: 'a hard head-nod beat' },
+  { id: 'kick-around', text: 'the kick syncopated around a steady backbeat', tags: ['backbeat'] },
+  { id: 'heads-bob', text: 'a heavy knock that makes heads bob' },
+];
+
+/**
+ * The anthem: the owner (2026-12-13) wants a take now and then that "comes on as an anthem". An
+ * anthem roll is full, takes a big hook (`big: true` in src/data/sounds.js), opens on the hook at
+ * full size (a structure with `anthem: true`) and says one of these straight after the mood. Two
+ * use the word itself and two describe it, so the ratings can tell which Suno hears. The word
+ * keeps pop company in published prompts (research/11), which is why `pop` is in every Exclude.
+ * An anthem roll carries the tag `anthem`: a grieving sample, a distant hook and a filtered one
+ * stay away from it (`avoidWith`), because a low sad choir under slow drums came back as "funeral
+ * music" (research/12, 2026-12-13).
+ */
+const ANTHEMS = [
+  { id: 'anthem-huge', text: 'a huge hip hop anthem' },
+  { id: 'anthemic', text: 'anthemic and larger than life' },
+  { id: 'first-bar', text: 'the hook hits at full size from the very first bar' },
+  { id: 'walk-out', text: 'the kind of beat a champion walks out to' },
+];
+
+/**
  * Micro-timing: the owner's "twitchy, non-quantized, slurs off the beat and back on, a third-beat
  * or waltz cadence". The feel above says which voice moves; this says the hits do not sit on the
  * grid. Written straight after the tempo, where Suno weighs it most, on about seven rolls in ten.
@@ -153,8 +187,8 @@ const TIMING_SHARE = 0.7;
 const TIMINGS = [
   { id: 'unquantized', text: 'unquantized drums a little off the grid' },
   { id: 'off-grid', text: 'off-grid broken kick placement' },
-  { id: 'late-snare', text: 'the snare always a hair late' },
-  { id: 'drag-snap', text: 'the snare drags late then jumps back on the beat' },
+  { id: 'late-snare', text: 'the snare always a hair late', avoidWith: ['backbeat'] },
+  { id: 'drag-snap', text: 'the snare drags late then jumps back on the beat', avoidWith: ['backbeat'] },
   { id: 'kick-early', text: 'the kick jumps in early then lands dead on the one' },
   { id: 'lean-catch', text: 'the drum loop leans late then catches up every bar' },
   { id: 'third-early', text: 'every third drum hit lands a little early' },
@@ -220,7 +254,7 @@ const MIXES = [
   { id: 'raw', text: 'gritty raw mix' },
   { id: 'clean-low', text: 'huge clean low end' },
   { id: 'low-crisp', text: 'heavy low end and a crisp top' },
-  { id: 'dry-drums-far-hook', text: 'bone-dry drums and a distant hook' },
+  { id: 'dry-drums-far-hook', text: 'bone-dry drums and a distant hook', avoidWith: ['anthem'] },
 ];
 
 /**
@@ -250,11 +284,11 @@ const STEADY = [
  * produces one (research/07 5.1), and there is no Build or Pre-Chorus tag for the same reason. The
  * two switches are rolled half as often as a plain structure unless a sound raises them with
  * `structureBias`. A structure with `styleNote` describes its own drums; every other roll takes a
- * STEADY phrase.
+ * STEADY phrase. An anthem roll takes a structure marked `anthem`: one that opens on the hook.
  */
 const STRUCTURES = [
   {
-    id: 'hook-verse', name: 'hook, verse, hook', lines: [
+    id: 'hook-verse', name: 'hook, verse, hook', anthem: true, lines: [
       '[Hook | full beat, {HOOK} up front]', '[Verse 1 | same drums, {HOOK} muted]', '[Hook | full beat, {HOOK} up front]',
       '[Verse 2 | same drums, {HOOK} quieter]', '[Hook | full beat, {HOOK} up front]', '[Outro | {HOOK} alone]',
     ],
@@ -286,6 +320,13 @@ const STRUCTURES = [
     ],
   },
   {
+    id: 'hook-first', name: 'the hook first at full size', weight: 0.75, anthem: true, lines: [
+      '[Hook | full beat from the first bar, {HOOK} up front]', '[Verse 1 | same drums, {HOOK} quieter]', '[Hook | full beat, {HOOK} up front]',
+      '[Verse 2 | same drums, the 808 alone under them]', '[Hook | full beat, {HOOK} up front]', '[Bridge | {HOOK} alone]',
+      '[Hook | full beat, {HOOK} up front]', '[Outro | the drums alone]',
+    ],
+  },
+  {
     id: 'switch-half', name: 'hard cut into a slower second beat', weight: 0.5, styleNote: 'a hard cut halfway into a second slower heavier beat', lines: [
       '[Hook | full beat, {HOOK} up front]', '[Verse 1 | same drums, {HOOK} muted]', '[Hook | full beat, {HOOK} up front]',
       '[Beat Switch | hard cut to slower heavier drums, {HOOK} pitched down]', '[Verse 2 | slower heavier drums, {HOOK} muted]',
@@ -313,4 +354,4 @@ const EXCLUDE_VOCALS = { instrumental: ['vocals'], vocalHook: ['lead vocals', 'r
 const TITLE_A = ['Cold', 'Iron', 'Heavy', 'Last', 'Late', 'Black', 'Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Hard', 'Bare', 'Slow', 'Blood', 'Burnt', 'Steel', 'Dead', 'High', 'Low'];
 const TITLE_B = ['Crown', 'Verdict', 'Ledger', 'Altar', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Curfew', 'Oath', 'Furnace', 'Marble', 'Hunger', 'Rival', 'Sentence', 'Pulpit', 'Vault', 'Warning', 'Throne', 'Proof'];
 
-module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, FEELS, TIMINGS, TIMING_SHARE, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
+module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, FEELS, NODS, ANTHEMS, TIMINGS, TIMING_SHARE, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
