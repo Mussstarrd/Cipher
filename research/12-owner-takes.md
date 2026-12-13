@@ -76,3 +76,10 @@ The owner asked for the same prompt with syncopation and "our flavour" added. Fi
 back in chat on 2026-12-13, each the original with one sentence changed or added (kick early and
 snare late; a high snare that twitches; one strong beat left empty; a low chopped choir answering
 the snare; all four). Nothing is built into the generator until the owner has heard them.
+
+The owner then said the prompt is months old, from before the Lyrics field carried structure, and
+asked for one best rewrite with Lyrics, Exclude and sliders. Sent 2026-12-13: the same prose and
+100 BPM with "rap" and "freestyling" removed (they invite a rapper), plus unquantized kick-early
+snare-late timing, a high twitching snare, one strong beat left empty, and a choir chop pitched
+down an octave as the hook; eight section tags; Exclude without `jazz` or `funk` but with
+`smooth jazz`, `elevator music`, `lounge`, `saxophone`, `gospel`; Weirdness 45, Style Influence 75.
