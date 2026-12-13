@@ -46,3 +46,33 @@ Snares even are always the same note in the same octave. Changing the freq chang
   bring more lead-ins; whether
   "southern" beside "proud" pulls country; whether the timing phrases that describe an event
   ("stumbles into the beat", "skips a beat then doubles up") are heard as fills.
+
+## A Banger from an earlier tool (told 2026-12-13)
+
+The owner pasted the Styles of a take made with a generator that predates this one and called it
+"an absolute Banger ... a little bit jazzy and funky but hip hop, it's delicious", adding that the
+Exclude list kept it from turning into elevator jazz. Not heard by us; the Exclude, Lyrics and
+sliders of that take were not given.
+
+```
+rap, Laid-back hip hop groove at 100 BPM built from organic drums and warm low-end. Soft, clothy
+kick and woody snare in a roomy, intimate space, with loose swung hats and relaxed, percussive
+accents. Bass moves in slow, honeyed slides that glue the rhythm together. Sparse, head-nod
+arrangement that leans on negative space and pocket, perfect for cruising and freestyling., swing,
+slow, electronic, natural, hip hop, light, warm
+```
+
+What it shows, against this version's rules:
+
+- It is prose: three sentences about texture (clothy kick, woody snare, roomy space, honeyed
+  slides), not a list of decisions. It names no hook at all.
+- It carries five words the guard bans as jazz drift: `swing`, `swung`, `warm`, `laid-back`,
+  `head-nod`. With an Exclude list beside them the owner heard hip hop with a jazz and funk tint
+  and loved it. So "never jazz, never funk" means never elevator jazz; a tint inside hip hop is
+  welcome.
+- 100 BPM, above the 85 to 95 baseline.
+
+The owner asked for the same prompt with syncopation and "our flavour" added. Five variants went
+back in chat on 2026-12-13, each the original with one sentence changed or added (kick early and
+snare late; a high snare that twitches; one strong beat left empty; a low chopped choir answering
+the snare; all four). Nothing is built into the generator until the owner has heard them.
