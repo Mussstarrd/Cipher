@@ -405,7 +405,6 @@ function roll(options = {}) {
     scene: choose('scene', sound.scenes),
     tempo,
     nod,
-    colour: choose('colour', sound.colours),
     mood: choose('mood', sound.moods),
     hook,
     bass: choose('bass', besideHook(shared.BASS)),
@@ -417,6 +416,8 @@ function roll(options = {}) {
   };
   // An anthem is direct: the nod and a big hook, and no second rhythmic puzzle. Every other roll
   // carries one rhythmic idea.
+  // A sound with no colours writes no key (Odd).
+  if (sound.colours.length) parts.colour = choose('colour', sound.colours);
   if (anthem) parts.anthem = choose('anthem', shared.ANTHEMS);
   else parts.feel = choose('feel', besideHook(shared.FEELS));
   // A hook whose text already says how it is processed takes no treatment.
@@ -558,7 +559,8 @@ module.exports = { createRng, toSeed, randomSeed };
  *
  * Hooks carry more:
  *   name     the short name the Lyrics tags use for the hook sound
- *   kind     what the hook physically is (hit, line, sample, sped = a pitched-up sample, pad), so
+ *   kind     what the hook physically is (hit, line, sample, sped = a pitched-up sample, pad,
+ *            noise = a found sound that gets mangled), so
  *            that only treatments that make sense on it are rolled
  *   vocal    a sampled voice used as an instrument (a vocal chop, a choir hit): it changes the
  *            Exclude list and the owner can switch these hooks off
@@ -574,12 +576,14 @@ module.exports = { createRng, toSeed, randomSeed };
  *
  * Tempos: the owner's baseline is 85 to 95 BPM or the same thing counted double (170 to 190 written
  * half-time). About two rolls in three land there; the rest keep the other zones of the hit records.
- * A key colour says "minor key" or "major key"; the roll writes a tonic in front of it.
+ * A key colour says "minor key" or "major key"; the roll writes a tonic in front of it. A sound
+ * with no colours writes no key at all (Odd: a written key brought keys and bells).
  *
  * `anthemShare` is how often a roll of the sound comes out as an anthem when nobody asked for one;
  * `percShare` overrides how often a roll carries an odd percussion sound.
  *
- * `exclude` is the one bare noun a sound adds to the Exclude list: its nearest wrong genre.
+ * `exclude` is what a sound adds to the Exclude list, one or two bare nouns: its nearest wrong
+ * genre, or the instruments it keeps coming back as.
  *
  * Watched words (kept on purpose, flagged by the lexicon research as pop-leaning; the ratings will
  * decide): "triumphant" and "major key", both only in the Triumph sound.
@@ -821,62 +825,85 @@ const SOUNDS = [
   },
   {
     // The owner (2026-12-13): "experimental funky noises mixed together that just create magic".
-    // The hook is a noise, a second noise answers it on every roll (percShare 1), and the drums
-    // stop and start. No hook here is a record, so none takes a sample feeling. The genre words
-    // "funk", "glitch" and "electronic" stay banned: the oddness is in what the sounds are.
+    // The first Odd pad came back "close but still far": seven takes in ten leaned on keys and
+    // bells, nearly all had transition fillers, and the owner asked for "random shit like a
+    // peacock squawking reverbed and vocoded" (research/12). So:
+    //   - a hook is a found sound (`kind: 'noise'`): an animal, an object or a body noise, named
+    //     as a sample. No hook text says melody, tuned or notes: those words are what brought the
+    //     keys and bells. The mangling (vocoder, reverb, gating, a stuttering pattern) comes from
+    //     the treatments that fit a noise.
+    //   - no key is written (`colours` is empty) and `piano` and `bells` go in Exclude.
+    //   - no wording about stopping and starting, which invites a staged re-entry, and the
+    //     one-loop structure is rolled about half the time.
+    // A second noise answers the hook on nearly every roll (percShare 1). The genre words "funk",
+    // "glitch", "electronic", "crunk", "club" and "arp" stay banned: the oddness is in what the
+    // sounds are and what is done to them.
     id: 'odd',
     name: 'Odd',
-    tagline: 'Odd noises: strange sounds traded over stop-start drums',
+    tagline: 'Odd noises: a mangled found sound for a hook over hard drums',
     weight: 1,
     scenes: [
       { id: 'odd-noises', text: 'minimal hip hop built from odd noises' },
       { id: 'odd-experimental', text: 'hard experimental hip hop' },
-      { id: 'odd-trap', text: 'strange minimal trap' },
-      { id: 'odd-2000s', text: 'early 2000s stop-start hip hop' },
       { id: 'odd-percussive', text: 'percussive hip hop where every sound is a drum' },
+      { id: 'odd-collage', text: 'hard hip hop built from found sounds' },
+      { id: 'odd-one-sample', text: 'left-field hip hop built on one strange sample' },
     ],
     tempos: [
-      { id: 'odd-straight', bpm: BASE, halfTime: false, weight: 2, text: 'tight and stop-start' },
+      { id: 'odd-straight', bpm: BASE, halfTime: false, weight: 2, text: 'tight and dry' },
       { id: 'odd-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1.25, text: 'slow lurching knock' },
       { id: 'odd-quick', bpm: [96, 104], halfTime: false, weight: 1.25, text: 'quick and jumpy' },
     ],
-    colours: [
-      { id: 'minor-dark', text: 'dark minor key' },
-      { id: 'minor-cold', text: 'cold minor key' },
-      { id: 'minor-bare', text: 'bare minor key with one chord' },
-    ],
+    colours: [],
     moods: [
       { id: 'strange-confident', text: 'strange and confident' },
       { id: 'sly-menacing', text: 'sly and menacing' },
       { id: 'cocky-cold', text: 'cocky and cold' },
       { id: 'restless-sharp', text: 'restless and sharp' },
+      { id: 'wild-loud', text: 'wild and loud' },
     ],
     hooks: [
-      { id: 'mouth-clicks', kind: 'hit', name: 'the mouth clicks', text: 'tongue clicks and mouth pops played like drums', vocal: true },
-      { id: 'synth-squelch', kind: 'line', name: 'the squelch', text: 'a rubbery synth squelch bending between two notes' },
-      { id: 'synth-whine', kind: 'line', name: 'the whine', text: 'a detuned whining synth note that slides upward' },
-      { id: 'water-drips', kind: 'hit', name: 'the water drips', text: 'dripping water sounds tuned into a three-note melody' },
-      { id: 'hinge-squeak', kind: 'line', name: 'the squeak', text: 'a squeaking door hinge played as a melody' },
-      { id: 'game-bleeps', kind: 'line', name: 'the bleeps', text: 'an old video game bleep melody of three notes', weight: 0.7 },
-      { id: 'pipe-hits', kind: 'hit', name: 'the pipe hits', text: 'steel pipe hits tuned into a four-note melody' },
-      { id: 'baby-coo', kind: 'hit', name: 'the baby coo', text: 'a baby coo sample played as a melody', vocal: true },
-      { id: 'alarm-buzz', kind: 'line', name: 'the buzz', text: 'a buzzing alarm tone pulsing between two notes' },
-      { id: 'wood-blocks', kind: 'hit', name: 'the wood blocks', text: 'hollow wood block hits tuned to three notes' },
-      { id: 'bottle-notes', kind: 'hit', name: 'the bottle notes', text: 'blown glass bottle notes in a short loop' },
-      { id: 'stutter-buzz', kind: 'line', name: 'the synth buzz', text: 'a one-note synth buzz that stutters' },
-      SHARED_HOOKS.oneWordVox,
+      { id: 'peacock-squawk', kind: 'noise', name: 'the peacock squawk', text: 'a peacock squawk sample' },
+      { id: 'crow-caw', kind: 'noise', name: 'the crow caw', text: 'a crow caw sample' },
+      { id: 'dog-bark', kind: 'noise', name: 'the dog bark', text: 'a big dog bark sample' },
+      { id: 'horse-whinny', kind: 'noise', name: 'the horse whinny', text: 'a horse whinny sample' },
+      { id: 'wolf-howl', kind: 'noise', name: 'the wolf howl', text: 'a wolf howl sample' },
+      { id: 'rooster-crow', kind: 'noise', name: 'the rooster crow', text: 'a rooster crow sample' },
+      { id: 'frog-croak', kind: 'noise', name: 'the frog croak', text: 'a bullfrog croak sample' },
+      { id: 'monkey-screech', kind: 'noise', name: 'the monkey screech', text: 'a monkey screech sample' },
+      { id: 'whale-call', kind: 'noise', name: 'the whale call', text: 'a whale call sample' },
+      { id: 'goat-bleat', kind: 'noise', name: 'the goat bleat', text: 'a goat bleat sample' },
+      { id: 'seagull-cry', kind: 'noise', name: 'the seagull cry', text: 'a seagull cry sample' },
+      { id: 'elephant-call', kind: 'noise', name: 'the elephant call', text: 'an elephant call sample' },
+      { id: 'modem-screech', kind: 'noise', name: 'the modem screech', text: 'a dial-up modem screech sample' },
+      { id: 'car-horn', kind: 'noise', name: 'the car horn', text: 'a car horn sample' },
+      { id: 'sneaker-squeak', kind: 'noise', name: 'the sneaker squeak', text: 'a sneaker squeak on a gym floor' },
+      { id: 'hinge-squeak', kind: 'noise', name: 'the hinge squeak', text: 'a squeaking door hinge sample' },
+      { id: 'camera-shutter', kind: 'noise', name: 'the shutter click', text: 'a camera shutter click sample' },
+      { id: 'spray-can', kind: 'noise', name: 'the spray can', text: 'a spray can rattle sample' },
+      { id: 'typewriter', kind: 'noise', name: 'the typewriter', text: 'a typewriter clatter sample' },
+      { id: 'chainsaw-rev', kind: 'noise', name: 'the chainsaw', text: 'a chainsaw rev sample' },
+      { id: 'pipe-hits', kind: 'noise', name: 'the pipe clang', text: 'a steel pipe clang sample' },
+      { id: 'water-drips', kind: 'noise', name: 'the dripping tap', text: 'a dripping tap sample' },
+      { id: 'glass-smash', kind: 'noise', name: 'the glass smash', text: 'a glass smash sample' },
+      { id: 'basketball', kind: 'noise', name: 'the basketball', text: 'a basketball dribble sample' },
+      { id: 'mouth-clicks', kind: 'noise', name: 'the mouth clicks', text: 'tongue clicks and mouth pops', vocal: true },
+      { id: 'baby-coo', kind: 'noise', name: 'the baby coo', text: 'a baby coo sample', vocal: true },
+      { id: 'cackle', kind: 'noise', name: 'the cackle', text: 'a cackling laugh sample', vocal: true },
+      { id: 'dry-cough', kind: 'noise', name: 'the cough', text: 'a dry cough sample', vocal: true },
     ],
     signatures: [
       { id: 'noises-trade', text: 'two odd noises trade hits across the bar' },
       { id: 'all-short', text: 'every sound short and dry with silence between' },
-      { id: 'stop-dead', text: 'the whole beat stops dead for one beat in every bar' },
       { id: 'hook-as-perc', text: 'the hook noise doubles as percussion' },
-      SHARED_SIGNATURES.fullStop,
+      { id: 'noise-is-lead', text: 'the mangled noise is the only lead sound' },
+      SHARED_SIGNATURES.oneLoop,
     ],
     sparseBias: 0.5,
     percShare: 1,
-    exclude: ['chiptune'],
-    sliders: { weirdness: [55, 68], styleInfluence: [68, 78] },
+    structureBias: { 'one-loop': 3 },
+    exclude: ['piano', 'bells'],
+    sliders: { weirdness: [60, 75], styleInfluence: [68, 78] },
   },
 ];
 
@@ -899,17 +926,28 @@ module.exports = { SOUNDS };
  * How the hook sound is treated. Chops and slurs are the owner's signatures; "slurred" is said the
  * way Suno has heard it (slowed and pitched down, chopped and screwed: research/11).
  * `fits` lists the hook kinds a treatment makes sense on (see `kind` in src/data/sounds.js):
- * a pad cannot be "dry and loud up front", a pitched-up sample cannot be slowed down.
+ * a pad cannot be "dry and loud up front", a pitched-up sample cannot be slowed down, and a found
+ * sound (`noise`) is mangled, not arranged.
  */
 const TREATMENTS = [
   { id: 'chopped', text: 'chopped and rearranged', fits: ['sample', 'sped', 'line'] },
-  { id: 'chop-stabs', text: 'chopped into short stabs', fits: ['sample', 'sped', 'pad'] },
-  { id: 'screwed', text: 'slowed and pitched down until it slurs', fits: ['sample', 'hit', 'line', 'pad'], avoidWith: ['high'] },
+  { id: 'chop-stabs', text: 'chopped into short stabs', fits: ['sample', 'sped', 'pad', 'noise'] },
+  { id: 'screwed', text: 'slowed and pitched down until it slurs', fits: ['sample', 'hit', 'line', 'pad', 'noise'], avoidWith: ['high'] },
   { id: 'retrigger', text: 'retriggered so its first note stutters', fits: ['sample', 'sped', 'hit', 'line'] },
   { id: 'filtered', text: 'low-pass filtered and distant', fits: ['sample', 'sped', 'line', 'pad'], avoidWith: ['anthem'] },
   { id: 'splice', text: 'looped with the splice left audible', fits: ['sample', 'sped'] },
   { id: 'choked', text: 'every note choked short', fits: ['hit', 'line'] },
   { id: 'dry', text: 'dry and loud up front', fits: ['sped', 'hit', 'line'] },
+  // What is done to a found sound (the Odd pad). The owner's example, 2026-12-13: "a peacock
+  // squawking, reverbed and vocoded" into something that plays like a synth pattern. None of
+  // these wordings has a count in research/11; the ratings decide.
+  { id: 'vocoded', text: 'vocoded and drenched in reverb', fits: ['noise'] },
+  { id: 'vocoder-synth', text: 'run through a vocoder until it plays like a synth', fits: ['noise'] },
+  { id: 'stutter-pattern', text: 'retriggered into a fast stuttering pattern', fits: ['noise'] },
+  { id: 'five-pitches', text: 'replayed at five different pitches in a jumpy pattern', fits: ['noise'] },
+  { id: 'gated', text: 'reverbed then gated into hard rhythmic bursts', fits: ['noise'] },
+  { id: 'crushed', text: 'bit-crushed and distorted', fits: ['noise'] },
+  { id: 'echo', text: 'slapped with a short echo that answers every hit', fits: ['noise'] },
 ];
 
 /**
@@ -1315,7 +1353,7 @@ function renderStyle(recipe) {
     p.tempo.text,
     p.nod.text,
     p.timing && p.timing.text,
-    withTonic(p.colour.text, recipe.tonic),
+    p.colour && withTonic(p.colour.text, recipe.tonic),
     p.mood.text,
     p.anthem && p.anthem.text,
     'instrumental',

@@ -66,7 +66,6 @@ function roll(options = {}) {
     scene: choose('scene', sound.scenes),
     tempo,
     nod,
-    colour: choose('colour', sound.colours),
     mood: choose('mood', sound.moods),
     hook,
     bass: choose('bass', besideHook(shared.BASS)),
@@ -78,6 +77,8 @@ function roll(options = {}) {
   };
   // An anthem is direct: the nod and a big hook, and no second rhythmic puzzle. Every other roll
   // carries one rhythmic idea.
+  // A sound with no colours writes no key (Odd).
+  if (sound.colours.length) parts.colour = choose('colour', sound.colours);
   if (anthem) parts.anthem = choose('anthem', shared.ANTHEMS);
   else parts.feel = choose('feel', besideHook(shared.FEELS));
   // A hook whose text already says how it is processed takes no treatment.

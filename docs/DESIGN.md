@@ -40,7 +40,7 @@ A word steers Suno toward the prompts it has appeared in. Several of the owner's
 | empty space | "lots of empty space", "pockets of silence", "negative space" | all three are in published use |
 | head nod, bounce, step | "a hard head-nod beat", "a kick and snare knock you nod to", "the snare dead on every two and four" | "knock" is published trap wording and "head-nod" the boom bap word; "bounce" appears in party and pop prompts and stays banned |
 | an anthem | a big hook, a full beat, a structure that opens on the hook, and "anthemic and larger than life" or "the hook hits at full size from the very first bar" | "anthem" appears in pop prompts; it is used on anthem rolls only, with `pop` in Exclude, and the ratings decide between the word and the description |
-| experimental funky noises | the Odd pad: the hook is a noise that is described (steel pipe hits, a squeaking hinge, mouth clicks), with a second noise beside it | "funk", "glitch" and "electronic" each name a genre; the oddness is said as what the sound physically is |
+| experimental funky noises, "a peacock squawking reverbed and vocoded" | the Odd pad: "a peacock squawk sample ... as the hook, vocoded and drenched in reverb", with a second noise beside it | "funk", "glitch", "electronic", "crunk", "club" and "arp" each name a genre; the oddness is said as what the sound is and what is done to it. "Melody", "tuned" and "notes" brought keys and bells |
 | hits | "one huge orchestral hit", "orchestral string hits", "choir hits" | in use for trap and drill |
 | sermon in the street | "gritty street hip hop", "raw hardcore hip hop" | "gospel" and "church" bring church |
 
@@ -70,7 +70,15 @@ Scene words changed for the same reason: "boom bap" carries jazz and scratches i
 
 **Anthems** (same day: "when it comes on, it comes on as an anthem. We don't really have anthems"). An anthem roll is full, takes a hook marked `big`, opens on the hook (a structure marked `anthem`), carries no second rhythmic idea, and says one `ANTHEMS` line straight after the mood. A grieving sample, a filtered hook and a distant one are kept out of it. About one Boss or Triumph roll in five and one Dark roll in ten; the page's **Anthems only** switch and `--anthem` force it.
 
-**Odd** (same day: "experimental funky noises mixed together that just create magic"). A fifth pad. The hook is a noise, nearly every roll carries a second noise from `PERCS`, Weirdness sits at 55 to 68, and no hook is a record. Written from what such beats are made of; none of its words has a count in research/11, so this pad is the least proven thing here.
+**Odd** (same day: "experimental funky noises mixed together that just create magic"). A fifth pad, rebuilt once already. The first version described its hooks as noises "tuned into a three-note melody" over "strange minimal trap" in a written minor key, and the owner heard keys and bells on seven takes in ten, with transition fillers on nearly all: "I want random shit like a peacock squawking, reverbed and vocoded". What it is now:
+
+- The hook is a found sound named as a sample (`kind: 'noise'`): twelve animals, twelve objects, four body noises. No hook text says melody, tuned, notes or synth.
+- What is done to it comes from the treatments that fit a noise: vocoded and drenched in reverb, run through a vocoder until it plays like a synth, retriggered into a stuttering pattern, replayed at five pitches, gated, bit-crushed, echoed, chopped, slowed.
+- No key is written, no scene says "trap" (the stock trap template is bells and piano), and `piano` and `bells` are in Exclude.
+- Nothing says the beat stops and starts, and the one-loop structure is rolled about half the time: fewer boundaries for Suno to decorate.
+- Nearly every roll carries a second noise from `PERCS`. Weirdness 60 to 75.
+
+"Crunk", "club" and "arp" (the owner's joke for where the peacock should land) each name a genre in Suno's prompts and stay banned; the stuttering and five-pitch treatments are the arp said another way. None of this pad's wording has a count in research/11, so it is the least proven thing here.
 
 **Density**: about four rolls in ten are sparse (seven in ten for Moody 808): no hats, no signature, and a space phrase.
 

@@ -35,14 +35,14 @@ test('ids are unique inside each pool, and pools are deep enough to vary', () =>
   for (const sound of SOUNDS) {
     check(`${sound.id}.scenes`, sound.scenes, 4);
     check(`${sound.id}.tempos`, sound.tempos, 2);
-    check(`${sound.id}.colours`, sound.colours, 2);
+    check(`${sound.id}.colours`, sound.colours, sound.id === 'odd' ? 0 : 2); // Odd writes no key: a key brought keys and bells
     check(`${sound.id}.moods`, sound.moods, 4);
     check(`${sound.id}.hooks`, sound.hooks, 6);
     check(`${sound.id}.signatures`, sound.signatures, 3);
     assert.ok(sound.hooks.filter((h) => !h.vocal).length >= 4, `${sound.id}: needs four hooks that are not a sampled voice`);
     assert.ok(sound.hooks.every((h) => h.name && /^the /.test(h.name)), `${sound.id}: every hook needs a short name`);
     for (const h of sound.hooks) {
-      assert.ok(['hit', 'line', 'sample', 'sped', 'pad'].includes(h.kind), `${sound.id}/${h.id}: kind "${h.kind}"`);
+      assert.ok(['hit', 'line', 'sample', 'sped', 'pad', 'noise'].includes(h.kind), `${sound.id}/${h.id}: kind "${h.kind}"`);
       if (!h.treated) assert.ok(shared.TREATMENTS.filter((t) => t.fits.includes(h.kind)).length >= 3, `${sound.id}/${h.id}: too few treatments fit a ${h.kind}`);
     }
   }
@@ -110,9 +110,26 @@ test('the owner\'s words that drift in Suno are said another way, never verbatim
   }
 });
 
-test('a sound adds one bare noun to the Exclude list', () => {
+test('the Odd pad is found sounds, never a melody instrument', () => {
+  const odd = SOUNDS.find((s) => s.id === 'odd');
+  assert.ok(odd.hooks.length >= 24, `${odd.hooks.length} noises`);
+  for (const h of odd.hooks) {
+    assert.equal(h.kind, 'noise', h.id);
+    // "melody", "tuned" and "notes" are what brought keys and bells back on seven takes in ten.
+    assert.doesNotMatch(h.text, /melod|tuned|notes?\b|chord|synth|bells?\b|\bkeys?\b|piano/i, h.text);
+    assert.ok(h.text.length <= 40, `${h.id}: a noise is named, not described: "${h.text}"`);
+  }
+  const mangles = shared.TREATMENTS.filter((t) => t.fits.includes('noise'));
+  assert.ok(mangles.length >= 8 && mangles.some((t) => /vocod/.test(t.text)) && mangles.some((t) => /reverb/.test(t.text)), `${mangles.length} ways to mangle a noise`);
+  const words = [...odd.scenes, ...odd.tempos, ...odd.moods, ...odd.signatures].map((e) => e.text).join(' | ');
+  assert.doesNotMatch(words, /stop|trap\b/, 'stopping and starting invites a staged re-entry; "trap" brings the stock bells and piano');
+  assert.deepEqual(odd.exclude, ['piano', 'bells']);
+  assert.equal(odd.colours.length, 0);
+});
+
+test('a sound adds one or two bare nouns to the Exclude list', () => {
   for (const sound of SOUNDS) {
-    assert.ok(Array.isArray(sound.exclude) && sound.exclude.length === 1, sound.id);
+    assert.ok(Array.isArray(sound.exclude) && sound.exclude.length >= 1 && sound.exclude.length <= 2, sound.id);
     for (const term of sound.exclude) assert.match(term, /^[A-Za-z-]+( [A-Za-z-]+)?$/, `${sound.id}: "${term}"`);
   }
 });

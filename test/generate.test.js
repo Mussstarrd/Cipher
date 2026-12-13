@@ -24,7 +24,7 @@ test('every roll of every sound is clean, short and well-formed', () => {
     assert.ok(decisions.findIndex((d) => /\d+ BPM/.test(d)) === 1, `${sound}/${seed}: the tempo follows the scene`);
     assert.ok(b.style.indexOf(' as the hook') < 340, `${sound}/${seed}: the hook must sit in the front of the field\n${b.style}`);
     assert.equal(new Set(decisions).size, decisions.length, `${sound}/${seed}: a decision repeats\n${b.style}`);
-    assert.ok(b.exclude.split(', ').length <= 17 && /reverse cymbal, risers/.test(b.exclude) && /country/.test(b.exclude) && /banjo/.test(b.exclude) && /snare rolls/.test(b.exclude) && /jazz/.test(b.exclude) && /funk/.test(b.exclude) && /EDM/.test(b.exclude) && /pop/.test(b.exclude) && /toms/.test(b.exclude) && /guitar/.test(b.exclude), b.exclude);
+    assert.ok(b.exclude.split(', ').length <= 18 && /reverse cymbal, risers/.test(b.exclude) && /country/.test(b.exclude) && /banjo/.test(b.exclude) && /snare rolls/.test(b.exclude) && /jazz/.test(b.exclude) && /funk/.test(b.exclude) && /EDM/.test(b.exclude) && /pop/.test(b.exclude) && /toms/.test(b.exclude) && /guitar/.test(b.exclude), b.exclude);
     assert.ok(/^[A-Z]\w+ [A-Z]\w+$/.test(b.title) && findDrift(b.title).length === 0, b.title);
   }
 });
@@ -161,6 +161,7 @@ test('every roll names a tonic, and the twelve keys all come up', () => {
   const tonics = new Set();
   for (let seed = 0; seed < 400; seed += 1) {
     const b = generate({ seed });
+    if (b.sound.id === 'odd') { assert.doesNotMatch(b.style, /\b(minor|major) key\b/, b.style); continue; } // Odd writes no key
     assert.match(b.style, new RegExp(`\\b${b.tonic.replace('#', '\\#')} (minor|major) key\\b`), b.style);
     tonics.add(b.tonic);
   }
@@ -212,21 +213,29 @@ test('an anthem is a full roll with a big hook that opens on the hook, and comes
   for (let seed = 0; seed < 300; seed += 1) { const b = generate({ sound: 'boss', seed }); assert.equal(!!b.picks.feel, !b.anthem); assert.equal(!!b.picks.anthem, b.anthem); }
 });
 
-test('the Odd pad: a noise for a hook, a second noise beside it, and nothing sampled off a record', () => {
-  let second = 0;
-  const hooks = new Set();
-  const N = 600;
+test('the Odd pad: a mangled found sound for a hook, a second noise beside it, no key, no keys or bells', () => {
+  let second = 0, oneLoop = 0;
+  const hooks = new Set(), mangles = new Set();
+  const shared = require('../src/data/shared');
+  const N = 800;
   for (let seed = 0; seed < N; seed += 1) {
     const b = generate({ sound: 'odd', seed });
     assert.ok(b.qa.ok, b.qa.errors.join(' | '));
     if (b.picks.perc) second += 1;
-    if (b.picks.hook !== 'one-word-vox') assert.equal(b.picks.emotion, undefined, b.style);
-    assert.match(b.exclude, /chiptune$/);
-    assert.ok(b.sliders.weirdness >= 55, `weirdness ${b.sliders.weirdness}`);
+    if (b.picks.structure === 'one-loop') oneLoop += 1;
+    assert.equal(b.picks.emotion, undefined, b.style);
+    assert.equal(b.picks.colour, undefined, b.style);
+    assert.doesNotMatch(b.style, /\b(minor|major) key\b|melod|piano|bells?\b|\bkeys\b|chord/, b.style);
+    assert.match(b.exclude, /, piano, bells$/);
+    assert.ok(b.sliders.weirdness >= 60, `weirdness ${b.sliders.weirdness}`);
     hooks.add(b.picks.hook);
+    // The rare over-long roll gives its treatment up; every other one says what is done to the noise.
+    if (b.picks.treatment) { mangles.add(b.picks.treatment); assert.ok(shared.TREATMENTS.find((t) => t.id === b.picks.treatment).fits.includes('noise'), b.style); }
   }
   assert.ok(second > N * 0.9, `${second}/${N} carry the second noise`);
-  assert.ok(hooks.size >= 12, `${hooks.size} hooks`);
+  assert.ok(oneLoop > N * 0.4 && oneLoop < N * 0.65, `${oneLoop}/${N} are one loop all song`);
+  assert.ok(hooks.size >= 24 && mangles.size >= 8, `${hooks.size} noises, ${mangles.size} ways to mangle one`);
+  assert.equal(generate({ sound: 'odd', seed: 1, vocalChops: false }).hook.vocal, false);
 });
 
 test('most rolls say the drums sit off the grid, straight after the head nod', () => {

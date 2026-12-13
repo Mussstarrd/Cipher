@@ -33,7 +33,7 @@ function renderStyle(recipe) {
     p.tempo.text,
     p.nod.text,
     p.timing && p.timing.text,
-    withTonic(p.colour.text, recipe.tonic),
+    p.colour && withTonic(p.colour.text, recipe.tonic),
     p.mood.text,
     p.anthem && p.anthem.text,
     'instrumental',

@@ -13,17 +13,28 @@
  * How the hook sound is treated. Chops and slurs are the owner's signatures; "slurred" is said the
  * way Suno has heard it (slowed and pitched down, chopped and screwed: research/11).
  * `fits` lists the hook kinds a treatment makes sense on (see `kind` in src/data/sounds.js):
- * a pad cannot be "dry and loud up front", a pitched-up sample cannot be slowed down.
+ * a pad cannot be "dry and loud up front", a pitched-up sample cannot be slowed down, and a found
+ * sound (`noise`) is mangled, not arranged.
  */
 const TREATMENTS = [
   { id: 'chopped', text: 'chopped and rearranged', fits: ['sample', 'sped', 'line'] },
-  { id: 'chop-stabs', text: 'chopped into short stabs', fits: ['sample', 'sped', 'pad'] },
-  { id: 'screwed', text: 'slowed and pitched down until it slurs', fits: ['sample', 'hit', 'line', 'pad'], avoidWith: ['high'] },
+  { id: 'chop-stabs', text: 'chopped into short stabs', fits: ['sample', 'sped', 'pad', 'noise'] },
+  { id: 'screwed', text: 'slowed and pitched down until it slurs', fits: ['sample', 'hit', 'line', 'pad', 'noise'], avoidWith: ['high'] },
   { id: 'retrigger', text: 'retriggered so its first note stutters', fits: ['sample', 'sped', 'hit', 'line'] },
   { id: 'filtered', text: 'low-pass filtered and distant', fits: ['sample', 'sped', 'line', 'pad'], avoidWith: ['anthem'] },
   { id: 'splice', text: 'looped with the splice left audible', fits: ['sample', 'sped'] },
   { id: 'choked', text: 'every note choked short', fits: ['hit', 'line'] },
   { id: 'dry', text: 'dry and loud up front', fits: ['sped', 'hit', 'line'] },
+  // What is done to a found sound (the Odd pad). The owner's example, 2026-12-13: "a peacock
+  // squawking, reverbed and vocoded" into something that plays like a synth pattern. None of
+  // these wordings has a count in research/11; the ratings decide.
+  { id: 'vocoded', text: 'vocoded and drenched in reverb', fits: ['noise'] },
+  { id: 'vocoder-synth', text: 'run through a vocoder until it plays like a synth', fits: ['noise'] },
+  { id: 'stutter-pattern', text: 'retriggered into a fast stuttering pattern', fits: ['noise'] },
+  { id: 'five-pitches', text: 'replayed at five different pitches in a jumpy pattern', fits: ['noise'] },
+  { id: 'gated', text: 'reverbed then gated into hard rhythmic bursts', fits: ['noise'] },
+  { id: 'crushed', text: 'bit-crushed and distorted', fits: ['noise'] },
+  { id: 'echo', text: 'slapped with a short echo that answers every hit', fits: ['noise'] },
 ];
 
 /**

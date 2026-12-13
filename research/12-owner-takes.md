@@ -107,3 +107,22 @@ What followed, the same day, three changes that are rated separately:
 
 Open: none of the three has been heard. "head-nod" and "anthem" came off the banned list for this;
 "bounce" did not.
+
+## The first Odd pad (told 2026-12-13, later the same day)
+
+"Odd is close but still far. Still generic ass sounds leaning almost always toward heavy, heavy,
+I'm talking 70% plus heavy keys and bells DNA. There is almost always transitional fillers as
+well. I want random shit like a peacock squawking reverbed and vocoded to cause some sort of new
+gen hip hop crunk club arp sound lol. Trying to make art!" No links; not heard by us.
+
+Read against the prompts those takes came from: most hooks said "tuned into a three-note melody"
+or "played as a melody", two scenes said "trap", every roll wrote a minor key, and the pad talked
+about stopping and starting. Each of those asks for a pitched instrument or a staged re-entry.
+
+What followed: the pad's hooks became 28 found sounds named as samples, with treatments that
+mangle them (vocoder, reverb, gating, stutter, five pitches); no key is written; `piano` and
+`bells` joined its Exclude; the stop-start wording went; the one-loop structure is rolled about
+half the time; Weirdness went to 60 to 75.
+
+Open: whether Suno will produce a named animal or object sound at all, or substitute a synth;
+whether "vocoder" brings a robot voice; whether fillers drop on the one-loop rolls.
