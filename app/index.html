@@ -75,7 +75,7 @@
 
   /* Pads */
   .deck { display: flex; flex-direction: column; gap: 12px; }
-  .pads { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .pads { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
   .pad {
     min-width: 0; min-height: 96px; padding: 12px; border: 0; border-radius: 8px; text-align: left;
     background: var(--pad); color: var(--pad-ink); box-shadow: inset 0 -4px 0 var(--shade);
@@ -171,6 +171,7 @@
 
   @media (max-width: 640px) {
     .pads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pad[data-sound="any"]:nth-child(odd) { grid-column: 1 / -1; min-height: 64px; }
     .cols { grid-template-columns: minmax(0, 1fr); }
     .key { font-size: 1.15rem; padding: 14px 4px; }
   }
@@ -327,7 +328,7 @@ function generate(options = {}) {
     hook: { id: recipe.parts.hook.id, name: recipe.parts.hook.name, vocal: !!recipe.parts.hook.vocal },
     picks: recipe.picks,
     ...fields,
-    settings: { model: SUNO.models.default, ...SUNO.settings },
+    settings: { model: SUNO.models[recipe.sound.model] || SUNO.models.default, ...SUNO.settings },
   };
   block.qa = check(block);
   return block;
@@ -397,8 +398,8 @@ function roll(options = {}) {
   const register = !hook.voice && !shared.STATES_REGISTER.test(hook.text) ? choose('register', shared.REGISTERS) : null;
   // The head nod: what stays fixed in the drums. Its tags keep away anything that would move it.
   const nod = choose('nod', shared.NODS);
-  const tags = [...(hook.tags || []), ...((register && register.tags) || []), ...(nod.tags || []), ...(anthem ? ['anthem'] : [])];
-  const besideHook = (pool) => pool.filter((item) => !(item.avoidWith || []).some((tag) => tags.includes(tag)));
+  const tags = [...(sound.tags || []), ...(hook.tags || []), ...((register && register.tags) || []), ...(nod.tags || []), ...(anthem ? ['anthem'] : [])];
+  const besideHook = (pool) => pool.filter((item) => !(item.avoidWith || []).some((tag) => tags.includes(tag)) && (!item.needs || tags.includes(item.needs)));
   const tempo = choose('tempo', sound.tempos);
   const structures = anthem ? shared.STRUCTURES.filter((s) => s.anthem) : shared.STRUCTURES;
   const parts = {
@@ -549,7 +550,7 @@ module.exports = { createRng, toSeed, randomSeed };
 'src/data/sounds.js': function (module, exports, require) {
 'use strict';
 /**
- * The five sounds: one pad each. A sound is a production recipe distilled from hit records
+ * The six sounds: one pad each. A sound is a production recipe distilled from hit records
  * (research/10-hit-anatomy.md, twelve archetypes) and written in the words Suno has seen next to
  * trap and hard hip hop (research/11-suno-lexicon.md). The records and artists are named only in
  * research and docs, never in a prompt.
@@ -578,6 +579,9 @@ module.exports = { createRng, toSeed, randomSeed };
  * half-time). About two rolls in three land there; the rest keep the other zones of the hit records.
  * A key colour says "minor key" or "major key"; the roll writes a tonic in front of it. A sound
  * with no colours writes no key at all (Odd: a written key brought keys and bells).
+ *
+ * `model: 'wild'` sets a sound to Suno's wild model (src/data/suno.js); `tags` are carried by every
+ * roll of the sound, for `avoidWith` and `needs` in the shared pools.
  *
  * `anthemShare` is how often a roll of the sound comes out as an anthem when nobody asked for one;
  * `percShare` overrides how often a roll carries an odd percussion sound.
@@ -899,11 +903,78 @@ const SOUNDS = [
       { id: 'noise-is-lead', text: 'the mangled noise is the only lead sound' },
       SHARED_SIGNATURES.oneLoop,
     ],
+    model: 'wild',
     sparseBias: 0.5,
     percShare: 1,
     structureBias: { 'one-loop': 3 },
     exclude: ['piano', 'bells'],
     sliders: { weirdness: [60, 75], styleInfluence: [68, 78] },
+  },
+  {
+    // The owner (2026-12-14): radio bangers "that can be sweet on ladies, rap with a little singy
+    // thuggin, but also have that glitchy technical shit", a beat a lyricist can catch and ride:
+    // the hazy late-2000s melodic record and the hard-edit, beat-switch record in one. Still an
+    // instrumental: the owner is the voice. Written from what those records are made of (filtered
+    // "underwater" pads and samples, an R&B voice as an instrument, 808s, hard edits and
+    // switches); most of its wording has no count in research/11, so the ratings decide.
+    //   - `sweet`: grieving sample feelings and military snares stay out, and three feelings of
+    //     its own come in. Low, sad and slow together was "funeral music" (research/12).
+    //   - "glitch" is an EDM word in Suno prompts; the stutters, skips and hard edits are said as
+    //     what happens to the sound. Beat switches are rolled twice as often as elsewhere.
+    id: 'radio',
+    name: 'Radio',
+    tagline: 'Radio: sweet late-night melody with stutters, skips and hard edits',
+    weight: 1,
+    tags: ['sweet'],
+    scenes: [
+      { id: 'radio-rnb-trap', text: 'moody R&B trap' },
+      { id: 'radio-melodic', text: 'late-night melodic trap' },
+      { id: 'radio-2000s', text: 'late 2000s atmospheric hip hop' },
+      { id: 'radio-toronto', text: 'moody Toronto R&B hip hop' },
+      { id: 'radio-melodic-hiphop', text: 'melodic late-night hip hop' },
+    ],
+    tempos: [
+      { id: 'radio-straight', bpm: BASE, halfTime: false, weight: 2, text: 'steady and easy' },
+      { id: 'radio-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1.25, text: 'slow and close' },
+      { id: 'radio-slow-half', bpm: [140, 160], halfTime: true, weight: 1.25, text: 'slow late-night crawl' },
+    ],
+    colours: [
+      { id: 'minor-bittersweet', text: 'bittersweet minor key' },
+      { id: 'minor-yearning', text: 'yearning minor key' },
+      { id: 'minor-unresolved', text: 'minor key that hangs unresolved' },
+      { id: 'major-bittersweet', text: 'bittersweet major key', weight: 0.5 },
+    ],
+    moods: [
+      { id: 'tender-confident', text: 'tender and confident' },
+      { id: 'flirting-cool', text: 'flirtatious and cool' },
+      { id: 'heartbroken-proud', text: 'heartbroken but proud' },
+      { id: 'rich-lonely', text: 'rich and lonely' },
+      { id: 'wanting', text: 'late-night and wanting' },
+    ],
+    hooks: [
+      { id: 'rnb-vox-down', kind: 'sample', name: 'the R&B sample', text: 'a pitched-down R&B vocal sample', vocal: true, voice: 'solo' },
+      { id: 'rnb-vox-up', kind: 'sped', name: 'the vocal chop', text: 'a pitched-up R&B vocal chop', vocal: true, voice: 'solo' },
+      { id: 'slow-jam', kind: 'sample', name: 'the slow jam sample', text: 'an old slow jam sample filtered until it sounds underwater', treated: true },
+      { id: 'underwater-pad', kind: 'pad', name: 'the pad', text: 'a hazy underwater synth pad holding four slow chords', treated: true },
+      { id: 'filtered-keys', kind: 'line', name: 'the keys', text: 'soft filtered keys playing a sad four-chord loop', treated: true },
+      { id: 'lonely-piano', kind: 'line', name: 'the piano', text: 'a lonely piano figure of four notes' },
+      { id: 'glassy-bells', kind: 'line', name: 'the bell line', text: 'a soft glassy bell melody of five notes' },
+      { id: 'harp-record', kind: 'sample', name: 'the harp sample', text: 'a harp phrase sampled off an old record' },
+      { id: 'crying-synth', kind: 'line', name: 'the synth lead', text: 'a thin crying synth lead bending between notes', weight: 0.7 },
+      { id: 'voice-pad', kind: 'pad', name: 'the voice pad', text: "a woman's high wordless voice stretched into a soft pad", vocal: true, treated: true },
+      SHARED_HOOKS.oneWordVox,
+    ],
+    signatures: [
+      { id: 'stuck-skip', text: 'the hook skips and repeats like a stuck disc' },
+      { id: 'stutter-hook', text: 'the hook stutters on its first syllable' },
+      { id: 'edit-silence', text: 'hard edits that cut the whole beat to silence for an instant' },
+      { id: 'muffled-crisp', text: 'muffled underwater drums with one crisp snare on top' },
+      { id: 'hook-808-turns', text: 'the hook and the 808 take turns' },
+    ],
+    sparseBias: 0.3,
+    structureBias: { 'switch-half': 2, 'switch-key': 2 },
+    exclude: ['ballad', 'ambient'],
+    sliders: { weirdness: [35, 48], styleInfluence: [70, 80] },
   },
 ];
 
@@ -975,21 +1046,27 @@ const VOICES = [
  * What the sample feels like, apart from the mood of the beat: a sad record under hard drums is the
  * oldest trick there is. Rolled for every hook that is a sample. A fragment: "the sample sounds
  * <emotion>". "Haunting", "eerie" and "cold" are trap words in research/11; the rest are plain
- * feeling words the lexicon has no count for, so the ratings decide.
+ * feeling words the lexicon has no count for, so the ratings decide. A sound may carry `tags` of
+ * its own (Radio is `sweet`): an entry with `avoidWith` stays away from a tag, and one with `needs`
+ * is rolled only beside it.
  */
 const EMOTIONS = [
-  { id: 'mournful', text: 'mournful and heavy', avoidWith: ['anthem'] },
+  { id: 'mournful', text: 'mournful and heavy', avoidWith: ['anthem', 'sweet'] },
   { id: 'pleading', text: 'pleading and desperate' },
   { id: 'haunting', text: 'haunting and far away', avoidWith: ['anthem'] },
-  { id: 'eerie', text: 'eerie and hollow', avoidWith: ['anthem'] },
+  { id: 'eerie', text: 'eerie and hollow', avoidWith: ['anthem', 'sweet'] },
   { id: 'aching', text: 'aching and raw', avoidWith: ['anthem'] },
   { id: 'furious', text: 'furious and strained' },
-  { id: 'weary', text: 'weary and worn down', avoidWith: ['anthem'] },
+  { id: 'weary', text: 'weary and worn down', avoidWith: ['anthem', 'sweet'] },
   { id: 'regal', text: 'regal and unhurried' },
-  { id: 'cold', text: 'cold and detached', avoidWith: ['anthem'] },
+  { id: 'cold', text: 'cold and detached', avoidWith: ['anthem', 'sweet'] },
   { id: 'unbroken', text: 'proud and unbroken' },
   { id: 'warning', text: 'like a warning' },
-  { id: 'lament', text: 'like a lament', avoidWith: ['anthem'] },
+  { id: 'lament', text: 'like a lament', avoidWith: ['anthem', 'sweet'] },
+  // For the Radio pad only (`needs`): what an old slow jam feels like.
+  { id: 'longing', text: 'full of longing', needs: 'sweet' },
+  { id: 'tender', text: 'tender and close', needs: 'sweet' },
+  { id: 'sultry', text: 'sultry and slow', needs: 'sweet' },
 ];
 
 /** Tonics, written in front of "minor key" or "major key". Not rated: Suno treats a written key as a hint at most (research/07 3.3). */
@@ -1039,8 +1116,8 @@ const KICKS = [
  * quiet second tap beside every hit: a property of the drum, in every bar, never a lead-in.
  */
 const SNARES = [
-  { id: 'military', text: 'snappy military snare with one dry crack', weight: 1.5, avoidWith: ['brass'] },
-  { id: 'military-twitch', text: 'snappy military snare with a ghost tap beside each hit', weight: 1.5, avoidWith: ['brass'] },
+  { id: 'military', text: 'snappy military snare with one dry crack', weight: 1.5, avoidWith: ['brass', 'sweet'] },
+  { id: 'military-twitch', text: 'snappy military snare with a ghost tap beside each hit', weight: 1.5, avoidWith: ['brass', 'sweet'] },
   { id: 'twitch', text: 'tight snare with a quiet second tap right beside each hit', weight: 1.5 },
   { id: 'snappy', text: 'crisp snappy snare' },
   { id: 'crack', text: 'tight hard snare crack' },
@@ -1175,7 +1252,7 @@ const SPACES = {
 const MIXES = [
   { id: 'dry-punch', text: 'dry punchy mix' },
   { id: 'drums-top', text: 'loud dry mix with the drums on top' },
-  { id: 'raw', text: 'gritty raw mix' },
+  { id: 'raw', text: 'gritty raw mix', avoidWith: ['sweet'] },
   { id: 'clean-low', text: 'huge clean low end' },
   { id: 'low-crisp', text: 'heavy low end and a crisp top' },
   { id: 'dry-drums-far-hook', text: 'bone-dry drums and a distant hook', avoidWith: ['anthem'] },
@@ -1291,10 +1368,16 @@ module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGIS
  * Deliberately unused: uploads, Audio Influence, Cover, and MIDI in Create (launched 2026-11-04;
  * Simple mode and v6-wild only, with no Styles, Lyrics, Exclude or sliders: research/11 section on
  * MIDI). The owner's rule is that all steering is text and sliders.
+ *
+ * v6.1 and v6.1-wild came out on 2026-12-14 for subscribers (research/13-suno-v6-1.md, from Suno's
+ * own announcement). Suno says v6.1 follows longer, more detailed prompts and bracketed "production
+ * cues" more closely and holds its quality to the end of a long song, and that v6.1-wild varies
+ * more and "will keep the space in between instruments" on a minimal experimental track. A sound
+ * with `model: 'wild'` (Odd) is set to the wild model; every other sound uses the default.
  */
 const SUNO = {
-  verifiedOn: '2026-11-23',
-  models: { default: 'v6', wild: 'v6-wild' },
+  verifiedOn: '2026-12-14',
+  models: { default: 'v6.1', wild: 'v6.1-wild' },
   limits: { style: 1000, lyrics: 5000, exclude: 1000, title: 80 },
   /** A Style field is a list of decisions. Nobody recommends filling the 1000 characters. */
   styleTarget: { minChars: 260, maxChars: 640, minDecisions: 10, maxDecisions: 18 },

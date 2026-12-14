@@ -1,6 +1,6 @@
 'use strict';
 /**
- * The five sounds: one pad each. A sound is a production recipe distilled from hit records
+ * The six sounds: one pad each. A sound is a production recipe distilled from hit records
  * (research/10-hit-anatomy.md, twelve archetypes) and written in the words Suno has seen next to
  * trap and hard hip hop (research/11-suno-lexicon.md). The records and artists are named only in
  * research and docs, never in a prompt.
@@ -29,6 +29,9 @@
  * half-time). About two rolls in three land there; the rest keep the other zones of the hit records.
  * A key colour says "minor key" or "major key"; the roll writes a tonic in front of it. A sound
  * with no colours writes no key at all (Odd: a written key brought keys and bells).
+ *
+ * `model: 'wild'` sets a sound to Suno's wild model (src/data/suno.js); `tags` are carried by every
+ * roll of the sound, for `avoidWith` and `needs` in the shared pools.
  *
  * `anthemShare` is how often a roll of the sound comes out as an anthem when nobody asked for one;
  * `percShare` overrides how often a roll carries an odd percussion sound.
@@ -350,11 +353,78 @@ const SOUNDS = [
       { id: 'noise-is-lead', text: 'the mangled noise is the only lead sound' },
       SHARED_SIGNATURES.oneLoop,
     ],
+    model: 'wild',
     sparseBias: 0.5,
     percShare: 1,
     structureBias: { 'one-loop': 3 },
     exclude: ['piano', 'bells'],
     sliders: { weirdness: [60, 75], styleInfluence: [68, 78] },
+  },
+  {
+    // The owner (2026-12-14): radio bangers "that can be sweet on ladies, rap with a little singy
+    // thuggin, but also have that glitchy technical shit", a beat a lyricist can catch and ride:
+    // the hazy late-2000s melodic record and the hard-edit, beat-switch record in one. Still an
+    // instrumental: the owner is the voice. Written from what those records are made of (filtered
+    // "underwater" pads and samples, an R&B voice as an instrument, 808s, hard edits and
+    // switches); most of its wording has no count in research/11, so the ratings decide.
+    //   - `sweet`: grieving sample feelings and military snares stay out, and three feelings of
+    //     its own come in. Low, sad and slow together was "funeral music" (research/12).
+    //   - "glitch" is an EDM word in Suno prompts; the stutters, skips and hard edits are said as
+    //     what happens to the sound. Beat switches are rolled twice as often as elsewhere.
+    id: 'radio',
+    name: 'Radio',
+    tagline: 'Radio: sweet late-night melody with stutters, skips and hard edits',
+    weight: 1,
+    tags: ['sweet'],
+    scenes: [
+      { id: 'radio-rnb-trap', text: 'moody R&B trap' },
+      { id: 'radio-melodic', text: 'late-night melodic trap' },
+      { id: 'radio-2000s', text: 'late 2000s atmospheric hip hop' },
+      { id: 'radio-toronto', text: 'moody Toronto R&B hip hop' },
+      { id: 'radio-melodic-hiphop', text: 'melodic late-night hip hop' },
+    ],
+    tempos: [
+      { id: 'radio-straight', bpm: BASE, halfTime: false, weight: 2, text: 'steady and easy' },
+      { id: 'radio-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1.25, text: 'slow and close' },
+      { id: 'radio-slow-half', bpm: [140, 160], halfTime: true, weight: 1.25, text: 'slow late-night crawl' },
+    ],
+    colours: [
+      { id: 'minor-bittersweet', text: 'bittersweet minor key' },
+      { id: 'minor-yearning', text: 'yearning minor key' },
+      { id: 'minor-unresolved', text: 'minor key that hangs unresolved' },
+      { id: 'major-bittersweet', text: 'bittersweet major key', weight: 0.5 },
+    ],
+    moods: [
+      { id: 'tender-confident', text: 'tender and confident' },
+      { id: 'flirting-cool', text: 'flirtatious and cool' },
+      { id: 'heartbroken-proud', text: 'heartbroken but proud' },
+      { id: 'rich-lonely', text: 'rich and lonely' },
+      { id: 'wanting', text: 'late-night and wanting' },
+    ],
+    hooks: [
+      { id: 'rnb-vox-down', kind: 'sample', name: 'the R&B sample', text: 'a pitched-down R&B vocal sample', vocal: true, voice: 'solo' },
+      { id: 'rnb-vox-up', kind: 'sped', name: 'the vocal chop', text: 'a pitched-up R&B vocal chop', vocal: true, voice: 'solo' },
+      { id: 'slow-jam', kind: 'sample', name: 'the slow jam sample', text: 'an old slow jam sample filtered until it sounds underwater', treated: true },
+      { id: 'underwater-pad', kind: 'pad', name: 'the pad', text: 'a hazy underwater synth pad holding four slow chords', treated: true },
+      { id: 'filtered-keys', kind: 'line', name: 'the keys', text: 'soft filtered keys playing a sad four-chord loop', treated: true },
+      { id: 'lonely-piano', kind: 'line', name: 'the piano', text: 'a lonely piano figure of four notes' },
+      { id: 'glassy-bells', kind: 'line', name: 'the bell line', text: 'a soft glassy bell melody of five notes' },
+      { id: 'harp-record', kind: 'sample', name: 'the harp sample', text: 'a harp phrase sampled off an old record' },
+      { id: 'crying-synth', kind: 'line', name: 'the synth lead', text: 'a thin crying synth lead bending between notes', weight: 0.7 },
+      { id: 'voice-pad', kind: 'pad', name: 'the voice pad', text: "a woman's high wordless voice stretched into a soft pad", vocal: true, treated: true },
+      SHARED_HOOKS.oneWordVox,
+    ],
+    signatures: [
+      { id: 'stuck-skip', text: 'the hook skips and repeats like a stuck disc' },
+      { id: 'stutter-hook', text: 'the hook stutters on its first syllable' },
+      { id: 'edit-silence', text: 'hard edits that cut the whole beat to silence for an instant' },
+      { id: 'muffled-crisp', text: 'muffled underwater drums with one crisp snare on top' },
+      { id: 'hook-808-turns', text: 'the hook and the 808 take turns' },
+    ],
+    sparseBias: 0.3,
+    structureBias: { 'switch-half': 2, 'switch-key': 2 },
+    exclude: ['ballad', 'ambient'],
+    sliders: { weirdness: [35, 48], styleInfluence: [70, 80] },
   },
 ];
 

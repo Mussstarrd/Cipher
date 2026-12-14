@@ -58,8 +58,8 @@ function roll(options = {}) {
   const register = !hook.voice && !shared.STATES_REGISTER.test(hook.text) ? choose('register', shared.REGISTERS) : null;
   // The head nod: what stays fixed in the drums. Its tags keep away anything that would move it.
   const nod = choose('nod', shared.NODS);
-  const tags = [...(hook.tags || []), ...((register && register.tags) || []), ...(nod.tags || []), ...(anthem ? ['anthem'] : [])];
-  const besideHook = (pool) => pool.filter((item) => !(item.avoidWith || []).some((tag) => tags.includes(tag)));
+  const tags = [...(sound.tags || []), ...(hook.tags || []), ...((register && register.tags) || []), ...(nod.tags || []), ...(anthem ? ['anthem'] : [])];
+  const besideHook = (pool) => pool.filter((item) => !(item.avoidWith || []).some((tag) => tags.includes(tag)) && (!item.needs || tags.includes(item.needs)));
   const tempo = choose('tempo', sound.tempos);
   const structures = anthem ? shared.STRUCTURES.filter((s) => s.anthem) : shared.STRUCTURES;
   const parts = {

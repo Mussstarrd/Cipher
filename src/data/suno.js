@@ -7,10 +7,16 @@
  * Deliberately unused: uploads, Audio Influence, Cover, and MIDI in Create (launched 2026-11-04;
  * Simple mode and v6-wild only, with no Styles, Lyrics, Exclude or sliders: research/11 section on
  * MIDI). The owner's rule is that all steering is text and sliders.
+ *
+ * v6.1 and v6.1-wild came out on 2026-12-14 for subscribers (research/13-suno-v6-1.md, from Suno's
+ * own announcement). Suno says v6.1 follows longer, more detailed prompts and bracketed "production
+ * cues" more closely and holds its quality to the end of a long song, and that v6.1-wild varies
+ * more and "will keep the space in between instruments" on a minimal experimental track. A sound
+ * with `model: 'wild'` (Odd) is set to the wild model; every other sound uses the default.
  */
 const SUNO = {
-  verifiedOn: '2026-11-23',
-  models: { default: 'v6', wild: 'v6-wild' },
+  verifiedOn: '2026-12-14',
+  models: { default: 'v6.1', wild: 'v6.1-wild' },
   limits: { style: 1000, lyrics: 5000, exclude: 1000, title: 80 },
   /** A Style field is a list of decisions. Nobody recommends filling the 1000 characters. */
   styleTarget: { minChars: 260, maxChars: 640, minDecisions: 10, maxDecisions: 18 },

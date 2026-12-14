@@ -126,3 +126,14 @@ half the time; Weirdness went to 60 to 75.
 
 Open: whether Suno will produce a named animal or object sound at all, or substitute a synth;
 whether "vocoder" brings a robot voice; whether fillers drop on the one-loop rolls.
+
+## v6.1 and a sixth sound (told 2026-12-14)
+
+"A new suno version dropped ... I feel as though we should have some kind of Drake esque radio
+bangers that have unique cadence that can be sweet on ladies, rap with a little singy thuggin but
+also have that glitchy technical shit. That real lyricist: hear me catch and ride the beat with my
+word play and they think like 'oh shit this is like [three artists, one named by an early
+mixtape] all in one'." One of the three names came through garbled and was not guessed at.
+
+What followed: the model names became v6.1 and v6.1-wild (research/13), and a sixth pad, Radio.
+The owner raps and sings on these; the prompts stay instrumental. Nothing heard yet.

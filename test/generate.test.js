@@ -68,7 +68,7 @@ test('a treatment always fits its hook: nothing sped-up is slowed, no pad is dry
 test('"any" reaches every sound; the wording varies', () => {
   const sounds = {}, styles = new Set(), hooks = new Set();
   for (const seed of SEEDS) { const b = generate({ seed }); sounds[b.sound.id] = (sounds[b.sound.id] || 0) + 1; styles.add(b.style); hooks.add(b.picks.hook); }
-  for (const id of SOUND_IDS) assert.ok(sounds[id] > SEEDS.length * 0.15, `${id}: ${sounds[id]}`);
+  for (const id of SOUND_IDS) assert.ok(sounds[id] > SEEDS.length * 0.1, `${id}: ${sounds[id]}`);
   assert.ok(styles.size > SEEDS.length * 0.99, `${styles.size} distinct prompts`);
   assert.ok(hooks.size >= 24, `${hooks.size} distinct hooks`);
 });
@@ -236,6 +236,28 @@ test('the Odd pad: a mangled found sound for a hook, a second noise beside it, n
   assert.ok(oneLoop > N * 0.4 && oneLoop < N * 0.65, `${oneLoop}/${N} are one loop all song`);
   assert.ok(hooks.size >= 24 && mangles.size >= 8, `${hooks.size} noises, ${mangles.size} ways to mangle one`);
   assert.equal(generate({ sound: 'odd', seed: 1, vocalChops: false }).hook.vocal, false);
+});
+
+test('the Radio pad is sweet: no grieving sample, no military snare, its own feelings, more beat switches', () => {
+  let switches = 0, own = 0, samples = 0;
+  const N = 800;
+  for (let seed = 0; seed < N; seed += 1) {
+    const b = generate({ sound: 'radio', seed });
+    assert.ok(b.qa.ok, b.qa.errors.join(' | '));
+    assert.doesNotMatch(b.style, /mournful|lament|weary|eerie and hollow|cold and detached|military/, b.style);
+    assert.match(b.exclude, /, ballad, ambient$/);
+    if (/^switch-/.test(b.picks.structure)) switches += 1;
+    if (b.picks.emotion) { samples += 1; if (['longing', 'tender', 'sultry'].includes(b.picks.emotion)) own += 1; }
+  }
+  assert.ok(switches > N * 0.2 && switches < N * 0.4, `${switches}/${N} beat switches`);
+  assert.ok(own > samples * 0.2, `${own}/${samples} samples carry a feeling of the pad's own`);
+  // Those feelings are for this pad only.
+  for (const sound of ['boss', 'triumph', 'dark', 'moody']) for (let seed = 0; seed < 300; seed += 1) assert.ok(!['longing', 'tender', 'sultry'].includes(generate({ sound, seed }).picks.emotion));
+});
+
+test('the model is v6.1, and the wild one for the Odd pad', () => {
+  for (const sound of SOUND_IDS) assert.equal(generate({ sound, seed: 1 }).settings.model, sound === 'odd' ? 'v6.1-wild' : 'v6.1');
+  assert.match(require('../src').format.formatBlock(generate({ sound: 'odd', seed: 1 })), /SETTINGS: Model v6\.1-wild \| Custom mode \| Instrumental Off/);
 });
 
 test('most rolls say the drums sit off the grid, straight after the head nod', () => {

@@ -8,7 +8,7 @@ No artist names in any prompt, no audio uploads, no dependencies.
 
 **The page.** Open `app/index.html` (double-click; no server, no install) or the published copy.
 
-1. Hit a pad: **Boss**, **Triumph**, **Dark technical**, **Moody 808**, **Odd**, or **Surprise me**. Hit it again for another. Tick **Anthems only** when you want every roll big from the first bar.
+1. Hit a pad: **Boss**, **Triumph**, **Dark technical**, **Moody 808**, **Odd**, **Radio**, or **Surprise me**. Hit it again for another. Tick **Anthems only** when you want every roll big from the first bar.
 2. In Suno set what the page shows under *Set in Suno*: Custom mode, Instrumental **Off**, Max Mode On, the duration. Suno hides the Lyrics box when Instrumental is on, and the Lyrics tags are the track's structure and length.
 3. Copy **Lyrics**, **Styles** and **Exclude Styles** into the fields of the same name, then set the sliders shown under Exclude Styles (Weirdness, Style Influence, Variety Off), where Suno has them.
 4. Make two takes. Then rate the prompt. For Trash, tap what was wrong.
@@ -30,7 +30,7 @@ node cli.js report ratings.json          # what the ratings have taught it
 node cli.js sounds
 ```
 
-## The five sounds
+## The six sounds
 
 | Pad | What it is | Written tempo |
 |---|---|---|
@@ -39,6 +39,9 @@ node cli.js sounds
 | **Dark technical** | Chopped chants and choirs, eerie piano, low strings, syncopated drums, often a hard cut into a second beat | 85-95 or 170-190 half-time; sometimes 130-168 half-time |
 | **Moody 808** | Few sounds, a muffled hook, long 808s, lots of space | 85-95 or 170-190 half-time; sometimes 138-168 half-time |
 | **Odd** | A found sound for a hook (a peacock squawk, a modem screech, a chainsaw, a sneaker squeak), mangled (vocoded, reverbed, gated, stuttered), with a second noise answering it. No key is written and `piano` and `bells` are excluded | 85-95 or 170-190 half-time; sometimes 96-104 |
+| **Radio** | Sweet late-night melody for singing and rapping over: a filtered slow jam sample, an R&B voice used as an instrument, hazy pads or soft keys, 808s, with stutters, skips, hard edits and more beat switches | 85-95 or 170-190 half-time; sometimes 140-160 half-time |
+
+The blocks are set for Suno v6.1; Odd is set for v6.1-wild.
 
 Every roll says what the head nods to, straight after the tempo. About one Boss or Triumph roll in five (one Dark roll in ten) comes out as an **anthem**: a big hook, a full beat, a structure that opens on the hook.
 

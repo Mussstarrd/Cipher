@@ -32,7 +32,7 @@ function generate(options = {}) {
     hook: { id: recipe.parts.hook.id, name: recipe.parts.hook.name, vocal: !!recipe.parts.hook.vocal },
     picks: recipe.picks,
     ...fields,
-    settings: { model: SUNO.models.default, ...SUNO.settings },
+    settings: { model: SUNO.models[recipe.sound.model] || SUNO.models.default, ...SUNO.settings },
   };
   block.qa = check(block);
   return block;

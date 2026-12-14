@@ -62,21 +62,27 @@ const VOICES = [
  * What the sample feels like, apart from the mood of the beat: a sad record under hard drums is the
  * oldest trick there is. Rolled for every hook that is a sample. A fragment: "the sample sounds
  * <emotion>". "Haunting", "eerie" and "cold" are trap words in research/11; the rest are plain
- * feeling words the lexicon has no count for, so the ratings decide.
+ * feeling words the lexicon has no count for, so the ratings decide. A sound may carry `tags` of
+ * its own (Radio is `sweet`): an entry with `avoidWith` stays away from a tag, and one with `needs`
+ * is rolled only beside it.
  */
 const EMOTIONS = [
-  { id: 'mournful', text: 'mournful and heavy', avoidWith: ['anthem'] },
+  { id: 'mournful', text: 'mournful and heavy', avoidWith: ['anthem', 'sweet'] },
   { id: 'pleading', text: 'pleading and desperate' },
   { id: 'haunting', text: 'haunting and far away', avoidWith: ['anthem'] },
-  { id: 'eerie', text: 'eerie and hollow', avoidWith: ['anthem'] },
+  { id: 'eerie', text: 'eerie and hollow', avoidWith: ['anthem', 'sweet'] },
   { id: 'aching', text: 'aching and raw', avoidWith: ['anthem'] },
   { id: 'furious', text: 'furious and strained' },
-  { id: 'weary', text: 'weary and worn down', avoidWith: ['anthem'] },
+  { id: 'weary', text: 'weary and worn down', avoidWith: ['anthem', 'sweet'] },
   { id: 'regal', text: 'regal and unhurried' },
-  { id: 'cold', text: 'cold and detached', avoidWith: ['anthem'] },
+  { id: 'cold', text: 'cold and detached', avoidWith: ['anthem', 'sweet'] },
   { id: 'unbroken', text: 'proud and unbroken' },
   { id: 'warning', text: 'like a warning' },
-  { id: 'lament', text: 'like a lament', avoidWith: ['anthem'] },
+  { id: 'lament', text: 'like a lament', avoidWith: ['anthem', 'sweet'] },
+  // For the Radio pad only (`needs`): what an old slow jam feels like.
+  { id: 'longing', text: 'full of longing', needs: 'sweet' },
+  { id: 'tender', text: 'tender and close', needs: 'sweet' },
+  { id: 'sultry', text: 'sultry and slow', needs: 'sweet' },
 ];
 
 /** Tonics, written in front of "minor key" or "major key". Not rated: Suno treats a written key as a hint at most (research/07 3.3). */
@@ -126,8 +132,8 @@ const KICKS = [
  * quiet second tap beside every hit: a property of the drum, in every bar, never a lead-in.
  */
 const SNARES = [
-  { id: 'military', text: 'snappy military snare with one dry crack', weight: 1.5, avoidWith: ['brass'] },
-  { id: 'military-twitch', text: 'snappy military snare with a ghost tap beside each hit', weight: 1.5, avoidWith: ['brass'] },
+  { id: 'military', text: 'snappy military snare with one dry crack', weight: 1.5, avoidWith: ['brass', 'sweet'] },
+  { id: 'military-twitch', text: 'snappy military snare with a ghost tap beside each hit', weight: 1.5, avoidWith: ['brass', 'sweet'] },
   { id: 'twitch', text: 'tight snare with a quiet second tap right beside each hit', weight: 1.5 },
   { id: 'snappy', text: 'crisp snappy snare' },
   { id: 'crack', text: 'tight hard snare crack' },
@@ -262,7 +268,7 @@ const SPACES = {
 const MIXES = [
   { id: 'dry-punch', text: 'dry punchy mix' },
   { id: 'drums-top', text: 'loud dry mix with the drums on top' },
-  { id: 'raw', text: 'gritty raw mix' },
+  { id: 'raw', text: 'gritty raw mix', avoidWith: ['sweet'] },
   { id: 'clean-low', text: 'huge clean low end' },
   { id: 'low-crisp', text: 'heavy low end and a crisp top' },
   { id: 'dry-drums-far-hook', text: 'bone-dry drums and a distant hook', avoidWith: ['anthem'] },

@@ -80,6 +80,10 @@ Scene words changed for the same reason: "boom bap" carries jazz and scratches i
 
 "Crunk", "club" and "arp" (the owner's joke for where the peacock should land) each name a genre in Suno's prompts and stay banned; the stuttering and five-pitch treatments are the arp said another way. None of this pad's wording has a count in research/11, so it is the least proven thing here.
 
+**Radio** (owner, 2026-12-14: radio bangers "that can be sweet on ladies, rap with a little singy thuggin, but also have that glitchy technical shit"). A sixth pad: the hazy late-2000s melodic record and the hard-edit, beat-switch record in one, as an instrumental for the owner to sing and rap on. Hooks are a filtered slow jam sample, an R&B voice as an instrument, an underwater pad, soft keys, a bell line. The technical side is in its signatures (the hook skips like a stuck disc, stutters on its first syllable, hard edits to silence) and in beat switches rolled twice as often. The pad carries the tag `sweet`: grieving sample feelings, military snares and the gritty mix stay out, and three feelings of its own come in, because low, sad and slow came back as funeral music. "Glitch", "smooth", "lush" and "warm" stay banned. research/10 studied the hard records of these artists, not the soft ones, and research/11 flags "melodic trap" as vocal-led with soft pads and piano, which is the point here; the wording is otherwise unproven.
+
+**Model**: v6.1 since 2026-12-14, and v6.1-wild for Odd (research/13). Suno says v6.1 follows bracket cues and longer prompts more closely; the 640-character target is unchanged until that is heard.
+
 **Density**: about four rolls in ten are sparse (seven in ten for Moody 808): no hats, no signature, and a space phrase.
 
 ## The rating loop
