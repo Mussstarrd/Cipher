@@ -4,7 +4,7 @@ A Suno prompt generator for label-quality hip hop **instrumentals**, rebuilt fro
 
 ## What the owner wants (their words)
 
-Bangers. Unique, syncopated, empty meaningful space, swagger, defiance, triumph, hits, chops, slurs. Choirs, low registers, snappy military snares, a snare that twitches. Non-quantized drums that slur off the beat and back on, a third-beat or waltz cadence. Tempo baseline 85 to 95 BPM or its double. Samples that differ: other records, other voices, other feelings. Sounds that do not all sit in the same octave: a hook pitched up on one roll and down on the next, a snare tuned high or low. Head nod on everything: a beat with "no head nod or bounce or step" is a failure. Now and then an anthem, a take that is huge the moment it comes on. And some rolls made of "experimental funky noises mixed together that just create magic" (the Odd pad): "random shit like a peacock squawking reverbed and vocoded", never keys and bells again. "Trying to make art." And radio bangers "that can be sweet on ladies, rap with a little singy thuggin, but also have that glitchy technical shit", beats a lyricist can catch and ride (the Radio pad; the owner is the voice, the prompt stays instrumental). The classic keys, horns and chopped-sample rolls are loved as they are. A little jazz or funk colour inside hip hop is welcome; elevator jazz is not. Low, sad and slow together is "funeral music".
+Bangers. Unique, syncopated, empty meaningful space, swagger, defiance, triumph, hits, chops, slurs. Choirs, low registers, snappy military snares, a snare that twitches. Non-quantized drums that slur off the beat and back on, a third-beat or waltz cadence. Tempo baseline 85 to 95 BPM or its double. Samples that differ: other records, other voices, other feelings. Sounds that do not all sit in the same octave: a hook pitched up on one roll and down on the next, a snare tuned high or low. Head nod on everything: a beat with "no head nod or bounce or step" is a failure. Now and then an anthem, a take that is huge the moment it comes on. And some rolls made of "experimental funky noises mixed together that just create magic" (the Odd pad): "random shit like a peacock squawking reverbed and vocoded", never keys and bells again. "Trying to make art." And radio bangers "that can be sweet on ladies, rap with a little singy thuggin, but also have that glitchy technical shit", beats a lyricist can catch and ride (the Radio pad; the owner is the voice, the prompt stays instrumental). The classic keys, horns and chopped-sample rolls are loved as they are. A little jazz or funk colour inside hip hop is welcome; elevator jazz is not. Low, sad and slow together is "funeral music". And everything that is not soul must not be "just dark and angry": "I want unique".
 
 Never: jazz, funk, EDM, techno, Disney or party pop, reggae, elevator music, church feel, guitars, drum fills, tom lead-ins, reversed-kick lead-ins, DJ scratches, predictable transitions, everything sounding the same.
 
@@ -26,11 +26,11 @@ Never: jazz, funk, EDM, techno, Disney or party pop, reggae, elevator music, chu
 |---|---|
 | `src/core/rng.js` | Seeded randomness |
 | `src/data/sounds.js` | The six sounds (Boss, Triumph, Dark technical, Moody 808, Odd, Radio): scenes, tempos, key colours, moods, hooks, signatures |
-| `src/data/shared.js` | Shared pools: treatments, sampled voices, sample feelings, tonics, kicks, snares, head nods, anthem lines, feels, timings, percussion, hats, bass, space, mix, structures, Exclude |
+| `src/data/shared.js` | Shared pools: treatments, sampled voices, sample feelings, tonics, kicks, snares, plain or busy drums, head nods, anthem lines, feels, timings, percussion, hats, bass, space, mix, structures, Exclude |
 | `src/data/banned.js` | Drift word families and the names list |
 | `src/data/suno.js` | Suno facts: models, limits, settings |
 | `src/domain/guard.js` | `findDrift(text)`: every banned word in a text |
-| `src/domain/roll.js` | `roll(options)`: one pick per slot, seeded, weighted by ratings |
+| `src/domain/roll.js` | `roll(options)`: one pick per slot, seeded, weighted by ratings; drums first, then the mood, then the hook |
 | `src/domain/render.js` | Recipe to Styles, Lyrics, Exclude, title, sliders |
 | `src/domain/qa.js` | Invariants every block must hold |
 | `src/domain/learn.js` | Ratings to weights; the summary |
@@ -51,6 +51,7 @@ npm run build                 # after any change in src/ or app/src/
 npm run audit                 # variety: most repeated ingredients, Style length
 node cli.js --sound dark -n 4 # four prompts
 node cli.js --anthem -n 4     # four anthems
+node cli.js --drums plain -n 4 # four rolls with plain drums
 node cli.js report ratings.json
 ```
 
@@ -68,6 +69,8 @@ The owner also shares takes as Suno links with a line about what they heard. `no
 - `REGISTERS` and `SNARE_PITCHES` are fragments too: "<hook> pitched up an octave as the hook", "<snare> tuned low and fat". A hook whose text already says where it sits (low, deep, high, pitched-up, pitched-down) or that has a `voice` takes no register, so think before writing "low" into a new hook.
 - `NODS` is on every roll, straight after the tempo: what stays fixed in the drums. A nod that pins the snare has `tags: ['backbeat']`, and anything that moves the snare needs `avoidWith: ['backbeat']`.
 - An anthem roll (`anthem: true` in the options, or a sound's `anthemShare`) takes a hook with `big: true`, a structure with `anthem: true` (it must open on `[Hook`), one `ANTHEMS` line and no `feel`. Give anything sad, distant or filtered `avoidWith: ['anthem']`.
+- A mood that is dark-worded (dark, cold, menacing, tense, sinister, ominous, eerie, brooding) carries `tags: ['grim']` and `weight: 0.6`; a scene, key colour, hook or sample feeling with such a word carries `needs: 'grim'`, and tempos, signatures and the shared drum pools never use one. The mood is rolled first. Keep grim moods under 40% of a pad's mood weight.
+- Every roll is `plain` or `busy` drums (`DRUMS`). Anything that asks for extra fast hits (a ghost tap, bursts, skittering, a stutter, a stumble, a double) carries `avoidWith: ['plain']`.
 - A sound may carry `tags` (Radio is `sweet`). `avoidWith: ['sweet']` keeps an entry out of that pad (grieving sample feelings, military snares, the gritty mix); `needs: 'sweet'` keeps an entry to it. "Glitch" stays banned: say what happens to the sound (stutters, skips, hard edits).
 - `model: 'wild'` on a sound sets its block to Suno's wild model (Odd). The model names live in `src/data/suno.js`.
 - `VOICES` and `EMOTIONS` are fragments: the renderer writes "the sample is <voice> sounding <emotion>" or "the sample sounds <emotion>". A key colour must contain "minor key" or "major key"; the tonic goes in front.

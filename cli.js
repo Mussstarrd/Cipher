@@ -7,6 +7,7 @@
  *   node cli.js --sound boss --count 4       four Boss rolls
  *   node cli.js --seed 42 --density sparse   a reproducible sparse roll
  *   node cli.js --anthem --count 4           four anthems
+ *   node cli.js --drums plain --count 4      four rolls with plain drums
  *   node cli.js --ratings ratings.json       lean toward what the owner rated a banger
  *   node cli.js sounds                       list the sounds
  *   node cli.js report ratings.json          what the ratings have taught the generator
@@ -22,6 +23,7 @@ const OPTIONS = {
   density: { type: 'string' },
   'no-vocal-chops': { type: 'boolean', default: false },
   anthem: { type: 'boolean', default: false },
+  drums: { type: 'string' },
   ratings: { type: 'string' },
   json: { type: 'boolean', default: false },
   help: { type: 'boolean', short: 'h', default: false },
@@ -40,6 +42,7 @@ Options
       --density <d>      sparse or full (rolled when omitted)
       --no-vocal-chops   leave out chopped-vocal and choir hooks
       --anthem           every roll an anthem: a big hook at full size from the first bar
+      --drums <d>        plain or busy (rolled evenly when omitted)
       --ratings <file>   ratings JSON exported from the page; rolls lean toward the bangers
       --json             print the blocks as JSON
 `;
@@ -76,6 +79,7 @@ function main(argv) {
   const count = Number.parseInt(values.count, 10);
   if (!Number.isInteger(count) || count < 1 || count > 200) throw new Error('--count must be a whole number from 1 to 200');
   if (values.density && !['sparse', 'full'].includes(values.density)) throw new Error('--density must be sparse or full');
+  if (values.drums && !['plain', 'busy'].includes(values.drums)) throw new Error('--drums must be plain or busy');
   const ratings = values.ratings ? readRatings(values.ratings) : [];
   const numericSeed = values.seed !== undefined && /^\d+$/.test(values.seed) ? Number(values.seed) : null;
 
@@ -84,7 +88,7 @@ function main(argv) {
     let seed = values.seed;
     if (numericSeed !== null) seed = numericSeed + i;
     else if (seed !== undefined && count > 1) seed = `${seed}#${i}`;
-    blocks.push(generate({ sound: values.sound, seed, density: values.density, vocalChops: !values['no-vocal-chops'], anthem: values.anthem || undefined, ratings }));
+    blocks.push(generate({ sound: values.sound, seed, density: values.density, vocalChops: !values['no-vocal-chops'], anthem: values.anthem || undefined, drums: values.drums, ratings }));
   }
   console.log(values.json ? JSON.stringify(blocks, null, 2) : blocks.map(format.formatBlock).join('\n\n---\n\n'));
   if (blocks.some((b) => !b.qa.ok)) process.exitCode = 1;

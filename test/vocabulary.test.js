@@ -133,3 +133,41 @@ test('a sound adds one or two bare nouns to the Exclude list', () => {
     for (const term of sound.exclude) assert.match(term, /^[A-Za-z-]+( [A-Za-z-]+)?$/, `${sound.id}: "${term}"`);
   }
 });
+
+// The owner (2026-12-15): "Anything that isn't soulful is just dark and angry."
+test('a dark word is rolled only beside a grim mood, and every pad has plenty to say without one', () => {
+  const GRIM_WORDS = /\b(dark|darkened|cold|menacing|menace|sinister|ominous|tense|eerie|brooding|coiled|furious|warning)\b/;
+  const isGrim = (mood) => (mood.tags || []).includes('grim');
+  for (const sound of SOUNDS) {
+    for (const mood of sound.moods) {
+      assert.equal(GRIM_WORDS.test(mood.text), isGrim(mood), `${sound.id} mood "${mood.text}" must be tagged grim exactly when it is dark-worded`);
+      if (isGrim(mood)) assert.ok(mood.weight < 1, `${sound.id} mood "${mood.text}" is rolled less often`);
+    }
+    for (const pool of ['scenes', 'tempos', 'colours', 'hooks', 'signatures']) for (const item of sound[pool]) {
+      if (pool === 'tempos' || pool === 'signatures') assert.ok(!GRIM_WORDS.test(item.text), `${sound.id} ${pool}: "${item.text}" is on every kind of roll`);
+      else assert.equal(GRIM_WORDS.test(item.text), item.needs === 'grim', `${sound.id} ${pool}: "${item.text}" needs a grim mood exactly when it is dark-worded`);
+    }
+    const free = (pool) => sound[pool].filter((item) => !item.needs);
+    assert.ok(free('scenes').length >= 3, `${sound.id}: scenes without a dark word`);
+    assert.ok(!sound.colours.length || free('colours').length >= 3, `${sound.id}: keys without a dark word`);
+    assert.ok(free('hooks').length >= 8, `${sound.id}: hooks without a dark word`);
+    assert.ok(free('hooks').filter((h) => !h.vocal).length >= 5, `${sound.id}: non-vocal hooks without a dark word`);
+    if (sound.anthemShare) assert.ok(free('hooks').filter((h) => h.big && !h.vocal).length >= 3, `${sound.id}: big hooks without a dark word`);
+    if (sound.moods.some(isGrim)) {
+      const total = sound.moods.reduce((sum, m) => sum + (m.weight || 1), 0);
+      const grim = sound.moods.filter(isGrim).reduce((sum, m) => sum + m.weight, 0);
+      assert.ok(grim / total < 0.4, `${sound.id}: grim moods are ${Math.round((100 * grim) / total)}% of the weight`);
+    }
+  }
+  for (const emotion of shared.EMOTIONS) assert.equal(GRIM_WORDS.test(emotion.text), emotion.needs === 'grim', `feeling "${emotion.text}"`);
+  for (const pool of [shared.NODS, shared.ANTHEMS, shared.KICKS, shared.SNARES, shared.FEELS, shared.TIMINGS, shared.PERCS, shared.HATS, shared.BASS, shared.MIXES, shared.STEADY, shared.TREATMENTS, shared.VOICES, ...Object.values(shared.SPACES)]) {
+    for (const item of pool) assert.ok(!GRIM_WORDS.test(item.text), `"${item.text}" is rolled beside every mood`);
+  }
+});
+
+test('plain drums leave a snare, hats, a timing and a rhythmic idea to choose from', () => {
+  const plain = (pool) => pool.filter((item) => !(item.avoidWith || []).includes('plain'));
+  assert.ok(plain(shared.SNARES).length >= 4 && plain(shared.HATS).length >= 3 && plain(shared.FEELS).length >= 5);
+  assert.ok(plain(shared.TIMINGS).filter((t) => !(t.avoidWith || []).includes('backbeat')).length >= 3);
+  assert.deepEqual(shared.DRUMS.map((d) => d.id), ['plain', 'busy']);
+});

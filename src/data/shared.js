@@ -64,21 +64,25 @@ const VOICES = [
  * <emotion>". "Haunting", "eerie" and "cold" are trap words in research/11; the rest are plain
  * feeling words the lexicon has no count for, so the ratings decide. A sound may carry `tags` of
  * its own (Radio is `sweet`): an entry with `avoidWith` stays away from a tag, and one with `needs`
- * is rolled only beside it.
+ * is rolled only beside it. The angry and the chilling feelings need a `grim` mood
+ * (src/data/sounds.js): the owner (2026-12-15) heard everything that is not soul as "dark and angry".
  */
 const EMOTIONS = [
   { id: 'mournful', text: 'mournful and heavy', avoidWith: ['anthem', 'sweet'] },
   { id: 'pleading', text: 'pleading and desperate' },
   { id: 'haunting', text: 'haunting and far away', avoidWith: ['anthem'] },
-  { id: 'eerie', text: 'eerie and hollow', avoidWith: ['anthem', 'sweet'] },
+  { id: 'eerie', text: 'eerie and hollow', avoidWith: ['anthem', 'sweet'], needs: 'grim' },
   { id: 'aching', text: 'aching and raw', avoidWith: ['anthem'] },
-  { id: 'furious', text: 'furious and strained' },
+  { id: 'furious', text: 'furious and strained', needs: 'grim' },
   { id: 'weary', text: 'weary and worn down', avoidWith: ['anthem', 'sweet'] },
   { id: 'regal', text: 'regal and unhurried' },
-  { id: 'cold', text: 'cold and detached', avoidWith: ['anthem', 'sweet'] },
+  { id: 'cold', text: 'cold and detached', avoidWith: ['anthem', 'sweet'], needs: 'grim' },
   { id: 'unbroken', text: 'proud and unbroken' },
-  { id: 'warning', text: 'like a warning' },
+  { id: 'warning', text: 'like a warning', needs: 'grim' },
   { id: 'lament', text: 'like a lament', avoidWith: ['anthem', 'sweet'] },
+  { id: 'teasing', text: 'sly and teasing' },
+  { id: 'circling', text: 'hypnotic and circling' },
+  { id: 'majestic', text: 'majestic and huge' },
   // For the Radio pad only (`needs`): what an old slow jam feels like.
   { id: 'longing', text: 'full of longing', needs: 'sweet' },
   { id: 'tender', text: 'tender and close', needs: 'sweet' },
@@ -130,11 +134,17 @@ const KICKS = [
  * The snare. Military snares are the owner's sound and are rolled more often; beside brass the word
  * reads as a marching band (research/11), so they sit out when the hook is brass. The twitch is a
  * quiet second tap beside every hit: a property of the drum, in every bar, never a lead-in.
+ *
+ * Plain drums (2026-12-15): the owner still hears "constant transitional rolling drums and
+ * snares", and three rolls in four asked for a military snare, a ghost tap, hat bursts or a
+ * stumbling kick. Suno may be playing those words as rolls. So every roll is either `plain` or
+ * `busy` (DRUMS below), and the snares, hats, timings, feels and percussion that ask for extra
+ * fast hits carry `avoidWith: ['plain']`. The ratings then say which kind of roll has the fills.
  */
 const SNARES = [
-  { id: 'military', text: 'snappy military snare with one dry crack', weight: 1.5, avoidWith: ['brass', 'sweet'] },
-  { id: 'military-twitch', text: 'snappy military snare with a ghost tap beside each hit', weight: 1.5, avoidWith: ['brass', 'sweet'] },
-  { id: 'twitch', text: 'tight snare with a quiet second tap right beside each hit', weight: 1.5 },
+  { id: 'military', text: 'snappy military snare with one dry crack', weight: 1.5, avoidWith: ['brass', 'sweet', 'plain'] },
+  { id: 'military-twitch', text: 'snappy military snare with a ghost tap beside each hit', weight: 1.5, avoidWith: ['brass', 'sweet', 'plain'] },
+  { id: 'twitch', text: 'tight snare with a quiet second tap right beside each hit', weight: 1.5, avoidWith: ['plain'] },
   { id: 'snappy', text: 'crisp snappy snare' },
   { id: 'crack', text: 'tight hard snare crack' },
   { id: 'clap-snare', text: 'sharp clap layered with a tight snare' },
@@ -147,6 +157,16 @@ const SNARES = [
  * records the drums are steady and one voice moves (research/10 section 4): a missing kick, a late
  * 808, a hook that lands between the kicks.
  */
+/**
+ * Plain or busy drums, rolled evenly unless asked for. A plain roll keeps the head nod, the kick,
+ * a snare with one hit, its tuning, the steady-loop line and a simple rhythmic idea; it leaves out
+ * everything marked `avoidWith: ['plain']` and the odd percussion sound.
+ */
+const DRUMS = [
+  { id: 'plain', text: 'plain: one hit per drum and nothing extra' },
+  { id: 'busy', text: 'busy: twitches, hat bursts and stumbles allowed' },
+];
+
 const FEELS = [
   { id: 'syncopated-kick', text: 'syncopated kick pattern' },
   { id: 'kick-pairs', text: 'kicks in tight pairs then a beat of nothing' },
@@ -154,9 +174,9 @@ const FEELS = [
   { id: 'late-808', text: 'the 808 lands late and holds' },
   { id: 'hook-kick-turns', text: 'the hook and the kick take turns' },
   { id: 'hook-between', text: 'the hook lands between the kicks' },
-  { id: 'stutter-step', text: 'stutter-step drum pattern' },
-  { id: 'kick-skips', text: 'the kick skips a beat then doubles up' },
-  { id: 'threes-over-four', text: 'the kick counts in threes while the snare counts in fours' },
+  { id: 'stutter-step', text: 'stutter-step drum pattern', avoidWith: ['plain'] },
+  { id: 'kick-skips', text: 'the kick skips a beat then doubles up', avoidWith: ['plain'] },
+  { id: 'threes-over-four', text: 'the kick counts in threes while the snare counts in fours', avoidWith: ['plain'] },
 ];
 
 /**
@@ -205,12 +225,12 @@ const TIMINGS = [
   { id: 'unquantized', text: 'unquantized drums a little off the grid' },
   { id: 'off-grid', text: 'off-grid broken kick placement' },
   { id: 'late-snare', text: 'the snare always a hair late', avoidWith: ['backbeat'] },
-  { id: 'drag-snap', text: 'the snare drags late then jumps back on the beat', avoidWith: ['backbeat'] },
-  { id: 'kick-early', text: 'the kick jumps in early then lands dead on the one' },
-  { id: 'lean-catch', text: 'the drum loop leans late then catches up every bar' },
+  { id: 'drag-snap', text: 'the snare drags late then jumps back on the beat', avoidWith: ['backbeat', 'plain'] },
+  { id: 'kick-early', text: 'the kick jumps in early then lands dead on the one', avoidWith: ['plain'] },
+  { id: 'lean-catch', text: 'the drum loop leans late then catches up every bar', avoidWith: ['plain'] },
   { id: 'third-early', text: 'every third drum hit lands a little early' },
   { id: 'three-count', text: 'a limping three-count cadence over the four-beat bar' },
-  { id: 'twitch-kick', text: 'a twitchy double kick that stumbles into the beat' },
+  { id: 'twitch-kick', text: 'a twitchy double kick that stumbles into the beat', avoidWith: ['plain'] },
 ];
 
 /**
@@ -231,9 +251,9 @@ const PERCS = [
 const HATS = [
   { id: 'sparse', text: 'sparse ticking hi-hats' },
   { id: 'tight16', text: 'tight 16th hi-hats' },
-  { id: 'triplet', text: 'hi-hats in quick triplet bursts' },
+  { id: 'triplet', text: 'hi-hats in quick triplet bursts', avoidWith: ['plain'] },
   { id: 'quiet', text: 'quiet steady hi-hats' },
-  { id: 'skitter', text: 'skittering hi-hats' },
+  { id: 'skitter', text: 'skittering hi-hats', avoidWith: ['plain'] },
 ];
 
 const BASS = [
@@ -371,4 +391,4 @@ const EXCLUDE_VOCALS = { instrumental: ['vocals'], vocalHook: ['lead vocals', 'r
 const TITLE_A = ['Cold', 'Iron', 'Heavy', 'Last', 'Late', 'Black', 'Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Hard', 'Bare', 'Slow', 'Blood', 'Burnt', 'Steel', 'Dead', 'High', 'Low'];
 const TITLE_B = ['Crown', 'Verdict', 'Ledger', 'Altar', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Curfew', 'Oath', 'Furnace', 'Marble', 'Hunger', 'Rival', 'Sentence', 'Pulpit', 'Vault', 'Warning', 'Throne', 'Proof'];
 
-module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, FEELS, NODS, ANTHEMS, TIMINGS, TIMING_SHARE, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
+module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, DRUMS, FEELS, NODS, ANTHEMS, TIMINGS, TIMING_SHARE, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };

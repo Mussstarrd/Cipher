@@ -33,6 +33,13 @@
  * `model: 'wild'` sets a sound to Suno's wild model (src/data/suno.js); `tags` are carried by every
  * roll of the sound, for `avoidWith` and `needs` in the shared pools.
  *
+ * Temper: the owner (2026-12-15) heard everything that is not soul come back "dark and angry".
+ * A mood that is menacing, cold, tense or sinister carries `tags: ['grim']` and a low weight; a
+ * scene, key colour, hook or sample feeling whose text is dark-worded carries `needs: 'grim'` and
+ * is rolled only beside such a mood. The mood is picked first, so most rolls of Boss, Dark
+ * technical, Moody 808 and Odd carry no dark word at all and say something else instead: regal,
+ * cocky, hypnotic, sly, strange, weightless.
+ *
  * `anthemShare` is how often a roll of the sound comes out as an anthem when nobody asked for one;
  * `percShare` overrides how often a roll carries an odd percussion sound.
  *
@@ -51,8 +58,24 @@ const SHARED_HOOKS = {
   oneWordVox: { id: 'one-word-vox', kind: 'sample', name: 'the vocal chop', text: 'a one-word vocal sample', vocal: true, voice: 'solo' },
   soulLowMids: { id: 'soul-low-mids', kind: 'sample', name: 'the soul sample', text: 'an old soul sample with thick low mids' },
   workChant: { id: 'work-chant', big: true, kind: 'sample', name: 'the chant', text: 'an old work song chant sample', vocal: true, voice: 'group' },
+  // Other records from other places (2026-12-15): the owner asked for unique, and a hook that is
+  // not a choir, a piano or a bell. None of these wordings has a count in research/11.
+  bollywoodStrings: { id: 'bollywood-strings', big: true, kind: 'sample', name: 'the string sample', text: 'a swooping string phrase off an old Bollywood record' },
+  bollywoodVox: { id: 'bollywood-vox', kind: 'sample', name: 'the vocal sample', text: 'an old Bollywood vocal sample', vocal: true, voice: 'solo' },
+  arabicStrings: { id: 'arabic-strings', kind: 'sample', name: 'the string sample', text: 'a winding string melody off an old Arabic record' },
+  reedRecord: { id: 'reed-record', kind: 'sample', name: 'the reed sample', text: 'a nasal reed pipe phrase off an old Turkish record' },
   operaNote: { id: 'opera-note', kind: 'sample', name: 'the opera sample', text: 'an old opera sample of one long held note', vocal: true, voice: 'solo', weight: 0.6 },
 };
+
+/** Moods more than one sound uses (the same id must carry the same text). */
+const SHARED_MOODS = {
+  cockyGrinning: { id: 'cocky-grinning', text: 'cocky and grinning' },
+  hypnoticHeavy: { id: 'hypnotic-heavy', text: 'hypnotic and heavy' },
+  hypnoticStrange: { id: 'hypnotic-strange', text: 'hypnotic and strange' },
+  restlessSharp: { id: 'restless-sharp', text: 'restless and sharp' },
+};
+const HYPNOTIC_MINOR = { id: 'minor-hypnotic', text: 'hypnotic minor key' };
+const GRIM = { tags: ['grim'], weight: 0.6 };
 
 const SHARED_SIGNATURES = {
   answerLow: { id: 'answer-low', text: 'the hook answers itself an octave lower' },
@@ -69,26 +92,32 @@ const SOUNDS = [
     scenes: [
       { id: 'southern-slow', text: 'slow heavy southern trap' },
       { id: 'atl-2000s', text: 'mid-2000s Atlanta trap' },
-      { id: 'southern-dark', text: 'dark southern trap' },
+      { id: 'southern-dark', text: 'dark southern trap', needs: 'grim' },
       { id: 'texas-hard', text: 'hard Texas trap' },
       { id: 'southern-minimal', text: 'hard minimal southern trap' },
     ],
     tempos: [
-      { id: 'boss-straight', bpm: BASE, halfTime: false, weight: 2, text: 'steady and hard' },
+      { id: 'boss-straight', bpm: BASE, halfTime: false, weight: 2, text: 'steady and sure' },
       { id: 'boss-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1.25, text: 'slow heavy knock' },
       { id: 'boss-slow-half', bpm: [124, 144], halfTime: true, weight: 0.75, text: 'slow half-time knock' },
       { id: 'boss-up-half', bpm: [146, 158], halfTime: true, weight: 0.75, text: 'heavy half-time knock' },
     ],
     colours: [
-      { id: 'minor-dark', text: 'dark minor key' },
+      { id: 'minor-dark', text: 'dark minor key', needs: 'grim' },
       { id: 'minor-proud', text: 'proud minor key' },
       { id: 'minor-regal', text: 'regal minor key' },
+      HYPNOTIC_MINOR,
+      { id: 'major-regal', text: 'regal major key', weight: 0.4 },
     ],
     moods: [
-      { id: 'menacing-confident', text: 'menacing and confident' },
+      { id: 'menacing-confident', text: 'menacing and confident', ...GRIM },
       { id: 'unbothered', text: 'confident and unbothered' },
       { id: 'raw-proud', text: 'raw and proud' },
       { id: 'gritty-victorious', text: 'gritty and victorious' },
+      SHARED_MOODS.cockyGrinning,
+      { id: 'smug-expensive', text: 'smug and expensive' },
+      { id: 'stately-sure', text: 'stately and sure of itself' },
+      SHARED_MOODS.hypnoticHeavy,
     ],
     hooks: [
       SHARED_HOOKS.synthBrassChords,
@@ -98,14 +127,16 @@ const SOUNDS = [
       SHARED_HOOKS.lowChoirHits,
       SHARED_HOOKS.oneWordVox,
       { id: 'shout-hit', big: true, kind: 'hit', name: 'the shout', text: 'a two-word shout sample hit like a drum', vocal: true },
-      { id: 'eerie-low-piano', kind: 'line', name: 'the piano loop', text: 'an eerie low piano loop of three notes' },
-      { id: 'organ-climb', kind: 'line', name: 'the organ line', text: 'an eerie minor organ line climbing five notes' },
-      { id: 'dark-bells', kind: 'line', name: 'the bell melody', text: 'a dark bell melody of four notes' },
+      { id: 'eerie-low-piano', kind: 'line', name: 'the piano loop', text: 'an eerie low piano loop of three notes', needs: 'grim' },
+      { id: 'organ-climb', kind: 'line', name: 'the organ line', text: 'an eerie minor organ line climbing five notes', needs: 'grim' },
+      { id: 'dark-bells', kind: 'line', name: 'the bell melody', text: 'a dark bell melody of four notes', needs: 'grim' },
       SHARED_HOOKS.soulLowMids,
       SHARED_HOOKS.workChant,
+      SHARED_HOOKS.bollywoodStrings,
+      SHARED_HOOKS.arabicStrings,
     ],
     signatures: [
-      { id: 'slow-over-fast', text: 'a slow melody of long notes over fast tense hats' },
+      { id: 'slow-over-fast', text: 'a slow melody of long notes over fast even hats' },
       SHARED_SIGNATURES.answerLow,
       { id: 'hit-then-air', text: 'a huge hit followed by empty air' },
       { id: 'hook-808-turns', text: 'the hook and the 808 take turns' },
@@ -174,47 +205,61 @@ const SOUNDS = [
   {
     id: 'dark',
     name: 'Dark technical',
-    tagline: 'Dark technical: tense samples, syncopated drums, a hard cut',
+    tagline: 'Dark technical: strange samples, syncopated drums, a hard cut',
     weight: 1,
     scenes: [
-      { id: 'dark-trap', text: 'dark trap' },
-      { id: 'dark-atl', text: 'dark Atlanta trap' },
+      { id: 'dark-trap', text: 'dark trap', needs: 'grim' },
+      { id: 'dark-atl', text: 'dark Atlanta trap', needs: 'grim' },
       { id: 'minimal-hard', text: 'hard minimal trap' },
-      { id: 'cold-menacing', text: 'cold menacing trap' },
-      { id: 'hardcore-dark', text: 'dark hardcore hip hop' },
+      { id: 'cold-menacing', text: 'cold menacing trap', needs: 'grim' },
+      { id: 'hardcore-dark', text: 'dark hardcore hip hop', needs: 'grim' },
+      { id: 'hypnotic-minimal', text: 'hypnotic minimal trap' },
+      { id: 'syncopated-hard', text: 'hard syncopated hip hop' },
+      { id: 'strange-sample', text: 'minimal trap built on one strange sample' },
     ],
     tempos: [
-      { id: 'dark-straight', bpm: BASE, halfTime: false, weight: 2, text: 'steady and tense' },
-      { id: 'dark-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1.25, text: 'slow tense knock' },
-      { id: 'dark-half', bpm: [130, 150], halfTime: true, weight: 0.75, text: 'tense half-time knock' },
+      { id: 'dark-straight', bpm: BASE, halfTime: false, weight: 2, text: 'steady and precise' },
+      { id: 'dark-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1.25, text: 'slow patient knock' },
+      { id: 'dark-half', bpm: [130, 150], halfTime: true, weight: 0.75, text: 'tight half-time knock' },
       { id: 'dark-fast-half', bpm: [152, 168], halfTime: true, weight: 0.75, text: 'slow pulse with a restless top' },
     ],
     colours: [
-      { id: 'minor-dark', text: 'dark minor key' },
-      { id: 'minor-flat2', text: 'minor key with a tense flat second' },
-      { id: 'minor-cold', text: 'cold minor key' },
+      { id: 'minor-dark', text: 'dark minor key', needs: 'grim' },
+      { id: 'minor-flat2', text: 'minor key with a flat second' },
+      { id: 'minor-cold', text: 'cold minor key', needs: 'grim' },
+      HYPNOTIC_MINOR,
+      { id: 'minor-mysterious', text: 'mysterious minor key' },
     ],
     moods: [
-      { id: 'tense-hungry', text: 'tense and hungry' },
-      { id: 'cold-menacing', text: 'cold and menacing' },
-      { id: 'ominous-coiled', text: 'ominous and coiled' },
-      { id: 'sinister-sharp', text: 'sinister and sharp' },
+      { id: 'tense-hungry', text: 'tense and hungry', ...GRIM },
+      { id: 'cold-menacing', text: 'cold and menacing', ...GRIM },
+      { id: 'ominous-coiled', text: 'ominous and coiled', ...GRIM },
+      { id: 'sinister-sharp', text: 'sinister and sharp', ...GRIM },
+      SHARED_MOODS.hypnoticStrange,
+      { id: 'sly-precise', text: 'sly and precise' },
+      { id: 'mysterious-patient', text: 'mysterious and patient' },
+      SHARED_MOODS.restlessSharp,
+      SHARED_MOODS.cockyGrinning,
     ],
     hooks: [
       { id: 'chant', big: true, kind: 'sample', name: 'the chant', text: 'a wordless male chant sample', vocal: true },
       { id: 'old-choir', big: true, kind: 'sample', name: 'the choir sample', text: 'an old choir sample', vocal: true, voice: 'group' },
       { id: 'eastern-choir', big: true, kind: 'sample', name: 'the choir sample', text: 'an old Eastern European choir sample', vocal: true, voice: 'group' },
       SHARED_HOOKS.operaNote,
-      { id: 'old-strings-record', big: true, kind: 'sample', name: 'the string sample', text: 'a tense string phrase sampled off an old record' },
-      { id: 'eerie-choir-hits', big: true, kind: 'hit', name: 'the choir hits', text: 'low eerie choir hits', vocal: true },
+      { id: 'old-strings-record', big: true, kind: 'sample', name: 'the string sample', text: 'a string phrase sampled off an old record' },
+      { id: 'eerie-choir-hits', big: true, kind: 'hit', name: 'the choir hits', text: 'low eerie choir hits', vocal: true, needs: 'grim' },
       SHARED_HOOKS.oneWordVox,
-      { id: 'cold-bell', kind: 'line', name: 'the bell', text: 'a single cold bell note with a long dark tail' },
+      { id: 'cold-bell', kind: 'line', name: 'the bell', text: 'a single cold bell note with a long dark tail', needs: 'grim' },
       { id: 'detuned-piano', kind: 'line', name: 'the piano figure', text: 'a detuned low piano figure of two notes' },
-      { id: 'eerie-piano', kind: 'line', name: 'the piano loop', text: 'an eerie dark piano loop' },
+      { id: 'eerie-piano', kind: 'line', name: 'the piano loop', text: 'an eerie dark piano loop', needs: 'grim' },
       { id: 'low-strings', big: true, kind: 'hit', name: 'the low strings', text: 'low strings sawing one note in short strokes' },
-      { id: 'string-stabs', big: true, kind: 'hit', name: 'the string stabs', text: 'tense staccato string stabs' },
-      { id: 'soul-dark', kind: 'sample', name: 'the soul chop', text: 'a darkened soul sample' },
+      { id: 'string-stabs', big: true, kind: 'hit', name: 'the string stabs', text: 'staccato string stabs' },
+      { id: 'soul-dark', kind: 'sample', name: 'the soul chop', text: 'a darkened soul sample', needs: 'grim' },
       { id: 'piano-stab', kind: 'hit', name: 'the piano stab', text: 'a choked low piano stab of two notes' },
+      SHARED_HOOKS.bollywoodStrings,
+      SHARED_HOOKS.bollywoodVox,
+      SHARED_HOOKS.arabicStrings,
+      SHARED_HOOKS.reedRecord,
     ],
     signatures: [
       { id: '808-own-rhythm', text: 'the 808 plays its own rhythm against the kick' },
@@ -231,12 +276,12 @@ const SOUNDS = [
   {
     id: 'moody',
     name: 'Moody 808',
-    tagline: 'Moody sparse 808: few sounds, long bass, cold confidence',
+    tagline: 'Moody sparse 808: few sounds, long bass, quiet confidence',
     weight: 1,
     scenes: [
       { id: 'moody-minimal', text: 'moody minimal trap' },
-      { id: 'late-night-cold', text: 'cold late-night trap' },
-      { id: 'dark-atmospheric', text: 'dark atmospheric trap' },
+      { id: 'late-night-cold', text: 'hazy late-night trap' },
+      { id: 'dark-atmospheric', text: 'dark atmospheric trap', needs: 'grim' },
       { id: 'sparse-minimal', text: 'sparse minimal trap' },
       { id: 'late-night-hiphop', text: 'moody late-night hip hop' },
     ],
@@ -247,25 +292,33 @@ const SOUNDS = [
       { id: 'moody-up-half', bpm: [156, 168], halfTime: true, weight: 0.75, text: 'a slow pulse that hovers' },
     ],
     colours: [
-      { id: 'minor-dark', text: 'dark minor key' },
-      { id: 'minor-cold', text: 'cold minor key' },
+      { id: 'minor-dark', text: 'dark minor key', needs: 'grim' },
+      { id: 'minor-cold', text: 'cold minor key', needs: 'grim' },
       { id: 'minor-unresolved', text: 'minor key that hangs unresolved' },
+      HYPNOTIC_MINOR,
+      { id: 'minor-hazy', text: 'hazy minor key' },
     ],
     moods: [
-      { id: 'cold-confident', text: 'cold and confident' },
-      { id: 'brooding-sure', text: 'brooding and sure of itself' },
-      { id: 'quiet-menace', text: 'quiet menace' },
+      { id: 'cold-confident', text: 'cold and confident', ...GRIM },
+      { id: 'brooding-sure', text: 'brooding and sure of itself', ...GRIM },
+      { id: 'quiet-menace', text: 'quiet menace', ...GRIM },
       { id: 'wounded-proud', text: 'wounded but proud' },
+      { id: 'weightless-cool', text: 'weightless and cool' },
+      { id: 'woozy-far', text: 'woozy and far away' },
+      { id: 'calm-sure', text: 'calm and sure of itself' },
+      { id: 'sly-unhurried', text: 'sly and unhurried' },
+      SHARED_MOODS.hypnoticHeavy,
     ],
     hooks: [
       { id: 'muffled-piano', kind: 'line', name: 'the piano loop', text: 'a muffled piano loop heard from the next room', treated: true },
       { id: 'piano-note', kind: 'hit', name: 'the piano note', text: 'one low piano note with a long tail' },
-      { id: 'dark-pad', kind: 'pad', name: 'the pad', text: 'a muffled dark pad holding two chords', treated: true },
+      { id: 'dark-pad', kind: 'pad', name: 'the pad', text: 'a muffled synth pad holding two chords', treated: true },
       { id: 'choir-wall', kind: 'pad', name: 'the choir', text: 'a pitched-down choir pad heard through a wall', vocal: true, treated: true, voice: 'group' },
       { id: 'vox-smear', kind: 'pad', name: 'the vocal sample', text: 'a pitched-down vocal sample smeared into a pad', vocal: true, treated: true, voice: 'solo' },
       { id: 'lonely-bell', kind: 'line', name: 'the bell', text: 'a lonely bell melody of few notes' },
       { id: 'buzz-synth', kind: 'line', name: 'the synth line', text: 'a thin buzzing synth line stepping down three notes' },
       { id: 'soul-murmur', kind: 'pad', name: 'the soul sample', text: 'an old soul sample filtered down to a murmur', treated: true },
+      { id: 'far-strings', kind: 'pad', name: 'the string sample', text: 'an old string record slowed until it floats', treated: true },
     ],
     signatures: [
       { id: 'hook-far', text: 'the hook far away and the drums close' },
@@ -311,10 +364,13 @@ const SOUNDS = [
     colours: [],
     moods: [
       { id: 'strange-confident', text: 'strange and confident' },
-      { id: 'sly-menacing', text: 'sly and menacing' },
-      { id: 'cocky-cold', text: 'cocky and cold' },
-      { id: 'restless-sharp', text: 'restless and sharp' },
+      { id: 'sly-menacing', text: 'sly and menacing', ...GRIM },
+      { id: 'cocky-cold', text: 'cocky and cold', ...GRIM },
+      SHARED_MOODS.restlessSharp,
       { id: 'wild-loud', text: 'wild and loud' },
+      { id: 'mischievous-quick', text: 'mischievous and quick' },
+      SHARED_MOODS.cockyGrinning,
+      SHARED_MOODS.hypnoticStrange,
     ],
     hooks: [
       { id: 'peacock-squawk', kind: 'noise', name: 'the peacock squawk', text: 'a peacock squawk sample' },

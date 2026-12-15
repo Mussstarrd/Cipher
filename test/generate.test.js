@@ -39,7 +39,7 @@ test('a sparse roll is few sounds and says its space; a full roll carries hats a
       assert.ok(/empty space|pockets of silence|negative space|air between|rests for half/.test(b.style), b.style);
     } else {
       // The signature yields only in a roll that is already long, or to the Odd pad's second noise.
-      assert.ok(b.picks.hats && (b.picks.signature || b.style.length > 590 || b.sound.id === 'odd'), JSON.stringify(b.picks));
+      assert.ok(b.picks.hats && (b.picks.signature || b.style.length > 575 || b.sound.id === 'odd'), JSON.stringify(b.picks));
     }
   }
   assert.ok(sparse > SEEDS.length * 0.3 && sparse < SEEDS.length * 0.65, `${sparse}/${SEEDS.length} sparse`);
@@ -92,7 +92,7 @@ test('a hook that already says how it is processed takes no treatment', () => {
   let treated = 0;
   for (let seed = 0; seed < 400; seed += 1) {
     const b = generate({ sound: 'moody', seed });
-    if (['muffled-piano', 'dark-pad', 'choir-wall', 'vox-smear', 'soul-murmur'].includes(b.picks.hook)) { treated += 1; assert.equal(b.picks.treatment, undefined); }
+    if (['muffled-piano', 'dark-pad', 'choir-wall', 'vox-smear', 'soul-murmur', 'far-strings'].includes(b.picks.hook)) { treated += 1; assert.equal(b.picks.treatment, undefined); }
     else assert.ok(b.picks.treatment);
   }
   assert.ok(treated > 50);
@@ -296,13 +296,68 @@ test('the drums are stated as one loop unless the roll is a beat switch; every r
   assert.ok(oneSection > N * 0.2 && oneSection < N * 0.4, `${oneSection}/${N} one-loop rolls`);
 });
 
-test('about a third of rolls outside the Odd pad carry one odd percussion sound', () => {
+test('about a third of busy rolls outside the Odd pad carry one odd percussion sound', () => {
   let perc = 0, rolls = 0;
   for (let seed = 0; seed < 1400; seed += 1) {
-    const b = generate({ seed });
+    const b = generate({ seed, drums: 'busy' });
     if (b.sound.id === 'odd') continue;
     rolls += 1;
     if (b.picks.perc) perc += 1;
   }
   assert.ok(perc > rolls * 0.22 && perc < rolls * 0.45, `${perc}/${rolls}`);
+});
+
+// The owner (2026-12-15): "Anything that isn't soulful is just dark and angry."
+const GRIM_WORDS = /\b(dark|darkened|cold|menacing|menace|sinister|ominous|tense|eerie|brooding|coiled|furious|warning)\b/;
+const GRIM_MOODS = new Set(SOUNDS.flatMap((s) => s.moods.filter((m) => (m.tags || []).includes('grim')).map((m) => m.id)));
+
+test('a roll is dark-worded only when its mood is: most rolls of every pad say something else', () => {
+  const N = 1500;
+  const expected = { boss: [0.03, 0.15], triumph: [0, 0], dark: [0.22, 0.42], moody: [0.14, 0.32], odd: [0.09, 0.25], radio: [0, 0] };
+  for (const sound of SOUND_IDS) {
+    let grim = 0;
+    for (let seed = 0; seed < N; seed += 1) {
+      const b = generate({ sound, seed });
+      if (GRIM_MOODS.has(b.picks.mood)) grim += 1;
+      else assert.ok(!GRIM_WORDS.test(b.style), `${sound}/${seed}: a dark word beside "${b.picks.mood}"\n${b.style}`);
+    }
+    const [low, high] = expected[sound];
+    assert.ok(grim >= N * low && grim <= N * high, `${sound}: ${grim}/${N} grim rolls`);
+  }
+});
+
+test('a pad that is not soul has many moods, and no single one takes over', () => {
+  for (const sound of ['boss', 'dark', 'moody', 'odd']) {
+    const seen = new Map();
+    for (let seed = 0; seed < 1200; seed += 1) {
+      const mood = generate({ sound, seed }).picks.mood;
+      seen.set(mood, (seen.get(mood) || 0) + 1);
+    }
+    assert.ok(seen.size >= 8, `${sound}: ${seen.size} moods`);
+    assert.ok(Math.max(...seen.values()) < 1200 * 0.25, `${sound}: ${JSON.stringify([...seen])}`);
+  }
+});
+
+// The owner (2026-12-15) still hears "constant transitional rolling drums and snares".
+const EXTRA_HITS = /military|ghost tap|second tap|triplet bursts|skittering|stutter-step|doubles up|twitchy|stumbles|jumps in early|drags late|catches up/;
+
+test('plain drums: one hit per drum, no bursts or stumbles, no odd percussion; rolled about half the time', () => {
+  let plain = 0;
+  for (const seed of SEEDS) {
+    const b = generate({ seed });
+    assert.ok(['plain', 'busy'].includes(b.drums) && b.picks.drums === b.drums);
+    if (b.drums === 'plain') plain += 1;
+    for (const sound of SOUND_IDS) {
+      const p = generate({ sound, seed, drums: 'plain' });
+      assert.equal(p.drums, 'plain');
+      assert.ok(!EXTRA_HITS.test(p.style), `${sound}/${seed}\n${p.style}`);
+      assert.ok(sound === 'odd' || !p.picks.perc, `${sound}/${seed}: odd percussion on a plain roll`);
+      assert.ok(p.picks.nod && p.picks.kick && p.picks.snare && (p.picks.steady || /hard cut/.test(p.style)));
+      assert.equal(generate({ sound, seed, drums: 'busy' }).drums, 'busy');
+    }
+  }
+  assert.ok(plain > SEEDS.length * 0.4 && plain < SEEDS.length * 0.6, `${plain}/${SEEDS.length} plain`);
+  let extra = 0;
+  for (const seed of SEEDS) if (EXTRA_HITS.test(generate({ seed, drums: 'busy' }).style)) extra += 1;
+  assert.ok(extra > SEEDS.length * 0.6, `${extra}/${SEEDS.length} busy rolls ask for extra hits`);
 });

@@ -8,7 +8,7 @@ No artist names in any prompt, no audio uploads, no dependencies.
 
 **The page.** Open `app/index.html` (double-click; no server, no install) or the published copy.
 
-1. Hit a pad: **Boss**, **Triumph**, **Dark technical**, **Moody 808**, **Odd**, **Radio**, or **Surprise me**. Hit it again for another. Tick **Anthems only** when you want every roll big from the first bar.
+1. Hit a pad: **Boss**, **Triumph**, **Dark technical**, **Moody 808**, **Odd**, **Radio**, or **Surprise me**. Hit it again for another. Tick **Anthems only** when you want every roll big from the first bar. **Drums** set to Plain leaves out the twitches, hat bursts and stumbles; Busy allows them; Mixed rolls either.
 2. In Suno set what the page shows under *Set in Suno*: Custom mode, Instrumental **Off**, Max Mode On, the duration. Suno hides the Lyrics box when Instrumental is on, and the Lyrics tags are the track's structure and length.
 3. Copy **Lyrics**, **Styles** and **Exclude Styles** into the fields of the same name, then set the sliders shown under Exclude Styles (Weirdness, Style Influence, Variety Off), where Suno has them.
 4. Make two takes. Then rate the prompt. For Trash, tap what was wrong.
@@ -25,6 +25,7 @@ node cli.js --sound boss --count 4       # four Boss prompts
 node cli.js --seed 42 --density sparse   # reproducible
 node cli.js --no-vocal-chops
 node cli.js --anthem --count 4           # four anthems
+node cli.js --drums plain --count 4      # four rolls with plain drums
 node cli.js --ratings ratings.json       # lean toward your bangers
 node cli.js report ratings.json          # what the ratings have taught it
 node cli.js sounds
@@ -43,7 +44,7 @@ node cli.js sounds
 
 The blocks are set for Suno v6.1; Odd is set for v6.1-wild.
 
-Every roll says what the head nods to, straight after the tempo. About one Boss or Triumph roll in five (one Dark roll in ten) comes out as an **anthem**: a big hook, a full beat, a structure that opens on the hook.
+The mood is rolled first, and only about one roll in three (Dark technical) to one in twelve (Boss) is a dark one; the rest are cocky, stately, hypnotic, sly, weightless or strange, and carry no dark word. Half the rolls have plain drums. Every roll says what the head nods to, straight after the tempo. About one Boss or Triumph roll in five (one Dark roll in ten) comes out as an **anthem**: a big hook, a full beat, a structure that opens on the hook.
 
 ## How it works
 

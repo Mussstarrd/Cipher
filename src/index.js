@@ -29,6 +29,7 @@ function generate(options = {}) {
     tonic: recipe.tonic,
     density: recipe.density,
     anthem: recipe.anthem,
+    drums: recipe.drums,
     hook: { id: recipe.parts.hook.id, name: recipe.parts.hook.name, vocal: !!recipe.parts.hook.vocal },
     picks: recipe.picks,
     ...fields,

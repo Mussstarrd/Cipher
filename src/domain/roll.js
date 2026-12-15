@@ -22,12 +22,13 @@ const isSample = (hook) => hook.kind === 'sample' || hook.kind === 'sped' || !!h
  * @property {boolean} [vocalChops=true] allow sampled-voice hooks (chopped vocals, choir hits)
  * @property {'sparse'|'full'} [density] force a density; rolled when omitted
  * @property {boolean} [anthem] true: every roll is an anthem; false: none is; omitted: a sound's own share
+ * @property {'plain'|'busy'} [drums] force plain or busy drums; rolled evenly when omitted
  * @property {(slot: string, id: string) => number} [weight] learned multiplier per ingredient (default: 1)
  */
 
 /**
  * @param {RollOptions} [options]
- * @returns {{seed: number, sound: object, bpm: number, halfTime: boolean, tonic: string, density: 'sparse'|'full', anthem: boolean,
+ * @returns {{seed: number, sound: object, bpm: number, halfTime: boolean, tonic: string, density: 'sparse'|'full', anthem: boolean, drums: 'plain'|'busy',
  *   parts: Record<string, {id: string, text: string}>, picks: Record<string, string>}}
  */
 function roll(options = {}) {
@@ -46,27 +47,33 @@ function roll(options = {}) {
   // (never against an explicit request for a sparse roll). It is always a full roll.
   const anthem = options.anthem === true
     || (options.anthem !== false && options.density !== 'sparse' && rng.chance(sound.anthemShare || 0));
-  const allowed = sound.hooks.filter((h) => vocalChops || !h.vocal);
+  // Plain drums or busy ones (src/data/shared.js DRUMS): asked for, or rolled.
+  const drums = options.drums || choose('drums', shared.DRUMS).id;
+  // The mood comes first: a grim one lets the dark-worded scenes, keys, hooks and sample feelings
+  // in, and any other mood keeps them out.
+  const mood = choose('mood', sound.moods);
+  const rollTags = [...(sound.tags || []), ...(mood.tags || []), ...(anthem ? ['anthem'] : []), ...(drums === 'plain' ? ['plain'] : [])];
+  const fitting = (tags) => (pool) => pool.filter((item) => !(item.avoidWith || []).some((tag) => tags.includes(tag)) && (!item.needs || tags.includes(item.needs)));
+  const allowed = fitting(rollTags)(sound.hooks).filter((h) => vocalChops || !h.vocal);
   const bigHooks = allowed.filter((h) => h.big);
   const hooks = anthem && bigHooks.length ? bigHooks : allowed;
   const sparseShare = sound.sparseBias === undefined ? DEFAULT_SPARSE_SHARE : sound.sparseBias;
   const density = anthem ? 'full' : options.density || choose('density', [{ id: 'sparse', weight: sparseShare }, { id: 'full', weight: 1 - sparseShare }]).id;
 
-  // The hook comes first: everything else is chosen to leave it alone.
+  // Then the hook: everything else is chosen to leave it alone.
   const hook = choose('hook', hooks);
   // Where the hook sits in pitch, unless its text already says or it is a voice that gets described.
   const register = !hook.voice && !shared.STATES_REGISTER.test(hook.text) ? choose('register', shared.REGISTERS) : null;
   // The head nod: what stays fixed in the drums. Its tags keep away anything that would move it.
   const nod = choose('nod', shared.NODS);
-  const tags = [...(sound.tags || []), ...(hook.tags || []), ...((register && register.tags) || []), ...(nod.tags || []), ...(anthem ? ['anthem'] : [])];
-  const besideHook = (pool) => pool.filter((item) => !(item.avoidWith || []).some((tag) => tags.includes(tag)) && (!item.needs || tags.includes(item.needs)));
-  const tempo = choose('tempo', sound.tempos);
+  const besideHook = fitting([...rollTags, ...(hook.tags || []), ...((register && register.tags) || []), ...(nod.tags || [])]);
+  const tempo = choose('tempo', besideHook(sound.tempos));
   const structures = anthem ? shared.STRUCTURES.filter((s) => s.anthem) : shared.STRUCTURES;
   const parts = {
-    scene: choose('scene', sound.scenes),
+    scene: choose('scene', besideHook(sound.scenes)),
     tempo,
     nod,
-    mood: choose('mood', sound.moods),
+    mood,
     hook,
     bass: choose('bass', besideHook(shared.BASS)),
     kick: choose('kick', besideHook(shared.KICKS)),
@@ -78,7 +85,7 @@ function roll(options = {}) {
   // An anthem is direct: the nod and a big hook, and no second rhythmic puzzle. Every other roll
   // carries one rhythmic idea.
   // A sound with no colours writes no key (Odd).
-  if (sound.colours.length) parts.colour = choose('colour', sound.colours);
+  if (sound.colours.length) parts.colour = choose('colour', besideHook(sound.colours));
   if (anthem) parts.anthem = choose('anthem', shared.ANTHEMS);
   else parts.feel = choose('feel', besideHook(shared.FEELS));
   // A hook whose text already says how it is processed takes no treatment.
@@ -92,17 +99,18 @@ function roll(options = {}) {
   // A beat switch describes its own drums; every other roll says its drums are one loop.
   if (!parts.structure.styleNote) parts.steady = choose('steady', shared.STEADY);
   // A sparse roll is few sounds: it carries no hats and no second idea.
-  if (density === 'full') parts.hats = choose('hats', shared.HATS);
+  if (density === 'full') parts.hats = choose('hats', besideHook(shared.HATS));
 
   const recipe = {
-    seed, sound, bpm: rng.int(tempo.bpm[0], tempo.bpm[1]), halfTime: tempo.halfTime, tonic: rng.pick(shared.TONICS), density, anthem, parts,
+    seed, sound, bpm: rng.int(tempo.bpm[0], tempo.bpm[1]), halfTime: tempo.halfTime, tonic: rng.pick(shared.TONICS), density, anthem, drums, parts,
     titleSeed: rng.int(0, 1e9),
   };
   // Extras, each kept only while the Style field stays short. A full roll carries a second idea
   // (left out only in the rare roll that is already long); most rolls say the drums sit off the
   // grid; a little under half carry one odd percussion sound with a cadence of its own.
-  // A sound built on a second noise (percShare 1) adds it before anything else can crowd it out.
-  const percShare = sound.percShare === undefined ? shared.PERC_SHARE : sound.percShare;
+  // A sound built on a second noise (percShare 1) adds it before anything else can crowd it out;
+  // any other sound leaves the odd percussion out of a plain-drums roll.
+  const percShare = sound.percShare === undefined ? (drums === 'plain' ? 0 : shared.PERC_SHARE) : sound.percShare;
   const extras = [
     ['signature', () => density === 'full' && choose('signature', sound.signatures)],
     ['timing', () => rng.chance(shared.TIMING_SHARE) && choose('timing', besideHook(shared.TIMINGS))],
@@ -113,7 +121,7 @@ function roll(options = {}) {
   // The rare roll whose fixed parts alone run long gives up the snare tuning, then the treatment.
   for (const slot of ['snarePitch', 'treatment']) if (tooLong(recipe)) delete parts[slot];
 
-  recipe.picks = { sound: sound.id, density };
+  recipe.picks = { sound: sound.id, density, drums };
   for (const [slot, item] of Object.entries(parts)) recipe.picks[slot] = item.id;
   return recipe;
 }

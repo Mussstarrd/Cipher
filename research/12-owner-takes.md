@@ -137,3 +137,36 @@ mixtape] all in one'." One of the three names came through garbled and was not g
 
 What followed: the model names became v6.1 and v6.1-wild (research/13), and a sixth pad, Radio.
 The owner raps and sings on these; the prompts stay instrumental. Nothing heard yet.
+
+## Dark and angry, and the rolls are still there (told 2026-12-15)
+
+"I reviewed a couple more but I think I've put my finger on what's wrong besides the constant
+transitional rolling drums and snares and shit ... Anything that isn't soulful is just dark and
+angry. I don't want [a named rapper] type of angry. I want unique." No links; not heard by us.
+
+Read against the vocabulary as it stood (2,000 rolls a pad): a dark, cold, menacing, tense,
+sinister, ominous, eerie or brooding word was on 100% of Dark technical rolls (five such words a
+roll), 95% of Moody 808, 72% of Boss and 39% of Odd; 10% of Triumph, none of Radio. Every mood, key
+colour and most scenes of the three trap pads were one of those words. And on every pad about three
+rolls in four asked for a military snare, a ghost tap, a second tap, hat bursts, skittering hats, a
+stutter-step or a stumbling kick: words Suno can play as a roll.
+
+What followed, two changes that are rated separately:
+
+- Temper. The mood is picked first. The dark moods are still there at a low weight (about one
+  Dark technical roll in three, one Moody in four, one Odd in six, one Boss in twelve), and a
+  dark-worded scene, key, hook or sample feeling is rolled only beside one. Every other roll says
+  something else: cocky and grinning, smug and expensive, stately, hypnotic, sly, mysterious,
+  weightless, woozy, mischievous. New keys (hypnotic, mysterious and hazy minor, a regal major for
+  Boss), three scenes without "dark" for Dark technical, and four hooks from records made
+  somewhere else: Bollywood strings and a Bollywood voice, an Arabic string melody, a Turkish reed
+  pipe. A "Dark and angry" reason on the page blames the mood, scene, key, hook, sample feeling
+  and mix.
+- Plain or busy drums. Half the rolls are now plain: a snare with one hit, even or quiet hats, no
+  odd percussion (Odd keeps its second noise), and none of the stutter, stumble or burst wording.
+  The page has a Drums switch (Mixed, Plain, Busy) and the "Fills" reason blames the choice.
+
+Open: whether the fills follow the busy rolls, or come at every section change whatever the drum
+words are; whether a roll without a dark word still knocks, or drifts soft; whether Suno knows
+what an old Bollywood, Arabic or Turkish record sounds like. "Hard" is still written about twice
+a roll, on the drums and in some scenes; it is the next thing to try if the anger stays.
