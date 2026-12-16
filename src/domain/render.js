@@ -54,8 +54,13 @@ function renderStyle(recipe) {
   ]);
 }
 
+/**
+ * The Instrumental switch is off (it hides this field), so the voice is live and every section
+ * has to say for itself that nobody sings in it: the owner (2026-12-16) heard takes "flooded with
+ * AI vocal gibberish" on v6.1, which obeys bracket text more closely than v6 did.
+ */
 function renderLyrics(recipe) {
-  const lines = recipe.parts.structure.lines.map((line) => line.replace(/\{HOOK\}/g, recipe.parts.hook.name));
+  const lines = recipe.parts.structure.lines.map((line) => line.replace(/\{HOOK\}/g, recipe.parts.hook.name).replace(' | ', ' | instrumental, '));
   return ['[Instrumental]', ...lines, '[End]'].join('\n\n');
 }
 

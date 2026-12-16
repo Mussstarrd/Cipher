@@ -88,7 +88,9 @@ test('a structure is a full song form of six to eight sections, each written as 
       assert.deepEqual(findDrift(tag[2]), [], `${s.id}: ${line}`);
       assert.doesNotMatch(tag[2], /build|rise|swell|enters|comes in|drop|fade/i, `${s.id}: a section is a state, not an event: ${line}`);
     }
-    assert.ok(s.lines.length >= 6 && s.lines.length <= 8, `${s.id}: ${s.lines.length} sections`);
+    // The long form (for a sound whose takes come back short) states ten sections of eight bars.
+    if (s.needs === 'long') assert.ok(s.lines.length === 10 && s.lines.every((l) => / \| 8 bars, /.test(l)), `${s.id}: ${s.lines.length} sections`);
+    else assert.ok(s.lines.length >= 6 && s.lines.length <= 8, `${s.id}: ${s.lines.length} sections`);
     assert.ok(s.lines.filter((l) => /^\[Hook /.test(l)).length >= 2, `${s.id}: the hook must come round at least twice`);
     assert.ok(s.lines.filter((l) => /^\[(Intro|Outro) /.test(l)).length <= 2 && s.lines.filter((l) => /^\[Outro /.test(l)).length <= 1, `${s.id}: one outro at most`);
     assert.ok(s.lines.some((l) => l.includes('{HOOK}')), `${s.id}: never names the hook`);
@@ -170,4 +172,13 @@ test('plain drums leave a snare, hats, a timing and a rhythmic idea to choose fr
   assert.ok(plain(shared.SNARES).length >= 4 && plain(shared.HATS).length >= 3 && plain(shared.FEELS).length >= 5);
   assert.ok(plain(shared.TIMINGS).filter((t) => !(t.avoidWith || []).includes('backbeat')).length >= 3);
   assert.deepEqual(shared.DRUMS.map((d) => d.id), ['plain', 'busy']);
+});
+
+// The owner (2026-12-16): takes "flooded with AI vocal gibberish" on v6.1.
+test('a Lyrics tag never names a voice: a sampled-voice hook goes by a plain name there', () => {
+  for (const sound of SOUNDS) for (const hook of sound.hooks) {
+    assert.doesNotMatch(hook.name, /choir|chant|vocal|voice|shout|opera|sing|song|hum|baby/i, `${sound.id} ${hook.id}: "${hook.name}"`);
+  }
+  for (const s of shared.STRUCTURES) assert.doesNotMatch(s.lines.join(' '), /choir|chant|vocal|voice|sing|song/i, s.id);
+  assert.deepEqual(shared.EXCLUDE_VOCALS.instrumental, ['vocals', 'singing', 'humming']);
 });

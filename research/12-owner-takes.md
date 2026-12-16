@@ -170,3 +170,37 @@ Open: whether the fills follow the busy rolls, or come at every section change w
 words are; whether a roll without a dark word still knocks, or drifts soft; whether Suno knows
 what an old Bollywood, Arabic or Turkish record sounds like. "Hard" is still written about twice
 a roll, on the drums and in some scenes; it is the next thing to try if the anger stays.
+
+## Vocal gibberish everywhere, and Odd stops at 50 seconds (told 2026-12-16)
+
+"Everything is flooded with AI vocal gibberish. Same tone. All odd tracks are rendering like 50
+seconds and that's it but they are dope as fuck." No links; not heard by us. The first good word
+on the Odd pad: found sounds, mangled, on v6.1-wild.
+
+Read against the blocks as they stood:
+
+- The Instrumental switch is off on every roll, so the voice is live. Up to 2026-12-14 that was
+  on v6, where takes with choir and chant hooks were rated Bangers; the flood is reported two days
+  after the blocks moved to v6.1, which Suno says obeys bracket text more closely (research/13).
+- The Lyrics tags named the hook in every section, and for a sampled-voice hook that name was "the
+  choir", "the chant", "the vocal chop", "the opera sample": a voice asked for by name four to six
+  times a take. About four rolls in ten on Boss, Triumph, Dark technical and Radio have such a hook.
+- No section said it was instrumental; only the first line of the field did.
+- Odd: its forms were six to eight short tags, half of them "[Hook | the same loop]".
+
+What followed, one change to the Lyrics field and one to Odd:
+
+- A hook's name in the tags is never a voice noun (the low hits, the chop, the old sample, the
+  long note, the pad). Every section tag now begins its cue with "instrumental". Exclude on a roll
+  without a voice hook reads `vocals, singing, humming`.
+- Odd: about half its rolls take a new ten-section form that states eight bars a section.
+
+Open, and only the owner's ear or a share link can close it:
+
+- Whether the gibberish is on rolls without a voice hook too. If it is, the cause is the live
+  voice, and the fix is Suno's Instrumental switch on (which hides Lyrics and ends the structure
+  tags) or going back to v6.
+- Whether the per-section "instrumental" comes back as solos or breaks.
+- Whether the long form is any longer than 50 seconds. Our own v6 takes never showed section
+  count setting the length (2:43 from one section, 1:11 from three). The other suspects are the
+  wild model itself, Weirdness at 60 to 75, and Duration left on Auto.

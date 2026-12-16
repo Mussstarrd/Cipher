@@ -343,6 +343,15 @@ const STRUCTURES = [
     ],
   },
   {
+    // For a sound tagged `long` (Odd, whose takes all stopped at about 50 seconds): ten sections,
+    // each stating its length. A bar count is a target at best (research/07 8.5); untested.
+    id: 'long-loop', name: 'one loop, ten sections of eight bars', weight: 8, needs: 'long', lines: [
+      '[Verse 1 | 8 bars, the full loop, {HOOK} up front]', '[Hook | 8 bars, the same loop]', '[Verse 2 | 8 bars, the same loop]',
+      '[Hook | 8 bars, the same loop]', '[Bridge | 8 bars, the same drums, {HOOK} muted]', '[Hook | 8 bars, the same loop, {HOOK} back]',
+      '[Verse 3 | 8 bars, the same loop]', '[Hook | 8 bars, the same loop]', '[Hook | 8 bars, the same loop again]', '[Outro | 8 bars, the same loop]',
+    ],
+  },
+  {
     id: 'bass-out', name: 'the 808 leaves for the verses', lines: [
       '[Intro | {HOOK} alone]', '[Hook | full beat, {HOOK} up front]', '[Verse 1 | same drums, the 808 muted, {HOOK} quieter]',
       '[Hook | full beat, the 808 back, {HOOK} up front]', '[Verse 2 | same drums, the 808 muted, {HOOK} quieter]',
@@ -385,7 +394,7 @@ const STRUCTURES = [
  */
 const EXCLUDE_BASE = ['drum fills', 'snare rolls', 'toms', 'reverse cymbal', 'risers', 'DJ scratches', 'jazz', 'funk', 'EDM', 'pop', 'country', 'guitar', 'banjo'];
 /** Which vocal terms to exclude: a chopped vocal or choir hook must survive, sung and rapped lines must not. */
-const EXCLUDE_VOCALS = { instrumental: ['vocals'], vocalHook: ['lead vocals', 'rapping', 'singing'] };
+const EXCLUDE_VOCALS = { instrumental: ['vocals', 'singing', 'humming'], vocalHook: ['lead vocals', 'rapping', 'singing'] };
 
 /** Title words: neutral, short, never a genre. */
 const TITLE_A = ['Cold', 'Iron', 'Heavy', 'Last', 'Late', 'Black', 'Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Hard', 'Bare', 'Slow', 'Blood', 'Burnt', 'Steel', 'Dead', 'High', 'Low'];

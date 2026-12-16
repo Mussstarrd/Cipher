@@ -51,7 +51,7 @@ test('a sampled-voice hook keeps its place in the Exclude list, and can be switc
   for (const seed of SEEDS) {
     const b = generate({ sound: 'any', seed });
     if (b.hook.vocal) { vocal++; assert.match(b.exclude, /^lead vocals, rapping, singing, drum fills/); assert.ok(!/(^|, )vocals(,|$)/.test(b.exclude)); }
-    else assert.match(b.exclude, /^vocals, drum fills/);
+    else assert.match(b.exclude, /^vocals, singing, humming, drum fills/);
     assert.equal(generate({ sound: 'any', seed, vocalChops: false }).hook.vocal, false);
   }
   assert.ok(vocal > SEEDS.length * 0.15 && vocal < SEEDS.length * 0.6, `${vocal}/${SEEDS.length} sampled-voice hooks`);
@@ -199,7 +199,7 @@ test('an anthem is a full roll with a big hook that opens on the hook, and comes
     assert.equal(b.picks.feel, undefined, 'an anthem carries no second rhythmic idea');
     // A grieving sample or a far-away hook under slow drums is a funeral, not an anthem.
     assert.doesNotMatch(b.style, /mournful|lament|weary|haunting|eerie and hollow|aching|cold and detached|distant/, b.style);
-    assert.match(b.lyrics, /^\[Instrumental\]\n\n\[Hook \| full beat/, b.lyrics);
+    assert.match(b.lyrics, /^\[Instrumental\]\n\n\[Hook \| instrumental, full beat/, b.lyrics);
     assert.match(require('../src').format.formatBlock(b), / anthem \| /);
     lines.add(anthem.id); sounds.add(sound.id);
   }
@@ -214,7 +214,7 @@ test('an anthem is a full roll with a big hook that opens on the hook, and comes
 });
 
 test('the Odd pad: a mangled found sound for a hook, a second noise beside it, no key, no keys or bells', () => {
-  let second = 0, oneLoop = 0;
+  let second = 0, oneLoop = 0, long = 0;
   const hooks = new Set(), mangles = new Set();
   const shared = require('../src/data/shared');
   const N = 800;
@@ -223,6 +223,8 @@ test('the Odd pad: a mangled found sound for a hook, a second noise beside it, n
     assert.ok(b.qa.ok, b.qa.errors.join(' | '));
     if (b.picks.perc) second += 1;
     if (b.picks.structure === 'one-loop') oneLoop += 1;
+    // Every Odd take stopped at about 50 seconds (2026-12-16): half the rolls state ten sections of eight bars.
+    if (b.picks.structure === 'long-loop') { long += 1; assert.equal(b.lyrics.match(/\| instrumental, 8 bars, /g).length, 10, b.lyrics); }
     assert.equal(b.picks.emotion, undefined, b.style);
     assert.equal(b.picks.colour, undefined, b.style);
     assert.doesNotMatch(b.style, /\b(minor|major) key\b|melod|piano|bells?\b|\bkeys\b|chord/, b.style);
@@ -233,7 +235,9 @@ test('the Odd pad: a mangled found sound for a hook, a second noise beside it, n
     if (b.picks.treatment) { mangles.add(b.picks.treatment); assert.ok(shared.TREATMENTS.find((t) => t.id === b.picks.treatment).fits.includes('noise'), b.style); }
   }
   assert.ok(second > N * 0.9, `${second}/${N} carry the second noise`);
-  assert.ok(oneLoop > N * 0.4 && oneLoop < N * 0.65, `${oneLoop}/${N} are one loop all song`);
+  assert.ok(long > N * 0.4 && long < N * 0.58, `${long}/${N} take the long form`);
+  assert.ok(oneLoop + long > N * 0.55 && oneLoop + long < N * 0.78, `${oneLoop + long}/${N} are one loop all song`);
+  for (const sound of SOUND_IDS.filter((id) => id !== 'odd')) for (let seed = 0; seed < 200; seed += 1) assert.notEqual(generate({ sound, seed }).picks.structure, 'long-loop');
   assert.ok(hooks.size >= 24 && mangles.size >= 8, `${hooks.size} noises, ${mangles.size} ways to mangle one`);
   assert.equal(generate({ sound: 'odd', seed: 1, vocalChops: false }).hook.vocal, false);
 });
@@ -286,14 +290,17 @@ test('the drums are stated as one loop unless the roll is a beat switch; every r
     // Suno hides the Lyrics box when Instrumental is on, and the tags are the structure and the length: the switch stays off.
     assert.equal(b.settings.instrumental, false);
     const sections = b.lyrics.split('\n\n');
-    assert.ok(sections.length >= 8 && sections.length <= 10, `${sections.length} lines\n${b.lyrics}`);
+    assert.ok(sections.length >= 8 && sections.length <= 12, `${sections.length} lines\n${b.lyrics}`);
+    // The voice is live with the switch off, so every section says nobody sings in it and none names a voice.
+    for (const section of sections.slice(1, -1)) assert.match(section, /^\[[A-Za-z0-9 ]+ \| instrumental, /, section);
+    assert.doesNotMatch(b.lyrics, /choir|chant|vocal|voice|shout|opera|sing|song|hum/i, b.lyrics);
     assert.equal(sections[0], '[Instrumental]');
     assert.equal(sections[sections.length - 1], '[End]');
     assert.doesNotMatch(b.lyrics, /\{HOOK\}|[()]/);
     assert.match(b.exclude, /(^|, )(lead )?vocals(,|$)/);
     if (b.picks.structure === 'one-loop') oneSection += 1;
   }
-  assert.ok(oneSection > N * 0.2 && oneSection < N * 0.4, `${oneSection}/${N} one-loop rolls`);
+  assert.ok(oneSection > N * 0.16 && oneSection < N * 0.4, `${oneSection}/${N} one-loop rolls`);
 });
 
 test('about a third of busy rolls outside the Odd pad carry one odd percussion sound', () => {

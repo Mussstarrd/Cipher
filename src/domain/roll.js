@@ -68,7 +68,7 @@ function roll(options = {}) {
   const nod = choose('nod', shared.NODS);
   const besideHook = fitting([...rollTags, ...(hook.tags || []), ...((register && register.tags) || []), ...(nod.tags || [])]);
   const tempo = choose('tempo', besideHook(sound.tempos));
-  const structures = anthem ? shared.STRUCTURES.filter((s) => s.anthem) : shared.STRUCTURES;
+  const structures = besideHook(anthem ? shared.STRUCTURES.filter((s) => s.anthem) : shared.STRUCTURES);
   const parts = {
     scene: choose('scene', besideHook(sound.scenes)),
     tempo,

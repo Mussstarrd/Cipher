@@ -9,7 +9,8 @@
  * where two sounds share an id they share the text, and ratings for it are pooled.
  *
  * Hooks carry more:
- *   name     the short name the Lyrics tags use for the hook sound
+ *   name     the short name the Lyrics tags use for the hook sound. Never a voice noun (choir,
+ *            chant, vocal, voice): on v6.1 a tag that names one gets one sung in that section
  *   kind     what the hook physically is (hit, line, sample, sped = a pitched-up sample, pad,
  *            noise = a found sound that gets mangled), so
  *            that only treatments that make sense on it are rolled
@@ -54,17 +55,17 @@ const BASE_DOUBLE = [170, 190];
 
 const SHARED_HOOKS = {
   synthBrassChords: { id: 'synth-brass-chords', big: true, kind: 'line', name: 'the synth brass', text: 'slow regal synth brass chords', tags: ['brass'] },
-  lowChoirHits: { id: 'low-choir-hits', big: true, kind: 'hit', name: 'the choir hits', text: 'deep low male choir hits', vocal: true },
-  oneWordVox: { id: 'one-word-vox', kind: 'sample', name: 'the vocal chop', text: 'a one-word vocal sample', vocal: true, voice: 'solo' },
+  lowChoirHits: { id: 'low-choir-hits', big: true, kind: 'hit', name: 'the low hits', text: 'deep low male choir hits', vocal: true },
+  oneWordVox: { id: 'one-word-vox', kind: 'sample', name: 'the chop', text: 'a one-word vocal sample', vocal: true, voice: 'solo' },
   soulLowMids: { id: 'soul-low-mids', kind: 'sample', name: 'the soul sample', text: 'an old soul sample with thick low mids' },
-  workChant: { id: 'work-chant', big: true, kind: 'sample', name: 'the chant', text: 'an old work song chant sample', vocal: true, voice: 'group' },
+  workChant: { id: 'work-chant', big: true, kind: 'sample', name: 'the old sample', text: 'an old work song chant sample', vocal: true, voice: 'group' },
   // Other records from other places (2026-12-15): the owner asked for unique, and a hook that is
   // not a choir, a piano or a bell. None of these wordings has a count in research/11.
   bollywoodStrings: { id: 'bollywood-strings', big: true, kind: 'sample', name: 'the string sample', text: 'a swooping string phrase off an old Bollywood record' },
-  bollywoodVox: { id: 'bollywood-vox', kind: 'sample', name: 'the vocal sample', text: 'an old Bollywood vocal sample', vocal: true, voice: 'solo' },
+  bollywoodVox: { id: 'bollywood-vox', kind: 'sample', name: 'the sample', text: 'an old Bollywood vocal sample', vocal: true, voice: 'solo' },
   arabicStrings: { id: 'arabic-strings', kind: 'sample', name: 'the string sample', text: 'a winding string melody off an old Arabic record' },
   reedRecord: { id: 'reed-record', kind: 'sample', name: 'the reed sample', text: 'a nasal reed pipe phrase off an old Turkish record' },
-  operaNote: { id: 'opera-note', kind: 'sample', name: 'the opera sample', text: 'an old opera sample of one long held note', vocal: true, voice: 'solo', weight: 0.6 },
+  operaNote: { id: 'opera-note', kind: 'sample', name: 'the long note', text: 'an old opera sample of one long held note', vocal: true, voice: 'solo', weight: 0.6 },
 };
 
 /** Moods more than one sound uses (the same id must carry the same text). */
@@ -126,7 +127,7 @@ const SOUNDS = [
       { id: 'string-hits', big: true, kind: 'hit', name: 'the string hits', text: 'orchestral string hits' },
       SHARED_HOOKS.lowChoirHits,
       SHARED_HOOKS.oneWordVox,
-      { id: 'shout-hit', big: true, kind: 'hit', name: 'the shout', text: 'a two-word shout sample hit like a drum', vocal: true },
+      { id: 'shout-hit', big: true, kind: 'hit', name: 'the hit', text: 'a two-word shout sample hit like a drum', vocal: true },
       { id: 'eerie-low-piano', kind: 'line', name: 'the piano loop', text: 'an eerie low piano loop of three notes', needs: 'grim' },
       { id: 'organ-climb', kind: 'line', name: 'the organ line', text: 'an eerie minor organ line climbing five notes', needs: 'grim' },
       { id: 'dark-bells', kind: 'line', name: 'the bell melody', text: 'a dark bell melody of four notes', needs: 'grim' },
@@ -179,7 +180,7 @@ const SOUNDS = [
       { id: 'soul-vox-up', big: true, kind: 'sped', name: 'the soul chop', text: 'a pitched-up soul vocal sample', vocal: true, voice: 'solo' },
       { id: 'soul-strings-up', big: true, kind: 'sped', name: 'the string sample', text: 'a pitched-up soul string sample' },
       { id: 'soul-strings-keys', big: true, kind: 'sample', name: 'the soul sample', text: 'a 1970s soul sample of strings and keys' },
-      { id: 'soul-choir', big: true, kind: 'sample', name: 'the choir chop', text: 'a soul choir sample', vocal: true, voice: 'group' },
+      { id: 'soul-choir', big: true, kind: 'sample', name: 'the soul chop', text: 'a soul choir sample', vocal: true, voice: 'group' },
       { id: 'soul-piano', kind: 'sample', name: 'the piano chop', text: 'a soul piano sample' },
       { id: 'soul-last-bar', kind: 'sample', name: 'the soul loop', text: 'the last bar of an old soul song looped so it hangs' },
       SHARED_HOOKS.lowChoirHits,
@@ -242,12 +243,12 @@ const SOUNDS = [
       SHARED_MOODS.cockyGrinning,
     ],
     hooks: [
-      { id: 'chant', big: true, kind: 'sample', name: 'the chant', text: 'a wordless male chant sample', vocal: true },
-      { id: 'old-choir', big: true, kind: 'sample', name: 'the choir sample', text: 'an old choir sample', vocal: true, voice: 'group' },
-      { id: 'eastern-choir', big: true, kind: 'sample', name: 'the choir sample', text: 'an old Eastern European choir sample', vocal: true, voice: 'group' },
+      { id: 'chant', big: true, kind: 'sample', name: 'the sample', text: 'a wordless male chant sample', vocal: true },
+      { id: 'old-choir', big: true, kind: 'sample', name: 'the old sample', text: 'an old choir sample', vocal: true, voice: 'group' },
+      { id: 'eastern-choir', big: true, kind: 'sample', name: 'the old sample', text: 'an old Eastern European choir sample', vocal: true, voice: 'group' },
       SHARED_HOOKS.operaNote,
       { id: 'old-strings-record', big: true, kind: 'sample', name: 'the string sample', text: 'a string phrase sampled off an old record' },
-      { id: 'eerie-choir-hits', big: true, kind: 'hit', name: 'the choir hits', text: 'low eerie choir hits', vocal: true, needs: 'grim' },
+      { id: 'eerie-choir-hits', big: true, kind: 'hit', name: 'the low hits', text: 'low eerie choir hits', vocal: true, needs: 'grim' },
       SHARED_HOOKS.oneWordVox,
       { id: 'cold-bell', kind: 'line', name: 'the bell', text: 'a single cold bell note with a long dark tail', needs: 'grim' },
       { id: 'detuned-piano', kind: 'line', name: 'the piano figure', text: 'a detuned low piano figure of two notes' },
@@ -313,8 +314,8 @@ const SOUNDS = [
       { id: 'muffled-piano', kind: 'line', name: 'the piano loop', text: 'a muffled piano loop heard from the next room', treated: true },
       { id: 'piano-note', kind: 'hit', name: 'the piano note', text: 'one low piano note with a long tail' },
       { id: 'dark-pad', kind: 'pad', name: 'the pad', text: 'a muffled synth pad holding two chords', treated: true },
-      { id: 'choir-wall', kind: 'pad', name: 'the choir', text: 'a pitched-down choir pad heard through a wall', vocal: true, treated: true, voice: 'group' },
-      { id: 'vox-smear', kind: 'pad', name: 'the vocal sample', text: 'a pitched-down vocal sample smeared into a pad', vocal: true, treated: true, voice: 'solo' },
+      { id: 'choir-wall', kind: 'pad', name: 'the pad', text: 'a pitched-down choir pad heard through a wall', vocal: true, treated: true, voice: 'group' },
+      { id: 'vox-smear', kind: 'pad', name: 'the pad', text: 'a pitched-down vocal sample smeared into a pad', vocal: true, treated: true, voice: 'solo' },
       { id: 'lonely-bell', kind: 'line', name: 'the bell', text: 'a lonely bell melody of few notes' },
       { id: 'buzz-synth', kind: 'line', name: 'the synth line', text: 'a thin buzzing synth line stepping down three notes' },
       { id: 'soul-murmur', kind: 'pad', name: 'the soul sample', text: 'an old soul sample filtered down to a murmur', treated: true },
@@ -398,7 +399,7 @@ const SOUNDS = [
       { id: 'glass-smash', kind: 'noise', name: 'the glass smash', text: 'a glass smash sample' },
       { id: 'basketball', kind: 'noise', name: 'the basketball', text: 'a basketball dribble sample' },
       { id: 'mouth-clicks', kind: 'noise', name: 'the mouth clicks', text: 'tongue clicks and mouth pops', vocal: true },
-      { id: 'baby-coo', kind: 'noise', name: 'the baby coo', text: 'a baby coo sample', vocal: true },
+      { id: 'baby-coo', kind: 'noise', name: 'the coo', text: 'a baby coo sample', vocal: true },
       { id: 'cackle', kind: 'noise', name: 'the cackle', text: 'a cackling laugh sample', vocal: true },
       { id: 'dry-cough', kind: 'noise', name: 'the cough', text: 'a dry cough sample', vocal: true },
     ],
@@ -410,9 +411,12 @@ const SOUNDS = [
       SHARED_SIGNATURES.oneLoop,
     ],
     model: 'wild',
+    // The owner (2026-12-16): every Odd take stops at about 50 seconds. About half its rolls now
+    // take a ten-section form that states eight bars a section (`long` in STRUCTURES).
+    tags: ['long'],
     sparseBias: 0.5,
     percShare: 1,
-    structureBias: { 'one-loop': 3 },
+    structureBias: { 'one-loop': 1.5 },
     exclude: ['piano', 'bells'],
     sliders: { weirdness: [60, 75], styleInfluence: [68, 78] },
   },
@@ -459,7 +463,7 @@ const SOUNDS = [
     ],
     hooks: [
       { id: 'rnb-vox-down', kind: 'sample', name: 'the R&B sample', text: 'a pitched-down R&B vocal sample', vocal: true, voice: 'solo' },
-      { id: 'rnb-vox-up', kind: 'sped', name: 'the vocal chop', text: 'a pitched-up R&B vocal chop', vocal: true, voice: 'solo' },
+      { id: 'rnb-vox-up', kind: 'sped', name: 'the chop', text: 'a pitched-up R&B vocal chop', vocal: true, voice: 'solo' },
       { id: 'slow-jam', kind: 'sample', name: 'the slow jam sample', text: 'an old slow jam sample filtered until it sounds underwater', treated: true },
       { id: 'underwater-pad', kind: 'pad', name: 'the pad', text: 'a hazy underwater synth pad holding four slow chords', treated: true },
       { id: 'filtered-keys', kind: 'line', name: 'the keys', text: 'soft filtered keys playing a sad four-chord loop', treated: true },
@@ -467,7 +471,7 @@ const SOUNDS = [
       { id: 'glassy-bells', kind: 'line', name: 'the bell line', text: 'a soft glassy bell melody of five notes' },
       { id: 'harp-record', kind: 'sample', name: 'the harp sample', text: 'a harp phrase sampled off an old record' },
       { id: 'crying-synth', kind: 'line', name: 'the synth lead', text: 'a thin crying synth lead bending between notes', weight: 0.7 },
-      { id: 'voice-pad', kind: 'pad', name: 'the voice pad', text: "a woman's high wordless voice stretched into a soft pad", vocal: true, treated: true },
+      { id: 'voice-pad', kind: 'pad', name: 'the pad', text: "a woman's high wordless voice stretched into a soft pad", vocal: true, treated: true },
       SHARED_HOOKS.oneWordVox,
     ],
     signatures: [
