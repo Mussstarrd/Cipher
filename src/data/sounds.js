@@ -43,7 +43,9 @@
  *
  * `drums: 'busy'` fixes a sound's drums unless the roll asks otherwise, `timingShare` overrides
  * how often a roll says its drums sit off the grid, and `bias` multiplies the weight of named
- * entries in a shared pool (`{ timing: { 'drag-snap': 3 } }`). The Twitch pad uses all three.
+ * entries in a shared pool (`{ timing: { 'drag-snap': 3 } }`; a zero switches the entry off for
+ * the sound). `edits` is a pool of the sound's own: how the sample breaks (skips, stutters,
+ * digital errors), one on every roll. The Twitch pad uses all four.
  *
  * `anthemShare` is how often a roll of the sound comes out as an anthem when nobody asked for one;
  * `percShare` overrides how often a roll carries an odd percussion sound.
@@ -72,7 +74,9 @@ const SHARED_HOOKS = {
   // The owner's reference for the Twitch pad (2026-12-18, research/12) is built on a chopped 1970
   // record from Japan. Said as a kind of record, never as the record.
   japanRecord: { id: 'japan-record', kind: 'sample', name: 'the old sample', text: 'a phrase off an old 1970s Japanese record' },
-  japanVox: { id: 'japan-vox', kind: 'sample', name: 'the sample', text: 'a vocal sample off an old 1970s Japanese record', vocal: true, voice: 'solo' },
+  japanStrings: { id: 'japan-strings', kind: 'sample', name: 'the string sample', text: 'a string phrase off an old 1970s Japanese record' },
+  soulStringsUp: { id: 'soul-strings-up', big: true, kind: 'sped', name: 'the string sample', text: 'a pitched-up soul string sample' },
+  lowPianoRecord: { id: 'low-piano-record', kind: 'sample', name: 'the piano sample', text: 'two low piano chords sampled off an old record' },
   easternChoir: { id: 'eastern-choir', big: true, kind: 'sample', name: 'the old sample', text: 'an old Eastern European choir sample', vocal: true, voice: 'group' },
   oldStringsRecord: { id: 'old-strings-record', big: true, kind: 'sample', name: 'the string sample', text: 'a string phrase sampled off an old record' },
   operaNote: { id: 'opera-note', kind: 'sample', name: 'the long note', text: 'an old opera sample of one long held note', vocal: true, voice: 'solo', weight: 0.6 },
@@ -191,7 +195,7 @@ const SOUNDS = [
     ],
     hooks: [
       { id: 'soul-vox-up', big: true, kind: 'sped', name: 'the soul chop', text: 'a pitched-up soul vocal sample', vocal: true, voice: 'solo' },
-      { id: 'soul-strings-up', big: true, kind: 'sped', name: 'the string sample', text: 'a pitched-up soul string sample' },
+      SHARED_HOOKS.soulStringsUp,
       { id: 'soul-strings-keys', big: true, kind: 'sample', name: 'the soul sample', text: 'a 1970s soul sample of strings and keys' },
       { id: 'soul-choir', big: true, kind: 'sample', name: 'the soul chop', text: 'a soul choir sample', vocal: true, voice: 'group' },
       { id: 'soul-piano', kind: 'sample', name: 'the piano chop', text: 'a soul piano sample' },
@@ -199,7 +203,7 @@ const SOUNDS = [
       SHARED_HOOKS.lowChoirHits,
       SHARED_HOOKS.soulLowMids,
       { id: 'soul-60s-strings', kind: 'sample', name: 'the string sample', text: 'a 1960s soul sample of weeping strings' },
-      { id: 'low-piano-record', kind: 'sample', name: 'the piano sample', text: 'two low piano chords sampled off an old record' },
+      SHARED_HOOKS.lowPianoRecord,
       SHARED_HOOKS.workChant,
       SHARED_HOOKS.operaNote,
       { id: 'string-climb', big: true, kind: 'line', name: 'the string line', text: 'a climbing string melody of four notes' },
@@ -507,16 +511,26 @@ const SOUNDS = [
     // much (a far-off old record, chopped, over southern drums) plus what the owner asked for on
     // top: drums that are always busy, a timing phrase on every roll, weighted toward the ones
     // that leave the beat and come back to it. No dark mood. All of it unproven.
+    //
+    // The owner on the first takes (2026-12-18, later): a run of kicks on the fourth beat of every
+    // fourth bar, voice samples nobody asked for, and not enough "glitch in the Matrix". So:
+    // every phrase that describes kicks bunching up into the beat is switched off here (bias 0),
+    // no hook is a voice, the drum loop is said to be the same in every bar, and every roll
+    // carries an edit: the sample skipping, stuttering or breaking like a damaged file. The
+    // breaking is done to the sample, never to the drums, so it does not read as a drum fill.
     id: 'twitch',
     name: 'Twitch',
-    tagline: 'Twitch: a chopped far-off record over drums that slip off the beat and snap back',
+    tagline: 'Twitch: a chopped far-off record that skips and stutters over drums that drag and snap back',
     weight: 1,
     drums: 'busy',
     timingShare: 1,
     bias: {
-      timing: { 'drag-snap': 3, 'lean-catch': 3, 'kick-early': 2, 'twitch-kick': 2, 'third-early': 2 },
+      timing: { 'drag-snap': 3, 'lean-catch': 3, 'third-early': 2, 'kick-early': 0, 'twitch-kick': 0 },
       snare: { twitch: 2, 'military-twitch': 1.5 },
-      feel: { 'kick-skips': 2, 'stutter-step': 2, 'threes-over-four': 2, 'kick-pairs': 1.5 },
+      feel: { 'kick-skips': 0, 'stutter-step': 0, 'kick-pairs': 0, 'hook-between': 2, 'empty-strong-beat': 2, 'late-808': 1.5 },
+      steady: { 'same-pattern': 3 },
+      bass: { 'glide-808': 2.5 },
+      mix: { raw: 2.5 },
     },
     scenes: [
       { id: 'atl-sample', text: 'Atlanta sample trap' },
@@ -537,6 +551,8 @@ const SOUNDS = [
       { id: 'minor-bittersweet', text: 'bittersweet minor key' },
       { id: 'minor-proud', text: 'proud minor key' },
     ],
+    // "Nasty" is the owner's word (a beat that gives you "a nasty face"); it has no count in
+    // research/11 and sits in this one pool only.
     moods: [
       SHARED_MOODS.restlessSharp,
       SHARED_MOODS.cockyGrinning,
@@ -544,33 +560,39 @@ const SOUNDS = [
       SHARED_MOODS.slyPrecise,
       SHARED_MOODS.mischievousQuick,
       { id: 'jittery-sure', text: 'jittery and sure of itself' },
+      { id: 'nasty-heavy', text: 'nasty and heavy', weight: 1.5 },
+      { id: 'gritty-heavy', text: 'gritty and heavy' },
     ],
-    // A sampled voice is not described here (no `voice`): the field is already long with a timing
-    // phrase on every roll, and a described voice is the likeliest thing to come back as a singer.
-    // Without one the hook takes a register instead, so a voice chop is pitched up or down.
+    // No hook here is a voice: the owner heard voice samples on this pad and did not want them.
     hooks: [
       { ...SHARED_HOOKS.japanRecord, weight: 2 },
-      { ...SHARED_HOOKS.japanVox, weight: 2 },
+      SHARED_HOOKS.japanStrings,
       SHARED_HOOKS.bollywoodStrings,
-      SHARED_HOOKS.bollywoodVox,
       SHARED_HOOKS.arabicStrings,
       SHARED_HOOKS.reedRecord,
       SHARED_HOOKS.oldStringsRecord,
-      SHARED_HOOKS.soulLowMids,
-      SHARED_HOOKS.easternChoir,
-      SHARED_HOOKS.operaNote,
-      SHARED_HOOKS.workChant,
-      SHARED_HOOKS.oneWordVox,
-    ].map((hook) => ({ ...hook, voice: undefined })),
+      SHARED_HOOKS.lowPianoRecord,
+      SHARED_HOOKS.soulStringsUp,
+    ],
+    // How the sample is chopped and how it breaks, in one phrase that takes the place of the
+    // shared treatment. "Glitch" is a banned word (it brings EDM), so each entry says what happens
+    // instead. Nothing here is tied to a bar count: "every fourth bar" stages a fill.
+    edits: [
+      { id: 'stuck-disc', text: 'chopped so it skips and repeats like a stuck disc' },
+      { id: 'freeze-mid-note', text: 'chopped and frozen mid-note by sudden digital stutters' },
+      { id: 'corrupt-pitch', text: 'chopped and jumping pitch mid-note like a corrupted file' },
+      { id: 'crush-errors', text: 'chopped and bitten by bit-crushed digital errors' },
+      { id: 'machine-repeats', text: 'chopped into rapid machine-like repeats' },
+      { id: 'beat-cuts-out', text: 'chopped so the whole beat cuts to silence for an instant' },
+    ],
     signatures: [
       { id: 'chops-jump-back', text: 'the chops land between the beats then jump back onto the one' },
-      { id: 'loop-trips', text: 'the loop trips over itself once a bar and recovers' },
       { id: 'drums-cut-sample', text: 'the drums cut the sample down each time they hit' },
       { id: 'hook-in-gaps', text: 'the hook sits in the gaps of the kick' },
       { id: '808-own-rhythm', text: 'the 808 plays its own rhythm against the kick' },
       SHARED_SIGNATURES.oneLoop,
     ],
-    exclude: ['J-pop', 'anime'],
+    exclude: ['J-pop', 'vocal chops'],
     sliders: { weirdness: [50, 62], styleInfluence: [70, 80] },
   },
 ];

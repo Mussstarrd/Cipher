@@ -120,9 +120,11 @@ test('a sample hook says what the sample feels like, and a sampled voice says wh
     const b = generate({ sound, seed });
     const hook = SOUNDS.find((s) => s.id === sound).hooks.find((h) => h.id === b.picks.hook);
     const isSample = hook.kind === 'sample' || hook.kind === 'sped' || !!hook.voice;
-    assert.equal(!!b.picks.emotion, isSample, b.style);
+    // On Twitch the feeling is an extra that gives way when the field is long.
+    if (sound === 'twitch') assert.ok(isSample || !b.picks.emotion, b.style);
+    else assert.equal(!!b.picks.emotion, isSample, b.style);
     assert.equal(!!b.picks.voice, !!hook.voice, b.style);
-    if (!isSample) { assert.doesNotMatch(b.style, /the sample (is|sounds)/); continue; }
+    if (!b.picks.emotion) { assert.doesNotMatch(b.style, /the sample (is|sounds)/); continue; }
     samples += 1;
     assert.match(b.style, hook.voice ? / as the hook, the sample is .+ sounding / : / as the hook, the sample sounds /, b.style);
     emotions.add(b.picks.emotion);
@@ -139,7 +141,9 @@ test('the hook and the snare do not sit in the same place every time', () => {
     const b = generate({ seed });
     const hook = SOUNDS.find((s) => s.id === b.sound.id).hooks.find((h) => h.id === b.picks.hook);
     const fixed = !!hook.voice || shared.STATES_REGISTER.test(hook.text);
-    assert.equal(!!b.picks.register, !fixed, b.style);
+    // (Twitch gives the register up in the very rare roll whose fixed parts alone run long.)
+    if (b.sound.id === 'twitch') assert.ok(!fixed || !b.picks.register, b.style);
+    else assert.equal(!!b.picks.register, !fixed, b.style);
     if (b.picks.register) {
       const text = shared.REGISTERS.find((r) => r.id === b.picks.register).text;
       assert.ok(b.style.includes(`${hook.text} ${text} as the hook`), b.style);
@@ -370,11 +374,15 @@ test('plain drums: one hit per drum, no bursts or stumbles, no odd percussion; r
 });
 
 // The owner (2026-12-18): "a twitchy, offbeat but on beat again, syncopated anomaly rendition" of one record.
-test('the Twitch pad: a chopped far-off record, busy drums, and a timing phrase on every roll', () => {
+// And on the first takes: kick runs on the fourth beat of the fourth bar, voice samples, and not enough "glitch".
+test('the Twitch pad: a chopped far-off record that breaks, busy drums, a timing phrase and an edit on every roll', () => {
   const shared = require('../src/data/shared');
+  const twitch = SOUNDS.find((s) => s.id === 'twitch');
+  const KICK_RUNS = /kick jumps in early|double kick|stumbles into|kick skips|doubles up|kicks in tight pairs|stutter-step|trips over itself/;
+  const VOICES = /\b(vocals?|voices?|choirs?|chants?|opera|shouts?|sung|sing(s|ing|er)?)\b/i;
   const N = 1000;
-  let leaveAndReturn = 0, farOff = 0, japan = 0, extraHits = 0;
-  const timings = new Set();
+  let leaveAndReturn = 0, farOff = 0, japan = 0, extraHits = 0, feeling = 0, signature = 0, full = 0, samePattern = 0, steady = 0;
+  const timings = new Set(), edits = new Set();
   for (let seed = 0; seed < N; seed += 1) {
     const b = generate({ sound: 'twitch', seed });
     assert.ok(b.qa.ok, b.qa.errors.join(' | '));
@@ -382,19 +390,47 @@ test('the Twitch pad: a chopped far-off record, busy drums, and a timing phrase 
     assert.ok(b.picks.timing, `no timing phrase\n${b.style}`);
     assert.equal(b.style.split(', ')[4], shared.TIMINGS.find((t) => t.id === b.picks.timing).text, b.style);
     timings.add(b.picks.timing);
-    if (['drag-snap', 'lean-catch', 'kick-early', 'twitch-kick', 'third-early'].includes(b.picks.timing)) leaveAndReturn += 1;
-    if (/Japanese|Bollywood|Arabic|Turkish|Eastern European/.test(b.style)) farOff += 1;
+    if (['drag-snap', 'lean-catch', 'third-early'].includes(b.picks.timing)) leaveAndReturn += 1;
+    // Nothing describes kicks bunching up into the beat, and nothing is a voice.
+    assert.doesNotMatch(b.style, KICK_RUNS);
+    assert.doesNotMatch(b.style, VOICES);
+    assert.doesNotMatch(b.lyrics, VOICES);
+    assert.equal(b.hook.vocal, false);
+    assert.match(b.exclude, /^vocals, singing, humming, drum fills.*, J-pop, vocal chops$/);
+    // The edit: how the sample is chopped and how it breaks, in place of the shared treatment.
+    const edit = twitch.edits.find((e) => e.id === b.picks.edit);
+    assert.ok(edit && b.style.includes(`, ${edit.text}, `), b.style);
+    assert.ok(b.style.indexOf(edit.text) > b.style.indexOf(' as the hook'), b.style);
+    assert.equal(b.picks.treatment, undefined);
+    edits.add(edit.id);
+    if (/Japanese|Bollywood|Arabic|Turkish/.test(b.style)) farOff += 1;
     if (/Japanese/.test(b.style)) japan += 1;
     if (EXTRA_HITS.test(b.style)) extraHits += 1;
+    if (b.picks.emotion) feeling += 1;
+    if (b.density === 'full') { full += 1; if (b.picks.signature) signature += 1; }
+    if (b.picks.steady) { steady += 1; if (b.picks.steady === 'same-pattern') samePattern += 1; }
     assert.ok(!GRIM_WORDS.test(b.style), b.style);
-    assert.match(b.exclude, /, J-pop, anime$/);
     assert.equal(b.settings.model, SUNO.models.default);
   }
-  assert.ok(leaveAndReturn > N * 0.7, `${leaveAndReturn}/${N} leave the beat and come back`);
-  assert.ok(timings.size >= 6, `${timings.size} timings`);
-  assert.ok(farOff > N * 0.5 && japan > N * 0.2, `${farOff} far-off records, ${japan} Japanese`);
-  assert.ok(extraHits > N * 0.8, `${extraHits}/${N} ask for extra hits`);
-  // The page's Drums switch still wins, and the voice switch still removes the sampled voices.
+  assert.ok(leaveAndReturn > N * 0.55, `${leaveAndReturn}/${N} leave the beat and come back`);
+  assert.ok(timings.size >= 6 && !timings.has('kick-early') && !timings.has('twitch-kick'), [...timings].join(' '));
+  assert.equal(edits.size, twitch.edits.length);
+  assert.ok(farOff > N * 0.55 && japan > N * 0.25, `${farOff} far-off records, ${japan} Japanese`);
+  assert.ok(extraHits > N * 0.6, `${extraHits}/${N} ask for extra hits`);
+  assert.ok(feeling > N * 0.3 && signature > full * 0.5, `${feeling} feelings, ${signature}/${full} signatures`);
+  assert.ok(samePattern > steady * 0.5, `${samePattern}/${steady} say the pattern is the same in every bar`);
+  // Every edit is a chop of the sample, never a word for the drums.
+  for (const e of twitch.edits) assert.ok(/^chopped /.test(e.text) && !/drum|kick|snare|hat|bar\b/.test(e.text), e.text);
+  // The page's Drums switch still wins.
   assert.equal(generate({ sound: 'twitch', seed: 1, drums: 'plain' }).drums, 'plain');
-  for (let seed = 0; seed < 100; seed += 1) assert.equal(generate({ sound: 'twitch', seed, vocalChops: false }).hook.vocal, false);
+});
+
+test('a sound can switch a shared entry off with a bias of zero', () => {
+  const twitch = SOUNDS.find((s) => s.id === 'twitch');
+  const off = Object.entries(twitch.bias).flatMap(([slot, ids]) => Object.entries(ids).filter(([, w]) => w === 0).map(([id]) => `${slot}:${id}`));
+  assert.ok(off.length >= 5, off.join(' '));
+  for (let seed = 0; seed < 600; seed += 1) {
+    const b = generate({ sound: 'twitch', seed });
+    for (const key of off) { const [slot, id] = key.split(':'); assert.notEqual(b.picks[slot], id, `${key}\n${b.style}`); }
+  }
 });

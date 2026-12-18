@@ -7,7 +7,7 @@
  *   scene, tempo and feel, the head nod, the off-grid timing (most rolls), key colour with its
  *   tonic, mood, the anthem line (anthem rolls),
  *   "instrumental", the hook with its register, who and what the sample is (sample hooks), its treatment, the
- *   signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd percussion
+ *   edit (how the sample breaks, on a sound that has edits), the signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd percussion
  *   sound (some rolls), hats, space, mix.
  */
 const { createRng } = require('../core/rng');
@@ -40,6 +40,7 @@ function renderStyle(recipe) {
     `${p.hook.text}${p.register ? ` ${p.register.text}` : ''} as the hook`,
     sampleCharacter(p),
     p.treatment && p.treatment.text,
+    p.edit && p.edit.text,
     p.signature && p.signature.text,
     p.structure.styleNote,
     p.bass.text,

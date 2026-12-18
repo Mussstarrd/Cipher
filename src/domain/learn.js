@@ -12,11 +12,11 @@
 /** Why a take was rejected, and which slots of the recipe that reason points at. */
 const REASONS = {
   jazzy: { label: 'Jazzy or funky', blames: ['hook', 'scene', 'signature', 'colour'] },
-  edm: { label: 'EDM or techno', blames: ['hook', 'scene', 'hats', 'mix'] },
+  edm: { label: 'EDM or techno', blames: ['hook', 'scene', 'hats', 'mix', 'edit'] },
   pop: { label: 'Pop or Disney', blames: ['hook', 'register', 'scene', 'colour', 'mood', 'emotion', 'anthem'] },
-  fills: { label: 'Fills, lead-ins, scratches', blames: ['drums', 'structure', 'steady', 'hats', 'feel', 'snare', 'perc', 'timing'] },
-  generic: { label: 'Generic, heard it before', blames: ['hook', 'register', 'voice', 'emotion', 'treatment', 'signature', 'feel', 'perc', 'snarePitch'] },
-  busy: { label: 'Too busy, no space', blames: ['density', 'drums', 'space', 'hats', 'signature', 'perc'] },
+  fills: { label: 'Fills, lead-ins, scratches', blames: ['drums', 'structure', 'steady', 'hats', 'feel', 'snare', 'perc', 'timing', 'edit'] },
+  generic: { label: 'Generic, heard it before', blames: ['hook', 'register', 'voice', 'emotion', 'treatment', 'signature', 'feel', 'perc', 'snarePitch', 'edit'] },
+  busy: { label: 'Too busy, no space', blames: ['density', 'drums', 'space', 'hats', 'signature', 'perc', 'edit'] },
   drums: { label: 'Weak drums', blames: ['drums', 'kick', 'snare', 'snarePitch', 'mix', 'feel', 'timing'] },
   nonod: { label: 'No head nod', blames: ['nod', 'timing', 'feel', 'tempo', 'kick', 'snare'] },
   vocals: { label: 'Singing or rapping', blames: ['hook', 'voice'] },

@@ -9,12 +9,12 @@ const shared = require('../data/shared');
 
 const SLOT_LABELS = {
   sound: 'Sound', density: 'Density', drums: 'Drums', scene: 'Scene', tempo: 'Tempo', colour: 'Key colour', mood: 'Mood',
-  nod: 'Head nod', anthem: 'Anthem', hook: 'Hook', register: 'Hook register', snarePitch: 'Snare tuning', voice: 'Sampled voice', emotion: 'Sample feeling', treatment: 'Treatment', timing: 'Timing', signature: 'Signature', structure: 'Structure', bass: 'Bass',
+  nod: 'Head nod', anthem: 'Anthem', hook: 'Hook', register: 'Hook register', snarePitch: 'Snare tuning', voice: 'Sampled voice', emotion: 'Sample feeling', treatment: 'Treatment', edit: 'Edit', timing: 'Timing', signature: 'Signature', structure: 'Structure', bass: 'Bass',
   kick: 'Kick', snare: 'Snare', feel: 'Rhythm', steady: 'Drum loop', perc: 'Percussion', hats: 'Hi-hats', space: 'Space', mix: 'Mix',
 };
 
 /** Slots a sound owns, mapped to the pool name on the sound. */
-const SOUND_POOLS = { scene: 'scenes', tempo: 'tempos', colour: 'colours', mood: 'moods', hook: 'hooks', signature: 'signatures' };
+const SOUND_POOLS = { scene: 'scenes', tempo: 'tempos', colour: 'colours', mood: 'moods', hook: 'hooks', edit: 'edits', signature: 'signatures' };
 /** Slots every sound shares. */
 const SHARED_POOLS = {
   drums: shared.DRUMS, nod: shared.NODS, anthem: shared.ANTHEMS, treatment: shared.TREATMENTS, register: shared.REGISTERS, snarePitch: shared.SNARE_PITCHES, voice: shared.VOICES, emotion: shared.EMOTIONS, timing: shared.TIMINGS, bass: shared.BASS, kick: shared.KICKS, snare: shared.SNARES, feel: shared.FEELS,
@@ -28,7 +28,7 @@ function entries() {
   const rows = SOUNDS.map((s) => ({ slot: 'sound', id: s.id, text: s.name }));
   for (const sound of SOUNDS) {
     for (const [slot, pool] of Object.entries(SOUND_POOLS)) {
-      for (const item of sound[pool]) rows.push({ slot, id: item.id, text: item.text, sound: sound.id });
+      for (const item of sound[pool] || []) rows.push({ slot, id: item.id, text: item.text, sound: sound.id });
     }
   }
   for (const [slot, pool] of Object.entries(SHARED_POOLS)) for (const item of pool) rows.push({ slot, id: item.id, text: item.text });

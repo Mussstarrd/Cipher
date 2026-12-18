@@ -233,3 +233,37 @@ named here only, never in a prompt.
 Open: everything. In particular whether "1970s Japanese record" comes back as J-pop or anime
 music (both are in the pad's Exclude), and whether the timing words come back as the rolls and
 fills the owner already hears. The owner has not yet said what the Plain drums test showed.
+
+## The first Twitch takes: kick fills, voices, not enough breaking (told 2026-12-18, later)
+
+"It's giving me a lot of fourth bar 4th beat bass drum boom boom boom boom bass drum boom boom
+boom boom f fill-ins. Seems like it's injecting vocal boom bat samples I'm not sure why that's
+needed for twitch . And I need some injected glitchiness like freak on a Leash or dreamville or
+whatever that's super glitch in The Matrix give you a nasty face headband"
+
+Read here as: boom-bap-style voice samples, and a beat that makes you screw your face up and bang
+your head. No links or records of these takes were shared, so which rolls they were is not known.
+The references are a late-1990s Korn single and J. Cole's label; both are named here only.
+
+What the prompt had been asking for, read back against that:
+
+- Kick runs. Twitch rolled five shared phrases more often than any other pad, and each one
+  describes kicks bunching up into the beat: "the kick jumps in early then lands dead on the one",
+  "a twitchy double kick that stumbles into the beat", "the kick skips a beat then doubles up",
+  "stutter-step drum pattern", "kicks in tight pairs then a beat of nothing". Plus a signature,
+  "the loop trips over itself once a bar and recovers". A kick run at the end of a phrase is a fair
+  reading of every one of them.
+- Voices. Five of the twelve hooks were sampled voices (a third of rolls by weight, more with the
+  Japanese vocal sample at double weight).
+- Breaking. Nothing on the pad said the sample breaks; the "twitch" was all in the drums.
+
+What followed (all on Twitch only): those five phrases switched off and the signature removed;
+"the same drum pattern in every bar" rolled more; no voice hook, and `vocal chops` in Exclude in
+place of `anime`; an edit on every roll saying how the sample is chopped and how it breaks (a
+stuck disc, digital stutters, a corrupted file, bit-crush errors, machine repeats, the beat
+cutting to silence for an instant), in place of the shared treatment; "nasty and heavy" and
+"gritty and heavy" as moods; the distorted 808 and the gritty mix rolled more.
+
+Open: whether the kick runs were the wording at all (the owner hears fills on other pads too, and
+has not said what the Plain drums switch does to them); whether "stutter" comes back as a fill,
+since published prompts use it that way; whether "digital" and "bit-crushed" pull toward EDM.

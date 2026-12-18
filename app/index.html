@@ -387,7 +387,7 @@ function roll(options = {}) {
 
   const choose = (slot, pool, bias = {}) => {
     if (!pool.length) throw new Error(`roll: the pool for "${slot}" is empty`);
-    return rng.weighted(pool.map((item) => [item, (item.weight || 1) * (bias[item.id] || 1) * learned(slot, item.id)]));
+    return rng.weighted(pool.map((item) => [item, (item.weight || 1) * (bias[item.id] ?? 1) * learned(slot, item.id)]));
   };
 
   const sound = pickSound(options.sound, choose, options.anthem === true);
@@ -397,7 +397,8 @@ function roll(options = {}) {
     || (options.anthem !== false && options.density !== 'sparse' && rng.chance(sound.anthemShare || 0));
   // Plain drums or busy ones (src/data/shared.js DRUMS): asked for, or rolled.
   const drums = options.drums || sound.drums || choose('drums', shared.DRUMS).id;
-  // A sound can lean a shared pool toward some of its entries (`bias` in src/data/sounds.js).
+  // A sound can lean a shared pool toward some of its entries, or switch one off with a zero
+  // (`bias` in src/data/sounds.js).
   const lean = (slot) => (sound.bias && sound.bias[slot]) || {};
   // The mood comes first: a grim one lets the dark-worded scenes, keys, hooks and sample feelings
   // in, and any other mood keeps them out.
@@ -425,11 +426,11 @@ function roll(options = {}) {
     nod,
     mood,
     hook,
-    bass: choose('bass', besideHook(shared.BASS)),
+    bass: choose('bass', besideHook(shared.BASS), lean('bass')),
     kick: choose('kick', besideHook(shared.KICKS)),
     snare: choose('snare', besideHook(shared.SNARES), lean('snare')),
     space: choose('space', shared.SPACES[density]),
-    mix: choose('mix', besideHook(shared.MIXES)),
+    mix: choose('mix', besideHook(shared.MIXES), lean('mix')),
     structure: choose('structure', structures, sound.structureBias),
   };
   // An anthem is direct: the nod and a big hook, and no second rhythmic puzzle. Every other roll
@@ -438,9 +439,13 @@ function roll(options = {}) {
   if (sound.colours.length) parts.colour = choose('colour', besideHook(sound.colours));
   if (anthem) parts.anthem = choose('anthem', shared.ANTHEMS);
   else parts.feel = choose('feel', besideHook(shared.FEELS), lean('feel'));
-  // A hook whose text already says how it is processed takes no treatment.
+  // A hook whose text already says how it is processed takes no treatment; nor does a sound with
+  // edits of its own.
   if (register) parts.register = register;
-  if (!hook.treated) parts.treatment = choose('treatment', besideHook(shared.TREATMENTS).filter((t) => t.fits.includes(hook.kind)));
+  if (!hook.treated && !sound.edits) parts.treatment = choose('treatment', besideHook(shared.TREATMENTS).filter((t) => t.fits.includes(hook.kind)));
+  // A sound with edits (Twitch) says on every roll how the sample is chopped and how it breaks
+  // (skips, stutters, errors); that takes the place of the shared treatment above.
+  if (sound.edits) parts.edit = choose('edit', besideHook(sound.edits));
   // Most rolls say where the snare is tuned, so it is not the same note every time.
   // (Where the timing is a fixed part, the tuning waits its turn among the extras below.)
   const fixedTiming = (sound.timingShare || 0) >= 1;
@@ -448,9 +453,11 @@ function roll(options = {}) {
   if (!fixedTiming) { const pitch = snarePitch(); if (pitch) parts.snarePitch = pitch; }
   // A sample gets a feeling of its own, and a sampled voice gets a person or a group behind it.
   if (hook.voice) parts.voice = choose('voice', shared.VOICES.filter((v) => v.fits.includes(hook.voice)));
-  if (isSample(hook)) parts.emotion = choose('emotion', besideHook(shared.EMOTIONS));
+  // (Where the timing is a fixed part the feeling is an extra too: the field is already long.)
+  const emotion = () => isSample(hook) && choose('emotion', besideHook(shared.EMOTIONS));
+  if (!fixedTiming) { const feeling = emotion(); if (feeling) parts.emotion = feeling; }
   // A beat switch describes its own drums; every other roll says its drums are one loop.
-  if (!parts.structure.styleNote) parts.steady = choose('steady', shared.STEADY);
+  if (!parts.structure.styleNote) parts.steady = choose('steady', shared.STEADY, lean('steady'));
   // A sparse roll is few sounds: it carries no hats and no second idea.
   if (density === 'full') parts.hats = choose('hats', besideHook(shared.HATS));
 
@@ -472,16 +479,16 @@ function roll(options = {}) {
   ];
   if (percShare >= 1) extras.unshift(extras.pop());
   // A sound that always says its timing (Twitch) keeps it whatever the length: it is a fixed
-  // part there, and the snare tuning or the treatment gives way below if the field runs long.
+  // part there, and the sample's feeling and the snare tuning become extras after the rest.
   if (fixedTiming) {
     parts.timing = extras.splice(extras.findIndex(([slot]) => slot === 'timing'), 1)[0][1]();
-    extras.push(['snarePitch', snarePitch]);
+    extras.push(['emotion', emotion], ['snarePitch', snarePitch]);
   }
   for (const [slot, pick] of extras) addIfShort(recipe, slot, pick());
   // The rare roll whose fixed parts alone run long gives up the snare tuning, then the treatment,
   // then (only where the timing is a fixed part and already says how the drums move) the feel
-  // and at the very last the sample's feeling.
-  for (const slot of ['snarePitch', 'treatment', ...(fixedTiming ? ['feel', 'emotion'] : [])]) if (tooLong(recipe)) delete parts[slot];
+  // and at the very last the hook's register.
+  for (const slot of ['snarePitch', 'treatment', ...(fixedTiming ? ['feel', 'register'] : [])]) if (tooLong(recipe)) delete parts[slot];
 
   recipe.picks = { sound: sound.id, density, drums };
   for (const [slot, item] of Object.entries(parts)) recipe.picks[slot] = item.id;
@@ -623,7 +630,9 @@ module.exports = { createRng, toSeed, randomSeed };
  *
  * `drums: 'busy'` fixes a sound's drums unless the roll asks otherwise, `timingShare` overrides
  * how often a roll says its drums sit off the grid, and `bias` multiplies the weight of named
- * entries in a shared pool (`{ timing: { 'drag-snap': 3 } }`). The Twitch pad uses all three.
+ * entries in a shared pool (`{ timing: { 'drag-snap': 3 } }`; a zero switches the entry off for
+ * the sound). `edits` is a pool of the sound's own: how the sample breaks (skips, stutters,
+ * digital errors), one on every roll. The Twitch pad uses all four.
  *
  * `anthemShare` is how often a roll of the sound comes out as an anthem when nobody asked for one;
  * `percShare` overrides how often a roll carries an odd percussion sound.
@@ -652,7 +661,9 @@ const SHARED_HOOKS = {
   // The owner's reference for the Twitch pad (2026-12-18, research/12) is built on a chopped 1970
   // record from Japan. Said as a kind of record, never as the record.
   japanRecord: { id: 'japan-record', kind: 'sample', name: 'the old sample', text: 'a phrase off an old 1970s Japanese record' },
-  japanVox: { id: 'japan-vox', kind: 'sample', name: 'the sample', text: 'a vocal sample off an old 1970s Japanese record', vocal: true, voice: 'solo' },
+  japanStrings: { id: 'japan-strings', kind: 'sample', name: 'the string sample', text: 'a string phrase off an old 1970s Japanese record' },
+  soulStringsUp: { id: 'soul-strings-up', big: true, kind: 'sped', name: 'the string sample', text: 'a pitched-up soul string sample' },
+  lowPianoRecord: { id: 'low-piano-record', kind: 'sample', name: 'the piano sample', text: 'two low piano chords sampled off an old record' },
   easternChoir: { id: 'eastern-choir', big: true, kind: 'sample', name: 'the old sample', text: 'an old Eastern European choir sample', vocal: true, voice: 'group' },
   oldStringsRecord: { id: 'old-strings-record', big: true, kind: 'sample', name: 'the string sample', text: 'a string phrase sampled off an old record' },
   operaNote: { id: 'opera-note', kind: 'sample', name: 'the long note', text: 'an old opera sample of one long held note', vocal: true, voice: 'solo', weight: 0.6 },
@@ -771,7 +782,7 @@ const SOUNDS = [
     ],
     hooks: [
       { id: 'soul-vox-up', big: true, kind: 'sped', name: 'the soul chop', text: 'a pitched-up soul vocal sample', vocal: true, voice: 'solo' },
-      { id: 'soul-strings-up', big: true, kind: 'sped', name: 'the string sample', text: 'a pitched-up soul string sample' },
+      SHARED_HOOKS.soulStringsUp,
       { id: 'soul-strings-keys', big: true, kind: 'sample', name: 'the soul sample', text: 'a 1970s soul sample of strings and keys' },
       { id: 'soul-choir', big: true, kind: 'sample', name: 'the soul chop', text: 'a soul choir sample', vocal: true, voice: 'group' },
       { id: 'soul-piano', kind: 'sample', name: 'the piano chop', text: 'a soul piano sample' },
@@ -779,7 +790,7 @@ const SOUNDS = [
       SHARED_HOOKS.lowChoirHits,
       SHARED_HOOKS.soulLowMids,
       { id: 'soul-60s-strings', kind: 'sample', name: 'the string sample', text: 'a 1960s soul sample of weeping strings' },
-      { id: 'low-piano-record', kind: 'sample', name: 'the piano sample', text: 'two low piano chords sampled off an old record' },
+      SHARED_HOOKS.lowPianoRecord,
       SHARED_HOOKS.workChant,
       SHARED_HOOKS.operaNote,
       { id: 'string-climb', big: true, kind: 'line', name: 'the string line', text: 'a climbing string melody of four notes' },
@@ -1087,16 +1098,26 @@ const SOUNDS = [
     // much (a far-off old record, chopped, over southern drums) plus what the owner asked for on
     // top: drums that are always busy, a timing phrase on every roll, weighted toward the ones
     // that leave the beat and come back to it. No dark mood. All of it unproven.
+    //
+    // The owner on the first takes (2026-12-18, later): a run of kicks on the fourth beat of every
+    // fourth bar, voice samples nobody asked for, and not enough "glitch in the Matrix". So:
+    // every phrase that describes kicks bunching up into the beat is switched off here (bias 0),
+    // no hook is a voice, the drum loop is said to be the same in every bar, and every roll
+    // carries an edit: the sample skipping, stuttering or breaking like a damaged file. The
+    // breaking is done to the sample, never to the drums, so it does not read as a drum fill.
     id: 'twitch',
     name: 'Twitch',
-    tagline: 'Twitch: a chopped far-off record over drums that slip off the beat and snap back',
+    tagline: 'Twitch: a chopped far-off record that skips and stutters over drums that drag and snap back',
     weight: 1,
     drums: 'busy',
     timingShare: 1,
     bias: {
-      timing: { 'drag-snap': 3, 'lean-catch': 3, 'kick-early': 2, 'twitch-kick': 2, 'third-early': 2 },
+      timing: { 'drag-snap': 3, 'lean-catch': 3, 'third-early': 2, 'kick-early': 0, 'twitch-kick': 0 },
       snare: { twitch: 2, 'military-twitch': 1.5 },
-      feel: { 'kick-skips': 2, 'stutter-step': 2, 'threes-over-four': 2, 'kick-pairs': 1.5 },
+      feel: { 'kick-skips': 0, 'stutter-step': 0, 'kick-pairs': 0, 'hook-between': 2, 'empty-strong-beat': 2, 'late-808': 1.5 },
+      steady: { 'same-pattern': 3 },
+      bass: { 'glide-808': 2.5 },
+      mix: { raw: 2.5 },
     },
     scenes: [
       { id: 'atl-sample', text: 'Atlanta sample trap' },
@@ -1117,6 +1138,8 @@ const SOUNDS = [
       { id: 'minor-bittersweet', text: 'bittersweet minor key' },
       { id: 'minor-proud', text: 'proud minor key' },
     ],
+    // "Nasty" is the owner's word (a beat that gives you "a nasty face"); it has no count in
+    // research/11 and sits in this one pool only.
     moods: [
       SHARED_MOODS.restlessSharp,
       SHARED_MOODS.cockyGrinning,
@@ -1124,33 +1147,39 @@ const SOUNDS = [
       SHARED_MOODS.slyPrecise,
       SHARED_MOODS.mischievousQuick,
       { id: 'jittery-sure', text: 'jittery and sure of itself' },
+      { id: 'nasty-heavy', text: 'nasty and heavy', weight: 1.5 },
+      { id: 'gritty-heavy', text: 'gritty and heavy' },
     ],
-    // A sampled voice is not described here (no `voice`): the field is already long with a timing
-    // phrase on every roll, and a described voice is the likeliest thing to come back as a singer.
-    // Without one the hook takes a register instead, so a voice chop is pitched up or down.
+    // No hook here is a voice: the owner heard voice samples on this pad and did not want them.
     hooks: [
       { ...SHARED_HOOKS.japanRecord, weight: 2 },
-      { ...SHARED_HOOKS.japanVox, weight: 2 },
+      SHARED_HOOKS.japanStrings,
       SHARED_HOOKS.bollywoodStrings,
-      SHARED_HOOKS.bollywoodVox,
       SHARED_HOOKS.arabicStrings,
       SHARED_HOOKS.reedRecord,
       SHARED_HOOKS.oldStringsRecord,
-      SHARED_HOOKS.soulLowMids,
-      SHARED_HOOKS.easternChoir,
-      SHARED_HOOKS.operaNote,
-      SHARED_HOOKS.workChant,
-      SHARED_HOOKS.oneWordVox,
-    ].map((hook) => ({ ...hook, voice: undefined })),
+      SHARED_HOOKS.lowPianoRecord,
+      SHARED_HOOKS.soulStringsUp,
+    ],
+    // How the sample is chopped and how it breaks, in one phrase that takes the place of the
+    // shared treatment. "Glitch" is a banned word (it brings EDM), so each entry says what happens
+    // instead. Nothing here is tied to a bar count: "every fourth bar" stages a fill.
+    edits: [
+      { id: 'stuck-disc', text: 'chopped so it skips and repeats like a stuck disc' },
+      { id: 'freeze-mid-note', text: 'chopped and frozen mid-note by sudden digital stutters' },
+      { id: 'corrupt-pitch', text: 'chopped and jumping pitch mid-note like a corrupted file' },
+      { id: 'crush-errors', text: 'chopped and bitten by bit-crushed digital errors' },
+      { id: 'machine-repeats', text: 'chopped into rapid machine-like repeats' },
+      { id: 'beat-cuts-out', text: 'chopped so the whole beat cuts to silence for an instant' },
+    ],
     signatures: [
       { id: 'chops-jump-back', text: 'the chops land between the beats then jump back onto the one' },
-      { id: 'loop-trips', text: 'the loop trips over itself once a bar and recovers' },
       { id: 'drums-cut-sample', text: 'the drums cut the sample down each time they hit' },
       { id: 'hook-in-gaps', text: 'the hook sits in the gaps of the kick' },
       { id: '808-own-rhythm', text: 'the 808 plays its own rhythm against the kick' },
       SHARED_SIGNATURES.oneLoop,
     ],
-    exclude: ['J-pop', 'anime'],
+    exclude: ['J-pop', 'vocal chops'],
     sliders: { weirdness: [50, 62], styleInfluence: [70, 80] },
   },
 ];
@@ -1616,7 +1645,7 @@ module.exports = { SUNO };
  *   scene, tempo and feel, the head nod, the off-grid timing (most rolls), key colour with its
  *   tonic, mood, the anthem line (anthem rolls),
  *   "instrumental", the hook with its register, who and what the sample is (sample hooks), its treatment, the
- *   signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd percussion
+ *   edit (how the sample breaks, on a sound that has edits), the signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd percussion
  *   sound (some rolls), hats, space, mix.
  */
 const { createRng } = require('src/core/rng.js');
@@ -1649,6 +1678,7 @@ function renderStyle(recipe) {
     `${p.hook.text}${p.register ? ` ${p.register.text}` : ''} as the hook`,
     sampleCharacter(p),
     p.treatment && p.treatment.text,
+    p.edit && p.edit.text,
     p.signature && p.signature.text,
     p.structure.styleNote,
     p.bass.text,
@@ -1850,11 +1880,11 @@ module.exports = { DRIFT, NAMES };
 /** Why a take was rejected, and which slots of the recipe that reason points at. */
 const REASONS = {
   jazzy: { label: 'Jazzy or funky', blames: ['hook', 'scene', 'signature', 'colour'] },
-  edm: { label: 'EDM or techno', blames: ['hook', 'scene', 'hats', 'mix'] },
+  edm: { label: 'EDM or techno', blames: ['hook', 'scene', 'hats', 'mix', 'edit'] },
   pop: { label: 'Pop or Disney', blames: ['hook', 'register', 'scene', 'colour', 'mood', 'emotion', 'anthem'] },
-  fills: { label: 'Fills, lead-ins, scratches', blames: ['drums', 'structure', 'steady', 'hats', 'feel', 'snare', 'perc', 'timing'] },
-  generic: { label: 'Generic, heard it before', blames: ['hook', 'register', 'voice', 'emotion', 'treatment', 'signature', 'feel', 'perc', 'snarePitch'] },
-  busy: { label: 'Too busy, no space', blames: ['density', 'drums', 'space', 'hats', 'signature', 'perc'] },
+  fills: { label: 'Fills, lead-ins, scratches', blames: ['drums', 'structure', 'steady', 'hats', 'feel', 'snare', 'perc', 'timing', 'edit'] },
+  generic: { label: 'Generic, heard it before', blames: ['hook', 'register', 'voice', 'emotion', 'treatment', 'signature', 'feel', 'perc', 'snarePitch', 'edit'] },
+  busy: { label: 'Too busy, no space', blames: ['density', 'drums', 'space', 'hats', 'signature', 'perc', 'edit'] },
   drums: { label: 'Weak drums', blames: ['drums', 'kick', 'snare', 'snarePitch', 'mix', 'feel', 'timing'] },
   nonod: { label: 'No head nod', blames: ['nod', 'timing', 'feel', 'tempo', 'kick', 'snare'] },
   vocals: { label: 'Singing or rapping', blames: ['hook', 'voice'] },
@@ -1942,12 +1972,12 @@ const shared = require('src/data/shared.js');
 
 const SLOT_LABELS = {
   sound: 'Sound', density: 'Density', drums: 'Drums', scene: 'Scene', tempo: 'Tempo', colour: 'Key colour', mood: 'Mood',
-  nod: 'Head nod', anthem: 'Anthem', hook: 'Hook', register: 'Hook register', snarePitch: 'Snare tuning', voice: 'Sampled voice', emotion: 'Sample feeling', treatment: 'Treatment', timing: 'Timing', signature: 'Signature', structure: 'Structure', bass: 'Bass',
+  nod: 'Head nod', anthem: 'Anthem', hook: 'Hook', register: 'Hook register', snarePitch: 'Snare tuning', voice: 'Sampled voice', emotion: 'Sample feeling', treatment: 'Treatment', edit: 'Edit', timing: 'Timing', signature: 'Signature', structure: 'Structure', bass: 'Bass',
   kick: 'Kick', snare: 'Snare', feel: 'Rhythm', steady: 'Drum loop', perc: 'Percussion', hats: 'Hi-hats', space: 'Space', mix: 'Mix',
 };
 
 /** Slots a sound owns, mapped to the pool name on the sound. */
-const SOUND_POOLS = { scene: 'scenes', tempo: 'tempos', colour: 'colours', mood: 'moods', hook: 'hooks', signature: 'signatures' };
+const SOUND_POOLS = { scene: 'scenes', tempo: 'tempos', colour: 'colours', mood: 'moods', hook: 'hooks', edit: 'edits', signature: 'signatures' };
 /** Slots every sound shares. */
 const SHARED_POOLS = {
   drums: shared.DRUMS, nod: shared.NODS, anthem: shared.ANTHEMS, treatment: shared.TREATMENTS, register: shared.REGISTERS, snarePitch: shared.SNARE_PITCHES, voice: shared.VOICES, emotion: shared.EMOTIONS, timing: shared.TIMINGS, bass: shared.BASS, kick: shared.KICKS, snare: shared.SNARES, feel: shared.FEELS,
@@ -1961,7 +1991,7 @@ function entries() {
   const rows = SOUNDS.map((s) => ({ slot: 'sound', id: s.id, text: s.name }));
   for (const sound of SOUNDS) {
     for (const [slot, pool] of Object.entries(SOUND_POOLS)) {
-      for (const item of sound[pool]) rows.push({ slot, id: item.id, text: item.text, sound: sound.id });
+      for (const item of sound[pool] || []) rows.push({ slot, id: item.id, text: item.text, sound: sound.id });
     }
   }
   for (const [slot, pool] of Object.entries(SHARED_POOLS)) for (const item of pool) rows.push({ slot, id: item.id, text: item.text });
