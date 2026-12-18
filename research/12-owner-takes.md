@@ -327,3 +327,28 @@ prompt" and v6.1-wild "best for creative exploration and greater variety between
 evidence of ours is the Odd pad on wild: "dope as fuck", and stopping at about 50 seconds. Not
 changed: Odd stays on wild, every other pad on the regular model. Open test: one Twitch block on
 both models.
+
+## High-pitched plucked wire, and too dark (told 2026-12-20)
+
+"Hell no. It's all super high-pitched it just sounds like somebody plucking the highest pitch
+piano chord wire ever or guitar wire or whatever sounds f****** awful needs to be less dark more
+artistic and unique"
+
+No links were shared and the owner did not say which pad; it followed the Twitch rebuild and the
+reference-DNA change to Twitch and Odd, and is read here as Twitch.
+
+What the Twitch prompt had been asking for: metal noises (a pipe clanging, a grate rattling, a
+valve squealing, a dragged chain, a steam hiss) as the hook; "pitched up an octave" or "pitched up
+high and thin" on about four rolls in ten; edits that replay the hook "at five different pitches"
+or bend its pitch; a "metallic hit" as percussion. That is a description of a high plucked wire.
+And for the dark: "phonk" on a third of rolls, "sewer" in the two commonest hooks, "industrial",
+"nasty and heavy", "gritty and heavy", the distorted 808 and the gritty mix rolled more.
+
+What followed (Twitch only): water and hollow sounds that boom in place of the metal; the hook
+never pitched up and pitched down on about eight rolls in ten; slow edits (reverb, a gated pulse,
+stretching, slowing) in place of the pitch ones; no metallic percussion; `piano` and `bells` in
+Exclude; phonk, sewer, industrial and the heavy moods removed; the distorted 808 and gritty mix
+at half weight. Odd was not changed.
+
+Open: whether Odd had the same problem since the reference-DNA change; whether "phonk" was the
+dark or only part of it (the owner asked for it the day before).

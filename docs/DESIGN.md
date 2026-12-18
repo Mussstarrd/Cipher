@@ -37,7 +37,7 @@ A word steers Suno toward the prompts it has appeared in. Several of the owner's
 | military snares | "snappy military snare tuned high", never beside brass | "marching snares" and "drumline" mean brass band; beside brass the word reads the same way |
 | twitching snare | "a quiet second tap right beside each hit" | "glitch" is an EDM word |
 | glitch | what happens to the hook sound: "looped so it skips and repeats like a stuck disc", "frozen mid-hit by sudden digital stutters", "bit-crushed and bitten by digital errors" | "glitch" is an EDM word; done to the hook, never the drums, so it is not a fill |
-| phonk | "sparse experimental phonk", "slow hypnotic phonk" (Twitch only), with `vocal chops` and `cowbell` in Exclude | the owner's word; it travels with cowbell and Memphis vocal chops |
+| phonk | not said (it was on Twitch for one day, 2026-12-19) | it travels with cowbell, Memphis vocal chops and "dark"; the owner heard the pad as too dark |
 | syncopated | "syncopated kick pattern", "kicks in tight pairs then a beat of nothing" | bare "syncopated" is shared with funk; attached to the kick or 808 it is safe |
 | empty space | "lots of empty space", "pockets of silence", "negative space" | all three are in published use |
 | head nod, bounce, step | "a hard head-nod beat", "a kick and snare knock you nod to", "the snare dead on every two and four" | "knock" is published trap wording and "head-nod" the boom bap word; "bounce" appears in party and pop prompts and stays banned |
@@ -111,6 +111,18 @@ To make room, the sample's feeling is an extra on this pad (about four rolls in 
 - Kept: busy drums, the timing phrase on every roll, the kick-run phrases switched off, the distorted 808 and gritty mix rolled more, no dark mood.
 
 Risks: phonk may bring the voices straight back, or a cowbell, or drift toward the EDM kind of phonk; a found sound with no key may come back as plain noise with no hook in it; and the pad now overlaps Odd (the difference is the palette, the timing phrase, the sparseness and the default model).
+
+**Twitch, fourth pass** (owner, 2026-12-20: "Hell no. It's all super high-pitched it just sounds like somebody plucking the highest pitch piano chord wire ever or guitar wire or whatever sounds fucking awful needs to be less dark more artistic and unique"). The third pass asked for metal (a pipe clanging, a grate rattling, a valve squealing, a chain, a steam hiss), let the hook be "pitched up an octave" or "pitched up high and thin" on four rolls in ten, and had edits that replay it "at five different pitches" or bend its pitch. A metal clang, pitched up and replayed as a pattern, is a plucked wire: the prompt described what the owner heard. And nearly every roll carried a dark word of some kind: "phonk", "sewer", "industrial", "nasty and heavy", "gritty and heavy", the distorted 808, the gritty mix.
+
+- *The palette* is water and hollow things that boom: water dripping in a stone tunnel and a big rusty pipe "struck so it booms" (three times the weight of the rest), a shuddering pipe, wind through a hollow pipe, draining and rushing and bubbling water, a struck water tank, a thumped oil barrel, a foghorn. Nothing clangs, rattles, squeals or hisses.
+- *The register* is never up: `up-octave` and `high-thin` are switched off on the pad, and about eight rolls in ten pitch the hook down.
+- *The edits* are slow ones (drenched in reverb and looped, reverbed then gated into a slow pulse, stretched until it drones, slowed until it rises and falls) beside the stuck disc, the digital stutter and the blunt four-hit figure. The two that named pitches are gone, and so is the bit-crush.
+- *The percussion*: the shared "metallic hit" is switched off here.
+- *The dark* is out: no phonk scene, no "sewer" or "industrial", no heavy, nasty or gritty mood (three of the eight moods are "hypnotic and ..."), and the distorted 808 and the gritty mix are at half weight instead of two and a half times.
+- *Exclude* is `piano` and `bells`, as on Odd.
+- No word a mouth makes (moan, groan, breathe, gulp, hum) is on the pad: it has come back with voices once already.
+
+"More artistic and unique" is not something a word list can promise. What the pad has for it is what Odd has, the one pad the owner calls art: a hook nobody else uses, and a strange thing done to it. Unproven. If it is still thin or high, the next suspect is the found sound itself, and the test is the same block with a plain low instrument in its place.
 
 **The reference DNA on Twitch and Odd** (owner, 2026-12-19: "the twitch one and or the odd needs to have DNA from" two records by one artist, named in research/12). What could be sourced: one is a 2015 single at about 106 BPM in E minor, built on a funk bassline, with layers that arrive for the hook and leave again for the verse; the other is a 2017 single described as "little more than primal 808 drums and a sinister piano loop", "tough minimalism". Their lead sounds are a funk bassline and a piano loop, and these two pads ban both (funk words are in the guard, keys brought "keys and bells" to Odd). So what carries over is the shape, not the instrument:
 

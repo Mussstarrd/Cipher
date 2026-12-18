@@ -406,7 +406,7 @@ function roll(options = {}) {
   // Then the hook: everything else is chosen to leave it alone.
   const hook = choose('hook', hooks);
   // Where the hook sits in pitch, unless its text already says or it is a voice that gets described.
-  const register = !hook.voice && !shared.STATES_REGISTER.test(hook.text) ? choose('register', shared.REGISTERS) : null;
+  const register = !hook.voice && !shared.STATES_REGISTER.test(hook.text) ? choose('register', shared.REGISTERS, lean('register')) : null;
   // The head nod: what stays fixed in the drums. Its tags keep away anything that would move it.
   const nod = choose('nod', shared.NODS);
   const besideHook = fitting([...rollTags, ...(hook.tags || []), ...((register && register.tags) || []), ...(nod.tags || [])]);
@@ -1088,23 +1088,29 @@ const SOUNDS = [
     // all, "phonk experimental syncopated ... unique sparse rusty pipes and dripping water in a
     // sewer twisted and morphed into a hypnotic beat". So the pad is rebuilt the way Odd is built,
     // the one pad the owner has called dope:
-    //   - the hook is a found sound from a sewer or a boiler room (`kind: 'noise'`), named in a few
+    //   - the hook is a found sound (`kind: 'noise'`), named in a few
     //     words. The words "sample", "chopped" and "record" are nowhere on the pad: published
     //     prompts write them next to voices (research/11), and they are the likeliest source of the
     //     voice samples the owner heard.
     //   - every roll carries an edit: how that sound is twisted (morphed into a hypnotic loop,
-    //     skipping like a stuck disc, bitten by digital errors). It is done to the hook, never to
+    //     skipping like a stuck disc). It is done to the hook, never to
     //     the drums, and has no bar count in it, so it does not read as a drum fill.
     //   - no key is written and "trap" is not said (both brought keys and bells to Odd).
-    //   - most rolls are sparse; the 808 is distorted and the mix gritty more often than not.
-    //   - "phonk" is the owner's word. It travels with cowbell and Memphis vocal chops
-    //     (research/11), so both are in the pad's Exclude and only two scenes say it.
+    //   - most rolls are sparse.
+    // Then (2026-12-20): "It's all super high-pitched it just sounds like somebody plucking the
+    // highest pitch piano chord wire ever or guitar wire ... needs to be less dark more artistic
+    // and unique". A metal clang or squeal, pitched up and replayed as a pattern, is a plucked
+    // wire. So the palette is water and hollow things that boom, the hook is never
+    // pitched up, no edit replays it at several pitches, the metallic percussion hit is off, and
+    // `piano` and `bells` are the pad's Exclude as on Odd. For the dark: "phonk", "sewer",
+    // "industrial" and the heavy, nasty and gritty moods are gone, and the distorted 808 and the
+    // gritty mix are rolled less.
     // Kept from before: busy drums, a timing phrase on every roll leaning to the ones that leave
     // the beat and come back, and every phrase that bunches kicks up into the beat switched off
     // (bias 0). No dark mood. All of it unproven.
     id: 'twitch',
     name: 'Twitch',
-    tagline: 'Twitch: rusty pipes and dripping water twisted into a hypnotic beat that drags and snaps back',
+    tagline: 'Twitch: dripping water and hollow pipes twisted into a low hypnotic beat that drags and snaps back',
     weight: 1,
     drums: 'busy',
     timingShare: 1,
@@ -1115,17 +1121,20 @@ const SOUNDS = [
       snare: { twitch: 2, 'military-twitch': 1.5, 'dry-clap': 1.5 },
       feel: { 'kick-skips': 0, 'stutter-step': 0, 'kick-pairs': 0, 'hook-between': 2, 'empty-strong-beat': 2, 'late-808': 1.5 },
       steady: { 'same-pattern': 3 },
-      bass: { 'glide-808': 2.5 },
-      mix: { raw: 2.5 },
-      perc: { 'late-early': 2, knock: 2 },
+      // The owner (2026-12-20): "super high-pitched", like "plucking the highest pitch piano
+      // chord wire", and too dark. The hook is never pitched up, the metallic percussion hit is
+      // off, and the distorted 808 and gritty mix are rolled less, not more.
+      register: { 'up-octave': 0, 'high-thin': 0, natural: 0.6, 'down-octave': 2, 'low-heavy': 2 },
+      bass: { 'glide-808': 0.5 },
+      mix: { raw: 0.5 },
+      perc: { 'late-early': 0, knock: 2 },
     },
     scenes: [
-      { id: 'phonk-sparse', text: 'sparse experimental phonk' },
-      { id: 'phonk-hypnotic', text: 'slow hypnotic phonk' },
       { id: 'odd-experimental', text: 'hard experimental hip hop' },
       { id: 'syncopated-hard', text: 'hard syncopated hip hop' },
       { id: 'found-sparse', text: 'sparse hip hop built from found sounds' },
-      { id: 'industrial-perc', text: 'sparse hip hop built on industrial percussion' },
+      { id: 'water-leftfield', text: 'left-field hip hop built from water sounds' },
+      { id: 'odd-percussive', text: 'percussive hip hop where every sound is a drum' },
     ],
     tempos: [
       { id: 'twitch-straight', bpm: BASE, halfTime: false, weight: 2, text: 'tight and restless' },
@@ -1135,45 +1144,45 @@ const SOUNDS = [
       { id: 'twitch-stride', bpm: [100, 108], halfTime: false, weight: 0.75, text: 'a cocky mid-tempo stride' },
     ],
     colours: [],
-    // "Nasty" is the owner's word (a beat that gives you "a nasty face"); it has no count in
-    // research/11 and sits in this one pool only.
+    // No heavy, nasty or gritty mood: the owner heard the pad as too dark (2026-12-20).
     moods: [
       { ...SHARED_MOODS.hypnoticStrange, weight: 2 },
-      { ...SHARED_MOODS.hypnoticHeavy, weight: 2 },
       { id: 'hypnotic-restless', text: 'hypnotic and restless', weight: 2 },
-      SHARED_MOODS.restlessSharp,
+      { id: 'hypnotic-sly', text: 'hypnotic and sly', weight: 2 },
+      { id: 'strange-confident', text: 'strange and confident' },
       SHARED_MOODS.slyPrecise,
       SHARED_MOODS.cockyGrinning,
+      SHARED_MOODS.mischievousQuick,
       { id: 'jittery-sure', text: 'jittery and sure of itself' },
-      { id: 'nasty-heavy', text: 'nasty and heavy', weight: 1.5 },
-      { id: 'gritty-heavy', text: 'gritty and heavy' },
     ],
     // Found sounds, named and not described. Never "sample", never a voice, never a note or a key.
+    // Water, and hollow things that boom. Nothing that clangs, rattles, squeals or hisses: pitched
+    // and repeated, those came back as a high plucked wire. And no word a mouth makes (moan, groan,
+    // breathe, gulp, hum): the pad has already come back with voices once.
     hooks: [
-      { id: 'rusty-pipe', kind: 'noise', name: 'the pipe clang', text: 'a rusty pipe clanging in a sewer tunnel', weight: 3 },
-      { id: 'sewer-drip', kind: 'noise', name: 'the dripping water', text: 'water dripping in a sewer tunnel', weight: 3 },
-      { id: 'pipe-groan', kind: 'noise', name: 'the pipe groan', text: 'an old water pipe groaning' },
-      { id: 'drain-grate', kind: 'noise', name: 'the grate rattle', text: 'a steel drain grate rattling' },
-      { id: 'chain-drag', kind: 'noise', name: 'the chain', text: 'a heavy chain dragged over concrete' },
-      { id: 'valve-squeal', kind: 'noise', name: 'the valve squeal', text: 'a rusty valve squealing open' },
-      { id: 'steam-hiss', kind: 'noise', name: 'the steam hiss', text: 'a steam pipe hissing' },
-      { id: 'manhole-drop', kind: 'noise', name: 'the manhole clang', text: 'a manhole cover dropped on stone' },
-      { id: 'barrel-hit', kind: 'noise', name: 'the barrel hit', text: 'an empty oil barrel struck with a pipe' },
+      { id: 'sewer-drip', kind: 'noise', name: 'the dripping water', text: 'water dripping in a stone tunnel', weight: 3 },
+      { id: 'rusty-pipe', kind: 'noise', name: 'the pipe boom', text: 'a big rusty pipe struck so it booms', weight: 3 },
+      { id: 'pipe-groan', kind: 'noise', name: 'the pipe shudder', text: 'an old water pipe shuddering' },
+      { id: 'pipe-wind', kind: 'noise', name: 'the pipe wind', text: 'wind blowing through a long hollow pipe' },
+      { id: 'drain-gulp', kind: 'noise', name: 'the draining water', text: 'water draining down a hollow pipe' },
+      { id: 'bubbles', kind: 'noise', name: 'the bubbles', text: 'air bubbling up through water' },
       { id: 'storm-drain', kind: 'noise', name: 'the rushing water', text: 'water rushing through a storm drain' },
+      { id: 'tank-boom', kind: 'noise', name: 'the tank boom', text: 'a big empty water tank struck once' },
+      { id: 'barrel-hit', kind: 'noise', name: 'the barrel hit', text: 'an empty oil barrel thumped with a fist' },
+      { id: 'foghorn', kind: 'noise', name: 'the foghorn', text: 'a foghorn far across the water' },
     ],
     // How the sound is twisted, in one phrase that takes the place of the shared treatment.
     // "Glitch" is a banned word (it brings EDM), so each entry says what happens instead. Nothing
     // here is tied to a bar count: "every fourth bar" stages a fill.
     edits: [
       { id: 'twisted-hypnotic', text: 'twisted and morphed into a hypnotic loop', weight: 2 },
-      { id: 'five-pitches-hypnotic', text: 'replayed at five different pitches in a hypnotic pattern', weight: 2 },
-      { id: 'blunt-figure', text: 'hammered out as one blunt four-hit figure over and over', weight: 2 },
-      { id: 'stretched-groan', text: 'stretched and warped until it groans' },
+      { id: 'reverb-hypnotic', text: 'drenched in reverb and looped until it turns hypnotic', weight: 2 },
+      { id: 'gated-pulse', text: 'reverbed then gated into a slow hypnotic pulse', weight: 2 },
+      { id: 'stretched-groan', text: 'stretched and warped until it drones' },
+      { id: 'slowed-breathes', text: 'slowed down until it rises and falls like a tide' },
+      { id: 'blunt-figure', text: 'hammered out as one blunt four-hit figure over and over' },
       { id: 'stuck-disc', text: 'looped so it skips and repeats like a stuck disc' },
       { id: 'freeze-mid-note', text: 'frozen mid-hit by sudden digital stutters' },
-      { id: 'corrupt-pitch', text: 'bent in pitch mid-hit like a corrupted file' },
-      { id: 'crush-errors', text: 'bit-crushed and bitten by digital errors' },
-      { id: 'machine-repeats', text: 'sliced into rapid machine-like repeats' },
     ],
     signatures: [
       { id: 'drums-cut-hook', text: 'the drums cut the hook down each time they hit' },
@@ -1182,7 +1191,7 @@ const SOUNDS = [
       SHARED_SIGNATURES.hookWith808,
       SHARED_SIGNATURES.oneLoop,
     ],
-    exclude: ['vocal chops', 'cowbell'],
+    exclude: ['piano', 'bells'],
     sliders: { weirdness: [55, 68], styleInfluence: [70, 80] },
   },
 ];

@@ -66,7 +66,7 @@ function roll(options = {}) {
   // Then the hook: everything else is chosen to leave it alone.
   const hook = choose('hook', hooks);
   // Where the hook sits in pitch, unless its text already says or it is a voice that gets described.
-  const register = !hook.voice && !shared.STATES_REGISTER.test(hook.text) ? choose('register', shared.REGISTERS) : null;
+  const register = !hook.voice && !shared.STATES_REGISTER.test(hook.text) ? choose('register', shared.REGISTERS, lean('register')) : null;
   // The head nod: what stays fixed in the drums. Its tags keep away anything that would move it.
   const nod = choose('nod', shared.NODS);
   const besideHook = fitting([...rollTags, ...(hook.tags || []), ...((register && register.tags) || []), ...(nod.tags || [])]);

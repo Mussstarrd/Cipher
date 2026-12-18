@@ -377,13 +377,13 @@ test('plain drums: one hit per drum, no bursts or stumbles, no odd percussion; r
 // On the first takes: kick runs on the fourth beat of the fourth bar, and voice samples. Then (2026-12-19): no
 // samples at all, "phonk experimental syncopated ... sparse rusty pipes and dripping water in a sewer twisted
 // and morphed into a hypnotic beat".
-test('the Twitch pad: a sewer sound twisted into a hypnotic loop, sparse, busy drums, a timing phrase and an edit on every roll', () => {
+test('the Twitch pad: a found sound twisted into a low hypnotic loop, sparse, busy drums, a timing phrase and an edit on every roll', () => {
   const shared = require('../src/data/shared');
   const twitch = SOUNDS.find((s) => s.id === 'twitch');
   const KICK_RUNS = /kick jumps in early|double kick|stumbles into|kick skips|doubles up|kicks in tight pairs|stutter-step|trips over itself/;
   const SAMPLES = /sampl|chop|\brecords?\b|\b(vocals?|voices?|choirs?|chants?|opera|shouts?|sung|sing(s|ing|er)?)\b/i;
   const N = 1000;
-  let leaveAndReturn = 0, extraHits = 0, sparse = 0, hypnotic = 0, pipesOrDrips = 0, phonk = 0, samePattern = 0, steady = 0, feel = 0;
+  let leaveAndReturn = 0, extraHits = 0, sparse = 0, hypnotic = 0, pipesOrDrips = 0, down = 0, samePattern = 0, steady = 0, feel = 0;
   const timings = new Set(), edits = new Set(), hooks = new Set();
   for (let seed = 0; seed < N; seed += 1) {
     const b = generate({ sound: 'twitch', seed });
@@ -400,7 +400,11 @@ test('the Twitch pad: a sewer sound twisted into a hypnotic loop, sparse, busy d
     assert.doesNotMatch(b.style, /\b(minor|major) key\b|\btrap\b/);
     assert.equal(b.hook.vocal, false);
     assert.equal(b.picks.emotion, undefined);
-    assert.match(b.exclude, /^vocals, singing, humming, drum fills.*, vocal chops, cowbell$/);
+    assert.match(b.exclude, /^vocals, singing, humming, drum fills.*, piano, bells$/);
+    // The owner (2026-12-20): "super high-pitched", a plucked wire, and too dark.
+    assert.ok(['natural', 'down-octave', 'low-heavy'].includes(b.picks.register), b.style);
+    assert.doesNotMatch(b.style, /pitched up|high and thin|metallic|different pitches|clang|squeal|rattl|hiss/);
+    assert.doesNotMatch(b.style, /phonk|sewer|industrial|nasty|gritty and heavy/);
     // The edit: how the sound is twisted, straight after the hook, in place of the shared treatment.
     const edit = twitch.edits.find((e) => e.id === b.picks.edit);
     assert.ok(edit && b.style.includes(` as the hook, ${edit.text}, `), b.style);
@@ -411,7 +415,7 @@ test('the Twitch pad: a sewer sound twisted into a hypnotic loop, sparse, busy d
     if (b.picks.feel) feel += 1; // given up only in the rare roll whose fixed parts alone run long
     if (b.density === 'sparse') sparse += 1;
     if (/hypnotic/.test(b.style)) hypnotic += 1;
-    if (/phonk/.test(b.style)) phonk += 1;
+    if (b.picks.register !== 'natural') down += 1;
     if (['rusty-pipe', 'sewer-drip'].includes(b.picks.hook)) pipesOrDrips += 1;
     if (EXTRA_HITS.test(b.style)) extraHits += 1;
     if (b.picks.steady) { steady += 1; if (b.picks.steady === 'same-pattern') samePattern += 1; }
@@ -426,7 +430,7 @@ test('the Twitch pad: a sewer sound twisted into a hypnotic loop, sparse, busy d
   assert.ok(hypnotic > N * 0.65, `${hypnotic}/${N} say hypnotic`);
   assert.ok(feel > N * 0.98, `${feel}/${N} carry a rhythm phrase`);
   assert.ok(pipesOrDrips > N * 0.35, `${pipesOrDrips}/${N} are the rusty pipe or the dripping water`);
-  assert.ok(phonk > N * 0.25 && phonk < N * 0.45, `${phonk}/${N} say phonk`);
+  assert.ok(down > N * 0.75, `${down}/${N} pitch the hook down`);
   assert.ok(extraHits > N * 0.5, `${extraHits}/${N} ask for extra hits`);
   assert.ok(samePattern > steady * 0.5, `${samePattern}/${steady} say the pattern is the same in every bar`);
   // The page's Drums switch still wins.

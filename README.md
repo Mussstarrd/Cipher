@@ -41,7 +41,7 @@ node cli.js sounds
 | **Moody 808** | Few sounds, a muffled hook, long 808s, lots of space | 85-95 or 170-190 half-time; sometimes 138-168 half-time |
 | **Odd** | A found sound for a hook (a peacock squawk, a modem screech, a chainsaw, a sneaker squeak), mangled (vocoded, reverbed, gated, stuttered), with a second noise answering it. No key is written and `piano` and `bells` are excluded | 85-95 or 170-190 half-time; sometimes 96-104 |
 | **Radio** | Sweet late-night melody for singing and rapping over: a filtered slow jam sample, an R&B voice used as an instrument, hazy pads or soft keys, 808s, with stutters, skips, hard edits and more beat switches | 85-95 or 170-190 half-time; sometimes 140-160 half-time |
-| **Twitch** | A sewer sound (a rusty pipe, dripping water, a chain, a valve) twisted into a hypnotic loop or broken like a damaged file, over drums that drag off the beat and come back: sparse, phonk-leaning, no samples and no key, busy drums, a timing phrase and an edit on every roll, no dark mood | 85-95 or 170-190 half-time; sometimes 130-150 half-time |
+| **Twitch** | Water and hollow sounds (dripping water, a struck pipe, a water tank, a foghorn) pitched down and twisted into a hypnotic loop, over drums that drag off the beat and come back: sparse, no samples and no key, nothing high or metallic, busy drums, a timing phrase and an edit on every roll, no dark mood | 85-95 or 170-190 half-time; sometimes 130-150 half-time |
 
 The blocks are set for Suno v6.1; Odd is set for v6.1-wild.
 

@@ -130,7 +130,7 @@ test('the Odd pad is found sounds, never a melody instrument', () => {
 });
 
 // The owner (2026-12-19): Twitch came back with "tons of vocal samples" and "shouldn't really have samples at all".
-test('the Twitch pad is sewer sounds: no sample, no chop, no record, no voice, no melody instrument', () => {
+test('the Twitch pad is water and hollow sounds: no sample, no chop, no record, no voice, no melody instrument', () => {
   const twitch = SOUNDS.find((s) => s.id === 'twitch');
   assert.ok(twitch.hooks.length >= 8, `${twitch.hooks.length} sounds`);
   for (const h of twitch.hooks) {
@@ -146,7 +146,11 @@ test('the Twitch pad is sewer sounds: no sample, no chop, no record, no voice, n
   // An edit is done to the hook, never to the drums, and names no bar count.
   for (const e of twitch.edits) assert.doesNotMatch(e.text, /drum|kick|snare|hat\b|\bbars?\b|beat/, e.text);
   assert.ok(twitch.edits.filter((e) => /hypnotic/.test(e.text)).length >= 2);
-  assert.deepEqual(twitch.exclude, ['vocal chops', 'cowbell']);
+  // The owner (2026-12-20): "plucking the highest pitch piano chord wire". Nothing clangs, squeals or is replayed as a tune.
+  assert.doesNotMatch(words, /clang|squeal|rattl|hiss|chain|grate|valve|pitches|pitch\b|metal/i);
+  assert.doesNotMatch(words, /phonk|sewer|industrial|nasty|gritty|heavy/i, 'the owner heard the pad as too dark');
+  assert.doesNotMatch(words, /moan|groan|breath|gulp|\bhum|sigh|whisper|howl|scream|cry/i, 'a word a mouth makes invites a voice');
+  assert.deepEqual(twitch.exclude, ['piano', 'bells']);
   assert.equal(twitch.colours.length, 0);
 });
 
