@@ -288,3 +288,42 @@ record; no key; sparse on two rolls in three; "phonk" in two of six scenes with 
 Open: whether the voices were the word "sample" at all. If a take from this version still has
 them, the next suspects are "phonk" (it travels with Memphis vocal chops) and Suno's Instrumental
 switch being off.
+
+## Wild or regular, and two more reference records (told 2026-12-19, later)
+
+"I also wanted to ask your thoughts on whether or not you thought the wild version should be used
+instead of the 6.1 regular Pro. And the twitch one and or the odd needs to have DNA from Kendrick
+king Kunta and left stroke just went viral. We definitely need some Kendrick DNA"
+
+The second line quoted is from Kendrick Lamar's "HUMBLE." (2017); the first record is "King Kunta"
+(2015).
+
+What could be found (web search, 2026-12-19; nothing heard by us):
+
+- "King Kunta": produced by Sounwave and Terrace Martin, who were listening to a lot of Parliament
+  while making the album (Spin interview). E minor at 106 BPM (Hooktheory); a karaoke listing says
+  about 107 and variable. New layers come in at the chorus and the song goes back to its core for
+  the second verse (HotNewHipHop). Nothing found on the drums or the bass sound itself.
+- "HUMBLE.": produced by Mike WiLL Made-It with Pluss, made in 20 or 30 minutes, first meant for
+  another rapper (NPR, Hypebeast). Described as "little more than primal 808 drums and a sinister
+  piano loop" and "tough minimalism". No tempo or key found in sources.
+
+Sources: https://www.hooktheory.com/theorytab/view/kendrick-lamar/king-kunta ;
+https://www.spin.com/2015/04/sounwave-interview-kendrick-lamar-to-pimp-a-butterfly/ ;
+https://www.hotnewhiphop.com/45664-10-essential-sounwave-productions-news ;
+https://www.npr.org/sections/therecord/2017/04/25/525450544/how-mike-will-made-it-and-kendrick-lamar-created-the-years-most-urgent-music-yet ;
+https://splice.com/blog/hits-decoded-kendrick-lamar-humble/ ;
+https://hypebeast.com/2018/4/kendrick-lamar-humble-beat-mike-will-made-it-gucci-mane-npr-interview
+
+What followed, on Twitch and Odd only: a blunt four-hit figure hammered over and over (an edit on
+Twitch, a noise treatment on Odd), a signature where the hook and the 808 hit together, an 808
+bassline that is the lead on about one roll in six, and on Twitch a 100 to 108 BPM tempo on about
+one roll in seven. The piano loop and the funk bassline themselves are not asked for: both pads ban
+them. The artist and the records are named here only.
+
+On the model: Suno's own words are that v6.1 is "best for precision and staying close to your
+prompt" and v6.1-wild "best for creative exploration and greater variety between takes"
+(https://roo.beehiiv.com/p/suno-v6-1-vs-v6-1-wild ; no independent comparison exists yet). The only
+evidence of ours is the Odd pad on wild: "dope as fuck", and stopping at about 50 seconds. Not
+changed: Odd stays on wild, every other pad on the regular model. Open test: one Twitch block on
+both models.

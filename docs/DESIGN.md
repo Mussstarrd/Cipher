@@ -112,6 +112,16 @@ To make room, the sample's feeling is an extra on this pad (about four rolls in 
 
 Risks: phonk may bring the voices straight back, or a cowbell, or drift toward the EDM kind of phonk; a found sound with no key may come back as plain noise with no hook in it; and the pad now overlaps Odd (the difference is the palette, the timing phrase, the sparseness and the default model).
 
+**The reference DNA on Twitch and Odd** (owner, 2026-12-19: "the twitch one and or the odd needs to have DNA from" two records by one artist, named in research/12). What could be sourced: one is a 2015 single at about 106 BPM in E minor, built on a funk bassline, with layers that arrive for the hook and leave again for the verse; the other is a 2017 single described as "little more than primal 808 drums and a sinister piano loop", "tough minimalism". Their lead sounds are a funk bassline and a piano loop, and these two pads ban both (funk words are in the guard, keys brought "keys and bells" to Odd). So what carries over is the shape, not the instrument:
+
+- *One blunt figure hammered over and over*: "hammered out as one blunt four-hit figure over and over", an edit on Twitch and a noise treatment on Odd. "Hits", never "notes".
+- *The hook and the 808 together*: a signature on both pads, "the hook and the 808 hit the same blunt pattern together".
+- *The bass as the lead*: "a thick 808 bassline that is the lead and carries the tune", a `BASS` entry that only a sound tagged `bass-lead` can roll (Twitch and Odd). "Bassline" has no count in research/11 and its nearest neighbour there is a funk prompt, so it is on about one roll in six.
+- *The pace*: Twitch has a fourth tempo, 100 to 108 BPM, on about one roll in seven. It is the first tempo outside the owner's 85 to 95 baseline on that pad.
+- Already there: starkness (sparse rolls, three or four elements), and layers that come and go by muting.
+
+About a third of Twitch and Odd rolls carry at least one of the first three. "West coast", "strutting", "groove" and "riff" stay banned; they are the published words for this sound and each one is flagged funk, party or rock. Unproven, and the weakest link is that a named record's feel is mostly its lead sound, which is the part left out.
+
 **Model**: v6.1 since 2026-12-14, and v6.1-wild for Odd (research/13). Suno says v6.1 follows bracket cues and longer prompts more closely; the 640-character target is unchanged until that is heard.
 
 **Density**: about four rolls in ten are sparse (seven in ten for Moody 808): no hats, no signature, and a space phrase.

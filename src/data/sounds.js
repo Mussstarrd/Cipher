@@ -95,6 +95,7 @@ const SHARED_SIGNATURES = {
   answerLow: { id: 'answer-low', text: 'the hook answers itself an octave lower' },
   oneLoop: { id: 'one-loop', text: 'one short loop repeated until it sticks' },
   fullStop: { id: 'full-stop', text: 'one full stop of dead silence inside the hook' },
+  hookWith808: { id: 'hook-808-together', text: 'the hook and the 808 hit the same blunt pattern together' },
 };
 
 const SOUNDS = [
@@ -421,12 +422,13 @@ const SOUNDS = [
       { id: 'all-short', text: 'every sound short and dry with silence between' },
       { id: 'hook-as-perc', text: 'the hook noise doubles as percussion' },
       { id: 'noise-is-lead', text: 'the mangled noise is the only lead sound' },
+      SHARED_SIGNATURES.hookWith808,
       SHARED_SIGNATURES.oneLoop,
     ],
     model: 'wild',
     // The owner (2026-12-16): every Odd take stops at about 50 seconds. About half its rolls now
     // take a ten-section form that states eight bars a section (`long` in STRUCTURES).
-    tags: ['long'],
+    tags: ['long', 'bass-lead'],
     sparseBias: 0.5,
     percShare: 1,
     structureBias: { 'one-loop': 1.5 },
@@ -528,9 +530,10 @@ const SOUNDS = [
     drums: 'busy',
     timingShare: 1,
     sparseBias: 0.65,
+    tags: ['bass-lead'],
     bias: {
       timing: { 'drag-snap': 3, 'lean-catch': 3, 'third-early': 2, 'kick-early': 0, 'twitch-kick': 0 },
-      snare: { twitch: 2, 'military-twitch': 1.5 },
+      snare: { twitch: 2, 'military-twitch': 1.5, 'dry-clap': 1.5 },
       feel: { 'kick-skips': 0, 'stutter-step': 0, 'kick-pairs': 0, 'hook-between': 2, 'empty-strong-beat': 2, 'late-808': 1.5 },
       steady: { 'same-pattern': 3 },
       bass: { 'glide-808': 2.5 },
@@ -549,16 +552,19 @@ const SOUNDS = [
       { id: 'twitch-straight', bpm: BASE, halfTime: false, weight: 2, text: 'tight and restless' },
       { id: 'twitch-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1.25, text: 'slow twitching knock' },
       { id: 'twitch-half', bpm: [130, 150], halfTime: true, weight: 1.25, text: 'slipping half-time knock' },
+      // The pace of one of the owner's references (about 106 BPM, research/12), now and then.
+      { id: 'twitch-stride', bpm: [100, 108], halfTime: false, weight: 0.75, text: 'a cocky mid-tempo stride' },
     ],
     colours: [],
     // "Nasty" is the owner's word (a beat that gives you "a nasty face"); it has no count in
     // research/11 and sits in this one pool only.
     moods: [
-      { ...SHARED_MOODS.hypnoticStrange, weight: 1.5 },
-      { ...SHARED_MOODS.hypnoticHeavy, weight: 1.5 },
-      { id: 'hypnotic-restless', text: 'hypnotic and restless', weight: 1.5 },
+      { ...SHARED_MOODS.hypnoticStrange, weight: 2 },
+      { ...SHARED_MOODS.hypnoticHeavy, weight: 2 },
+      { id: 'hypnotic-restless', text: 'hypnotic and restless', weight: 2 },
       SHARED_MOODS.restlessSharp,
       SHARED_MOODS.slyPrecise,
+      SHARED_MOODS.cockyGrinning,
       { id: 'jittery-sure', text: 'jittery and sure of itself' },
       { id: 'nasty-heavy', text: 'nasty and heavy', weight: 1.5 },
       { id: 'gritty-heavy', text: 'gritty and heavy' },
@@ -582,6 +588,7 @@ const SOUNDS = [
     edits: [
       { id: 'twisted-hypnotic', text: 'twisted and morphed into a hypnotic loop', weight: 2 },
       { id: 'five-pitches-hypnotic', text: 'replayed at five different pitches in a hypnotic pattern', weight: 2 },
+      { id: 'blunt-figure', text: 'hammered out as one blunt four-hit figure over and over', weight: 2 },
       { id: 'stretched-groan', text: 'stretched and warped until it groans' },
       { id: 'stuck-disc', text: 'looped so it skips and repeats like a stuck disc' },
       { id: 'freeze-mid-note', text: 'frozen mid-hit by sudden digital stutters' },
@@ -593,6 +600,7 @@ const SOUNDS = [
       { id: 'drums-cut-hook', text: 'the drums cut the hook down each time they hit' },
       { id: 'hook-in-gaps', text: 'the hook sits in the gaps of the kick' },
       { id: '808-own-rhythm', text: 'the 808 plays its own rhythm against the kick' },
+      SHARED_SIGNATURES.hookWith808,
       SHARED_SIGNATURES.oneLoop,
     ],
     exclude: ['vocal chops', 'cowbell'],

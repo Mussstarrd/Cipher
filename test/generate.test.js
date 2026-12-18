@@ -105,7 +105,7 @@ test('tempo: the owner\'s baseline (85-95, or 170-190 written half-time) on most
     for (let seed = 0; seed < N; seed += 1) {
       const b = generate({ sound, seed });
       if (b.halfTime) assert.ok(b.bpm >= 120 && b.bpm <= 190, `${b.sound.id} ${b.bpm} half-time`);
-      else assert.ok(b.bpm >= 85 && b.bpm <= (sound === 'odd' ? 104 : 95), `${b.sound.id} ${b.bpm}`);
+      else assert.ok(b.bpm >= 85 && b.bpm <= ({ odd: 104, twitch: 108 }[sound] || 95), `${b.sound.id} ${b.bpm}`);
       if ((!b.halfTime && b.bpm <= 95) || b.bpm >= 170) baseline += 1;
       assert.match(b.style, new RegExp(`, ${b.bpm} BPM${b.halfTime ? ' half-time' : ''}, `));
     }
@@ -383,7 +383,7 @@ test('the Twitch pad: a sewer sound twisted into a hypnotic loop, sparse, busy d
   const KICK_RUNS = /kick jumps in early|double kick|stumbles into|kick skips|doubles up|kicks in tight pairs|stutter-step|trips over itself/;
   const SAMPLES = /sampl|chop|\brecords?\b|\b(vocals?|voices?|choirs?|chants?|opera|shouts?|sung|sing(s|ing|er)?)\b/i;
   const N = 1000;
-  let leaveAndReturn = 0, extraHits = 0, sparse = 0, hypnotic = 0, pipesOrDrips = 0, phonk = 0, samePattern = 0, steady = 0;
+  let leaveAndReturn = 0, extraHits = 0, sparse = 0, hypnotic = 0, pipesOrDrips = 0, phonk = 0, samePattern = 0, steady = 0, feel = 0;
   const timings = new Set(), edits = new Set(), hooks = new Set();
   for (let seed = 0; seed < N; seed += 1) {
     const b = generate({ sound: 'twitch', seed });
@@ -407,7 +407,8 @@ test('the Twitch pad: a sewer sound twisted into a hypnotic loop, sparse, busy d
     assert.equal(b.picks.treatment, undefined);
     edits.add(edit.id);
     hooks.add(b.picks.hook);
-    assert.ok(b.picks.register && b.picks.feel, b.style);
+    assert.ok(b.picks.register, b.style);
+    if (b.picks.feel) feel += 1; // given up only in the rare roll whose fixed parts alone run long
     if (b.density === 'sparse') sparse += 1;
     if (/hypnotic/.test(b.style)) hypnotic += 1;
     if (/phonk/.test(b.style)) phonk += 1;
@@ -423,12 +424,35 @@ test('the Twitch pad: a sewer sound twisted into a hypnotic loop, sparse, busy d
   assert.equal(hooks.size, twitch.hooks.length);
   assert.ok(sparse > N * 0.55 && sparse < N * 0.75, `${sparse}/${N} sparse`);
   assert.ok(hypnotic > N * 0.65, `${hypnotic}/${N} say hypnotic`);
+  assert.ok(feel > N * 0.98, `${feel}/${N} carry a rhythm phrase`);
   assert.ok(pipesOrDrips > N * 0.35, `${pipesOrDrips}/${N} are the rusty pipe or the dripping water`);
   assert.ok(phonk > N * 0.25 && phonk < N * 0.45, `${phonk}/${N} say phonk`);
   assert.ok(extraHits > N * 0.5, `${extraHits}/${N} ask for extra hits`);
   assert.ok(samePattern > steady * 0.5, `${samePattern}/${steady} say the pattern is the same in every bar`);
   // The page's Drums switch still wins.
   assert.equal(generate({ sound: 'twitch', seed: 1, drums: 'plain' }).drums, 'plain');
+});
+
+// The owner (2026-12-19): Twitch and Odd need the DNA of two records (named in research/12). What carries over
+// in words: one blunt figure hammered over and over, the hook and the 808 hitting together, the bass as the lead.
+test('the found-sound pads carry the reference records\' DNA on about a third of rolls, and no other pad does', () => {
+  const N = 1500;
+  const carries = (b) => b.picks.bass === 'lead-bassline' || b.picks.edit === 'blunt-figure' || b.picks.treatment === 'blunt-figure' || b.picks.signature === 'hook-808-together';
+  for (const sound of SOUND_IDS) {
+    let n = 0, bassline = 0, figure = 0;
+    for (let seed = 0; seed < N; seed += 1) {
+      const b = generate({ sound, seed });
+      if (carries(b)) n += 1;
+      if (b.picks.bass === 'lead-bassline') { bassline += 1; assert.match(b.style, /, a thick 808 bassline that is the lead and carries the tune, /); }
+      if (b.picks.edit === 'blunt-figure' || b.picks.treatment === 'blunt-figure') { figure += 1; assert.match(b.style, / as the hook, hammered out as one blunt four-hit figure over and over, /); }
+    }
+    if (['twitch', 'odd'].includes(sound)) assert.ok(n > N * 0.25 && n < N * 0.45 && bassline > N * 0.1 && figure > N * 0.06, `${sound}: ${n} ${bassline} ${figure}`);
+    else assert.equal(n, 0, sound);
+  }
+  // One of the two records sits near 106 BPM: Twitch walks at that pace now and then.
+  let stride = 0;
+  for (let seed = 0; seed < N; seed += 1) { const b = generate({ sound: 'twitch', seed }); if (b.picks.tempo === 'twitch-stride') { stride += 1; assert.ok(b.bpm >= 100 && b.bpm <= 108 && !b.halfTime); } }
+  assert.ok(stride > N * 0.08 && stride < N * 0.2, `${stride}/${N} at a stride`);
 });
 
 test('a sound can switch a shared entry off with a bias of zero', () => {

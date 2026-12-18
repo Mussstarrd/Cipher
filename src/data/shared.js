@@ -34,6 +34,9 @@ const TREATMENTS = [
   { id: 'five-pitches', text: 'replayed at five different pitches in a jumpy pattern', fits: ['noise'] },
   { id: 'gated', text: 'reverbed then gated into hard rhythmic bursts', fits: ['noise'] },
   { id: 'crushed', text: 'bit-crushed and distorted', fits: ['noise'] },
+  // One blunt figure hammered over and over: the owner's two reference records of 2026-12-19
+  // (research/12). "Hits", never "notes": that word brought keys and bells to the Odd pad.
+  { id: 'blunt-figure', text: 'hammered out as one blunt four-hit figure over and over', fits: ['noise'] },
   { id: 'echo', text: 'slapped with a short echo that answers every hit', fits: ['noise'] },
 ];
 
@@ -263,6 +266,10 @@ const BASS = [
   { id: 'sub', text: 'deep sub bass holding long notes' },
   { id: 'two-note-808', text: 'tuned 808 moving between two notes' },
   { id: 'dying-808', text: 'long 808 notes that die away before the next hit' },
+  // The bass as the lead (the owner's reference of 2026-12-19, research/12), on the found-sound
+  // pads only. "Bassline" has no count in research/11 and its nearest neighbour there is a funk
+  // prompt, so it is rolled on about one roll in six and nowhere else.
+  { id: 'lead-bassline', text: 'a thick 808 bassline that is the lead and carries the tune', weight: 1.5, needs: 'bass-lead' },
 ];
 
 /**
