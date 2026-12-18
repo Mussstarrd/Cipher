@@ -127,7 +127,7 @@ function roll(options = {}) {
   const extras = [
     ['signature', () => density === 'full' && choose('signature', sound.signatures)],
     ['timing', () => rng.chance(timingShare) && choose('timing', besideHook(shared.TIMINGS), lean('timing'))],
-    ['perc', () => rng.chance(percShare) && choose('perc', shared.PERCS)],
+    ['perc', () => rng.chance(percShare) && choose('perc', shared.PERCS, lean('perc'))],
   ];
   if (percShare >= 1) extras.unshift(extras.pop());
   // A sound that always says its timing (Twitch) keeps it whatever the length: it is a fixed

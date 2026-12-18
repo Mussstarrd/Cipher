@@ -165,7 +165,7 @@ test('every roll names a tonic, and the twelve keys all come up', () => {
   const tonics = new Set();
   for (let seed = 0; seed < 400; seed += 1) {
     const b = generate({ seed });
-    if (b.sound.id === 'odd') { assert.doesNotMatch(b.style, /\b(minor|major) key\b/, b.style); continue; } // Odd writes no key
+    if (['odd', 'twitch'].includes(b.sound.id)) { assert.doesNotMatch(b.style, /\b(minor|major) key\b/, b.style); continue; } // the found-sound pads write no key
     assert.match(b.style, new RegExp(`\\b${b.tonic.replace('#', '\\#')} (minor|major) key\\b`), b.style);
     tonics.add(b.tonic);
   }
@@ -374,15 +374,17 @@ test('plain drums: one hit per drum, no bursts or stumbles, no odd percussion; r
 });
 
 // The owner (2026-12-18): "a twitchy, offbeat but on beat again, syncopated anomaly rendition" of one record.
-// And on the first takes: kick runs on the fourth beat of the fourth bar, voice samples, and not enough "glitch".
-test('the Twitch pad: a chopped far-off record that breaks, busy drums, a timing phrase and an edit on every roll', () => {
+// On the first takes: kick runs on the fourth beat of the fourth bar, and voice samples. Then (2026-12-19): no
+// samples at all, "phonk experimental syncopated ... sparse rusty pipes and dripping water in a sewer twisted
+// and morphed into a hypnotic beat".
+test('the Twitch pad: a sewer sound twisted into a hypnotic loop, sparse, busy drums, a timing phrase and an edit on every roll', () => {
   const shared = require('../src/data/shared');
   const twitch = SOUNDS.find((s) => s.id === 'twitch');
   const KICK_RUNS = /kick jumps in early|double kick|stumbles into|kick skips|doubles up|kicks in tight pairs|stutter-step|trips over itself/;
-  const VOICES = /\b(vocals?|voices?|choirs?|chants?|opera|shouts?|sung|sing(s|ing|er)?)\b/i;
+  const SAMPLES = /sampl|chop|\brecords?\b|\b(vocals?|voices?|choirs?|chants?|opera|shouts?|sung|sing(s|ing|er)?)\b/i;
   const N = 1000;
-  let leaveAndReturn = 0, farOff = 0, japan = 0, extraHits = 0, feeling = 0, signature = 0, full = 0, samePattern = 0, steady = 0;
-  const timings = new Set(), edits = new Set();
+  let leaveAndReturn = 0, extraHits = 0, sparse = 0, hypnotic = 0, pipesOrDrips = 0, phonk = 0, samePattern = 0, steady = 0;
+  const timings = new Set(), edits = new Set(), hooks = new Set();
   for (let seed = 0; seed < N; seed += 1) {
     const b = generate({ sound: 'twitch', seed });
     assert.ok(b.qa.ok, b.qa.errors.join(' | '));
@@ -391,23 +393,26 @@ test('the Twitch pad: a chopped far-off record that breaks, busy drums, a timing
     assert.equal(b.style.split(', ')[4], shared.TIMINGS.find((t) => t.id === b.picks.timing).text, b.style);
     timings.add(b.picks.timing);
     if (['drag-snap', 'lean-catch', 'third-early'].includes(b.picks.timing)) leaveAndReturn += 1;
-    // Nothing describes kicks bunching up into the beat, and nothing is a voice.
+    // Nothing describes kicks bunching up into the beat; nothing is a sample, a chop, a record or a voice.
     assert.doesNotMatch(b.style, KICK_RUNS);
-    assert.doesNotMatch(b.style, VOICES);
-    assert.doesNotMatch(b.lyrics, VOICES);
+    assert.doesNotMatch(b.style, SAMPLES);
+    assert.doesNotMatch(b.lyrics, SAMPLES);
+    assert.doesNotMatch(b.style, /\b(minor|major) key\b|\btrap\b/);
     assert.equal(b.hook.vocal, false);
-    assert.match(b.exclude, /^vocals, singing, humming, drum fills.*, J-pop, vocal chops$/);
-    // The edit: how the sample is chopped and how it breaks, in place of the shared treatment.
+    assert.equal(b.picks.emotion, undefined);
+    assert.match(b.exclude, /^vocals, singing, humming, drum fills.*, vocal chops, cowbell$/);
+    // The edit: how the sound is twisted, straight after the hook, in place of the shared treatment.
     const edit = twitch.edits.find((e) => e.id === b.picks.edit);
-    assert.ok(edit && b.style.includes(`, ${edit.text}, `), b.style);
-    assert.ok(b.style.indexOf(edit.text) > b.style.indexOf(' as the hook'), b.style);
+    assert.ok(edit && b.style.includes(` as the hook, ${edit.text}, `), b.style);
     assert.equal(b.picks.treatment, undefined);
     edits.add(edit.id);
-    if (/Japanese|Bollywood|Arabic|Turkish/.test(b.style)) farOff += 1;
-    if (/Japanese/.test(b.style)) japan += 1;
+    hooks.add(b.picks.hook);
+    assert.ok(b.picks.register && b.picks.feel, b.style);
+    if (b.density === 'sparse') sparse += 1;
+    if (/hypnotic/.test(b.style)) hypnotic += 1;
+    if (/phonk/.test(b.style)) phonk += 1;
+    if (['rusty-pipe', 'sewer-drip'].includes(b.picks.hook)) pipesOrDrips += 1;
     if (EXTRA_HITS.test(b.style)) extraHits += 1;
-    if (b.picks.emotion) feeling += 1;
-    if (b.density === 'full') { full += 1; if (b.picks.signature) signature += 1; }
     if (b.picks.steady) { steady += 1; if (b.picks.steady === 'same-pattern') samePattern += 1; }
     assert.ok(!GRIM_WORDS.test(b.style), b.style);
     assert.equal(b.settings.model, SUNO.models.default);
@@ -415,12 +420,13 @@ test('the Twitch pad: a chopped far-off record that breaks, busy drums, a timing
   assert.ok(leaveAndReturn > N * 0.55, `${leaveAndReturn}/${N} leave the beat and come back`);
   assert.ok(timings.size >= 6 && !timings.has('kick-early') && !timings.has('twitch-kick'), [...timings].join(' '));
   assert.equal(edits.size, twitch.edits.length);
-  assert.ok(farOff > N * 0.55 && japan > N * 0.25, `${farOff} far-off records, ${japan} Japanese`);
-  assert.ok(extraHits > N * 0.6, `${extraHits}/${N} ask for extra hits`);
-  assert.ok(feeling > N * 0.3 && signature > full * 0.5, `${feeling} feelings, ${signature}/${full} signatures`);
+  assert.equal(hooks.size, twitch.hooks.length);
+  assert.ok(sparse > N * 0.55 && sparse < N * 0.75, `${sparse}/${N} sparse`);
+  assert.ok(hypnotic > N * 0.65, `${hypnotic}/${N} say hypnotic`);
+  assert.ok(pipesOrDrips > N * 0.35, `${pipesOrDrips}/${N} are the rusty pipe or the dripping water`);
+  assert.ok(phonk > N * 0.25 && phonk < N * 0.45, `${phonk}/${N} say phonk`);
+  assert.ok(extraHits > N * 0.5, `${extraHits}/${N} ask for extra hits`);
   assert.ok(samePattern > steady * 0.5, `${samePattern}/${steady} say the pattern is the same in every bar`);
-  // Every edit is a chop of the sample, never a word for the drums.
-  for (const e of twitch.edits) assert.ok(/^chopped /.test(e.text) && !/drum|kick|snare|hat|bar\b/.test(e.text), e.text);
   // The page's Drums switch still wins.
   assert.equal(generate({ sound: 'twitch', seed: 1, drums: 'plain' }).drums, 'plain');
 });

@@ -35,7 +35,7 @@ test('ids are unique inside each pool, and pools are deep enough to vary', () =>
   for (const sound of SOUNDS) {
     check(`${sound.id}.scenes`, sound.scenes, 4);
     check(`${sound.id}.tempos`, sound.tempos, 2);
-    check(`${sound.id}.colours`, sound.colours, sound.id === 'odd' ? 0 : 2); // Odd writes no key: a key brought keys and bells
+    check(`${sound.id}.colours`, sound.colours, ['odd', 'twitch'].includes(sound.id) ? 0 : 2); // the found-sound pads write no key: a key brought keys and bells
     check(`${sound.id}.moods`, sound.moods, 4);
     check(`${sound.id}.hooks`, sound.hooks, 6);
     check(`${sound.id}.signatures`, sound.signatures, 3);
@@ -127,6 +127,27 @@ test('the Odd pad is found sounds, never a melody instrument', () => {
   assert.doesNotMatch(words, /stop|trap\b/, 'stopping and starting invites a staged re-entry; "trap" brings the stock bells and piano');
   assert.deepEqual(odd.exclude, ['piano', 'bells']);
   assert.equal(odd.colours.length, 0);
+});
+
+// The owner (2026-12-19): Twitch came back with "tons of vocal samples" and "shouldn't really have samples at all".
+test('the Twitch pad is sewer sounds: no sample, no chop, no record, no voice, no melody instrument', () => {
+  const twitch = SOUNDS.find((s) => s.id === 'twitch');
+  assert.ok(twitch.hooks.length >= 8, `${twitch.hooks.length} sounds`);
+  for (const h of twitch.hooks) {
+    assert.equal(h.kind, 'noise', h.id);
+    assert.ok(!h.vocal && !h.voice, h.id);
+    assert.doesNotMatch(h.text, /melod|tuned|notes?\b|chord|synth|bells?\b|\bkeys?\b|piano/i, h.text);
+    assert.ok(h.text.length <= 40, `${h.id}: a noise is named, not described: "${h.text}"`);
+  }
+  assert.ok(twitch.hooks.some((h) => /rusty pipe/.test(h.text)) && twitch.hooks.some((h) => /water dripping/.test(h.text)));
+  const words = ['scenes', 'tempos', 'moods', 'hooks', 'edits', 'signatures'].flatMap((pool) => twitch[pool]).flatMap((e) => [e.text, e.name || '']).join(' | ');
+  assert.doesNotMatch(words, /sampl|chop|record|vocal|voice|choir|chant|vocod/i, 'published prompts write these words next to voices');
+  assert.doesNotMatch(words, /stop|trap\b/, '"trap" brings the stock bells and piano');
+  // An edit is done to the hook, never to the drums, and names no bar count.
+  for (const e of twitch.edits) assert.doesNotMatch(e.text, /drum|kick|snare|hat\b|\bbars?\b|beat/, e.text);
+  assert.ok(twitch.edits.filter((e) => /hypnotic/.test(e.text)).length >= 2);
+  assert.deepEqual(twitch.exclude, ['vocal chops', 'cowbell']);
+  assert.equal(twitch.colours.length, 0);
 });
 
 test('a sound adds one or two bare nouns to the Exclude list', () => {

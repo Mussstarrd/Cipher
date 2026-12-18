@@ -267,3 +267,24 @@ cutting to silence for an instant), in place of the shared treatment; "nasty and
 Open: whether the kick runs were the wording at all (the owner hears fills on other pads too, and
 has not said what the Plain drums switch does to them); whether "stutter" comes back as a fill,
 since published prompts use it that way; whether "digital" and "bit-crushed" pull toward EDM.
+
+## Twitch should have no samples at all (told 2026-12-19)
+
+"Everything in twitch is coming with tons of vocal samples and that s*** shouldn't really have
+samples at all I wouldn't think it should be like p h o n k experimental syncopated dreamville
+unique sparse rusty pipes and dripping water in a sewer twisted and morphed into a hypnotic a
+hypnotic beats"
+
+No links were shared, so it is not known whether these takes were rolled before or after the
+second pass (which had already removed the voice hooks but still said "sample", "chopped" and
+"record" on every roll).
+
+What followed: the pad was rebuilt on found sounds, the way Odd is. The hook is a sewer or
+boiler-room noise (a rusty pipe, dripping water, a chain, a valve, a grate), twisted by an edit
+("twisted and morphed into a hypnotic loop" and seven more); no roll says sample, chopped or
+record; no key; sparse on two rolls in three; "phonk" in two of six scenes with `vocal chops` and
+`cowbell` in Exclude. The label the owner names is kept out of prompts.
+
+Open: whether the voices were the word "sample" at all. If a take from this version still has
+them, the next suspects are "phonk" (it travels with Memphis vocal chops) and Suno's Instrumental
+switch being off.
