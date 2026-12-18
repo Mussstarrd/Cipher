@@ -541,7 +541,7 @@
 
   function renderPads() {
     const pads = Forge.SOUNDS.map((s) => ({ id: s.id, name: s.name, sub: s.tagline.split(': ')[1] || s.tagline }));
-    pads.push({ id: 'any', name: 'Surprise me', sub: 'any of the ' + ['none', 'one', 'two', 'three', 'four', 'five', 'six'][Forge.SOUNDS.length] });
+    pads.push({ id: 'any', name: 'Surprise me', sub: 'any of the ' + ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][Forge.SOUNDS.length] });
     $('pads').replaceChildren(...pads.map((p) => el('button', { type: 'button', class: 'pad', 'data-sound': p.id, 'aria-pressed': 'false' }, [
       el('span', { class: 'pad-name', text: p.name }), el('span', { class: 'pad-sub', text: p.sub }),
     ])));

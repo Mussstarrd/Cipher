@@ -320,7 +320,7 @@ const GRIM_MOODS = new Set(SOUNDS.flatMap((s) => s.moods.filter((m) => (m.tags |
 
 test('a roll is dark-worded only when its mood is: most rolls of every pad say something else', () => {
   const N = 1500;
-  const expected = { boss: [0.03, 0.15], triumph: [0, 0], dark: [0.22, 0.42], moody: [0.14, 0.32], odd: [0.09, 0.25], radio: [0, 0] };
+  const expected = { boss: [0.03, 0.15], triumph: [0, 0], dark: [0.22, 0.42], moody: [0.14, 0.32], odd: [0.09, 0.25], radio: [0, 0], twitch: [0, 0] };
   for (const sound of SOUND_IDS) {
     let grim = 0;
     for (let seed = 0; seed < N; seed += 1) {
@@ -367,4 +367,34 @@ test('plain drums: one hit per drum, no bursts or stumbles, no odd percussion; r
   let extra = 0;
   for (const seed of SEEDS) if (EXTRA_HITS.test(generate({ seed, drums: 'busy' }).style)) extra += 1;
   assert.ok(extra > SEEDS.length * 0.6, `${extra}/${SEEDS.length} busy rolls ask for extra hits`);
+});
+
+// The owner (2026-12-18): "a twitchy, offbeat but on beat again, syncopated anomaly rendition" of one record.
+test('the Twitch pad: a chopped far-off record, busy drums, and a timing phrase on every roll', () => {
+  const shared = require('../src/data/shared');
+  const N = 1000;
+  let leaveAndReturn = 0, farOff = 0, japan = 0, extraHits = 0;
+  const timings = new Set();
+  for (let seed = 0; seed < N; seed += 1) {
+    const b = generate({ sound: 'twitch', seed });
+    assert.ok(b.qa.ok, b.qa.errors.join(' | '));
+    assert.equal(b.drums, 'busy');
+    assert.ok(b.picks.timing, `no timing phrase\n${b.style}`);
+    assert.equal(b.style.split(', ')[4], shared.TIMINGS.find((t) => t.id === b.picks.timing).text, b.style);
+    timings.add(b.picks.timing);
+    if (['drag-snap', 'lean-catch', 'kick-early', 'twitch-kick', 'third-early'].includes(b.picks.timing)) leaveAndReturn += 1;
+    if (/Japanese|Bollywood|Arabic|Turkish|Eastern European/.test(b.style)) farOff += 1;
+    if (/Japanese/.test(b.style)) japan += 1;
+    if (EXTRA_HITS.test(b.style)) extraHits += 1;
+    assert.ok(!GRIM_WORDS.test(b.style), b.style);
+    assert.match(b.exclude, /, J-pop, anime$/);
+    assert.equal(b.settings.model, SUNO.models.default);
+  }
+  assert.ok(leaveAndReturn > N * 0.7, `${leaveAndReturn}/${N} leave the beat and come back`);
+  assert.ok(timings.size >= 6, `${timings.size} timings`);
+  assert.ok(farOff > N * 0.5 && japan > N * 0.2, `${farOff} far-off records, ${japan} Japanese`);
+  assert.ok(extraHits > N * 0.8, `${extraHits}/${N} ask for extra hits`);
+  // The page's Drums switch still wins, and the voice switch still removes the sampled voices.
+  assert.equal(generate({ sound: 'twitch', seed: 1, drums: 'plain' }).drums, 'plain');
+  for (let seed = 0; seed < 100; seed += 1) assert.equal(generate({ sound: 'twitch', seed, vocalChops: false }).hook.vocal, false);
 });

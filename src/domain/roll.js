@@ -48,7 +48,9 @@ function roll(options = {}) {
   const anthem = options.anthem === true
     || (options.anthem !== false && options.density !== 'sparse' && rng.chance(sound.anthemShare || 0));
   // Plain drums or busy ones (src/data/shared.js DRUMS): asked for, or rolled.
-  const drums = options.drums || choose('drums', shared.DRUMS).id;
+  const drums = options.drums || sound.drums || choose('drums', shared.DRUMS).id;
+  // A sound can lean a shared pool toward some of its entries (`bias` in src/data/sounds.js).
+  const lean = (slot) => (sound.bias && sound.bias[slot]) || {};
   // The mood comes first: a grim one lets the dark-worded scenes, keys, hooks and sample feelings
   // in, and any other mood keeps them out.
   const mood = choose('mood', sound.moods);
@@ -77,7 +79,7 @@ function roll(options = {}) {
     hook,
     bass: choose('bass', besideHook(shared.BASS)),
     kick: choose('kick', besideHook(shared.KICKS)),
-    snare: choose('snare', besideHook(shared.SNARES)),
+    snare: choose('snare', besideHook(shared.SNARES), lean('snare')),
     space: choose('space', shared.SPACES[density]),
     mix: choose('mix', besideHook(shared.MIXES)),
     structure: choose('structure', structures, sound.structureBias),
@@ -87,12 +89,15 @@ function roll(options = {}) {
   // A sound with no colours writes no key (Odd).
   if (sound.colours.length) parts.colour = choose('colour', besideHook(sound.colours));
   if (anthem) parts.anthem = choose('anthem', shared.ANTHEMS);
-  else parts.feel = choose('feel', besideHook(shared.FEELS));
+  else parts.feel = choose('feel', besideHook(shared.FEELS), lean('feel'));
   // A hook whose text already says how it is processed takes no treatment.
   if (register) parts.register = register;
   if (!hook.treated) parts.treatment = choose('treatment', besideHook(shared.TREATMENTS).filter((t) => t.fits.includes(hook.kind)));
   // Most rolls say where the snare is tuned, so it is not the same note every time.
-  if (rng.chance(shared.SNARE_PITCH_SHARE)) parts.snarePitch = choose('snarePitch', shared.SNARE_PITCHES);
+  // (Where the timing is a fixed part, the tuning waits its turn among the extras below.)
+  const fixedTiming = (sound.timingShare || 0) >= 1;
+  const snarePitch = () => rng.chance(shared.SNARE_PITCH_SHARE) && choose('snarePitch', shared.SNARE_PITCHES);
+  if (!fixedTiming) { const pitch = snarePitch(); if (pitch) parts.snarePitch = pitch; }
   // A sample gets a feeling of its own, and a sampled voice gets a person or a group behind it.
   if (hook.voice) parts.voice = choose('voice', shared.VOICES.filter((v) => v.fits.includes(hook.voice)));
   if (isSample(hook)) parts.emotion = choose('emotion', besideHook(shared.EMOTIONS));
@@ -111,15 +116,24 @@ function roll(options = {}) {
   // A sound built on a second noise (percShare 1) adds it before anything else can crowd it out;
   // any other sound leaves the odd percussion out of a plain-drums roll.
   const percShare = sound.percShare === undefined ? (drums === 'plain' ? 0 : shared.PERC_SHARE) : sound.percShare;
+  const timingShare = sound.timingShare === undefined ? shared.TIMING_SHARE : sound.timingShare;
   const extras = [
     ['signature', () => density === 'full' && choose('signature', sound.signatures)],
-    ['timing', () => rng.chance(shared.TIMING_SHARE) && choose('timing', besideHook(shared.TIMINGS))],
+    ['timing', () => rng.chance(timingShare) && choose('timing', besideHook(shared.TIMINGS), lean('timing'))],
     ['perc', () => rng.chance(percShare) && choose('perc', shared.PERCS)],
   ];
   if (percShare >= 1) extras.unshift(extras.pop());
+  // A sound that always says its timing (Twitch) keeps it whatever the length: it is a fixed
+  // part there, and the snare tuning or the treatment gives way below if the field runs long.
+  if (fixedTiming) {
+    parts.timing = extras.splice(extras.findIndex(([slot]) => slot === 'timing'), 1)[0][1]();
+    extras.push(['snarePitch', snarePitch]);
+  }
   for (const [slot, pick] of extras) addIfShort(recipe, slot, pick());
-  // The rare roll whose fixed parts alone run long gives up the snare tuning, then the treatment.
-  for (const slot of ['snarePitch', 'treatment']) if (tooLong(recipe)) delete parts[slot];
+  // The rare roll whose fixed parts alone run long gives up the snare tuning, then the treatment,
+  // then (only where the timing is a fixed part and already says how the drums move) the feel
+  // and at the very last the sample's feeling.
+  for (const slot of ['snarePitch', 'treatment', ...(fixedTiming ? ['feel', 'emotion'] : [])]) if (tooLong(recipe)) delete parts[slot];
 
   recipe.picks = { sound: sound.id, density, drums };
   for (const [slot, item] of Object.entries(parts)) recipe.picks[slot] = item.id;

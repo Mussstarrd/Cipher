@@ -204,3 +204,32 @@ Open, and only the owner's ear or a share link can close it:
 - Whether the long form is any longer than 50 seconds. Our own v6 takes never showed section
   count setting the length (2:43 from one section, 1:11 from three). The other suspects are the
   wild model itself, Weirdness at 60 to 75, and Duration left on Auto.
+
+## The target in one line, and a seventh pad (told 2026-12-18)
+
+"I am essentially looking for a twitchy, offbeat but on beat again, syncopated anomaly rendition
+of the JID instrumental 'black Rambo riding in a Lambo'." The line is the hook of JID's "BEAU"
+(single, July 2025, from the GDLU Preluxe run).
+
+What could be found about that beat (web search, 2026-12-18; nothing heard by us):
+
+- Producers: Christo and Frankie P (WhoSampled); one lyrics site adds Jay Versace and Ben10k.
+- Sample: WhoSampled lists "multiple elements" of Carmen Maki, "Boya Okiku Naranaide" (1970), a
+  Japanese record with a woman singing. Which elements, it does not say.
+- Listeners' words (user reviews): an Atlanta or southern sound, "bare", "a chopped sample of a
+  song", "busy at the chorus", and one calls it rage-inspired.
+- Not found: tempo, key, anything about the drums.
+
+Sources: https://www.whosampled.com/JID/BEAU/ ;
+https://hiphop-n-more.com/2025/07/jid-releases-new-song-beau-gdlu-preluxe-listen ;
+https://www.albumoftheyear.org/user/studentreviewer/album/1374451-gdlu-preluxe/ ;
+https://lyricsworldyou.com/?p=100284
+
+What followed: a seventh pad, Twitch. A far-off old record for a hook (two say "an old 1970s
+Japanese record"), southern sample scenes, no dark mood, busy drums always, and a timing phrase on
+every roll, leaning to the ones that leave the beat and come back. The record and the artist are
+named here only, never in a prompt.
+
+Open: everything. In particular whether "1970s Japanese record" comes back as J-pop or anime
+music (both are in the pad's Exclude), and whether the timing words come back as the rolls and
+fills the owner already hears. The owner has not yet said what the Plain drums test showed.

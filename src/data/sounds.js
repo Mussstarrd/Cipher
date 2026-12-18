@@ -1,6 +1,6 @@
 'use strict';
 /**
- * The six sounds: one pad each. A sound is a production recipe distilled from hit records
+ * The seven sounds: one pad each. A sound is a production recipe distilled from hit records
  * (research/10-hit-anatomy.md, twelve archetypes) and written in the words Suno has seen next to
  * trap and hard hip hop (research/11-suno-lexicon.md). The records and artists are named only in
  * research and docs, never in a prompt.
@@ -41,6 +41,10 @@
  * technical, Moody 808 and Odd carry no dark word at all and say something else instead: regal,
  * cocky, hypnotic, sly, strange, weightless.
  *
+ * `drums: 'busy'` fixes a sound's drums unless the roll asks otherwise, `timingShare` overrides
+ * how often a roll says its drums sit off the grid, and `bias` multiplies the weight of named
+ * entries in a shared pool (`{ timing: { 'drag-snap': 3 } }`). The Twitch pad uses all three.
+ *
  * `anthemShare` is how often a roll of the sound comes out as an anthem when nobody asked for one;
  * `percShare` overrides how often a roll carries an odd percussion sound.
  *
@@ -65,6 +69,12 @@ const SHARED_HOOKS = {
   bollywoodVox: { id: 'bollywood-vox', kind: 'sample', name: 'the sample', text: 'an old Bollywood vocal sample', vocal: true, voice: 'solo' },
   arabicStrings: { id: 'arabic-strings', kind: 'sample', name: 'the string sample', text: 'a winding string melody off an old Arabic record' },
   reedRecord: { id: 'reed-record', kind: 'sample', name: 'the reed sample', text: 'a nasal reed pipe phrase off an old Turkish record' },
+  // The owner's reference for the Twitch pad (2026-12-18, research/12) is built on a chopped 1970
+  // record from Japan. Said as a kind of record, never as the record.
+  japanRecord: { id: 'japan-record', kind: 'sample', name: 'the old sample', text: 'a phrase off an old 1970s Japanese record' },
+  japanVox: { id: 'japan-vox', kind: 'sample', name: 'the sample', text: 'a vocal sample off an old 1970s Japanese record', vocal: true, voice: 'solo' },
+  easternChoir: { id: 'eastern-choir', big: true, kind: 'sample', name: 'the old sample', text: 'an old Eastern European choir sample', vocal: true, voice: 'group' },
+  oldStringsRecord: { id: 'old-strings-record', big: true, kind: 'sample', name: 'the string sample', text: 'a string phrase sampled off an old record' },
   operaNote: { id: 'opera-note', kind: 'sample', name: 'the long note', text: 'an old opera sample of one long held note', vocal: true, voice: 'solo', weight: 0.6 },
 };
 
@@ -74,8 +84,11 @@ const SHARED_MOODS = {
   hypnoticHeavy: { id: 'hypnotic-heavy', text: 'hypnotic and heavy' },
   hypnoticStrange: { id: 'hypnotic-strange', text: 'hypnotic and strange' },
   restlessSharp: { id: 'restless-sharp', text: 'restless and sharp' },
+  slyPrecise: { id: 'sly-precise', text: 'sly and precise' },
+  mischievousQuick: { id: 'mischievous-quick', text: 'mischievous and quick' },
 };
 const HYPNOTIC_MINOR = { id: 'minor-hypnotic', text: 'hypnotic minor key' };
+const FLAT_SECOND_MINOR = { id: 'minor-flat2', text: 'minor key with a flat second' };
 const GRIM = { tags: ['grim'], weight: 0.6 };
 
 const SHARED_SIGNATURES = {
@@ -226,7 +239,7 @@ const SOUNDS = [
     ],
     colours: [
       { id: 'minor-dark', text: 'dark minor key', needs: 'grim' },
-      { id: 'minor-flat2', text: 'minor key with a flat second' },
+      FLAT_SECOND_MINOR,
       { id: 'minor-cold', text: 'cold minor key', needs: 'grim' },
       HYPNOTIC_MINOR,
       { id: 'minor-mysterious', text: 'mysterious minor key' },
@@ -237,7 +250,7 @@ const SOUNDS = [
       { id: 'ominous-coiled', text: 'ominous and coiled', ...GRIM },
       { id: 'sinister-sharp', text: 'sinister and sharp', ...GRIM },
       SHARED_MOODS.hypnoticStrange,
-      { id: 'sly-precise', text: 'sly and precise' },
+      SHARED_MOODS.slyPrecise,
       { id: 'mysterious-patient', text: 'mysterious and patient' },
       SHARED_MOODS.restlessSharp,
       SHARED_MOODS.cockyGrinning,
@@ -245,9 +258,9 @@ const SOUNDS = [
     hooks: [
       { id: 'chant', big: true, kind: 'sample', name: 'the sample', text: 'a wordless male chant sample', vocal: true },
       { id: 'old-choir', big: true, kind: 'sample', name: 'the old sample', text: 'an old choir sample', vocal: true, voice: 'group' },
-      { id: 'eastern-choir', big: true, kind: 'sample', name: 'the old sample', text: 'an old Eastern European choir sample', vocal: true, voice: 'group' },
+      SHARED_HOOKS.easternChoir,
       SHARED_HOOKS.operaNote,
-      { id: 'old-strings-record', big: true, kind: 'sample', name: 'the string sample', text: 'a string phrase sampled off an old record' },
+      SHARED_HOOKS.oldStringsRecord,
       { id: 'eerie-choir-hits', big: true, kind: 'hit', name: 'the low hits', text: 'low eerie choir hits', vocal: true, needs: 'grim' },
       SHARED_HOOKS.oneWordVox,
       { id: 'cold-bell', kind: 'line', name: 'the bell', text: 'a single cold bell note with a long dark tail', needs: 'grim' },
@@ -369,7 +382,7 @@ const SOUNDS = [
       { id: 'cocky-cold', text: 'cocky and cold', ...GRIM },
       SHARED_MOODS.restlessSharp,
       { id: 'wild-loud', text: 'wild and loud' },
-      { id: 'mischievous-quick', text: 'mischievous and quick' },
+      SHARED_MOODS.mischievousQuick,
       SHARED_MOODS.cockyGrinning,
       SHARED_MOODS.hypnoticStrange,
     ],
@@ -485,6 +498,80 @@ const SOUNDS = [
     structureBias: { 'switch-half': 2, 'switch-key': 2 },
     exclude: ['ballad', 'ambient'],
     sliders: { weirdness: [35, 48], styleInfluence: [70, 80] },
+  },
+  {
+    // The owner (2026-12-18): "a twitchy, offbeat but on beat again, syncopated anomaly rendition"
+    // of one record (named in research/12). What sources say of that record is thin: an Atlanta
+    // beat, bare in the verses and busy at the hook, built on chops of a 1970 record from Japan.
+    // Nothing about its tempo or key was found, and nobody here has heard it. So the pad is that
+    // much (a far-off old record, chopped, over southern drums) plus what the owner asked for on
+    // top: drums that are always busy, a timing phrase on every roll, weighted toward the ones
+    // that leave the beat and come back to it. No dark mood. All of it unproven.
+    id: 'twitch',
+    name: 'Twitch',
+    tagline: 'Twitch: a chopped far-off record over drums that slip off the beat and snap back',
+    weight: 1,
+    drums: 'busy',
+    timingShare: 1,
+    bias: {
+      timing: { 'drag-snap': 3, 'lean-catch': 3, 'kick-early': 2, 'twitch-kick': 2, 'third-early': 2 },
+      snare: { twitch: 2, 'military-twitch': 1.5 },
+      feel: { 'kick-skips': 2, 'stutter-step': 2, 'threes-over-four': 2, 'kick-pairs': 1.5 },
+    },
+    scenes: [
+      { id: 'atl-sample', text: 'Atlanta sample trap' },
+      { id: 'southern-sample', text: 'southern sample trap' },
+      { id: 'syncopated-hard', text: 'hard syncopated hip hop' },
+      { id: 'sample-hard', text: 'hard sample-based hip hop' },
+      { id: 'chopped-record', text: 'minimal trap built on one chopped record' },
+    ],
+    tempos: [
+      { id: 'twitch-straight', bpm: BASE, halfTime: false, weight: 2, text: 'tight and restless' },
+      { id: 'twitch-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1.25, text: 'slow twitching knock' },
+      { id: 'twitch-half', bpm: [130, 150], halfTime: true, weight: 1.25, text: 'slipping half-time knock' },
+    ],
+    colours: [
+      HYPNOTIC_MINOR,
+      FLAT_SECOND_MINOR,
+      { id: 'minor-mysterious', text: 'mysterious minor key' },
+      { id: 'minor-bittersweet', text: 'bittersweet minor key' },
+      { id: 'minor-proud', text: 'proud minor key' },
+    ],
+    moods: [
+      SHARED_MOODS.restlessSharp,
+      SHARED_MOODS.cockyGrinning,
+      SHARED_MOODS.hypnoticStrange,
+      SHARED_MOODS.slyPrecise,
+      SHARED_MOODS.mischievousQuick,
+      { id: 'jittery-sure', text: 'jittery and sure of itself' },
+    ],
+    // A sampled voice is not described here (no `voice`): the field is already long with a timing
+    // phrase on every roll, and a described voice is the likeliest thing to come back as a singer.
+    // Without one the hook takes a register instead, so a voice chop is pitched up or down.
+    hooks: [
+      { ...SHARED_HOOKS.japanRecord, weight: 2 },
+      { ...SHARED_HOOKS.japanVox, weight: 2 },
+      SHARED_HOOKS.bollywoodStrings,
+      SHARED_HOOKS.bollywoodVox,
+      SHARED_HOOKS.arabicStrings,
+      SHARED_HOOKS.reedRecord,
+      SHARED_HOOKS.oldStringsRecord,
+      SHARED_HOOKS.soulLowMids,
+      SHARED_HOOKS.easternChoir,
+      SHARED_HOOKS.operaNote,
+      SHARED_HOOKS.workChant,
+      SHARED_HOOKS.oneWordVox,
+    ].map((hook) => ({ ...hook, voice: undefined })),
+    signatures: [
+      { id: 'chops-jump-back', text: 'the chops land between the beats then jump back onto the one' },
+      { id: 'loop-trips', text: 'the loop trips over itself once a bar and recovers' },
+      { id: 'drums-cut-sample', text: 'the drums cut the sample down each time they hit' },
+      { id: 'hook-in-gaps', text: 'the hook sits in the gaps of the kick' },
+      { id: '808-own-rhythm', text: 'the 808 plays its own rhythm against the kick' },
+      SHARED_SIGNATURES.oneLoop,
+    ],
+    exclude: ['J-pop', 'anime'],
+    sliders: { weirdness: [50, 62], styleInfluence: [70, 80] },
   },
 ];
 
