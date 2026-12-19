@@ -12,14 +12,16 @@ const COMPARISON = /\b(type beat|in the style of|sounds? like [A-Z])/;
 
 /**
  * @param {string} text
- * @param {{allow?: RegExp}} [options] allow: words to ignore (a caller that needs one banned word says so explicitly)
+ * @param {{allow?: RegExp, skip?: string[]}} [options] allow: words to ignore (a caller that needs one banned word says
+ *   so explicitly); skip: drift families not to check (a splice may name the rock or pop sound it injects)
  * @returns {Array<{family: string, word: string}>} every drift word, artist name or comparison found
  */
-function findDrift(text, { allow } = {}) {
+function findDrift(text, { allow, skip = [] } = {}) {
   if (!text) return [];
   const scrubbed = allow ? text.replace(new RegExp(allow.source, 'gi'), ' ') : text;
   const hits = [];
   for (const { family, pattern } of FAMILIES) {
+    if (skip.includes(family)) continue;
     const match = scrubbed.match(pattern);
     if (match) hits.push({ family, word: match[0] });
   }

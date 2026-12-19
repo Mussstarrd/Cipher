@@ -10,8 +10,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-  /* Layout: one column shaped like a drum machine. A row of pads on top, the screen under it
-     showing the take, then the three fields in Suno's order, then the rating keys. */
+  /* Layout: one column for a phone. The beat on the screen first, the dials for the next beat under
+     it, then everything that was made. One bar fixed to the bottom does the copying. */
   :root {
     --bg: #d8d5cd;          /* putty chassis */
     --panel: #e7e4dd;       /* raised plate */
@@ -21,280 +21,309 @@
     --line: #b7b3a9;
     --pad: #2a2927;         /* rubber pad */
     --pad-ink: #f0ede6;
-    --pad-sub: #b9b5ab;
     --accent: #e09a2b;      /* a lit pad */
     --accent-ink: #1c1407;
     --lcd: #24302a;         /* the screen */
     --lcd-ink: #d2ebbd;
-    --lcd-dim: #8fae86;
+    --lcd-dim: #9dbb93;
     --good: #1c7442;
     --good-ink: #f1fff6;
     --bad: #ad2f1c;
     --bad-ink: #fff4f1;
-    --shade: rgba(0, 0, 0, 0.28);
+    --veil: rgba(20, 20, 18, 0.55);
     --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
     --body: "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #17181b; --panel: #202226; --well: #111214; --ink: #ecebe6; --muted: #9c9a92; --line: #383a41;
-      --pad: #2e3138; --pad-ink: #f2f0ea; --pad-sub: #a2a39f; --accent: #f0a63a; --accent-ink: #1c1407;
-      --lcd: #0e1411; --lcd-ink: #c3e6a8; --lcd-dim: #7d9c74;
-      --good: #2f9d62; --good-ink: #f1fff6; --bad: #d24c37; --bad-ink: #fff4f1; --shade: rgba(0, 0, 0, 0.5);
+      --bg: #17181b; --panel: #202226; --well: #111214; --ink: #ecebe6; --muted: #a3a199; --line: #40434b;
+      --pad: #33363e; --pad-ink: #f2f0ea; --accent: #f0a63a; --accent-ink: #1c1407;
+      --lcd: #0e1411; --lcd-ink: #c3e6a8; --lcd-dim: #86a67d;
+      --good: #2f9d62; --good-ink: #04130a; --bad: #e0604b; --bad-ink: #1b0703; --veil: rgba(0, 0, 0, 0.66);
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #17181b; --panel: #202226; --well: #111214; --ink: #ecebe6; --muted: #9c9a92; --line: #383a41;
-    --pad: #2e3138; --pad-ink: #f2f0ea; --pad-sub: #a2a39f; --accent: #f0a63a; --accent-ink: #1c1407;
-    --lcd: #0e1411; --lcd-ink: #c3e6a8; --lcd-dim: #7d9c74;
-    --good: #2f9d62; --good-ink: #f1fff6; --bad: #d24c37; --bad-ink: #fff4f1; --shade: rgba(0, 0, 0, 0.5);
+    --bg: #17181b; --panel: #202226; --well: #111214; --ink: #ecebe6; --muted: #a3a199; --line: #40434b;
+    --pad: #33363e; --pad-ink: #f2f0ea; --accent: #f0a63a; --accent-ink: #1c1407;
+    --lcd: #0e1411; --lcd-ink: #c3e6a8; --lcd-dim: #86a67d;
+    --good: #2f9d62; --good-ink: #04130a; --bad: #e0604b; --bad-ink: #1b0703; --veil: rgba(0, 0, 0, 0.66);
     color-scheme: dark;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
   body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; }
   .wrap {
-    max-width: 880px; margin: 0 auto; padding-block: 28px 56px;
+    max-width: 640px; margin: 0 auto; padding-block: 16px 190px;
     padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-    display: flex; flex-direction: column; gap: 28px;
+    display: flex; flex-direction: column; gap: 22px;
   }
-  h1, h2, .label, .pad-name, .key { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; }
-  h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); font-weight: 700; line-height: 0.95; margin: 0; }
-  h2 { font-size: 1.25rem; font-weight: 700; margin: 0; }
+  h1, h2, h3, .label, .seg button, .chip, .btn { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; }
+  h1 { font-size: 1.5rem; font-weight: 700; line-height: 1; margin: 0; }
+  h2 { font-size: 1.15rem; font-weight: 700; margin: 0; }
+  h3 { font-size: 1rem; font-weight: 700; margin: 0; }
   p { margin: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
   .muted { color: var(--muted); }
   .small { font-size: 0.875rem; }
-  button, input { font: inherit; color: inherit; }
-  button { cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-  .top { display: flex; flex-direction: column; gap: 8px; }
-  .top p { max-width: 60ch; }
-
-  /* Pads */
-  .deck { display: flex; flex-direction: column; gap: 12px; }
-  .pads { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-  .pad {
-    min-width: 0; min-height: 96px; padding: 12px; border: 0; border-radius: 8px; text-align: left;
-    background: var(--pad); color: var(--pad-ink); box-shadow: inset 0 -4px 0 var(--shade);
-    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  .btn {
+    min-height: 46px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel);
+    font-size: 1rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center;
   }
-  .pad:active { transform: translateY(2px); box-shadow: inset 0 -2px 0 var(--shade); }
-  .pad-name { font-size: 1.35rem; font-weight: 700; line-height: 1; }
-  .pad-sub { font-size: 0.8125rem; line-height: 1.25; color: var(--pad-sub); }
-  .pad[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-  .pad[aria-pressed="true"] .pad-sub { color: var(--accent-ink); }
-  .options { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
-  .option { display: flex; align-items: center; gap: 8px; }
-  .option input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
-  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-  .seg button { border: 0; background: transparent; padding: 6px 12px; }
-  .seg button + button { border-left: 1px solid var(--line); }
-  .seg button[aria-pressed="true"] { background: var(--pad); color: var(--pad-ink); }
+  .btn.dark { background: var(--pad); color: var(--pad-ink); border-color: var(--pad); }
+  .btn.lit { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn.plain { min-height: 44px; background: transparent; }
+  .btn[disabled] { opacity: 0.45; cursor: default; }
+  .linkish { background: none; border: 0; padding: 10px 0; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); font-size: 0.95rem; text-align: left; }
 
-  /* The screen */
-  .lcd {
-    background: var(--lcd); color: var(--lcd-ink); border-radius: 6px; padding: 16px 18px; font-family: var(--mono);
-    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px;
-    box-shadow: inset 0 2px 6px var(--shade);
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .top-actions { display: flex; gap: 8px; }
+  .top-actions .btn { min-height: 44px; padding: 6px 12px; }
+  .count { font-family: var(--mono); font-weight: 500; letter-spacing: 0; }
+
+  /* ---- the beat on the screen ---- */
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 14px; }
+  .lcd { background: var(--lcd); color: var(--lcd-ink); border-radius: 8px; padding: 12px 14px; }
+  .lcd .label { color: var(--lcd-dim); }
+  .lcd-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  #title { font-size: clamp(1.7rem, 8vw, 2.3rem); line-height: 1; text-wrap: balance; overflow-wrap: anywhere; }
+  #meta { font-family: var(--mono); font-size: 0.82rem; color: var(--lcd-ink); margin-top: 8px; }
+  #splice-line { font-size: 0.9rem; color: var(--lcd-dim); margin-top: 6px; }
+  .lcd .tiny { background: none; border: 1px solid var(--lcd-dim); color: var(--lcd-ink); border-radius: 6px; min-height: 44px; padding: 4px 10px; font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+  .warn { background: var(--bad); color: var(--bad-ink); border-radius: 8px; padding: 10px 12px; font-weight: 500; }
+
+  #settings { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+  #settings li { display: flex; gap: 8px; align-items: baseline; }
+  #settings li::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); flex: none; transform: translateY(-1px); }
+  #settings b { font-weight: 600; }
+  #settings-same { margin-top: 4px; }
+
+  #steps { display: flex; flex-direction: column; gap: 6px; }
+  .step {
+    width: 100%; min-height: 48px; display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px;
+    background: var(--well); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; text-align: left;
   }
-  .lcd-title { font-size: clamp(1.25rem, 4.5vw, 1.75rem); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; min-width: 0; overflow-wrap: anywhere; }
-  .lcd-meta { color: var(--lcd-dim); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
-  .lcd-row { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
-  .lcd button { border: 1px solid var(--lcd-dim); background: transparent; color: var(--lcd-ink); border-radius: 4px; padding: 3px 10px; font-family: var(--body); font-size: 0.8125rem; }
+  .step .num { font-family: var(--mono); font-weight: 500; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 0.85rem; }
+  .step .name { font-weight: 600; }
+  .step .sub { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+  .step .do { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; font-size: 0.9rem; }
+  .step[data-done="true"] .num { background: var(--good); border-color: var(--good); color: var(--good-ink); }
+  .step[data-next="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .info { background: var(--well); border: 1px dashed var(--line); border-radius: 8px; padding: 8px 12px; font-size: 0.92rem; }
 
-  .take { display: flex; flex-direction: column; gap: 18px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
-  .chips li { border: 1px solid var(--line); border-radius: 4px; padding: 3px 9px; font-size: 0.875rem; background: var(--panel); font-variant-numeric: tabular-nums; }
-  .chips b { font-weight: 600; }
-
-  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .field-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .label { font-size: 1.05rem; font-weight: 700; }
-  .count { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .copy {
-    margin-left: auto; border: 0; border-radius: 6px; padding: 7px 16px; font-weight: 600;
-    background: var(--pad); color: var(--pad-ink); box-shadow: inset 0 -3px 0 var(--shade);
+  details { border-top: 1px solid var(--line); padding-top: 4px; }
+  summary { min-height: 44px; display: flex; align-items: center; font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; cursor: pointer; }
+  .field { margin-top: 10px; min-width: 0; }
+  .field pre {
+    margin: 4px 0 0; background: var(--well); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px;
+    font-family: var(--mono); font-size: 0.82rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all;
   }
-  .copy[data-done="true"] { background: var(--good); color: var(--good-ink); }
-  .well {
-    margin: 0; padding: 14px 16px; background: var(--well); border: 1px solid var(--line); border-radius: 6px;
-    font-family: var(--mono); font-size: 0.9375rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all;
-  }
-  .alert { border: 2px solid var(--bad); border-radius: 6px; padding: 10px 14px; }
+  .field a { color: var(--ink); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pair .btn { font-size: 0.92rem; line-height: 1.15; }
+  @media (max-width: 360px) { .pair { grid-template-columns: 1fr; } }
 
-  /* Rating keys */
-  .rate { background: var(--panel); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
-  .keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .key {
-    min-width: 0; padding: 16px 8px; border-radius: 8px; font-size: 1.35rem; font-weight: 700; background: transparent;
-    border: 2px solid var(--line); color: var(--ink);
-  }
-  .key[data-verdict="banger"] { border-color: var(--good); color: var(--good); }
-  .key[data-verdict="trash"] { border-color: var(--bad); color: var(--bad); }
-  .key[aria-pressed="true"] { background: var(--pad); color: var(--pad-ink); border-color: var(--pad); }
-  .key[data-verdict="banger"][aria-pressed="true"] { background: var(--good); color: var(--good-ink); border-color: var(--good); }
-  .key[data-verdict="trash"][aria-pressed="true"] { background: var(--bad); color: var(--bad-ink); border-color: var(--bad); }
-  .reasons { display: flex; flex-direction: column; gap: 10px; }
-  .reason-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .reason { border: 1px solid var(--line); background: var(--well); border-radius: 999px; padding: 7px 14px; }
-  .reason[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: var(--bad-ink); }
-  .note { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--well); }
+  /* ---- the dials ---- */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip { min-height: 44px; padding: 6px 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--panel); font-size: 1rem; font-weight: 700; }
+  .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .dial { margin-top: 14px; }
+  .seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-top: 4px; background: var(--panel); }
+  .seg.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .seg button { min-height: 46px; padding: 4px 2px; border: 0; border-right: 1px solid var(--line); background: transparent; font-size: 0.95rem; font-weight: 700; }
+  .seg button:last-child { border-right: 0; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .seg button[disabled] { color: var(--muted); opacity: 0.55; cursor: default; text-decoration: line-through; }
+  .dial-note { font-size: 0.85rem; color: var(--muted); margin-top: 4px; min-height: 1.2em; }
 
-  /* What it has learned */
-  .learned { display: flex; flex-direction: column; gap: 14px; }
-  .tally { display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: var(--mono); font-variant-numeric: tabular-nums; }
-  .tally b { font-weight: 500; font-size: 1.5rem; }
-  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .col { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-  .col h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; font-size: 1rem; margin: 0; }
-  .rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-  .rows li { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); min-width: 0; }
-  .rows .what { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-  .rows .slot { color: var(--muted); font-size: 0.8125rem; }
-  .rows .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.875rem; white-space: nowrap; }
-  .pill { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; font-size: 0.8125rem; border-radius: 4px; padding: 1px 7px; border: 1px solid var(--line); white-space: nowrap; }
-  .pill[data-verdict="banger"] { background: var(--good); border-color: var(--good); color: var(--good-ink); }
-  .pill[data-verdict="trash"] { background: var(--bad); border-color: var(--bad); color: var(--bad-ink); }
-  .plain { border: 1px solid var(--line); background: transparent; border-radius: 6px; padding: 6px 12px; }
-  .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .warn { border: 2px solid var(--bad); border-radius: 6px; padding: 10px 14px; }
-  .restore summary { cursor: pointer; font-weight: 600; }
-  .restore-body { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
-  textarea.note { font-family: var(--mono); font-size: 0.8125rem; resize: vertical; }
-  .sync { display: flex; gap: 8px; align-items: baseline; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; transform: translateY(-1px); }
-  .dot[data-state="synced"] { background: var(--good); }
-  .dot[data-state="readonly"], .dot[data-state="slow"] { background: var(--bad); }
+  /* ---- made ---- */
+  #made-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .made { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .made-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .made-title { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; font-size: 1.1rem; overflow-wrap: anywhere; }
+  .made-when { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+  .made-sub { font-size: 0.88rem; color: var(--muted); }
+  .verdicts { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 6px; margin-top: 8px; }
+  .verdicts .btn { min-height: 44px; padding: 4px 6px; font-size: 0.95rem; }
+  .verdicts .btn[aria-pressed="true"][data-verdict="banger"] { background: var(--good); color: var(--good-ink); border-color: var(--good); }
+  .verdicts .btn[aria-pressed="true"][data-verdict="ok"] { background: var(--pad); color: var(--pad-ink); border-color: var(--pad); }
+  .verdicts .btn[aria-pressed="true"][data-verdict="trash"] { background: var(--bad); color: var(--bad-ink); border-color: var(--bad); }
+  .why { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .why .chip { font-size: 0.88rem; padding: 4px 12px; font-family: var(--body); text-transform: none; letter-spacing: 0; font-weight: 500; }
+  .why .chip[aria-pressed="true"] { background: var(--bad); color: var(--bad-ink); border-color: var(--bad); }
+  .note-item { background: var(--well); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .note-item .made-when { display: block; margin-bottom: 4px; white-space: normal; }
+  .save-line { font-size: 0.9rem; border-left: 4px solid var(--line); padding: 2px 0 2px 10px; }
+  .save-line[data-state="saved"] { border-color: var(--good); }
+  .save-line[data-state="risk"] { border-color: var(--bad); }
 
-  @media (max-width: 640px) {
-    .pads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pad[data-sound="any"]:nth-child(odd) { grid-column: 1 / -1; min-height: 64px; }
-    .cols { grid-template-columns: minmax(0, 1fr); }
-    .key { font-size: 1.15rem; padding: 14px 4px; }
+  /* ---- the bar ---- */
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--panel); border-top: 1px solid var(--line);
+    padding-top: 8px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
+  .bar-in { max-width: 608px; margin: 0 auto; display: flex; flex-direction: column; gap: 6px; }
+  #status { font-size: 0.88rem; min-height: 1.3em; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .bar-keys { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr) minmax(0, 0.9fr); gap: 8px; }
+  .bar-keys .btn { min-height: 54px; padding: 4px 6px; font-size: 1rem; line-height: 1.1; flex-direction: column; gap: 0; }
+  .bar-keys .btn small { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0; text-transform: none; font-weight: 500; opacity: 0.85; }
+
+  /* ---- sheets ---- */
+  .sheet { position: fixed; inset: 0; z-index: 40; background: var(--veil); display: flex; align-items: flex-end; justify-content: center; }
+  .sheet-in {
+    width: 100%; max-width: 640px; max-height: 92%; overflow-y: auto; background: var(--bg); border-radius: 16px 16px 0 0;
+    padding-top: 14px; padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  textarea {
+    width: 100%; min-height: 180px; resize: vertical; background: var(--well); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+    padding: 10px 12px; font: inherit; font-size: 1rem; line-height: 1.45;
+  }
+  .toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--line); }
+  .toggle input { width: 24px; height: 24px; accent-color: var(--accent); flex: none; }
+  .sounds li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .sounds b { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; }
+  #export { font-family: var(--mono); font-size: 0.75rem; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--well); border: 1px solid var(--line); border-radius: 8px; padding: 10px; max-height: 200px; overflow: auto; user-select: all; -webkit-user-select: all; }
   @media (prefers-reduced-motion: no-preference) {
-    .pad, .copy, .key { transition: background-color 120ms ease, transform 60ms ease; }
-    .lcd[data-fresh="true"] .lcd-title { animation: wake 260ms ease-out; }
-    @keyframes wake { from { opacity: 0.35; } to { opacity: 1; } }
+    .lcd[data-fresh="true"] { animation: flash 0.28s ease-out; }
+    @keyframes flash { from { filter: brightness(1.7); } to { filter: none; } }
   }
 </style>
 
 <div class="wrap">
   <header class="top">
     <h1>Suno Forge</h1>
-    <p class="muted">Hip hop instrumental prompts for Suno. Hit a pad, set the switches, paste the fields, then tell it what you heard. It rolls more of what you call a banger.</p>
+    <div class="top-actions">
+      <button type="button" class="btn" id="go-made">Made <span class="count" id="made-count">0</span></button>
+      <button type="button" class="btn" id="open-more" aria-haspopup="dialog">More</button>
+    </div>
   </header>
 
-  <section class="deck" aria-label="Sounds">
-    <div class="pads" id="pads"></div>
-    <div class="options">
-      <label class="option" for="vocal-chops"><input type="checkbox" id="vocal-chops" checked> Vocal chops and choir hits</label>
-      <label class="option" for="anthem"><input type="checkbox" id="anthem"> Anthems only</label>
-      <div class="option"><span id="space-label">Space</span>
-        <div class="seg" id="density" role="group" aria-labelledby="space-label">
-          <button type="button" data-density="auto" aria-pressed="true">Mixed</button>
-          <button type="button" data-density="sparse" aria-pressed="false">Sparse</button>
-          <button type="button" data-density="full" aria-pressed="false">Full</button>
-        </div>
-      </div>
-      <div class="option"><span id="drums-label">Drums</span>
-        <div class="seg" id="drums" role="group" aria-labelledby="drums-label">
-          <button type="button" data-drums="auto" aria-pressed="true">Mixed</button>
-          <button type="button" data-drums="plain" aria-pressed="false">Plain</button>
-          <button type="button" data-drums="busy" aria-pressed="false">Busy</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <main class="take" id="take" aria-live="polite">
+  <section class="card" id="take" aria-label="This beat">
     <div class="lcd" id="lcd">
-      <div class="lcd-row"><span class="lcd-title" id="title"></span><button type="button" id="copy-title" data-copy="title">Copy title</button></div>
-      <span class="lcd-meta" id="meta"></span>
-    </div>
-    <div class="alert" id="qa" hidden></div>
-    <div class="field">
-      <div class="field-head"><span class="label">Set in Suno</span></div>
-      <ul class="chips" id="settings"></ul>
-    </div>
-    <div class="field">
-      <div class="field-head"><span class="label">Lyrics</span><span class="count" id="count-lyrics"></span><button type="button" class="copy" id="copy-lyrics" data-copy="lyrics">Copy</button></div>
-      <pre class="well" id="lyrics"></pre>
-      <p class="muted" id="lyrics-hint"></p>
-    </div>
-    <div class="field">
-      <div class="field-head"><span class="label">Styles</span><span class="count" id="count-style"></span><button type="button" class="copy" data-copy="style">Copy</button></div>
-      <pre class="well" id="style"></pre>
-    </div>
-    <div class="field">
-      <div class="field-head"><span class="label">Exclude Styles</span><span class="count" id="count-exclude"></span><button type="button" class="copy" data-copy="exclude">Copy</button></div>
-      <pre class="well" id="exclude"></pre>
-    </div>
-    <div class="field">
-      <div class="field-head"><span class="label">Sliders, under Exclude Styles</span></div>
-      <ul class="chips" id="sliders"></ul>
-    </div>
-  </main>
-
-  <section class="rate" aria-labelledby="rate-title">
-    <div>
-      <h2 id="rate-title">What did you hear?</h2>
-      <p class="muted small">Suno's takes differ more than prompts do. Make two takes before you judge one prompt.</p>
-    </div>
-    <div class="keys" id="keys">
-      <button type="button" class="key" data-verdict="banger" aria-pressed="false">Banger</button>
-      <button type="button" class="key" data-verdict="ok" aria-pressed="false">OK</button>
-      <button type="button" class="key" data-verdict="trash" aria-pressed="false">Trash</button>
-    </div>
-    <div class="reasons" id="reasons" hidden>
-      <p class="small">What was wrong with it? Tap every one that fits.</p>
-      <div class="reason-chips" id="reason-chips"></div>
-    </div>
-    <div id="note-row" hidden>
-      <label class="small muted" for="note">Anything else you heard (optional)</label>
-      <input class="note" type="text" id="note" maxlength="240" autocomplete="off">
-    </div>
-    <p class="small muted" id="rate-status" role="status"></p>
-    <p class="small warn" id="save-warning" hidden></p>
-  </section>
-
-  <section class="learned" aria-labelledby="learned-title">
-    <h2 id="learned-title">What it has learned</h2>
-    <p class="muted" id="learned-empty">Nothing rated yet. Rate a take and the pads start leaning toward your bangers and away from what you threw out.</p>
-    <div class="tally" id="tally" hidden></div>
-    <div class="cols" id="learned-cols" hidden>
-      <div class="col"><h3>Rolling more of</h3><ul class="rows" id="best"></ul></div>
-      <div class="col"><h3>Rolling less of</h3><ul class="rows" id="worst"></ul></div>
-    </div>
-    <div class="col" id="reason-tally-col" hidden><h3>Why takes were thrown out</h3><ul class="rows" id="reason-tally"></ul></div>
-  </section>
-
-  <section class="learned" aria-labelledby="history-title" id="history-section" hidden>
-    <h2 id="history-title">Rated takes</h2>
-    <ul class="rows" id="history"></ul>
-  </section>
-
-  <footer class="learned">
-    <div class="sync small"><span class="dot" id="sync-dot" data-state="local"></span><span id="sync-text">Ratings are kept in this browser on this device.</span></div>
-    <div class="tools">
-      <button type="button" class="plain" id="copy-report">Copy my ratings</button>
-      <button type="button" class="plain" id="forget">Forget all ratings</button>
-      <span class="small muted" id="tool-status" role="status"></span>
-    </div>
-    <p class="small muted">Copy my ratings puts every rating on your clipboard as text. Keep it in a note as a backup, or paste it to Claude to have the sounds tuned.</p>
-    <pre class="well small" id="report" hidden></pre>
-    <details class="restore">
-      <summary>Bring saved ratings back</summary>
-      <div class="restore-body">
-        <label class="small muted" for="restore-text">Paste the text you got from Copy my ratings.</label>
-        <textarea class="note" id="restore-text" rows="4" autocomplete="off" spellcheck="false"></textarea>
-        <div class="tools"><button type="button" class="plain" id="restore">Restore</button><span class="small muted" id="restore-status" role="status"></span></div>
+      <div class="lcd-row">
+        <div style="min-width:0">
+          <p class="label">This beat</p>
+          <h2 id="title"></h2>
+        </div>
+        <button type="button" class="tiny" id="copy-title">Copy title</button>
       </div>
+      <p id="meta"></p>
+      <p id="splice-line" hidden></p>
+    </div>
+    <p class="warn" id="qa" hidden></p>
+
+    <div>
+      <p class="label">Set in Suno</p>
+      <p id="settings-same" hidden></p>
+      <ul id="settings"></ul>
+      <button type="button" class="linkish" id="all-settings" aria-expanded="false">Show every setting</button>
+    </div>
+
+    <div>
+      <p class="label">Then paste, top to bottom</p>
+      <p class="info" id="loop-info" hidden>No Lyrics on this one. With Instrumental on, Suno hides the Lyrics box, and the beat runs as one loop.</p>
+      <ol id="steps" style="margin-top:6px"></ol>
+    </div>
+
+    <div class="pair" id="compare" hidden>
+      <button type="button" class="btn" id="other-form"></button>
+      <button type="button" class="btn" id="other-model"></button>
+    </div>
+
+    <details id="prompt">
+      <summary>Show the prompt</summary>
+      <div class="field" id="field-lyrics"><p class="label">Lyrics</p><pre id="lyrics"></pre></div>
+      <div class="field"><p class="label">Styles</p><pre id="style"></pre></div>
+      <div class="field"><p class="label">Exclude Styles</p><pre id="exclude"></pre></div>
+      <div class="field"><p class="small muted">A test, not a promise: <a id="suno-link" href="https://suno.com/create" target="_blank" rel="noopener noreferrer">open Suno with these Styles already typed in</a>. If the box comes up empty, paste as usual.</p></div>
     </details>
-  </footer>
+  </section>
+
+  <section id="next" aria-labelledby="next-h">
+    <h2 id="next-h">Next beat</h2>
+    <p class="small muted">Pick what you want, then tap New beat. Nothing here changes the beat above.</p>
+    <div class="dial">
+      <p class="label" id="l-sound">Sound</p>
+      <div class="chips" id="sounds" role="group" aria-labelledby="l-sound"></div>
+      <p class="dial-note" id="sound-note"></p>
+    </div>
+    <div class="dial"><p class="label" id="l-space">Space</p><div class="seg" id="d-space" role="group" aria-labelledby="l-space"></div><p class="dial-note" id="n-space"></p></div>
+    <div class="dial"><p class="label" id="l-rhythm">Rhythm</p><div class="seg" id="d-rhythm" role="group" aria-labelledby="l-rhythm"></div><p class="dial-note" id="n-rhythm"></p></div>
+    <div class="dial"><p class="label" id="l-changes">Changes</p><div class="seg" id="d-changes" role="group" aria-labelledby="l-changes"></div><p class="dial-note" id="n-changes"></p></div>
+    <div class="dial"><p class="label" id="l-splice">Splice: a strand from outside hip hop</p><div class="seg three" id="d-splice" role="group" aria-labelledby="l-splice"></div><p class="dial-note" id="n-splice"></p></div>
+  </section>
+
+  <section id="made" aria-labelledby="made-h">
+    <h2 id="made-h">Made</h2>
+    <p class="save-line" id="save-line" data-state="local"></p>
+    <p class="small muted" id="made-empty" style="margin-top:8px">Every beat you copy lands here by itself. Come back after you have heard it and tap what it was.</p>
+    <ul id="made-list"></ul>
+    <button type="button" class="linkish" id="made-more" hidden>Show older beats</button>
+    <div id="notes-block" hidden>
+      <h3 style="margin-top:14px">What you said</h3>
+      <ul id="notes-list" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></ul>
+    </div>
+  </section>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <p id="status" role="status"></p>
+    <div class="bar-keys">
+      <button type="button" class="btn dark" id="new-beat">New beat</button>
+      <button type="button" class="btn lit" id="copy-next"><span id="copy-label">Copy</span><small id="copy-sub"></small></button>
+      <button type="button" class="btn" id="open-note" aria-haspopup="dialog">What I heard</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-note" hidden>
+  <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="note-h">
+    <div class="sheet-head"><h2 id="note-h">What did you hear?</h2><button type="button" class="btn plain" data-close>Close</button></div>
+    <p class="small muted" id="note-about"></p>
+    <textarea id="note-text" maxlength="4000" placeholder="Say it the way you would say it to a producer. What was right, what was wrong, what you want more of."></textarea>
+    <button type="button" class="btn lit" id="note-save">Keep this note</button>
+    <p class="small" id="note-status" role="status"></p>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-more" hidden>
+  <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="more-h">
+    <div class="sheet-head"><h2 id="more-h">More</h2><button type="button" class="btn plain" data-close>Close</button></div>
+    <div>
+      <label class="toggle"><span><b>Anthem</b><br><span class="small muted">Huge the moment it comes on. Opens on the hook.</span></span><input type="checkbox" id="anthem"></label>
+      <label class="toggle"><span><b>Sampled voices as instruments</b><br><span class="small muted">A chopped vocal or a choir may be the hook. Off keeps every voice out.</span></span><input type="checkbox" id="vocal-chops"></label>
+    </div>
+    <div>
+      <p class="label" id="l-model">Suno model</p>
+      <div class="seg three" id="d-model" role="group" aria-labelledby="l-model"></div>
+      <p class="dial-note">Auto uses the wild model on Odd and the regular one everywhere else.</p>
+    </div>
+    <div>
+      <h3>The sounds</h3>
+      <ul class="sounds small" id="sound-list" style="margin-top:6px"></ul>
+    </div>
+    <div>
+      <h3>Send it all to Claude</h3>
+      <p class="small muted" style="margin:4px 0 8px">Copies every beat you made, every verdict and every note as one text. Paste it into the chat.</p>
+      <button type="button" class="btn dark" id="copy-all">Copy everything for Claude</button>
+      <p class="small" id="more-status" role="status" style="margin-top:6px"></p>
+      <pre id="export" hidden></pre>
+    </div>
+    <div>
+      <h3>Start clean</h3>
+      <button type="button" class="btn" id="erase" style="margin-top:6px">Erase everything</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -316,27 +345,35 @@ const { SOUNDS } = require('src/data/sounds.js');
 const { SUNO } = require('src/data/suno.js');
 
 /**
- * @param {import('./domain/roll').RollOptions & {ratings?: object[]}} [options]
- *   ratings: the owner's past verdicts; the roll leans toward what they called a banger
+ * @param {import('./domain/roll').RollOptions & {ratings?: object[], model?: 'default'|'wild'}} [options]
+ *   ratings: the owner's past verdicts; the roll leans toward what they called a banger.
+ *   model: set the block to Suno's regular or wild model whatever the sound's own is
  */
 function generate(options = {}) {
   const weight = options.weight || (options.ratings && options.ratings.length ? learn.weightsFrom(options.ratings) : undefined);
   const recipe = roll({ ...options, weight });
   const fields = render(recipe);
+  const ownModel = recipe.sound.model || 'default';
+  const modelKey = SUNO.models[options.model] ? options.model : ownModel;
   const block = {
-    id: `${recipe.sound.id}-${recipe.seed.toString(36)}`,
+    // One id per thing that can be heard: the same seed in another form or on another model is another take.
+    id: [recipe.sound.id, recipe.seed.toString(36), recipe.form, ...(modelKey === ownModel ? [] : [modelKey])].join('-'),
     seed: recipe.seed,
     sound: { id: recipe.sound.id, name: recipe.sound.name },
     bpm: recipe.bpm,
     halfTime: recipe.halfTime,
     tonic: recipe.tonic,
     density: recipe.density,
+    rhythm: recipe.rhythm,
+    form: recipe.form,
     anthem: recipe.anthem,
     drums: recipe.drums,
+    splice: recipe.parts.splice ? { id: recipe.parts.splice.id, text: recipe.parts.splice.text } : null,
     hook: { id: recipe.parts.hook.id, name: recipe.parts.hook.name, vocal: !!recipe.parts.hook.vocal },
     picks: recipe.picks,
     ...fields,
-    settings: { model: SUNO.models[recipe.sound.model] || SUNO.models.default, ...SUNO.settings },
+    // The Instrumental switch follows the form: on for a loop roll, which has no Lyrics.
+    settings: { model: SUNO.models[modelKey], ...SUNO.settings, instrumental: recipe.form === 'loop' },
   };
   block.qa = check(block);
   return block;
@@ -359,6 +396,9 @@ const { renderStyle } = require('src/domain/render.js');
 
 const SOUND_BY_ID = new Map(SOUNDS.map((s) => [s.id, s]));
 const DEFAULT_SPARSE_SHARE = 0.4;
+const DEFAULT_BARE_SHARE = 0.1;
+/** The form has a random stream of its own, so one seed gives the same Styles in every form. */
+const FORM_STREAM = 0x5f3759df;
 
 /** A hook that is a sample of a record: it has a source, so it can have a voice and a feeling of its own. */
 const isSample = (hook) => hook.kind === 'sample' || hook.kind === 'sped' || !!hook.voice;
@@ -367,16 +407,23 @@ const isSample = (hook) => hook.kind === 'sample' || hook.kind === 'sped' || !!h
  * @typedef {Object} RollOptions
  * @property {string} [sound] a sound id, or 'any' (default)
  * @property {number|string} [seed] random when omitted
- * @property {boolean} [vocalChops=true] allow sampled-voice hooks (chopped vocals, choir hits)
- * @property {'sparse'|'full'} [density] force a density; rolled when omitted
+ * @property {boolean} [vocalChops=true] allow sampled-voice hooks and splices (chopped vocals, choir hits)
+ * @property {'full'|'sparse'|'bare'} [density] how much is in the roll; rolled when omitted
+ * @property {'straight'|'twitchy'|'waltz'} [rhythm] how the drums move; rolled when omitted. A sound
+ *   that cannot carry the one asked for (Twitch is never straight) rolls its own.
+ * @property {'loop'|'sections'|'switch'} [changes] the form: Instrumental on and no Lyrics, section
+ *   tags, or sections with a beat switch; rolled when omitted
+ * @property {boolean} [splice] true: every roll carries a strand from outside hip hop; false: none does;
+ *   omitted: a sound's own share
  * @property {boolean} [anthem] true: every roll is an anthem; false: none is; omitted: a sound's own share
- * @property {'plain'|'busy'} [drums] force plain or busy drums; rolled evenly when omitted
+ * @property {'plain'|'busy'} [drums] the older name for rhythm: plain is straight, busy is one of the other two
  * @property {(slot: string, id: string) => number} [weight] learned multiplier per ingredient (default: 1)
  */
 
 /**
  * @param {RollOptions} [options]
- * @returns {{seed: number, sound: object, bpm: number, halfTime: boolean, tonic: string, density: 'sparse'|'full', anthem: boolean, drums: 'plain'|'busy',
+ * @returns {{seed: number, sound: object, bpm: number, halfTime: boolean, tonic: string, density: 'full'|'sparse'|'bare', anthem: boolean,
+ *   drums: 'plain'|'busy', rhythm: 'straight'|'twitchy'|'waltz', form: 'loop'|'sections'|'switch',
  *   parts: Record<string, {id: string, text: string}>, picks: Record<string, string>}}
  */
 function roll(options = {}) {
@@ -385,21 +432,33 @@ function roll(options = {}) {
   const learned = options.weight || (() => 1);
   const vocalChops = options.vocalChops !== false;
 
-  const choose = (slot, pool, bias = {}) => {
+  const chooseFrom = (random) => (slot, pool, bias = {}) => {
     if (!pool.length) throw new Error(`roll: the pool for "${slot}" is empty`);
-    return rng.weighted(pool.map((item) => [item, (item.weight || 1) * (bias[item.id] ?? 1) * learned(slot, item.id)]));
+    return random.weighted(pool.map((item) => [item, (item.weight || 1) * (bias[item.id] ?? 1) * learned(slot, item.id)]));
   };
+  const choose = chooseFrom(rng);
 
   const sound = pickSound(options.sound, choose, options.anthem === true);
-  // An anthem is asked for, or comes up now and then by itself in the sounds that can carry one
-  // (never against an explicit request for a sparse roll). It is always a full roll.
-  const anthem = options.anthem === true
-    || (options.anthem !== false && options.density !== 'sparse' && rng.chance(sound.anthemShare || 0));
-  // Plain drums or busy ones (src/data/shared.js DRUMS): asked for, or rolled.
-  const drums = options.drums || sound.drums || choose('drums', shared.DRUMS).id;
   // A sound can lean a shared pool toward some of its entries, or switch one off with a zero
   // (`bias` in src/data/sounds.js).
   const lean = (slot) => (sound.bias && sound.bias[slot]) || {};
+  const on = (slot) => (item) => (lean(slot)[item.id] ?? 1) > 0;
+  // An anthem is asked for, or comes up now and then by itself in the sounds that can carry one
+  // (never against an explicit request for a sparse or bare roll). It is always a full roll.
+  const anthem = options.anthem === true
+    || (options.anthem !== false && !['sparse', 'bare'].includes(options.density) && rng.chance(sound.anthemShare || 0));
+
+  // How the drums move (RHYTHMS in src/data/shared.js). Each lever is drawn whether or not it was
+  // asked for, so asking for one changes as little else of the roll as it can.
+  const rhythms = shared.RHYTHMS.filter(on('rhythm'));
+  const asked = options.rhythm || (options.drums === 'plain' ? 'straight' : null);
+  const moving = rhythms.filter((r) => r.id !== 'straight');
+  let rhythm = choose('rhythm', options.drums === 'busy' && moving.length ? moving : rhythms, lean('rhythm')).id;
+  if (asked && rhythms.some((r) => r.id === asked)) rhythm = asked;
+  const drums = rhythm === 'straight' ? 'plain' : 'busy';
+  // A waltz roll leans the percussion and the rhythmic idea toward a count of three as well.
+  const leanFor = (slot) => (rhythm === 'waltz' && shared.WALTZ_BIAS[slot] ? { ...shared.WALTZ_BIAS[slot], ...lean(slot) } : lean(slot));
+
   // The mood comes first: a grim one lets the dark-worded scenes, keys, hooks and sample feelings
   // in, and any other mood keeps them out.
   const mood = choose('mood', sound.moods);
@@ -408,8 +467,26 @@ function roll(options = {}) {
   const allowed = fitting(rollTags)(sound.hooks).filter((h) => vocalChops || !h.vocal);
   const bigHooks = allowed.filter((h) => h.big);
   const hooks = anthem && bigHooks.length ? bigHooks : allowed;
+
+  // How much is in the roll: full, sparse (no hats, no second idea) or bare (drums, bass, the
+  // hook and nothing optional: the short prompt).
   const sparseShare = sound.sparseBias === undefined ? DEFAULT_SPARSE_SHARE : sound.sparseBias;
-  const density = anthem ? 'full' : options.density || choose('density', [{ id: 'sparse', weight: sparseShare }, { id: 'full', weight: 1 - sparseShare }]).id;
+  const bareShare = sound.bareShare === undefined ? DEFAULT_BARE_SHARE : sound.bareShare;
+  let density = choose('density', [
+    { id: 'bare', weight: bareShare }, { id: 'sparse', weight: sparseShare * (1 - bareShare) }, { id: 'full', weight: (1 - sparseShare) * (1 - bareShare) },
+  ]).id;
+  if (options.density) density = options.density;
+  if (anthem) density = 'full';
+  const bare = density === 'bare';
+
+  // The form, from its own stream: Instrumental on and no Lyrics, sections, or a beat switch.
+  const chooseForm = chooseFrom(createRng((seed ^ FORM_STREAM) >>> 0));
+  let form = chooseForm('form', shared.FORMS, lean('form')).id;
+  if (options.changes) form = options.changes;
+  const structuresFor = (kind) => fitting(rollTags)(shared.STRUCTURES).filter((s) => !!s.switch === (kind === 'switch') && (!anthem || s.anthem));
+  // An anthem opens on its hook; no beat switch does, so an anthem with a switch is given sections.
+  // A bare roll is one beat: it switches only when asked.
+  if (form === 'switch' && (!structuresFor('switch').length || (bare && !options.changes))) form = 'sections';
 
   // Then the hook: everything else is chosen to leave it alone.
   const hook = choose('hook', hooks);
@@ -419,7 +496,6 @@ function roll(options = {}) {
   const nod = choose('nod', shared.NODS);
   const besideHook = fitting([...rollTags, ...(hook.tags || []), ...((register && register.tags) || []), ...(nod.tags || [])]);
   const tempo = choose('tempo', besideHook(sound.tempos));
-  const structures = besideHook(anthem ? shared.STRUCTURES.filter((s) => s.anthem) : shared.STRUCTURES);
   const parts = {
     scene: choose('scene', besideHook(sound.scenes)),
     tempo,
@@ -431,66 +507,66 @@ function roll(options = {}) {
     snare: choose('snare', besideHook(shared.SNARES), lean('snare')),
     space: choose('space', shared.SPACES[density]),
     mix: choose('mix', besideHook(shared.MIXES), lean('mix')),
-    structure: choose('structure', structures, sound.structureBias),
   };
-  // An anthem is direct: the nod and a big hook, and no second rhythmic puzzle. Every other roll
-  // carries one rhythmic idea.
-  // A sound with no colours writes no key (Odd).
+  if (form !== 'loop') parts.structure = chooseForm('structure', structuresFor(form));
+  // A sound with no colours writes no key (Odd, Twitch).
   if (sound.colours.length) parts.colour = choose('colour', besideHook(sound.colours));
+  // A roll that is not straight says how its drums leave the grid, on every roll.
+  if (rhythm !== 'straight') parts.timing = choose('timing', besideHook(shared.TIMINGS).filter((t) => t.rhythm === rhythm), lean('timing'));
+  // An anthem is direct: the nod and a big hook, and no second rhythmic puzzle. Every other roll
+  // carries one rhythmic idea; in a bare roll that already has a timing, the timing is the idea.
   if (anthem) parts.anthem = choose('anthem', shared.ANTHEMS);
-  else parts.feel = choose('feel', besideHook(shared.FEELS), lean('feel'));
+  else if (!bare || !parts.timing) parts.feel = choose('feel', besideHook(shared.FEELS), leanFor('feel'));
   // A hook whose text already says how it is processed takes no treatment; nor does a sound with
-  // edits of its own.
+  // edits of its own, which says on every roll how the hook sound is twisted instead.
   if (register) parts.register = register;
   if (!hook.treated && !sound.edits) parts.treatment = choose('treatment', besideHook(shared.TREATMENTS).filter((t) => t.fits.includes(hook.kind)));
-  // A sound with edits (Twitch) says on every roll how the sample is chopped and how it breaks
-  // (skips, stutters, errors); that takes the place of the shared treatment above.
   if (sound.edits) parts.edit = choose('edit', besideHook(sound.edits));
-  // Most rolls say where the snare is tuned, so it is not the same note every time.
-  // (Where the timing is a fixed part, the tuning waits its turn among the extras below.)
-  const fixedTiming = (sound.timingShare || 0) >= 1;
-  const snarePitch = () => rng.chance(shared.SNARE_PITCH_SHARE) && choose('snarePitch', shared.SNARE_PITCHES);
-  if (!fixedTiming) { const pitch = snarePitch(); if (pitch) parts.snarePitch = pitch; }
-  // A sample gets a feeling of its own, and a sampled voice gets a person or a group behind it.
-  if (hook.voice) parts.voice = choose('voice', shared.VOICES.filter((v) => v.fits.includes(hook.voice)));
-  // (Where the timing is a fixed part the feeling is an extra too: the field is already long.)
-  const emotion = () => isSample(hook) && choose('emotion', besideHook(shared.EMOTIONS));
-  if (!fixedTiming) { const feeling = emotion(); if (feeling) parts.emotion = feeling; }
-  // A beat switch describes its own drums; every other roll says its drums are one loop.
-  if (!parts.structure.styleNote) parts.steady = choose('steady', shared.STEADY, lean('steady'));
-  // A sparse roll is few sounds: it carries no hats and no second idea.
+  // A splice: one strand from outside hip hop. Asked for, or on a share of rolls; a bare roll
+  // takes one only when asked.
+  const splices = besideHook(shared.SPLICES).filter((x) => (vocalChops || !x.vocal) && on('splice')(x));
+  // (A beat switch is an event of its own: such a roll takes a splice only when asked, too.)
+  const spliceCame = rng.chance(bare || form === 'switch' ? 0 : (sound.spliceShare === undefined ? shared.SPLICE_SHARE : sound.spliceShare));
+  const splice = splices.length ? choose('splice', splices, lean('splice')) : null;
+  if (splice && (options.splice === true || (options.splice !== false && spliceCame))) parts.splice = splice;
+  // Most rolls say where the snare is tuned, so it is not the same note every time. A sample gets
+  // a feeling of its own, and a sampled voice a person or a group behind it. A bare roll says
+  // neither, and a crowded sound (Twitch) lets both wait their turn among the extras below.
+  const crowded = !!sound.crowded;
+  const snarePitch = () => !bare && rng.chance(shared.SNARE_PITCH_SHARE) && choose('snarePitch', shared.SNARE_PITCHES);
+  const emotion = () => !bare && isSample(hook) && choose('emotion', besideHook(shared.EMOTIONS));
+  if (!crowded) { const pitch = snarePitch(); if (pitch) parts.snarePitch = pitch; }
+  if (hook.voice && !bare) parts.voice = choose('voice', shared.VOICES.filter((v) => v.fits.includes(hook.voice)));
+  if (!crowded) { const feeling = emotion(); if (feeling) parts.emotion = feeling; }
+  // A beat switch describes its own drums; every other roll but a bare one says its drums are one loop.
+  if (form !== 'switch' && !bare) parts.steady = choose('steady', shared.STEADY, lean('steady'));
+  // Only a full roll carries hats.
   if (density === 'full') parts.hats = choose('hats', besideHook(shared.HATS));
 
   const recipe = {
-    seed, sound, bpm: rng.int(tempo.bpm[0], tempo.bpm[1]), halfTime: tempo.halfTime, tonic: rng.pick(shared.TONICS), density, anthem, drums, parts,
+    seed, sound, bpm: rng.int(tempo.bpm[0], tempo.bpm[1]), halfTime: tempo.halfTime, tonic: rng.pick(shared.TONICS), density, anthem, drums, rhythm, form, parts,
     titleSeed: rng.int(0, 1e9),
   };
-  // Extras, each kept only while the Style field stays short. A full roll carries a second idea
-  // (left out only in the rare roll that is already long); most rolls say the drums sit off the
-  // grid; a little under half carry one odd percussion sound with a cadence of its own.
-  // A sound built on a second noise (percShare 1) adds it before anything else can crowd it out;
-  // any other sound leaves the odd percussion out of a plain-drums roll.
-  const percShare = sound.percShare === undefined ? (drums === 'plain' ? 0 : shared.PERC_SHARE) : sound.percShare;
-  const timingShare = sound.timingShare === undefined ? shared.TIMING_SHARE : sound.timingShare;
+  // Extras, each kept only while the Style field stays short. A full roll carries a signature; a
+  // roll that is not straight may carry one odd percussion sound with a cadence of its own. A
+  // splice is the second voice of its roll and takes the place of both, and a bare roll has none.
+  const ownPercShare = sound.percShare === undefined ? (rhythm === 'straight' ? 0 : shared.PERC_SHARE) : sound.percShare;
+  const percShare = bare || parts.splice ? 0 : ownPercShare;
   const extras = [
-    ['signature', () => density === 'full' && choose('signature', sound.signatures)],
-    ['timing', () => rng.chance(timingShare) && choose('timing', besideHook(shared.TIMINGS), lean('timing'))],
-    ['perc', () => rng.chance(percShare) && choose('perc', shared.PERCS, lean('perc'))],
+    ['signature', () => density === 'full' && !parts.splice && choose('signature', sound.signatures)],
+    ['perc', () => rng.chance(percShare) && choose('perc', shared.PERCS, leanFor('perc'))],
   ];
-  if (percShare >= 1) extras.unshift(extras.pop());
-  // A sound that always says its timing (Twitch) keeps it whatever the length: it is a fixed
-  // part there, and the sample's feeling and the snare tuning become extras after the rest.
-  if (fixedTiming) {
-    parts.timing = extras.splice(extras.findIndex(([slot]) => slot === 'timing'), 1)[0][1]();
-    extras.push(['emotion', emotion], ['snarePitch', snarePitch]);
-  }
+  // The second noise of a sound built on one is a fixed part; a waltz adds its percussion first.
+  if (percShare >= 1) parts.perc = extras.pop()[1]();
+  else if (rhythm === 'waltz') extras.reverse();
+  if (crowded) extras.push(['emotion', emotion], ['snarePitch', snarePitch]);
   for (const [slot, pick] of extras) addIfShort(recipe, slot, pick());
-  // The rare roll whose fixed parts alone run long gives up the snare tuning, then the treatment,
-  // then (only where the timing is a fixed part and already says how the drums move) the feel
-  // and at the very last the hook's register.
-  for (const slot of ['snarePitch', 'treatment', ...(fixedTiming ? ['feel', 'register'] : [])]) if (tooLong(recipe)) delete parts[slot];
+  // The rare roll whose fixed parts alone run long gives up the snare tuning, then (where a
+  // timing already says how the drums move) the second rhythmic idea, then the sample's feeling,
+  // the steady-loop line, the hats, the treatment, the hook's register and at the very last the mix.
+  for (const slot of ['snarePitch', ...(parts.timing ? ['feel'] : []), 'emotion', 'steady', 'hats', 'treatment', 'register', 'mix']) if (tooLong(recipe)) delete parts[slot];
 
-  recipe.picks = { sound: sound.id, density, drums };
+  recipe.picks = { sound: sound.id, density, drums, rhythm, form };
   for (const [slot, item] of Object.entries(parts)) recipe.picks[slot] = item.id;
   return recipe;
 }
@@ -628,11 +704,14 @@ module.exports = { createRng, toSeed, randomSeed };
  * technical, Moody 808 and Odd carry no dark word at all and say something else instead: regal,
  * cocky, hypnotic, sly, strange, weightless.
  *
- * `drums: 'busy'` fixes a sound's drums unless the roll asks otherwise, `timingShare` overrides
- * how often a roll says its drums sit off the grid, and `bias` multiplies the weight of named
- * entries in a shared pool (`{ timing: { 'drag-snap': 3 } }`; a zero switches the entry off for
- * the sound). `edits` is a pool of the sound's own: how the sample breaks (skips, stutters,
- * digital errors), one on every roll. The Twitch pad uses all four.
+ * `bias` multiplies the weight of named entries in a shared pool
+ * (`{ timing: { 'drag-snap': 3 } }`; a zero switches the entry off for the sound), and that
+ * includes the three levers of version 4: `bias.rhythm` (Twitch is never straight), `bias.form`
+ * (Dark technical and Radio switch beats more often) and `bias.splice`. `bareShare` and
+ * `spliceShare` say how often a roll of the sound is bare or carries a splice when nobody asked.
+ * `edits` is a pool of the sound's own: how the hook sound is twisted, one on every roll.
+ * `crowded: true` (Twitch, whose every roll has an edit and a timing) turns the snare tuning and
+ * the sample feeling into extras that give way for length.
  *
  * `anthemShare` is how often a roll of the sound comes out as an anthem when nobody asked for one;
  * `percShare` overrides how often a roll carries an odd percussion sound.
@@ -673,6 +752,10 @@ const SHARED_MOODS = {
   restlessSharp: { id: 'restless-sharp', text: 'restless and sharp' },
   slyPrecise: { id: 'sly-precise', text: 'sly and precise' },
   mischievousQuick: { id: 'mischievous-quick', text: 'mischievous and quick' },
+  // The owner's exorcism as a mood, on the two found-sound pads. "Possessed", "demonic" and
+  // "unhinged" describe a singer in published prompts; "woozy" and "dissonant" describe a sound
+  // (research/14 section 3).
+  unhinged: { id: 'woozy-dissonant', text: 'woozy and dissonant' },
 };
 const HYPNOTIC_MINOR = { id: 'minor-hypnotic', text: 'hypnotic minor key' };
 const FLAT_SECOND_MINOR = { id: 'minor-flat2', text: 'minor key with a flat second' };
@@ -747,7 +830,7 @@ const SOUNDS = [
     ],
     anthemShare: 0.2,
     exclude: ['brass band'],
-    sliders: { weirdness: [40, 52], styleInfluence: [72, 82] },
+    sliders: { weirdness: 45, styleInfluence: 75 },
   },
   {
     id: 'triumph',
@@ -802,7 +885,7 @@ const SOUNDS = [
     ],
     anthemShare: 0.2,
     exclude: ['neo-soul'],
-    sliders: { weirdness: [38, 50], styleInfluence: [72, 82] },
+    sliders: { weirdness: 45, styleInfluence: 75 },
   },
   {
     id: 'dark',
@@ -870,10 +953,10 @@ const SOUNDS = [
       SHARED_SIGNATURES.answerLow,
       SHARED_SIGNATURES.fullStop,
     ],
-    structureBias: { 'switch-half': 2.5, 'switch-key': 2.5 },
+    bias: { form: { switch: 2.5 } },
     anthemShare: 0.1,
     exclude: ['dubstep'],
-    sliders: { weirdness: [45, 58], styleInfluence: [70, 80] },
+    sliders: { weirdness: 50, styleInfluence: 75 },
   },
   {
     id: 'moody',
@@ -929,8 +1012,8 @@ const SOUNDS = [
       SHARED_SIGNATURES.oneLoop,
     ],
     sparseBias: 0.7,
-    exclude: ['lo-fi'],
-    sliders: { weirdness: [40, 52], styleInfluence: [70, 80] },
+    exclude: ['lo-fi', 'guitar'],
+    sliders: { weirdness: 45, styleInfluence: 75 },
   },
   {
     // The owner (2026-12-13): "experimental funky noises mixed together that just create magic".
@@ -973,6 +1056,7 @@ const SOUNDS = [
       SHARED_MOODS.mischievousQuick,
       SHARED_MOODS.cockyGrinning,
       SHARED_MOODS.hypnoticStrange,
+      SHARED_MOODS.unhinged,
     ],
     hooks: [
       { id: 'peacock-squawk', kind: 'noise', name: 'the peacock squawk', text: 'a peacock squawk sample' },
@@ -1006,7 +1090,7 @@ const SOUNDS = [
     ],
     signatures: [
       { id: 'noises-trade', text: 'two odd noises trade hits across the bar' },
-      { id: 'all-short', text: 'every sound short and dry with silence between' },
+      { id: 'all-short', text: 'every sound short and dry with air between' },
       { id: 'hook-as-perc', text: 'the hook noise doubles as percussion' },
       { id: 'noise-is-lead', text: 'the mangled noise is the only lead sound' },
       SHARED_SIGNATURES.hookWith808,
@@ -1018,9 +1102,13 @@ const SOUNDS = [
     tags: ['long', 'bass-lead'],
     sparseBias: 0.5,
     percShare: 1,
-    structureBias: { 'one-loop': 1.5 },
+    // More minimal (the owner, 2026-12-19): a third of rolls are bare. Half carry a splice, and
+    // on this pad that is nearly always the guitar hits the owner asked for; never the piano.
+    bareShare: 0.3,
+    spliceShare: 0.5,
+    bias: { splice: { 'guitar-stabs': 5, 'bass-guitar-stabs': 5, 'cabaret-keys': 0, 'luxury-strings': 0.5 } },
     exclude: ['piano', 'bells'],
-    sliders: { weirdness: [60, 75], styleInfluence: [68, 78] },
+    sliders: { weirdness: 65, styleInfluence: 75 },
   },
   {
     // The owner (2026-12-14): radio bangers "that can be sweet on ladies, rap with a little singy
@@ -1077,16 +1165,15 @@ const SOUNDS = [
       SHARED_HOOKS.oneWordVox,
     ],
     signatures: [
-      { id: 'stuck-skip', text: 'the hook skips and repeats like a stuck disc' },
+      { id: 'stuck-skip', text: 'the hook skips and repeats a split second at a time' },
       { id: 'stutter-hook', text: 'the hook stutters on its first syllable' },
-      { id: 'edit-silence', text: 'hard edits that cut the whole beat to silence for an instant' },
       { id: 'muffled-crisp', text: 'muffled underwater drums with one crisp snare on top' },
       { id: 'hook-808-turns', text: 'the hook and the 808 take turns' },
     ],
     sparseBias: 0.3,
-    structureBias: { 'switch-half': 2, 'switch-key': 2 },
+    bias: { form: { switch: 2 } },
     exclude: ['ballad', 'ambient'],
-    sliders: { weirdness: [35, 48], styleInfluence: [70, 80] },
+    sliders: { weirdness: 40, styleInfluence: 75 },
   },
   {
     // The owner (2026-12-18): "a twitchy, offbeat but on beat again, syncopated anomaly rendition"
@@ -1105,7 +1192,7 @@ const SOUNDS = [
     //     the drums, and has no bar count in it, so it does not read as a drum fill.
     //   - no key is written and "trap" is not said (both brought keys and bells to Odd).
     //   - most rolls are sparse.
-    // Then (2026-12-20): "It's all super high-pitched it just sounds like somebody plucking the
+    // Then (2026-12-19): "It's all super high-pitched it just sounds like somebody plucking the
     // highest pitch piano chord wire ever or guitar wire ... needs to be less dark more artistic
     // and unique". A metal clang or squeal, pitched up and replayed as a pattern, is a plucked
     // wire. So the palette is water and hollow things that boom, the hook is never
@@ -1120,16 +1207,21 @@ const SOUNDS = [
     name: 'Twitch',
     tagline: 'Twitch: dripping water and hollow pipes twisted into a low hypnotic beat that drags and snaps back',
     weight: 1,
-    drums: 'busy',
-    timingShare: 1,
+    crowded: true,
     sparseBias: 0.65,
+    // More minimal (the owner, 2026-12-19): a third of rolls are bare, and half carry a splice:
+    // the guitar hits, or a punk kit under it ("a glitchy offbeat" punk "drum track").
+    bareShare: 0.3,
+    spliceShare: 0.5,
     tags: ['bass-lead'],
     bias: {
+      rhythm: { straight: 0, twitchy: 2.5 },
+      splice: { 'guitar-stabs': 5, 'bass-guitar-stabs': 5, 'punk-kit': 2, 'pop-punk-stabs': 0, 'southern-slide': 0, 'psych-lead': 0, 'fuzz-stabs': 0, 'cabaret-keys': 0, 'luxury-strings': 0, 'gospel-shout': 0 },
       timing: { 'drag-snap': 3, 'lean-catch': 3, 'third-early': 2, 'kick-early': 0, 'twitch-kick': 0 },
       snare: { twitch: 2, 'military-twitch': 1.5, 'dry-clap': 1.5 },
       feel: { 'kick-skips': 0, 'stutter-step': 0, 'kick-pairs': 0, 'hook-between': 2, 'empty-strong-beat': 2, 'late-808': 1.5 },
       steady: { 'same-pattern': 3 },
-      // The owner (2026-12-20): "super high-pitched", like "plucking the highest pitch piano
+      // The owner (2026-12-19): "super high-pitched", like "plucking the highest pitch piano
       // chord wire", and too dark. The hook is never pitched up, the metallic percussion hit is
       // off, and the distorted 808 and gritty mix are rolled less, not more.
       register: { 'up-octave': 0, 'high-thin': 0, natural: 0.6, 'down-octave': 2, 'low-heavy': 2 },
@@ -1152,7 +1244,7 @@ const SOUNDS = [
       { id: 'twitch-stride', bpm: [100, 108], halfTime: false, weight: 0.75, text: 'a cocky mid-tempo stride' },
     ],
     colours: [],
-    // No heavy, nasty or gritty mood: the owner heard the pad as too dark (2026-12-20).
+    // No heavy, nasty or gritty mood: the owner heard the pad as too dark (2026-12-19).
     moods: [
       { ...SHARED_MOODS.hypnoticStrange, weight: 2 },
       { id: 'hypnotic-restless', text: 'hypnotic and restless', weight: 2 },
@@ -1161,6 +1253,7 @@ const SOUNDS = [
       SHARED_MOODS.slyPrecise,
       SHARED_MOODS.cockyGrinning,
       SHARED_MOODS.mischievousQuick,
+      SHARED_MOODS.unhinged,
       { id: 'jittery-sure', text: 'jittery and sure of itself' },
     ],
     // Found sounds, named and not described. Never "sample", never a voice, never a note or a key.
@@ -1189,8 +1282,15 @@ const SOUNDS = [
       { id: 'stretched-groan', text: 'stretched and warped until it drones' },
       { id: 'slowed-breathes', text: 'slowed down until it rises and falls like a tide' },
       { id: 'blunt-figure', text: 'hammered out as one blunt four-hit figure over and over' },
-      { id: 'stuck-disc', text: 'looped so it skips and repeats like a stuck disc' },
-      { id: 'freeze-mid-note', text: 'frozen mid-hit by sudden digital stutters' },
+      // The owner (2026-12-19): "a possessed soul having an exorcism performed on it", the soul
+      // and the demon fighting. These three took the place of the stuck-disc and digital-stutter
+      // edits: a disc that skips is a turntable, and "stutter" sits beside fill and riser words
+      // in published prompts more than any genre word does (research/14 section 2).
+      // "Possessed" is a voice word in every published use, so the fight is two versions of one
+      // sound; the skipping frame is the one buffer-repeat wording found outside EDM (one source).
+      { id: 'two-versions', text: 'flipping between two warped versions of itself mid-hit', weight: 1.5 },
+      { id: 'detuned-answer', text: 'a dissonant detuned copy of it answering every hit', weight: 1.5 },
+      { id: 'skipping-frame', text: 'freezing on a single hit and repeating it like a skipping frame' },
     ],
     signatures: [
       { id: 'drums-cut-hook', text: 'the drums cut the hook down each time they hit' },
@@ -1200,7 +1300,7 @@ const SOUNDS = [
       SHARED_SIGNATURES.oneLoop,
     ],
     exclude: ['piano', 'bells'],
-    sliders: { weirdness: [55, 68], styleInfluence: [70, 80] },
+    sliders: { weirdness: 60, styleInfluence: 75 },
   },
 ];
 
@@ -1248,6 +1348,12 @@ const TREATMENTS = [
   // (research/12). "Hits", never "notes": that word brought keys and bells to the Odd pad.
   { id: 'blunt-figure', text: 'hammered out as one blunt four-hit figure over and over', fits: ['noise'] },
   { id: 'echo', text: 'slapped with a short echo that answers every hit', fits: ['noise'] },
+  // The owner (2026-12-19): "a possessed soul having an exorcism performed on it ... snap
+  // glitching as the soul and the demon having internal fight". Said as what happens to the sound.
+  // "Possessed", "demonic" and "haunting" are voice and film-score words in every published use
+  // (research/14 section 3), so the fight is written as two versions of one sound.
+  { id: 'two-versions', text: 'flipping between two warped versions of itself mid-hit', fits: ['noise'] },
+  { id: 'detuned-answer', text: 'a dissonant detuned copy of it answering every hit', fits: ['noise'] },
 ];
 
 /**
@@ -1379,6 +1485,12 @@ const DRUMS = [
   { id: 'plain', text: 'plain: one hit per drum and nothing extra' },
   { id: 'busy', text: 'busy: twitches, hat bursts and stumbles allowed' },
 ];
+/** How much is in a roll: full, sparse, or bare (a short prompt of drums, bass and the hook). */
+const DENSITIES = [
+  { id: 'full', text: 'full' },
+  { id: 'sparse', text: 'sparse, with empty space' },
+  { id: 'bare', text: 'bare: drums, bass and one sound' },
+];
 
 const FEELS = [
   { id: 'syncopated-kick', text: 'syncopated kick pattern' },
@@ -1429,22 +1541,45 @@ const ANTHEMS = [
 /**
  * Micro-timing: the owner's "twitchy, non-quantized, slurs off the beat and back on, a third-beat
  * or waltz cadence". The feel above says which voice moves; this says the hits do not sit on the
- * grid. Written straight after the tempo, where Suno weighs it most, on about seven rolls in ten.
+ * grid. Written straight after the head nod on every roll that is not straight (RHYTHMS below);
+ * `rhythm` says which kind of roll an entry belongs to.
  * "Off-grid" and "unquantized" are the only published words for this (research/11, one source);
  * "swing", "shuffle" and "bounce" are jazz and funk words and stay banned.
  */
-const TIMING_SHARE = 0.7;
 const TIMINGS = [
-  { id: 'unquantized', text: 'unquantized drums a little off the grid' },
-  { id: 'off-grid', text: 'off-grid broken kick placement' },
-  { id: 'late-snare', text: 'the snare always a hair late', avoidWith: ['backbeat'] },
-  { id: 'drag-snap', text: 'the snare drags late then jumps back on the beat', avoidWith: ['backbeat', 'plain'] },
-  { id: 'kick-early', text: 'the kick jumps in early then lands dead on the one', avoidWith: ['plain'] },
-  { id: 'lean-catch', text: 'the drum loop leans late then catches up every bar', avoidWith: ['plain'] },
-  { id: 'third-early', text: 'every third drum hit lands a little early' },
-  { id: 'three-count', text: 'a limping three-count cadence over the four-beat bar' },
-  { id: 'twitch-kick', text: 'a twitchy double kick that stumbles into the beat', avoidWith: ['plain'] },
+  { id: 'unquantized', text: 'unquantized drums a little off the grid', rhythm: 'twitchy' },
+  { id: 'off-grid', text: 'off-grid broken kick placement', rhythm: 'twitchy' },
+  { id: 'off-kilter', text: 'off-kilter drum programming', rhythm: 'twitchy' },
+  { id: 'late-snare', text: 'the snare always a hair late', rhythm: 'twitchy', avoidWith: ['backbeat'] },
+  { id: 'drag-snap', text: 'the snare drags late then jumps back on the beat', rhythm: 'twitchy', avoidWith: ['backbeat'] },
+  { id: 'kick-early', text: 'the kick jumps in early then lands dead on the one', rhythm: 'twitchy' },
+  { id: 'lean-catch', text: 'the drum loop leans late then catches up every bar', rhythm: 'twitchy' },
+  { id: 'twitch-kick', text: 'a twitchy double kick that stumbles into the beat', rhythm: 'twitchy' },
+  { id: 'third-early', text: 'every third drum hit lands a little early', rhythm: 'waltz' },
+  { id: 'three-count', text: 'a limping three-count cadence over the four-beat bar', rhythm: 'waltz' },
+  { id: 'three-against', text: 'the kick circles in threes against a four-beat snare', rhythm: 'waltz' },
 ];
+
+/**
+ * How the drums move: one of three on every roll (version 4), asked for or rolled. The owner's
+ * words are "twitchy", "off beat but on beat" and "a third-beat or waltz cadence"; until now those
+ * came up by chance in the timing pool and only the Twitch pad said one every time.
+ *   straight  plain drums: one hit per drum, on the grid, no timing phrase, no odd percussion
+ *   twitchy   busy drums and one timing phrase that leaves the grid and comes back
+ *   waltz     busy drums and a count of three against the four (the timing, and the percussion
+ *             and rhythmic idea lean the same way)
+ * `cue` is what a Lyrics tag calls the drums when the roll has sections ("off-kilter" is the
+ * one off-grid word that keeps hip hop company on every count: research/14 section 3; "waltz"
+ * and "6/8" bring carnival, folk and gospel, so the count of three is said plainly). A sound can lean or switch one
+ * off with `bias.rhythm` (Twitch is never straight).
+ */
+const RHYTHMS = [
+  { id: 'straight', text: 'straight: plain drums on the grid', weight: 0.4, cue: 'steady drums' },
+  { id: 'twitchy', text: 'twitchy: drums that leave the grid and come back', weight: 0.42, cue: 'off-kilter drums' },
+  { id: 'waltz', text: 'waltz: a count of three against the four', weight: 0.18, cue: 'three-count drums' },
+];
+/** What a waltz roll leans toward in the shared pools. */
+const WALTZ_BIAS = { perc: { threes: 5 }, feel: { 'threes-over-four': 5 } };
 
 /**
  * One odd percussion sound with a cadence of its own, on a little under half of rolls: the owner's "off
@@ -1489,10 +1624,20 @@ const BASS = [
 const SPACES = {
   sparse: [
     { id: 'empty', text: 'lots of empty space' },
-    { id: 'pockets', text: 'sparse with pockets of silence' },
+    // Reworded 2026-12-19: a silence that is named gets a staged re-entry (research/07 5.2).
+    { id: 'pockets', text: 'sparse with air around every hit' },
     { id: 'negative', text: 'minimal with negative space' },
     { id: 'three-elements', text: 'only three elements with air between them' },
     { id: 'hook-rests', text: 'the hook rests for half of every bar' },
+  ],
+  // A bare roll (version 4): the owner's "more minimalistic". Few things are named, so few are
+  // played: drums, bass, the hook and nothing optional (src/domain/roll.js). "Minimal" and
+  // "stripped back" are the published words for it (research/14 section 3).
+  bare: [
+    { id: 'stripped', text: 'minimal and stripped back' },
+    { id: 'negative', text: 'minimal with negative space' },
+    { id: 'three-elements', text: 'only three elements with air between them' },
+    { id: 'drums-bass-one', text: 'only drums and bass and one sound' },
   ],
   full: [
     { id: 'bass-heavy', text: 'bass-heavy and loud' },
@@ -1522,102 +1667,143 @@ const STEADY = [
 ];
 
 /**
- * Lyrics-field structures: the arrangement of the whole track. `name` is for people (the page and
- * reports); `lines` are bracket tags; {HOOK} is the hook sound's short name. `styleNote` is an
- * extra Style decision for structures that change state halfway.
+ * The form of a roll (version 4): how the prompt is laid out in Suno. Until now every roll had the
+ * Instrumental switch off and six to eight described sections in Lyrics; the owner's complaint
+ * about fills and transitions never moved with any change of wording (research/14), so the form
+ * itself is now a choice, asked for or rolled, and credited by the ratings like any other pick.
+ *   loop      Instrumental ON, no Lyrics. The standard instrumental recipe, the form most of the
+ *             owner's Bangers were made in (2026-12-01 to 12-08), and no live voice. Suno chooses
+ *             the arrangement.
+ *   sections  Instrumental off, Lyrics of section tags with a cue of a few words each.
+ *   switch    sections with a beat switch halfway.
+ * The form is rolled from its own random stream (src/domain/roll.js), so one seed gives the same
+ * Styles in the loop and the sections form: a pair that differs in one thing.
+ */
+const FORMS = [
+  { id: 'loop', text: 'one loop: Instrumental on and no Lyrics', weight: 0.5 },
+  { id: 'sections', text: 'sections: Lyrics tags with short cues', weight: 0.4 },
+  { id: 'switch', text: 'sections with a beat switch halfway', weight: 0.1 },
+];
+
+/**
+ * Lyrics-field structures, for a roll whose form has sections. `name` is for people; `lines` are
+ * bracket tags; {HOOK} is the hook sound's short name and {BEAT} is how the roll's drums move
+ * ("minimal off-kilter unquantized drums"), so the structure itself says minimal, twitchy or
+ * three-count when the roll is (the owner, 2026-12-19: "we need to be able to verbally or
+ * lyrically structure these"). `styleNote` is an extra Style decision for a beat switch.
  *
- * Section count is what sets a track's length (research/07 5.13). The first v3 structures had one
- * to four tags, to give Suno fewer boundaries to decorate; the owner's takes came back 1:11 to 2:43
- * with lead-ins anyway (research/12), and the owner asked for real song structure. So every
- * structure is now a full form of six to eight sections: Intro, Verse, Hook, Bridge, Beat Switch,
- * Outro.
- *
- * What is kept from the hit records (research/10): a section is written as a state, what is
- * playing in it, and the arrangement moves by muting (the hook sits out, the 808 leaves) or by a
- * hard cut into a second beat. A tag never names a build, a riser or a fill, because naming one
- * produces one (research/07 5.1), and there is no Build or Pre-Chorus tag for the same reason. The
- * two switches are rolled half as often as a plain structure unless a sound raises them with
- * `structureBias`. A structure with `styleNote` describes its own drums; every other roll takes a
- * STEADY phrase. An anthem roll takes a structure marked `anthem`: one that opens on the hook.
+ * A cue is a few words with no comma (research/14 section 2): Suno's own examples of a production
+ * cue are one to four words, long bracket text is what gets sung or turned to noise, and v6.1
+ * acts on a bracket "in a specific moment". The cues of version 3 ran 6 to 14 words and named a
+ * mute or a return in nearly every tag. A tag still never names a build, a riser or a fill, and
+ * there is no Build or Pre-Chorus tag. An anthem roll takes a structure marked `anthem`: one that
+ * opens on the hook.
  */
 const STRUCTURES = [
   {
+    id: 'one-loop', name: 'the same beat in every section', weight: 2, lines: [
+      '[Verse 1 | {BEAT}]', '[Hook | {BEAT}]', '[Verse 2 | {BEAT}]', '[Hook | {BEAT}]', '[Verse 3 | {BEAT}]', '[Hook | {BEAT}]',
+    ],
+  },
+  {
     id: 'hook-verse', name: 'hook, verse, hook', anthem: true, lines: [
-      '[Hook | full beat, {HOOK} up front]', '[Verse 1 | same drums, {HOOK} muted]', '[Hook | full beat, {HOOK} up front]',
-      '[Verse 2 | same drums, {HOOK} quieter]', '[Hook | full beat, {HOOK} up front]', '[Outro | {HOOK} alone]',
+      '[Hook | {HOOK} up front]', '[Verse 1 | {BEAT}]', '[Hook | {HOOK} up front]', '[Verse 2 | {BEAT}]', '[Hook | {HOOK} up front]', '[Outro | {HOOK} alone]',
     ],
   },
   {
     id: 'verse-hook', name: 'verse first, then the hook', weight: 0.5, lines: [
-      '[Verse 1 | drums and 808, {HOOK} muted]', '[Hook | same drums, {HOOK} up front]', '[Verse 2 | same drums, {HOOK} muted]',
-      '[Hook | same drums, {HOOK} up front]', '[Bridge | same drums, the 808 alone under them]', '[Hook | same drums, {HOOK} up front]',
-    ],
-  },
-  {
-    id: 'one-loop', name: 'one loop all song', weight: 2, lines: [
-      '[Verse 1 | the full loop, {HOOK} up front]', '[Hook | the same loop]', '[Verse 2 | the same loop]',
-      '[Hook | the same loop]', '[Verse 3 | the same loop]', '[Hook | the same loop]',
+      '[Verse 1 | {BEAT}]', '[Hook | {HOOK} up front]', '[Verse 2 | {BEAT}]', '[Hook | {HOOK} up front]', '[Bridge | 808 and drums alone]', '[Hook | {HOOK} up front]',
     ],
   },
   {
     // For a sound tagged `long` (Odd, whose takes all stopped at about 50 seconds): ten sections,
     // each stating its length. A bar count is a target at best (research/07 8.5); untested.
-    id: 'long-loop', name: 'one loop, ten sections of eight bars', weight: 8, needs: 'long', lines: [
-      '[Verse 1 | 8 bars, the full loop, {HOOK} up front]', '[Hook | 8 bars, the same loop]', '[Verse 2 | 8 bars, the same loop]',
-      '[Hook | 8 bars, the same loop]', '[Bridge | 8 bars, the same drums, {HOOK} muted]', '[Hook | 8 bars, the same loop, {HOOK} back]',
-      '[Verse 3 | 8 bars, the same loop]', '[Hook | 8 bars, the same loop]', '[Hook | 8 bars, the same loop again]', '[Outro | 8 bars, the same loop]',
+    id: 'long-loop', name: 'one beat, ten sections of eight bars', weight: 4, needs: 'long', lines: [
+      '[Verse 1 | 8 bars {BEAT}]', '[Hook | 8 bars]', '[Verse 2 | 8 bars]', '[Hook | 8 bars]', '[Bridge | 8 bars]', '[Hook | 8 bars]',
+      '[Verse 3 | 8 bars]', '[Hook | 8 bars]', '[Hook | 8 bars]', '[Outro | 8 bars]',
     ],
   },
   {
     id: 'bass-out', name: 'the 808 leaves for the verses', lines: [
-      '[Intro | {HOOK} alone]', '[Hook | full beat, {HOOK} up front]', '[Verse 1 | same drums, the 808 muted, {HOOK} quieter]',
-      '[Hook | full beat, the 808 back, {HOOK} up front]', '[Verse 2 | same drums, the 808 muted, {HOOK} quieter]',
-      '[Hook | full beat, the 808 back, {HOOK} up front]', '[Outro | {HOOK} alone]',
+      '[Intro | {HOOK} alone]', '[Hook | full beat]', '[Verse 1 | 808 out]', '[Hook | full beat]', '[Verse 2 | 808 out]', '[Hook | full beat]', '[Outro | {HOOK} alone]',
     ],
   },
   {
     id: 'drums-bridge', name: 'a bridge of drums alone', lines: [
-      '[Intro | {HOOK} alone]', '[Verse 1 | full drums and 808, {HOOK} quieter]', '[Hook | full beat, {HOOK} up front]',
-      '[Verse 2 | same drums, {HOOK} quieter]', '[Hook | full beat, {HOOK} up front]', '[Bridge | the drums alone, everything else muted]',
-      '[Hook | full beat, {HOOK} up front]', '[Outro | {HOOK} alone]',
+      '[Intro | {HOOK} alone]', '[Verse 1 | {BEAT}]', '[Hook | full beat]', '[Verse 2 | {BEAT}]', '[Hook | full beat]', '[Bridge | drums alone]',
+      '[Hook | full beat]', '[Outro | {HOOK} alone]',
     ],
   },
   {
     id: 'hook-first', name: 'the hook first at full size', weight: 0.75, anthem: true, lines: [
-      '[Hook | full beat from the first bar, {HOOK} up front]', '[Verse 1 | same drums, {HOOK} quieter]', '[Hook | full beat, {HOOK} up front]',
-      '[Verse 2 | same drums, the 808 alone under them]', '[Hook | full beat, {HOOK} up front]', '[Bridge | {HOOK} alone]',
-      '[Hook | full beat, {HOOK} up front]', '[Outro | the drums alone]',
+      '[Hook | full beat]', '[Verse 1 | {BEAT}]', '[Hook | full beat]', '[Verse 2 | 808 and drums alone]', '[Hook | full beat]', '[Bridge | {HOOK} alone]',
+      '[Hook | full beat]', '[Outro | drums alone]',
     ],
   },
   {
-    id: 'switch-half', name: 'hard cut into a slower second beat', weight: 0.5, styleNote: 'a hard cut halfway into a second slower heavier beat', lines: [
-      '[Hook | full beat, {HOOK} up front]', '[Verse 1 | same drums, {HOOK} muted]', '[Hook | full beat, {HOOK} up front]',
-      '[Beat Switch | hard cut to slower heavier drums, {HOOK} pitched down]', '[Verse 2 | slower heavier drums, {HOOK} muted]',
-      '[Hook | slower heavier drums, {HOOK} pitched down]', '[Outro | {HOOK} pitched down and alone]',
+    id: 'switch-half', name: 'a switch into a slower second beat', switch: true, styleNote: 'the beat switches halfway to a second slower heavier one', lines: [
+      '[Hook | full beat]', '[Verse 1 | {BEAT}]', '[Hook | full beat]', '[Beat Switch | slower heavier drums]', '[Verse 2 | slower heavier drums]',
+      '[Hook | {HOOK} pitched down]', '[Outro | {HOOK} alone]',
     ],
   },
   {
-    id: 'switch-key', name: 'hard cut into a second beat a minor third lower', weight: 0.5, styleNote: 'a hard cut halfway into a second beat a minor third lower', lines: [
-      '[Hook | full beat, {HOOK} up front]', '[Verse 1 | same drums, {HOOK} muted]', '[Hook | full beat, {HOOK} up front]',
-      '[Beat Switch | hard cut, everything a minor third lower]', '[Verse 2 | a minor third lower, same drums, {HOOK} muted]',
-      '[Hook | a minor third lower, {HOOK} up front]', '[Outro | {HOOK} alone a minor third lower]',
+    id: 'switch-key', name: 'a switch into a second beat a minor third lower', switch: true, styleNote: 'the beat switches halfway to a second one a minor third lower', lines: [
+      '[Hook | full beat]', '[Verse 1 | {BEAT}]', '[Hook | full beat]', '[Beat Switch | a minor third lower]', '[Verse 2 | a minor third lower]',
+      '[Hook | full beat]', '[Outro | {HOOK} alone]',
     ],
   },
 ];
 
 /**
- * Always in the Exclude Styles field: bare nouns, the genres and devices the owner named. A sound
- * adds the one nearest wrong genre of its own (`exclude` in src/data/sounds.js). Short lists work best (research/07).
+ * A splice (version 4): one strand of DNA from outside hip hop, injected into the roll. The owner
+ * (2026-12-19): "foundationally unique and mix DNA's even if just a little bit so that my tracks
+ * would be one of a kind"; "a drake paste sing rap song that also had an injection of" a pop punk
+ * band, "a glitchy offbeat" punk "drum track"; and for Odd and Twitch, "grungy gritty but sparse
+ * and spotlighted ... guitar riff hits. Like sporadic duh buh randomly as hell". The records and
+ * bands are in research/12; a splice names the sound, never the band (rule 1).
+ *
+ * A splice is the one place a rock, pop, funk, jazz or score word may be written
+ * (`SPLICE_FAMILIES`: the guard skips those families for this one phrase, and no other). It is
+ * one phrase and one element: a roll with a splice carries no odd percussion and no signature.
+ * Guitars are written as the instrument and what it does. "Guitar stabs" is the wording that
+ * stays in hip hop company in published prompts; "down-tuned", "chug", "palm-muted", "power
+ * chords", "riff" and "solo" bring a rock band, live drums and screams, and "nu metal" and "rap
+ * rock" sit beside DJ scratches three to five times as often as the average (research/14
+ * section 3). So the stabs say none of those. On about a quarter of rolls, half on
+ * Odd and Twitch; `vocal: true` goes with the page's switch for voices.
  */
-const EXCLUDE_BASE = ['drum fills', 'snare rolls', 'toms', 'reverse cymbal', 'risers', 'DJ scratches', 'jazz', 'funk', 'EDM', 'pop', 'country', 'guitar', 'banjo'];
+const SPLICE_SHARE = 0.25;
+const SPLICE_FAMILIES = ['rock', 'pop', 'funk', 'jazz', 'score'];
+const SPLICES = [
+  { id: 'guitar-stabs', text: 'sparse distorted guitar stabs that hit at random and choke dead', weight: 1.5 },
+  { id: 'bass-guitar-stabs', text: 'occasional distorted guitar stabs doubled by a low bass stab' },
+  { id: 'pop-punk-stabs', text: 'loud pop punk guitar stabs slamming in under the hook' },
+  { id: 'punk-kit', text: 'the drums played on a live pop punk kit' },
+  { id: 'southern-slide', text: 'a southern rock slide guitar lick answering the hook' },
+  { id: 'psych-lead', text: 'a weeping psychedelic guitar line drenched in echo far behind' },
+  { id: 'fuzz-stabs', text: 'fuzzy power pop guitar stabs on the hook' },
+  { id: 'cabaret-keys', text: 'theatrical cabaret piano stabs and pizzicato strings' },
+  { id: 'luxury-strings', text: 'huge luxurious orchestral strings behind the hook' },
+  { id: 'gospel-shout', text: 'a joyful gospel choir shout answering the hook', vocal: true },
+];
+
+/**
+ * Exclude Styles (version 4): at most six bare nouns. The voice terms, the two devices the owner
+ * hears on nearly every take, and one or two of a sound's own (`exclude` in src/data/sounds.js).
+ * Version 3 sent 17 or 18 terms on every prompt; every source says three to six, that a long list
+ * thins the take out, and that it is a bias and never a ban (research/14 section 2). The genre
+ * terms (jazz, funk, EDM, pop, country) are gone: the scene says the genre.
+ */
+const EXCLUDE_BASE = ['DJ scratches', 'drum fills'];
 /** Which vocal terms to exclude: a chopped vocal or choir hook must survive, sung and rapped lines must not. */
-const EXCLUDE_VOCALS = { instrumental: ['vocals', 'singing', 'humming'], vocalHook: ['lead vocals', 'rapping', 'singing'] };
+const EXCLUDE_VOCALS = { instrumental: ['vocals', 'humming'], vocalHook: ['lead vocals', 'rapping'] };
+const EXCLUDE_MAX = 6;
 
-/** Title words: neutral, short, never a genre. */
-const TITLE_A = ['Cold', 'Iron', 'Heavy', 'Last', 'Late', 'Black', 'Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Hard', 'Bare', 'Slow', 'Blood', 'Burnt', 'Steel', 'Dead', 'High', 'Low'];
-const TITLE_B = ['Crown', 'Verdict', 'Ledger', 'Altar', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Curfew', 'Oath', 'Furnace', 'Marble', 'Hunger', 'Rival', 'Sentence', 'Pulpit', 'Vault', 'Warning', 'Throne', 'Proof'];
+/** Title words: neutral, short, never a genre, and (version 4) never a dark or a church word. */
+const TITLE_A = ['Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Bare', 'Slow', 'High', 'Low', 'Late', 'Last', 'Loud', 'Wide', 'Clean', 'Tall', 'Plain', 'Half', 'Odd', 'Open', 'Still'];
+const TITLE_B = ['Crown', 'Ledger', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Oath', 'Marble', 'Rival', 'Vault', 'Throne', 'Proof', 'Signal', 'Corner', 'Harbor', 'Window', 'Ladder', 'Mirror', 'Engine', 'Meridian'];
 
-module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, DRUMS, FEELS, NODS, ANTHEMS, TIMINGS, TIMING_SHARE, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
+module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, DRUMS, DENSITIES, FEELS, NODS, ANTHEMS, TIMINGS, RHYTHMS, WALTZ_BIAS, FORMS, SPLICES, SPLICE_SHARE, SPLICE_FAMILIES, EXCLUDE_MAX, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
 
 },
 'src/data/suno.js': function (module, exports, require) {
@@ -1638,16 +1824,17 @@ module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGIS
  * with `model: 'wild'` (Odd) is set to the wild model; every other sound uses the default.
  */
 const SUNO = {
-  verifiedOn: '2026-12-14',
+  verifiedOn: '2026-12-19',
   models: { default: 'v6.1', wild: 'v6.1-wild' },
   limits: { style: 1000, lyrics: 5000, exclude: 1000, title: 80 },
   /** A Style field is a list of decisions. Nobody recommends filling the 1000 characters. */
-  styleTarget: { minChars: 260, maxChars: 640, minDecisions: 10, maxDecisions: 18 },
+  styleTarget: { minChars: 240, maxChars: 620, minDecisions: 10, maxDecisions: 18 },
   /**
    * Seen in the owner's own takes, 2026-12-08 (research/12-owner-takes.md): with the Instrumental
-   * switch on, Suno hides the Lyrics box and sends an empty one. The Lyrics tags are the track's
-   * structure and its length, so the switch stays off; the track is kept instrumental by the
-   * [Instrumental] first line, tags with no bare text, and "vocals" in Exclude.
+   * switch on, Suno hides the Lyrics box and sends an empty one. So the switch follows the roll's
+   * form (version 4, research/14): on for a loop roll, which has no Lyrics, and off for a roll
+   * with sections, which is kept instrumental by the [Instrumental] first line, tags with no
+   * bare text, and "vocals" in Exclude. `settings.instrumental` below is overwritten per block.
    */
   instrumentalHidesLyrics: true,
   settings: {
@@ -1672,7 +1859,7 @@ module.exports = { SUNO };
  *   scene, tempo and feel, the head nod, the off-grid timing (most rolls), key colour with its
  *   tonic, mood, the anthem line (anthem rolls),
  *   "instrumental", the hook with its register, who and what the sample is (sample hooks), its treatment, the
- *   edit (how the sample breaks, on a sound that has edits), the signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd percussion
+ *   edit (how the hook sound is twisted, on a sound that has edits), the splice (a strand from outside hip hop), the signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd percussion
  *   sound (some rolls), hats, space, mix.
  */
 const { createRng } = require('src/core/rng.js');
@@ -1706,8 +1893,9 @@ function renderStyle(recipe) {
     sampleCharacter(p),
     p.treatment && p.treatment.text,
     p.edit && p.edit.text,
+    p.splice && p.splice.text,
     p.signature && p.signature.text,
-    p.structure.styleNote,
+    p.structure && p.structure.styleNote,
     p.bass.text,
     p.kick.text,
     p.snarePitch ? `${p.snare.text} ${p.snarePitch.text}` : p.snare.text,
@@ -1716,23 +1904,36 @@ function renderStyle(recipe) {
     p.perc && p.perc.text,
     p.hats && p.hats.text,
     p.space.text,
-    p.mix.text,
+    p.mix && p.mix.text,
   ]);
 }
 
 /**
- * The Instrumental switch is off (it hides this field), so the voice is live and every section
- * has to say for itself that nobody sings in it: the owner (2026-12-16) heard takes "flooded with
- * AI vocal gibberish" on v6.1, which obeys bracket text more closely than v6 did.
+ * How a Lyrics tag names the roll's drums: "minimal off-kilter unquantized drums". The structure
+ * itself then says minimal, twitchy or three-count when the roll is.
+ */
+function beatCue(recipe) {
+  const rhythm = shared.RHYTHMS.find((r) => r.id === recipe.rhythm);
+  return `${recipe.density === 'full' ? '' : 'minimal '}${rhythm.cue}`;
+}
+
+/**
+ * The Lyrics field. A loop roll has none: the Instrumental switch is on and Suno hides the box.
+ * Any other roll is section tags with a cue of a few words each; the voice is live there, so the
+ * first line is [Instrumental] and no cue is long enough to be sung (research/14 section 2).
  */
 function renderLyrics(recipe) {
-  const lines = recipe.parts.structure.lines.map((line) => line.replace(/\{HOOK\}/g, recipe.parts.hook.name).replace(' | ', ' | instrumental, '));
+  if (recipe.form === 'loop') return '';
+  const lines = recipe.parts.structure.lines.map((line) => line.replace(/\{HOOK\}/g, recipe.parts.hook.name).replace(/\{BEAT\}/g, beatCue(recipe)));
   return ['[Instrumental]', ...lines, '[End]'].join('\n\n');
 }
 
+/** At most six bare nouns; a sound's own term gives way when the roll's splice names that very thing. */
 function renderExclude(recipe) {
-  const vocals = recipe.parts.hook.vocal ? shared.EXCLUDE_VOCALS.vocalHook : shared.EXCLUDE_VOCALS.instrumental;
-  return [...vocals, ...shared.EXCLUDE_BASE, ...(recipe.sound.exclude || [])].join(', ');
+  const { hook, splice } = recipe.parts;
+  const vocals = hook.vocal || (splice && splice.vocal) ? shared.EXCLUDE_VOCALS.vocalHook : shared.EXCLUDE_VOCALS.instrumental;
+  const own = (recipe.sound.exclude || []).filter((term) => !(splice && splice.text.includes(term)));
+  return [...vocals, ...shared.EXCLUDE_BASE, ...own].slice(0, shared.EXCLUDE_MAX).join(', ');
 }
 
 function renderTitle(recipe) {
@@ -1740,10 +1941,10 @@ function renderTitle(recipe) {
   return `${rng.pick(shared.TITLE_A)} ${rng.pick(shared.TITLE_B)}`.slice(0, SUNO.limits.title);
 }
 
+/** One fixed pair per sound (version 4): a slider that changed by a few points a roll was an untracked experiment. */
 function renderSliders(recipe) {
-  const rng = createRng(recipe.titleSeed + 1);
   const { weirdness, styleInfluence } = recipe.sound.sliders;
-  return { weirdness: rng.int(weirdness[0], weirdness[1]), styleInfluence: rng.int(styleInfluence[0], styleInfluence[1]) };
+  return { weirdness, styleInfluence };
 }
 
 /** @returns {{style: string, lyrics: string, exclude: string, title: string, sliders: {weirdness: number, styleInfluence: number}}} */
@@ -1762,6 +1963,9 @@ module.exports = { render, renderStyle };
  */
 const { findDrift } = require('src/domain/guard.js');
 const { SUNO } = require('src/data/suno.js');
+const { SPLICE_FAMILIES, EXCLUDE_MAX } = require('src/data/shared.js');
+
+const CUE_MAX_WORDS = 6;
 
 function check(block) {
   const errors = [];
@@ -1784,21 +1988,34 @@ function check(block) {
 
   // A section name (Intro, Bridge, Outro) is a label; what is guarded is how the section is described.
   const described = lyrics.split('\n').map((line) => line.replace(/^\[[^|\]]*\|?/, '')).join('\n');
-  for (const [field, text] of [['Style', style], ['Lyrics', described], ['Title', title]]) {
+  // A splice is the one phrase that may name a sound from outside hip hop; the rest of the Style may not.
+  const splice = block.splice ? block.splice.text : '';
+  const styleProper = splice ? style.replace(splice, '') : style;
+  for (const [field, text] of [['Style', styleProper], ['Lyrics', described], ['Title', title]]) {
     for (const hit of findDrift(text)) errors.push(`${field} carries "${hit.word}" (${hit.family}).`);
   }
+  for (const hit of findDrift(splice, { skip: SPLICE_FAMILIES })) errors.push(`The splice carries "${hit.word}" (${hit.family}).`);
   if (/\b(no|without)\s+[a-z]/i.test(style)) errors.push('Style contains a negation; naming a thing to forbid it plants it.');
 
   if (!/\binstrumental\b/.test(style)) errors.push('Style must say "instrumental".');
   if (!/\b\d{2,3} BPM\b/.test(style)) errors.push('Style must state the tempo.');
   if (!/\bvocals\b/.test(exclude)) errors.push('Exclude must ban vocals (or lead vocals when the hook is a sampled voice).');
-  if (block.settings.instrumental) errors.push('The Instrumental switch hides the Lyrics box; it must stay off.');
+  if (exclude.split(', ').length > EXCLUDE_MAX) errors.push(`Exclude names more than ${EXCLUDE_MAX} things; a long list thins the take out.`);
+
+  if (block.settings.instrumental) {
+    // A loop roll: the switch is on, Suno hides the Lyrics box, and there is nothing to paste.
+    if (lyrics) errors.push('The Instrumental switch hides the Lyrics box; a roll with the switch on has no Lyrics.');
+    return finish();
+  }
   const lines = lyrics.split('\n').filter((l) => l.trim());
   if (lines[0] !== '[Instrumental]') errors.push('Lyrics must begin with [Instrumental].');
   if (lines[lines.length - 1] !== '[End]') errors.push('Lyrics must end with [End].');
   if (lines.some((l) => !/^\[[^\]]+\]$/.test(l))) errors.push('Every Lyrics line must be one bracket tag; bare text gets sung.');
   if (/[()]/.test(lyrics)) errors.push('Lyrics must not contain parentheses; Suno sings them.');
-  if (lines.length < 8) errors.push('Lyrics must carry a full structure: section count sets the length of the track.');
+  if (lines.length < 8) errors.push('Lyrics must carry a full structure of six sections or more.');
+  // A cue is a few words: long bracket text is what gets sung or turned to noise.
+  const cues = lines.map((l) => (l.match(/\|\s*([^\]]*)\]/) || [])[1]).filter(Boolean);
+  if (cues.some((cue) => cue.includes(',') || cue.trim().split(/\s+/).length > CUE_MAX_WORDS)) errors.push(`A Lyrics cue is at most ${CUE_MAX_WORDS} words with no comma.`);
 
   return finish();
 }
@@ -1821,14 +2038,16 @@ const COMPARISON = /\b(type beat|in the style of|sounds? like [A-Z])/;
 
 /**
  * @param {string} text
- * @param {{allow?: RegExp}} [options] allow: words to ignore (a caller that needs one banned word says so explicitly)
+ * @param {{allow?: RegExp, skip?: string[]}} [options] allow: words to ignore (a caller that needs one banned word says
+ *   so explicitly); skip: drift families not to check (a splice may name the rock or pop sound it injects)
  * @returns {Array<{family: string, word: string}>} every drift word, artist name or comparison found
  */
-function findDrift(text, { allow } = {}) {
+function findDrift(text, { allow, skip = [] } = {}) {
   if (!text) return [];
   const scrubbed = allow ? text.replace(new RegExp(allow.source, 'gi'), ' ') : text;
   const hits = [];
   for (const { family, pattern } of FAMILIES) {
+    if (skip.includes(family)) continue;
     const match = scrubbed.match(pattern);
     if (match) hits.push({ family, word: match[0] });
   }
@@ -1906,15 +2125,18 @@ module.exports = { DRIFT, NAMES };
 
 /** Why a take was rejected, and which slots of the recipe that reason points at. */
 const REASONS = {
-  jazzy: { label: 'Jazzy or funky', blames: ['hook', 'scene', 'signature', 'colour'] },
+  jazzy: { label: 'Jazzy or funky', blames: ['hook', 'scene', 'signature', 'colour', 'splice'] },
   edm: { label: 'EDM or techno', blames: ['hook', 'scene', 'hats', 'mix', 'edit'] },
-  pop: { label: 'Pop or Disney', blames: ['hook', 'register', 'scene', 'colour', 'mood', 'emotion', 'anthem'] },
-  fills: { label: 'Fills, lead-ins, scratches', blames: ['drums', 'structure', 'steady', 'hats', 'feel', 'snare', 'perc', 'timing', 'edit'] },
+  pop: { label: 'Pop or Disney', blames: ['hook', 'register', 'scene', 'colour', 'mood', 'emotion', 'anthem', 'splice'] },
+  fills: { label: 'Fills, lead-ins, scratches', blames: ['form', 'rhythm', 'drums', 'structure', 'steady', 'hats', 'feel', 'snare', 'perc', 'timing', 'edit', 'splice'] },
   generic: { label: 'Generic, heard it before', blames: ['hook', 'register', 'voice', 'emotion', 'treatment', 'signature', 'feel', 'perc', 'snarePitch', 'edit'] },
-  busy: { label: 'Too busy, no space', blames: ['density', 'drums', 'space', 'hats', 'signature', 'perc', 'edit'] },
+  busy: { label: 'Too busy, no space', blames: ['density', 'rhythm', 'drums', 'space', 'hats', 'signature', 'perc', 'edit', 'splice'] },
   drums: { label: 'Weak drums', blames: ['drums', 'kick', 'snare', 'snarePitch', 'mix', 'feel', 'timing'] },
-  nonod: { label: 'No head nod', blames: ['nod', 'timing', 'feel', 'tempo', 'kick', 'snare'] },
-  vocals: { label: 'Singing or rapping', blames: ['hook', 'voice'] },
+  nonod: { label: 'No head nod', blames: ['nod', 'rhythm', 'timing', 'feel', 'tempo', 'kick', 'snare'] },
+  vocals: { label: 'Singing or rapping', blames: ['form', 'hook', 'voice', 'structure'] },
+  high: { label: 'Too high-pitched', blames: ['register', 'snarePitch', 'hook', 'treatment', 'edit'] },
+  short: { label: 'Too short', blames: ['form', 'structure'] },
+  rock: { label: 'Turned into rock', blames: ['splice'] },
   angry: { label: 'Dark and angry', blames: ['mood', 'scene', 'colour', 'hook', 'emotion', 'mix'] },
   vibe: { label: 'Wrong vibe', blames: ['sound', 'mood', 'scene', 'tempo', 'emotion', 'anthem'] },
 };
@@ -1998,7 +2220,7 @@ const { SOUNDS } = require('src/data/sounds.js');
 const shared = require('src/data/shared.js');
 
 const SLOT_LABELS = {
-  sound: 'Sound', density: 'Density', drums: 'Drums', scene: 'Scene', tempo: 'Tempo', colour: 'Key colour', mood: 'Mood',
+  sound: 'Sound', density: 'Space', drums: 'Drums', rhythm: 'Rhythm', form: 'Form', splice: 'Splice', scene: 'Scene', tempo: 'Tempo', colour: 'Key colour', mood: 'Mood',
   nod: 'Head nod', anthem: 'Anthem', hook: 'Hook', register: 'Hook register', snarePitch: 'Snare tuning', voice: 'Sampled voice', emotion: 'Sample feeling', treatment: 'Treatment', edit: 'Edit', timing: 'Timing', signature: 'Signature', structure: 'Structure', bass: 'Bass',
   kick: 'Kick', snare: 'Snare', feel: 'Rhythm', steady: 'Drum loop', perc: 'Percussion', hats: 'Hi-hats', space: 'Space', mix: 'Mix',
 };
@@ -2007,10 +2229,9 @@ const SLOT_LABELS = {
 const SOUND_POOLS = { scene: 'scenes', tempo: 'tempos', colour: 'colours', mood: 'moods', hook: 'hooks', edit: 'edits', signature: 'signatures' };
 /** Slots every sound shares. */
 const SHARED_POOLS = {
-  drums: shared.DRUMS, nod: shared.NODS, anthem: shared.ANTHEMS, treatment: shared.TREATMENTS, register: shared.REGISTERS, snarePitch: shared.SNARE_PITCHES, voice: shared.VOICES, emotion: shared.EMOTIONS, timing: shared.TIMINGS, bass: shared.BASS, kick: shared.KICKS, snare: shared.SNARES, feel: shared.FEELS,
-  hats: shared.HATS, mix: shared.MIXES, steady: shared.STEADY, perc: shared.PERCS, space: [...shared.SPACES.sparse, ...shared.SPACES.full],
+  drums: shared.DRUMS, rhythm: shared.RHYTHMS, form: shared.FORMS, splice: shared.SPLICES, density: shared.DENSITIES, nod: shared.NODS, anthem: shared.ANTHEMS, treatment: shared.TREATMENTS, register: shared.REGISTERS, snarePitch: shared.SNARE_PITCHES, voice: shared.VOICES, emotion: shared.EMOTIONS, timing: shared.TIMINGS, bass: shared.BASS, kick: shared.KICKS, snare: shared.SNARES, feel: shared.FEELS,
+  hats: shared.HATS, mix: shared.MIXES, steady: shared.STEADY, perc: shared.PERCS, space: [...new Map([...shared.SPACES.sparse, ...shared.SPACES.bare, ...shared.SPACES.full].map((x) => [x.id, x])).values()],
   structure: shared.STRUCTURES.map((s) => ({ id: s.id, text: s.name })),
-  density: [{ id: 'sparse', text: 'sparse, with empty space' }, { id: 'full', text: 'full' }],
 };
 
 /** @returns {Array<{slot: string, id: string, text: string, sound?: string}>} every ingredient, one row per place it appears */
@@ -2066,15 +2287,26 @@ function slidersLine(block) {
   return [`Weirdness ${block.sliders.weirdness}`, `Style Influence ${block.sliders.styleInfluence}`, `Variety ${block.settings.variety}`].join(' | ');
 }
 
-/** A copy-ready block in the order Suno lays it out: settings, Lyrics, Styles, Exclude Styles, then the sliders. */
+const DENSITY_WORD = { full: 'full', sparse: 'sparse', bare: 'bare' };
+const FORM_WORD = { loop: 'one loop', sections: 'sections', switch: 'beat switch' };
+
+/** What kind of roll it is, in the words of the page's dials. */
+function describeRoll(block) {
+  return [`${block.sound.name}${block.anthem ? ' anthem' : ''}`, `${block.bpm} BPM${block.halfTime ? ' half-time' : ''}`, DENSITY_WORD[block.density], block.rhythm, FORM_WORD[block.form], ...(block.splice ? ['splice'] : [])].join(' | ');
+}
+
+/**
+ * A copy-ready block in the order Suno lays it out: settings, Lyrics, Styles, Exclude Styles, then
+ * the sliders. A loop roll has the Instrumental switch on and no Lyrics box to fill.
+ */
 function formatBlock(block) {
   const lines = [
     `# ${block.title}`,
-    `${block.sound.name}${block.anthem ? ' anthem' : ''} | ${block.bpm} BPM${block.halfTime ? ' half-time' : ''} | ${block.density} | ${block.drums} drums | seed ${block.seed}`,
+    `${describeRoll(block)} | seed ${block.seed}`,
     '',
     `SETTINGS: ${settingsLine(block)}`,
     '',
-    'LYRICS', fence(block.lyrics), '',
+    ...(block.lyrics ? ['LYRICS', fence(block.lyrics), ''] : ['LYRICS: none. Instrumental is on, so Suno hides the box.', '']),
     `STYLES (${block.style.length} characters)`, fence(block.style), '',
     'EXCLUDE STYLES', fence(block.exclude), '',
     `SLIDERS: ${slidersLine(block)}`,
@@ -2099,7 +2331,7 @@ function formatSummary(summary) {
   return lines.join('\n');
 }
 
-module.exports = { formatBlock, formatSummary, settingsLine, slidersLine };
+module.exports = { formatBlock, formatSummary, settingsLine, slidersLine, describeRoll };
 
 }
 };
@@ -2117,18 +2349,46 @@ window.SunoForge = load('src/index.js');
 (function () {
   'use strict';
   const Forge = window.SunoForge;
-  const PREFS_KEY = 'sunoForge.v3.prefs';
-  const RATINGS_KEY = 'sunoForge.v3.ratings';
-  const RATINGS_COLLECTION = 'ratings';
-  const HISTORY_LIMIT = 40;
   const $ = (id) => document.getElementById(id);
+  const SESSION_KEY = 'sunoForge.v4.session';
+  const OLD_PREFS_KEY = 'sunoForge.v3.prefs';
+  const MADE_PAGE = 12;
+
+  /** The three things the page keeps. Each is a collection in the page's store and a list in this browser. */
+  const KINDS = {
+    ratings: { key: 'sunoForge.v3.ratings', clean: cleanRating, doc: (r) => ({ at: r.at, verdict: r.verdict, reasons: r.reasons, note: r.note, picks: r.picks, take: r.take, v: 4 }) },
+    rolls: { key: 'sunoForge.v4.rolls', clean: cleanRoll, doc: (r) => ({ at: r.at, rolledAt: r.rolledAt, asked: r.asked, block: r.block, v: 4 }) },
+    notes: { key: 'sunoForge.v4.notes', clean: cleanNote, doc: (n) => ({ at: n.at, text: n.text, about: n.about, v: 4 }) },
+  };
+  const FIELD_NAME = { lyrics: 'Lyrics', style: 'Styles', exclude: 'Exclude Styles' };
+  const FORM_WORD = { loop: 'one loop', sections: 'sections', switch: 'beat switch' };
+  const DIALS = {
+    space: [['any', 'Any'], ['full', 'Full'], ['sparse', 'Sparse'], ['bare', 'Bare']],
+    rhythm: [['any', 'Any'], ['straight', 'Straight'], ['twitchy', 'Twitchy'], ['waltz', 'Waltz']],
+    changes: [['any', 'Any'], ['loop', 'One loop'], ['sections', 'Sections'], ['switch', 'Switch']],
+    splice: [['any', 'Any'], ['off', 'None'], ['on', 'Always']],
+    model: [['auto', 'Auto'], ['default', Forge.SUNO.models.default], ['wild', Forge.SUNO.models.wild]],
+  };
+  const DIAL_NOTES = {
+    space: { any: 'Mostly full, sometimes stripped.', full: 'Every part of the beat.', sparse: 'Fewer parts, air around each hit.', bare: 'Drums, bass and one sound. The shortest prompt.' },
+    rhythm: { any: 'Any of the three.', straight: 'Plain drums that sit on the beat.', twitchy: 'Off the beat and back on.', waltz: 'A three-count against the four.' },
+    changes: { any: 'Half of them one loop.', loop: 'One loop start to end. Nothing is told to change, so nothing has to be bridged.', sections: 'A song form: intro, verses, hooks.', switch: 'A second, slower beat halfway.' },
+    splice: { any: 'About one beat in four.', off: 'Hip hop only.', on: 'Every beat gets one: guitar stabs, a punk kit, big strings.' },
+  };
+  /** The reasons worth a tap, in the owner's words; the ids are the generator's. */
+  const QUICK_REASONS = [['fills', 'Fills or scratches'], ['vocals', 'Voices'], ['angry', 'Too dark'], ['high', 'Too high'], ['busy', 'Too busy'], ['nonod', 'No head nod'], ['rock', 'Went rock'], ['short', 'Too short'], ['generic', 'Heard it before']];
 
   const state = {
-    block: null,
-    sound: 'any',
-    prefs: { vocalChops: true, density: 'auto', drums: 'auto', anthem: false },
-    /** id -> rating. A rating with `deleted: true` is a tombstone waiting for the shared store. */
-    ratings: new Map(),
+    block: null,        // the beat on the screen
+    asked: null,        // the options it was rolled with: lets the same beat be rolled again in another form
+    rolledAt: '',
+    done: [],           // fields of this beat already copied
+    dials: { sound: 'any', space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: false, vocalChops: true, model: 'auto' },
+    draft: '',
+    showAll: false,
+    madeShown: MADE_PAGE,
+    openWhy: '',
+    data: { ratings: new Map(), rolls: new Map(), notes: new Map() },
     db: null,
   };
 
@@ -2144,50 +2404,107 @@ window.SunoForge = load('src/index.js');
     for (const child of children || []) node.append(child);
     return node;
   }
+  let storageWorks = true;
   function readJson(key, fallback) {
     try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
   }
   function writeJson(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* the page works without storage */ }
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { storageWorks = false; }
   }
+  try { localStorage.setItem('sunoForge.probe', '1'); localStorage.removeItem('sunoForge.probe'); } catch (e) { storageWorks = false; }
   const text = (value, max) => (typeof value === 'string' ? value.slice(0, max) : '');
+  const num = (value) => (Number.isFinite(Number(value)) ? Number(value) : 0);
+  const oneOf = (value, list, fallback) => (list.includes(value) ? value : fallback);
+  const now = () => new Date().toISOString();
+  const say = (message) => { $('status').textContent = message; };
 
-  async function copyText(value, button, sourceNode) {
+  function when(iso) {
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return '';
+    const today = new Date();
+    const time = date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    if (date.toDateString() === today.toDateString()) return 'today ' + time;
+    return date.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' ' + time;
+  }
+
+  /** @returns {Promise<boolean>} whether the text reached the clipboard */
+  async function copyText(value) {
+    try { await navigator.clipboard.writeText(value); return true; } catch (e) { /* some app views refuse it */ }
+    const area = el('textarea', { 'aria-hidden': 'true', style: 'position:fixed;top:0;left:0;width:1px;height:1px;min-height:0;opacity:0' });
+    area.value = value;
+    document.body.append(area);
+    area.select();
     let copied = false;
-    try { await navigator.clipboard.writeText(value); copied = true; } catch (e) {
-      const area = el('textarea', { 'aria-hidden': 'true', style: 'position:fixed;top:0;left:0;opacity:0' });
-      area.value = value;
-      document.body.append(area);
-      area.select();
-      try { copied = document.execCommand('copy'); } catch (e2) { copied = false; }
-      area.remove();
-    }
-    if (!copied && sourceNode) {
-      const range = document.createRange();
-      range.selectNodeContents(sourceNode);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-    }
-    const label = button.dataset.label || (button.dataset.label = button.textContent);
-    button.textContent = copied ? 'Copied' : 'Selected: press copy';
-    button.dataset.done = String(copied);
-    setTimeout(() => { button.textContent = label; delete button.dataset.done; }, 1600);
+    try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+    area.remove();
     return copied;
   }
+  function selectNode(node) {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
 
-  /* ---------- ratings: one record per take ---------- */
+  /* ---------- records: anything read from storage or the store is data, never markup ---------- */
 
-  const liveRatings = () => [...state.ratings.values()].filter((r) => !r.deleted);
-  const persistLocal = () => writeJson(RATINGS_KEY, [...state.ratings.values()]);
-
-  /** Anything read from storage or the shared store is data, never markup: coerce it to the known shape. */
+  function cleanPicks(raw) {
+    const picks = {};
+    if (raw && typeof raw === 'object') for (const [slot, pick] of Object.entries(raw).slice(0, 40)) if (typeof pick === 'string') picks[text(slot, 40)] = text(pick, 80);
+    return picks;
+  }
+  function cleanBlock(raw) {
+    if (!raw || typeof raw !== 'object' || typeof raw.style !== 'string' || !raw.style) return null;
+    const sound = raw.sound && typeof raw.sound === 'object' ? raw.sound : {};
+    const hook = raw.hook && typeof raw.hook === 'object' ? raw.hook : {};
+    const sliders = raw.sliders && typeof raw.sliders === 'object' ? raw.sliders : {};
+    const settings = raw.settings && typeof raw.settings === 'object' ? raw.settings : {};
+    const splice = raw.splice && typeof raw.splice === 'object' ? { id: text(raw.splice.id, 60), text: text(raw.splice.text, 120) } : null;
+    return {
+      id: text(raw.id, 80), seed: num(raw.seed), sound: { id: text(sound.id, 40), name: text(sound.name, 40) }, bpm: num(raw.bpm), halfTime: !!raw.halfTime,
+      tonic: text(raw.tonic, 8), density: oneOf(raw.density, ['full', 'sparse', 'bare'], 'full'), rhythm: oneOf(raw.rhythm, ['straight', 'twitchy', 'waltz'], ''),
+      form: oneOf(raw.form, ['loop', 'sections', 'switch'], 'sections'), anthem: !!raw.anthem, drums: text(raw.drums, 12), splice,
+      hook: { id: text(hook.id, 60), name: text(hook.name, 80), vocal: !!hook.vocal }, picks: cleanPicks(raw.picks),
+      style: text(raw.style, 1000), lyrics: text(raw.lyrics, 5000), exclude: text(raw.exclude, 1000), title: text(raw.title, 80),
+      sliders: { weirdness: num(sliders.weirdness), styleInfluence: num(sliders.styleInfluence) },
+      settings: {
+        model: text(settings.model, 24) || Forge.SUNO.models.default, mode: text(settings.mode, 24) || Forge.SUNO.settings.mode, instrumental: !!settings.instrumental,
+        variety: text(settings.variety, 24) || Forge.SUNO.settings.variety, maxMode: settings.maxMode !== false, duration: text(settings.duration, 40) || Forge.SUNO.settings.duration,
+      },
+      qa: { ok: true, errors: [], warnings: [] },
+    };
+  }
+  function cleanAsked(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const asked = { sound: text(raw.sound, 40) || 'any', vocalChops: raw.vocalChops !== false };
+    if (['full', 'sparse', 'bare'].includes(raw.density)) asked.density = raw.density;
+    if (['straight', 'twitchy', 'waltz'].includes(raw.rhythm)) asked.rhythm = raw.rhythm;
+    if (['loop', 'sections', 'switch'].includes(raw.changes)) asked.changes = raw.changes;
+    if (typeof raw.splice === 'boolean') asked.splice = raw.splice;
+    if (raw.anthem === true) asked.anthem = true;
+    if (['default', 'wild'].includes(raw.model)) asked.model = raw.model;
+    return asked;
+  }
+  const tombstone = (id, raw) => ({ id, deleted: true, at: text(raw.at, 40), synced: !!raw.synced });
+  function cleanRoll(id, raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    if (raw.deleted) return tombstone(id, raw);
+    const block = cleanBlock(raw.block);
+    if (!block) return null;
+    block.id = id;
+    return { id, at: text(raw.at, 40), rolledAt: text(raw.rolledAt, 40), asked: cleanAsked(raw.asked), block, synced: !!raw.synced };
+  }
+  function cleanNote(id, raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    if (raw.deleted) return tombstone(id, raw);
+    if (typeof raw.text !== 'string' || !raw.text.trim()) return null;
+    return { id, at: text(raw.at, 40), text: text(raw.text, 4000), about: Array.isArray(raw.about) ? raw.about.filter((x) => typeof x === 'string').slice(0, 24).map((x) => text(x, 80)) : [], synced: !!raw.synced };
+  }
   function cleanRating(id, raw) {
     if (!raw || typeof raw !== 'object') return null;
-    if (raw.deleted) return { id, deleted: true, at: text(raw.at, 40), synced: !!raw.synced };
+    if (raw.deleted) return tombstone(id, raw);
     if (!Forge.learn.VERDICTS.includes(raw.verdict) || !raw.picks || typeof raw.picks !== 'object') return null;
-    const picks = {};
-    for (const [slot, pick] of Object.entries(raw.picks).slice(0, 40)) if (typeof pick === 'string') picks[text(slot, 40)] = text(pick, 80);
     const take = raw.take && typeof raw.take === 'object' ? raw.take : {};
     const sliders = take.sliders && typeof take.sliders === 'object' ? take.sliders : {};
     return {
@@ -2196,95 +2513,96 @@ window.SunoForge = load('src/index.js');
       verdict: raw.verdict,
       reasons: Array.isArray(raw.reasons) ? raw.reasons.filter((r) => Object.prototype.hasOwnProperty.call(Forge.learn.REASONS, r)) : [],
       note: text(raw.note, 240),
-      picks,
+      picks: cleanPicks(raw.picks),
       take: {
-        title: text(take.title, 80), soundName: text(take.soundName, 40), seed: Number(take.seed) || 0, bpm: Number(take.bpm) || 0,
-        halfTime: !!take.halfTime, density: text(take.density, 12), hookVocal: !!take.hookVocal,
+        title: text(take.title, 80), soundName: text(take.soundName, 40), seed: num(take.seed), bpm: num(take.bpm),
+        halfTime: !!take.halfTime, density: text(take.density, 12), rhythm: text(take.rhythm, 12), form: text(take.form, 12), splice: text(take.splice, 60),
+        model: text(take.model, 24), instrumental: !!take.instrumental, hookVocal: !!take.hookVocal,
         style: text(take.style, 1000), lyrics: text(take.lyrics, 5000), exclude: text(take.exclude, 1000),
-        sliders: { weirdness: Number(sliders.weirdness) || 0, styleInfluence: Number(sliders.styleInfluence) || 0 },
+        sliders: { weirdness: num(sliders.weirdness), styleInfluence: num(sliders.styleInfluence) },
       },
       synced: !!raw.synced,
     };
   }
-  const toDocument = (rating) => ({ at: rating.at, verdict: rating.verdict, reasons: rating.reasons, note: rating.note, picks: rating.picks, take: rating.take, v: 3 });
-
   function ratingFor(block, verdict, previous) {
     return {
-      id: block.id,
-      at: new Date().toISOString(),
-      verdict,
-      reasons: verdict === 'trash' && previous ? previous.reasons : [],
-      note: previous ? previous.note : '',
-      picks: block.picks,
+      id: block.id, at: now(), verdict, reasons: previous && verdict !== 'banger' ? previous.reasons : [], note: previous ? previous.note : '', picks: block.picks,
       take: {
         title: block.title, soundName: block.sound.name, seed: block.seed, bpm: block.bpm, halfTime: block.halfTime, density: block.density,
+        rhythm: block.rhythm, form: block.form, splice: block.splice ? block.splice.id : '', model: block.settings.model, instrumental: block.settings.instrumental,
         hookVocal: block.hook.vocal, style: block.style, lyrics: block.lyrics, exclude: block.exclude, sliders: block.sliders,
       },
       synced: false,
     };
   }
-  const blockFromRating = (rating) => ({
-    id: rating.id, seed: rating.take.seed, sound: { id: rating.picks.sound, name: rating.take.soundName }, bpm: rating.take.bpm,
-    halfTime: rating.take.halfTime, density: rating.take.density, anthem: !!rating.picks.anthem, drums: rating.picks.drums, hook: { id: rating.picks.hook, vocal: rating.take.hookVocal },
-    picks: rating.picks, style: rating.take.style, lyrics: rating.take.lyrics, exclude: rating.take.exclude, title: rating.take.title,
-    sliders: rating.take.sliders, settings: Object.assign({ model: Forge.SUNO.models.default }, Forge.SUNO.settings),
-    qa: { ok: true, errors: [], warnings: [] },
-  });
-
-  function putRating(rating) {
-    state.ratings.set(rating.id, rating);
-    persistLocal();
-    queuePush(rating.id);
-    renderRate();
-    renderLearned();
+  /** A beat rated before the page kept a log has no roll record: rebuild what can be shown from its rating. */
+  function blockFromRating(rating) {
+    const t = rating.take;
+    return cleanBlock({
+      id: rating.id, seed: t.seed, sound: { id: rating.picks.sound, name: t.soundName }, bpm: t.bpm, halfTime: t.halfTime, density: t.density,
+      rhythm: t.rhythm, form: t.form || (t.lyrics ? 'sections' : 'loop'), anthem: !!rating.picks.anthem, drums: rating.picks.drums,
+      hook: { id: rating.picks.hook, vocal: t.hookVocal }, picks: rating.picks, style: t.style, lyrics: t.lyrics, exclude: t.exclude, title: t.title,
+      sliders: t.sliders, settings: { model: t.model, instrumental: t.instrumental },
+    });
   }
-  function removeRating(id) {
-    const existing = state.ratings.get(id);
+
+  const live = (kind) => [...state.data[kind].values()].filter((r) => !r.deleted);
+  const liveOne = (kind, id) => { const r = state.data[kind].get(id); return r && !r.deleted ? r : null; };
+  const persist = (kind) => writeJson(KINDS[kind].key, [...state.data[kind].values()]);
+
+  function put(kind, record) {
+    state.data[kind].set(record.id, record);
+    persist(kind);
+    queuePush(kind, record.id);
+  }
+  function remove(kind, id) {
+    const existing = state.data[kind].get(id);
     if (!existing) return;
-    if (existing.synced || state.db) state.ratings.set(id, { id, deleted: true, at: new Date().toISOString(), synced: existing.synced });
-    else state.ratings.delete(id);
-    persistLocal();
-    queuePush(id);
-    renderRate();
-    renderLearned();
+    if (existing.synced || state.db) state.data[kind].set(id, { id, deleted: true, at: now(), synced: existing.synced });
+    else state.data[kind].delete(id);
+    persist(kind);
+    queuePush(kind, id);
   }
 
-  /* ---------- the shared store: a mirror of the ratings, so they follow the owner across devices ---------- */
+  /* ---------- the store: the same three lists, kept with the page in the owner's account ---------- */
 
-  const pending = new Set();
+  const pending = new Set(); // "kind/id"
   const retried = new Set();
   let flushTimer = null;
   let flushing = false;
-
-  /** Inside a Claude viewer the page is given `window.claude`; a copy opened from disk has none. */
   const inViewer = !!(window.claude && typeof window.claude.use === 'function');
   let syncMode = 'local';
 
-  function setSync(mode, detail) {
-    syncMode = mode;
-    const messages = {
-      local: inViewer ? 'Ratings are only in this window.' : 'Ratings are kept in this browser on this device.',
-      connecting: 'Looking for your saved ratings.',
-      synced: 'Ratings are saved with this page in your Claude account.',
-      slow: 'Saved ratings could not be reached yet. Showing this window\u2019s copy.',
-      readonly: 'This view cannot save ratings to the page. They are only in this window.',
-    };
-    $('sync-dot').dataset.state = mode;
-    $('sync-text').textContent = messages[mode] + (detail ? ' (' + detail + ')' : '');
-    renderSaveWarning();
+  function setSync(mode) { syncMode = mode; renderSaveLine(); }
+  /** Where a tap just went. Never "saved" unless it reached the account. */
+  function keptWhere() {
+    if (state.db && syncMode === 'synced') return 'Saved to your account.';
+    if (storageWorks) return 'Kept on this phone.';
+    return 'Only in this window. Use More, then Copy everything for Claude, before you close it.';
   }
-  /** Say it where the owner is looking: a rating that will not outlive this window must not look saved. */
-  function renderSaveWarning() {
-    const atRisk = inViewer && (syncMode === 'local' || syncMode === 'readonly' || syncMode === 'slow') && liveRatings().length > 0;
-    $('save-warning').hidden = !atRisk;
-    $('save-warning').textContent = atRisk
-      ? 'Not saved to your account. Inside the Claude phone app these ratings are lost when you close this window. Open the link in your phone\u2019s browser to keep them, or tap Copy my ratings at the bottom before you close.'
-      : '';
+  function renderSaveLine() {
+    const line = $('save-line');
+    const waiting = [...pending].length;
+    if (state.db && syncMode === 'synced') {
+      line.dataset.state = 'saved';
+      line.textContent = waiting ? 'Saving to your account.' : 'Saved to your account. It follows you to any device.';
+    } else if (syncMode === 'connecting') {
+      line.dataset.state = 'local';
+      line.textContent = 'Looking for what you saved before.';
+    } else if (storageWorks) {
+      line.dataset.state = inViewer ? 'risk' : 'local';
+      line.textContent = inViewer
+        ? 'Kept on this phone only. Your account could not be reached from this view, so Claude cannot read it. Use More, then Copy everything for Claude.'
+        : 'Kept in this browser on this device.';
+    } else {
+      line.dataset.state = 'risk';
+      line.textContent = 'Nothing can be kept in this view. It is gone when this window closes. Use More, then Copy everything for Claude, before you leave.';
+    }
   }
-  function queuePush(id) {
+  function queuePush(kind, id) {
     if (!state.db) return;
-    pending.add(id);
-    retried.delete(id);
+    pending.add(kind + '/' + id);
+    retried.delete(kind + '/' + id);
     clearTimeout(flushTimer);
     flushTimer = setTimeout(flush, 700); // one write per pause, not one per tap
   }
@@ -2293,316 +2611,518 @@ window.SunoForge = load('src/index.js');
     flushing = true;
     try {
       while (pending.size && state.db) {
-        const id = pending.values().next().value;
-        pending.delete(id);
-        const rating = state.ratings.get(id);
-        const ref = state.db.collection(RATINGS_COLLECTION).doc(id);
+        const entry = pending.values().next().value;
+        pending.delete(entry);
+        const cut = entry.indexOf('/');
+        const kind = entry.slice(0, cut);
+        const id = entry.slice(cut + 1);
+        const map = state.data[kind];
+        const record = map.get(id);
+        const ref = state.db.collection(kind).doc(id);
         try {
-          if (!rating || rating.deleted) {
+          if (!record || record.deleted) {
             await ref.delete();
-            if (state.ratings.get(id) === rating) state.ratings.delete(id);
+            if (map.get(id) === record) map.delete(id);
           } else {
-            await ref.set(toDocument(rating));
-            if (state.ratings.get(id) === rating) state.ratings.set(id, Object.assign({}, rating, { synced: true }));
+            await ref.set(KINDS[kind].doc(record));
+            if (map.get(id) === record) map.set(id, Object.assign({}, record, { synced: true }));
           }
         } catch (error) {
           const code = error && error.code;
-          if (code === 'invalid_argument' || code === 'transform_error') { state.db = null; setSync('readonly', 'write refused: ' + code); }
-          else if (code === 'quota_exceeded') { state.db = null; setSync('readonly'); $('tool-status').textContent = 'The page’s storage is full. Forget old ratings to save new ones.'; }
-          else if (code === 'revoked' || code === 'not_granted' || code === 'capability_disabled' || code === 'capability_removed') { state.db = null; setSync('local', 'store ' + code); }
-          else if (!retried.has(id)) {
-            retried.add(id);
-            setTimeout(() => { pending.add(id); flush(); }, 2500 + Math.random() * 2500);
-          } else {
-            setSync('slow', 'write failed: ' + text(String(code || 'unknown'), 40));
-          }
+          if (['invalid_argument', 'transform_error', 'quota_exceeded', 'revoked', 'not_granted', 'not_writer', 'capability_disabled', 'capability_removed'].includes(code)) { state.db = null; setSync('local'); }
+          else if (!retried.has(entry)) {
+            retried.add(entry);
+            setTimeout(() => { pending.add(entry); flush(); }, 2500 + Math.random() * 2500);
+          } else setSync('slow');
         }
       }
     } finally {
       flushing = false;
-      persistLocal();
+      for (const kind of Object.keys(KINDS)) persist(kind);
+      renderSaveLine();
     }
   }
-  function mergeRemote(snapshot) {
+  function mergeRemote(kind, snapshot) {
+    const map = state.data[kind];
     const remoteIds = new Set();
     for (const doc of snapshot.docs) {
       remoteIds.add(doc.id);
-      const remote = cleanRating(doc.id, doc.data());
-      const local = state.ratings.get(doc.id);
-      if (!remote || pending.has(doc.id)) continue;
-      if (local && local.deleted) { pending.add(doc.id); continue; }
-      if (!local || remote.at >= local.at) state.ratings.set(doc.id, Object.assign(remote, { synced: true }));
+      const remote = KINDS[kind].clean(doc.id, doc.data());
+      const local = map.get(doc.id);
+      const entry = kind + '/' + doc.id;
+      if (!remote || pending.has(entry)) continue;
+      if (local && local.deleted) { pending.add(entry); continue; }
+      if (!local || remote.at >= local.at) map.set(doc.id, Object.assign(remote, { synced: true }));
     }
     if (!snapshot.metadata.fromCache) {
-      for (const [id, local] of state.ratings) {
-        if (remoteIds.has(id) || pending.has(id)) continue;
-        if (local.deleted || local.synced) state.ratings.delete(id); // gone from the store: erased here or elsewhere
-        else pending.add(id); // rated while offline: send it up
+      for (const [id, local] of map) {
+        const entry = kind + '/' + id;
+        if (remoteIds.has(id) || pending.has(entry)) continue;
+        if (local.deleted || local.synced) map.delete(id); // gone from the store: erased here or elsewhere
+        else pending.add(entry); // made while the store was out of reach: send it up
       }
       setSync('synced');
     }
-    persistLocal();
+    persist(kind);
     if (pending.size) { clearTimeout(flushTimer); flushTimer = setTimeout(flush, 300); }
-    renderRate();
-    renderLearned();
+    renderMade();
+    if (kind === 'rolls' && state.block) renderTake(); // what changed since the last beat may now be known
   }
   async function connectStore() {
-    if (!window.claude || typeof window.claude.use !== 'function') return;
+    if (!inViewer) return;
     setSync('connecting');
     let db = null;
     try { db = await window.claude.use('db'); } catch (e) { db = null; }
-    if (!db) return setSync('local', 'the page store is not offered in this view');
+    if (!db) return setSync('local');
     state.db = db;
-    const slow = setTimeout(() => setSync('slow'), 10000);
-    db.collection(RATINGS_COLLECTION).onSnapshot(
-      (snapshot) => { if (!snapshot.metadata.fromCache) clearTimeout(slow); mergeRemote(snapshot); },
-      (error) => { clearTimeout(slow); state.db = null; setSync('local', 'store error: ' + text(error && error.code, 40)); }
-    );
+    const slow = setTimeout(() => { if (syncMode === 'connecting') setSync('slow'); }, 10000);
+    for (const kind of Object.keys(KINDS)) {
+      db.collection(kind).onSnapshot(
+        (snapshot) => { if (!snapshot.metadata.fromCache) clearTimeout(slow); mergeRemote(kind, snapshot); },
+        () => { clearTimeout(slow); if (kind === 'ratings') { state.db = null; setSync('local'); } }
+      );
+    }
   }
 
-  /* ---------- rendering ---------- */
+  /* ---------- the beat on the screen ---------- */
 
-  function renderPads() {
-    const pads = Forge.SOUNDS.map((s) => ({ id: s.id, name: s.name, sub: s.tagline.split(': ')[1] || s.tagline }));
-    pads.push({ id: 'any', name: 'Surprise me', sub: 'any of the ' + ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][Forge.SOUNDS.length] });
-    $('pads').replaceChildren(...pads.map((p) => el('button', { type: 'button', class: 'pad', 'data-sound': p.id, 'aria-pressed': 'false' }, [
-      el('span', { class: 'pad-name', text: p.name }), el('span', { class: 'pad-sub', text: p.sub }),
-    ])));
+  const fieldsOf = (block) => (block.settings.instrumental || !block.lyrics ? ['style', 'exclude'] : ['lyrics', 'style', 'exclude']);
+  const nextField = () => fieldsOf(state.block).find((f) => !state.done.includes(f)) || '';
+  const saveSession = () => writeJson(SESSION_KEY, { block: state.block, asked: state.asked, rolledAt: state.rolledAt, done: state.done, dials: state.dials, draft: state.draft });
+
+  function settingsOf(block) {
+    const s = block.settings;
+    return [
+      ['mode', 'Mode', s.mode], ['model', 'Model', s.model], ['instrumental', 'Instrumental', s.instrumental ? 'On' : 'Off'],
+      ['weirdness', 'Weirdness', String(block.sliders.weirdness)], ['styleInfluence', 'Style Influence', String(block.sliders.styleInfluence)],
+      ['variety', 'Variety', s.variety], ['maxMode', 'Max Mode', s.maxMode ? 'On' : 'Off'], ['duration', 'Duration', s.duration],
+    ];
   }
-  function renderOptions() {
-    $('vocal-chops').checked = state.prefs.vocalChops;
-    $('anthem').checked = state.prefs.anthem;
-    for (const button of $('density').children) button.setAttribute('aria-pressed', String(button.dataset.density === state.prefs.density));
-    for (const button of $('drums').children) button.setAttribute('aria-pressed', String(button.dataset.drums === state.prefs.drums));
-    for (const pad of $('pads').children) pad.setAttribute('aria-pressed', String(pad.dataset.sound === state.sound));
+  /** The beat copied before this one: what Suno's form was last set to. */
+  function previousBlock() {
+    const others = live('rolls').filter((r) => r.id !== state.block.id).sort((a, b) => (a.at < b.at ? 1 : -1));
+    return others.length ? others[0].block : null;
   }
+  function describe(block) {
+    return [block.sound.name + (block.anthem ? ' anthem' : ''), block.bpm ? block.bpm + ' BPM' + (block.halfTime ? ' half-time' : '') : '', block.density, block.rhythm, FORM_WORD[block.form], block.splice ? 'splice' : '']
+      .filter(Boolean).join(' / ');
+  }
+
   function renderTake() {
     const b = state.block;
     $('title').textContent = b.title;
-    $('meta').textContent = [b.sound.name + (b.anthem ? ' anthem' : ''), b.bpm + ' BPM' + (b.halfTime ? ' half-time' : ''), b.density, b.drums ? b.drums + ' drums' : '', 'seed ' + b.seed].filter(Boolean).join('  /  ');
-    const s = b.settings;
-    // Suno's own order: the switches sit above the text fields, the sliders under Exclude Styles.
-    const chip = ([name, value]) => el('li', {}, [name + ' ', el('b', { text: String(value) })]);
-    const above = [['Model', s.model], ['Mode', s.mode], ['Instrumental', s.instrumental ? 'On' : 'Off'], ['Max Mode', s.maxMode ? 'On' : 'Off'], ['Duration', s.duration]];
-    const below = [['Weirdness', b.sliders.weirdness], ['Style Influence', b.sliders.styleInfluence], ['Variety', s.variety]];
-    $('settings').replaceChildren(...above.map(chip));
-    $('sliders').replaceChildren(...below.map(chip));
-    for (const field of ['lyrics', 'style', 'exclude']) {
-      $(field).textContent = b[field];
-      $('count-' + field).textContent = b[field].length + ' / ' + Forge.SUNO.limits[field];
-    }
-    $('lyrics-hint').textContent = 'Leave Instrumental off: Suno hides the Lyrics box when it is on. These tags are the structure and the length of the track, and they keep it instrumental.';
+    $('meta').textContent = describe(b);
+    $('splice-line').hidden = !b.splice;
+    $('splice-line').textContent = b.splice ? 'Splice: ' + b.splice.text : '';
     $('qa').hidden = b.qa.ok;
-    $('qa').textContent = b.qa.ok ? '' : 'This roll failed its own checks; hit the pad again. ' + b.qa.errors.join(' ');
+    $('qa').textContent = b.qa.ok ? '' : 'This beat failed its own checks. Tap New beat.';
+
+    const all = settingsOf(b);
+    const before = previousBlock();
+    const was = before ? new Map(settingsOf(before).map(([key, , value]) => [key, value])) : null;
+    const changed = was ? all.filter(([key, , value]) => was.get(key) !== value) : all;
+    const shown = state.showAll || !was ? all : changed;
+    $('settings-same').hidden = !was || state.showAll;
+    $('settings-same').textContent = !was ? '' : changed.length ? 'Change these from your last beat. The rest stays.' : 'Same settings as your last beat. Nothing to change.';
+    $('settings').replaceChildren(...shown.map(([key, name, value]) => el('li', {}, [el('span', {}, [name + ' ', el('b', { text: value })]),
+      ...(key === 'instrumental' && was && was.get(key) !== value ? [el('span', { class: 'small muted', text: value === 'On' ? '(the Lyrics box goes away)' : '(the Lyrics box comes back)' })] : [])])));
+    $('all-settings').hidden = !was;
+    $('all-settings').textContent = state.showAll ? 'Show only what changed' : 'Show every setting';
+    $('all-settings').setAttribute('aria-expanded', String(state.showAll));
+
+    const fields = fieldsOf(b);
+    const next = nextField();
+    $('loop-info').hidden = fields.includes('lyrics');
+    $('steps').replaceChildren(...fields.map((field, index) => {
+      const done = state.done.includes(field);
+      const same = field === 'exclude' && before && before.exclude === b.exclude;
+      return el('li', {}, [el('button', { type: 'button', class: 'step', 'data-field': field, 'data-done': String(done), 'data-next': String(field === next) }, [
+        el('span', { class: 'num', text: done ? '\u2713' : String(index + 1) }),
+        el('span', { class: 'name' }, [FIELD_NAME[field], ...(same ? [el('span', { class: 'sub', text: 'Same as your last beat' })] : [])]),
+        el('span', { class: 'do', text: done ? 'Copy again' : 'Copy' }),
+      ])]);
+    }));
+    $('field-lyrics').hidden = !b.lyrics;
+    for (const field of ['lyrics', 'style', 'exclude']) $(field).textContent = b[field];
+    $('suno-link').href = 'https://suno.com/create?style=' + encodeURIComponent(b.style);
+
+    const canCompare = !!state.asked && (b.form === 'loop' || b.form === 'sections');
+    $('compare').hidden = !state.asked;
+    $('other-form').hidden = !canCompare;
+    $('other-form').textContent = b.form === 'loop' ? 'Same beat with sections' : 'Same beat as one loop';
+    $('other-model').textContent = 'Same beat on ' + (b.settings.model === Forge.SUNO.models.wild ? Forge.SUNO.models.default : Forge.SUNO.models.wild);
+    renderBar();
+  }
+  function renderBar() {
+    const fields = fieldsOf(state.block);
+    const next = nextField();
+    $('copy-label').textContent = next ? 'Copy ' + FIELD_NAME[next] : 'All copied';
+    $('copy-sub').textContent = next ? (fields.indexOf(next) + 1) + ' of ' + fields.length : 'tap to start over';
+  }
+  function flashScreen() {
     $('lcd').dataset.fresh = 'true';
     setTimeout(() => { delete $('lcd').dataset.fresh; }, 300);
   }
-  function renderRate() {
-    const rating = state.block ? state.ratings.get(state.block.id) : null;
-    const live = rating && !rating.deleted ? rating : null;
-    for (const key of $('keys').children) key.setAttribute('aria-pressed', String(!!live && live.verdict === key.dataset.verdict));
-    $('reasons').hidden = !live || live.verdict !== 'trash';
-    $('note-row').hidden = !live;
-    for (const chip of $('reason-chips').children) chip.setAttribute('aria-pressed', String(!!live && live.reasons.includes(chip.dataset.reason)));
-    if (document.activeElement !== $('note')) $('note').value = live ? live.note : '';
-    renderSaveWarning();
-    $('rate-status').textContent = live
-      ? { banger: 'Saved. The pads now lean toward every part of this one.', ok: 'Saved. An OK does not change the rolls.', trash: live.reasons.length ? 'Saved. The parts behind those problems get rolled less.' : 'Saved. Tap a reason so it knows which parts to blame.' }[live.verdict] + ' Tap the lit key again to undo.'
-      : '';
-  }
-  function ingredientRow(item) {
-    const d = Forge.catalogue.describe(item.key);
-    return el('li', {}, [
-      el('span', { class: 'what' }, [el('span', { class: 'slot', text: d.slotLabel + '  ' }), d.text]),
-      el('span', { class: 'num', text: '×' + item.multiplier.toFixed(2) }),
-    ]);
-  }
-  function renderLearned() {
-    const ratings = liveRatings();
-    const summary = Forge.learn.summarize(ratings);
-    const any = summary.total > 0;
-    $('learned-empty').hidden = any;
-    $('tally').hidden = !any;
-    $('learned-cols').hidden = !(summary.best.length || summary.worst.length);
-    $('tally').replaceChildren(...[['rated', summary.total], ['bangers', summary.bangers], ['ok', summary.ok], ['trash', summary.trash]]
-      .map(([name, n]) => el('span', {}, [el('b', { text: String(n).padStart(2, '0') }), ' ' + name])));
-    $('best').replaceChildren(...(summary.best.length ? summary.best.map(ingredientRow) : [el('li', { class: 'muted', text: 'No bangers yet.' })]));
-    $('worst').replaceChildren(...(summary.worst.length ? summary.worst.map(ingredientRow) : [el('li', { class: 'muted', text: 'Nothing thrown out with a reason yet.' })]));
-    const reasons = Object.entries(summary.reasons).sort((a, b) => b[1] - a[1]);
-    $('reason-tally-col').hidden = reasons.length === 0;
-    $('reason-tally').replaceChildren(...reasons.map(([id, n]) => el('li', {}, [el('span', { class: 'what', text: Forge.learn.REASONS[id].label }), el('span', { class: 'num', text: String(n) })])));
 
-    const recent = ratings.sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, HISTORY_LIMIT);
-    $('history-section').hidden = recent.length === 0;
-    $('history').replaceChildren(...recent.map((r) => el('li', {}, [
-      el('span', { class: 'pill', 'data-verdict': r.verdict, text: r.verdict }),
-      el('span', { class: 'what' }, [r.take.title + '  ', el('span', { class: 'slot', text: [r.take.soundName, r.take.bpm + ' BPM', r.reasons.map((x) => Forge.learn.REASONS[x].label).join(', '), r.note].filter(Boolean).join(' / ') })]),
-      el('button', { type: 'button', class: 'plain', 'data-open': r.id, text: 'Open' }),
-    ])));
+  function optionsFrom(dials) {
+    const asked = { sound: dials.sound, vocalChops: dials.vocalChops };
+    if (dials.space !== 'any') asked.density = dials.space;
+    if (dials.rhythm !== 'any') asked.rhythm = dials.rhythm;
+    if (dials.changes !== 'any') asked.changes = dials.changes;
+    if (dials.splice !== 'any') asked.splice = dials.splice === 'on';
+    if (dials.anthem) asked.anthem = true;
+    if (dials.model !== 'auto') asked.model = dials.model;
+    return asked;
   }
-
-  /* ---------- actions ---------- */
-
-  function rollTake(sound) {
-    state.sound = sound;
-    state.block = Forge.generate({
-      sound, vocalChops: state.prefs.vocalChops, density: state.prefs.density === 'auto' ? undefined : state.prefs.density,
-      drums: state.prefs.drums === 'auto' ? undefined : state.prefs.drums,
-      anthem: state.prefs.anthem || undefined, ratings: liveRatings(),
-    });
-    renderOptions();
+  function show(block, asked, rolledAt, message) {
+    state.block = block;
+    state.asked = asked;
+    state.rolledAt = rolledAt;
+    state.done = [];
+    state.showAll = false;
+    saveSession();
     renderTake();
-    renderRate();
+    flashScreen();
+    say(message);
   }
-  const BACKUP_MARK = 'SUNO-FORGE-RATINGS ';
-  /** One text that is both a readable report and a full backup: a summary, then every rating as JSON. */
-  function buildReport() {
-    const ratings = liveRatings().sort((a, b) => (a.at < b.at ? -1 : 1));
-    const records = ratings.map((r) => Object.assign({ id: r.id }, toDocument(r)));
-    return Forge.format.formatSummary(Forge.learn.summarize(ratings)) + '\n\n' + BACKUP_MARK + JSON.stringify({ v: 3, ratings: records });
+  function newBeat() {
+    const asked = optionsFrom(state.dials);
+    const block = Forge.generate(Object.assign({}, asked, { ratings: live('ratings') }));
+    const fields = fieldsOf(block);
+    show(block, asked, now(), block.title + '. ' + (block.settings.instrumental ? 'Two things to paste.' : fields.length + ' things to paste.'));
+    $('prompt').open = false;
+    window.scrollTo({ top: 0 });
   }
-  /** @returns {number} how many ratings were taken from a pasted backup; -1 when the text is not one */
-  function restoreFrom(pasted) {
-    const start = pasted.indexOf('{', Math.max(0, pasted.indexOf(BACKUP_MARK)));
-    const end = pasted.lastIndexOf('}');
-    let parsed = null;
-    try { parsed = JSON.parse(pasted.slice(start, end + 1)); } catch (e) { return -1; }
-    const list = Array.isArray(parsed) ? parsed : parsed && parsed.ratings;
-    if (start < 0 || !Array.isArray(list)) return -1;
-    let taken = 0;
-    for (const raw of list.slice(0, 5000)) {
-      const id = raw && typeof raw.id === 'string' && /^[A-Za-z0-9_.~:@+-]{1,80}$/.test(raw.id) ? raw.id : null;
-      const rating = id ? cleanRating(id, raw) : null;
-      const local = id ? state.ratings.get(id) : null;
-      if (!rating || rating.deleted || (local && !local.deleted && local.at >= rating.at)) continue;
-      state.ratings.set(id, Object.assign(rating, { synced: false }));
-      queuePush(id);
-      taken += 1;
+  /** The same seed and the same asks with one thing changed: the only fair way to hear what that thing does. */
+  function variant(change, what) {
+    const b = state.block;
+    if (!state.asked) return;
+    const ratings = live('ratings').filter((r) => r.at <= state.rolledAt);
+    const asked = Object.assign({}, state.asked, { changes: b.form }, change);
+    const block = Forge.generate(Object.assign({}, asked, { seed: b.seed, ratings }));
+    const sameBeat = block.style === b.style || (change.changes && block.title === b.title && block.hook.id === b.hook.id);
+    show(block, asked, state.rolledAt, sameBeat ? 'Same beat, ' + what + '. Make both and hear what that one thing does.' : 'Your verdicts moved the odds since that roll, so this came out as a different beat.');
+  }
+
+  /** A beat is kept the moment anything of it is copied: that is the moment it can turn into a take. */
+  function logRoll() {
+    const b = state.block;
+    if (liveOne('rolls', b.id)) return;
+    put('rolls', { id: b.id, at: now(), rolledAt: state.rolledAt, asked: state.asked, block: b, synced: false });
+    renderMade();
+  }
+  async function copyField(field) {
+    const b = state.block;
+    const copied = await copyText(b[field]);
+    if (!copied) {
+      $('prompt').open = true;
+      selectNode($(field));
+      $(field).scrollIntoView({ block: 'center' });
+      say('This view would not copy by itself. The ' + FIELD_NAME[field] + ' text is selected: press Copy.');
     }
-    persistLocal();
-    renderRate();
-    renderLearned();
-    return taken;
+    if (!state.done.includes(field)) state.done.push(field);
+    logRoll();
+    saveSession();
+    renderTake();
+    if (copied) {
+      const next = nextField();
+      say(FIELD_NAME[field] + ' copied. Paste it in Suno' + (next ? ', then come back for ' + FIELD_NAME[next] + '.' : ' and hit Create. Come back and say what you heard.'));
+    }
   }
+
+  /* ---------- the dials ---------- */
+
+  function renderDials() {
+    const d = state.dials;
+    for (const chip of $('sounds').children) chip.setAttribute('aria-pressed', String(chip.dataset.value === d.sound));
+    const sound = Forge.SOUNDS.find((s) => s.id === d.sound);
+    $('sound-note').textContent = sound ? sound.tagline : 'Any of the ' + Forge.SOUNDS.length + '.';
+    for (const [dial, key] of [['space', 'space'], ['rhythm', 'rhythm'], ['changes', 'changes'], ['splice', 'splice'], ['model', 'model']]) {
+      for (const button of $('d-' + dial).children) {
+        const blocked = d.anthem && ((dial === 'space' && button.dataset.value !== 'any' && button.dataset.value !== 'full') || (dial === 'changes' && button.dataset.value === 'switch'));
+        button.disabled = blocked;
+        button.setAttribute('aria-pressed', String(button.dataset.value === d[key]));
+      }
+      if ($('n-' + dial)) $('n-' + dial).textContent = DIAL_NOTES[dial][d[key]];
+    }
+    if (d.anthem) {
+      $('n-space').textContent = 'Anthem is on (More): an anthem is always full.';
+      if (d.changes === 'any' || d.changes === 'switch') $('n-changes').textContent = 'Anthem is on (More): an anthem never switches beats.';
+    }
+    if (d.sound === 'twitch' && d.rhythm === 'any') $('n-rhythm').textContent = 'Twitch is never straight unless you ask.';
+    $('anthem').checked = d.anthem;
+    $('vocal-chops').checked = d.vocalChops;
+  }
+  function setDial(key, value) {
+    state.dials[key] = value;
+    if (state.dials.anthem) {
+      if (state.dials.space !== 'any' && state.dials.space !== 'full') state.dials.space = 'any';
+      if (state.dials.changes === 'switch') state.dials.changes = 'any';
+    }
+    saveSession();
+    renderDials();
+  }
+
+  /* ---------- made: every copied beat, and what was said about it ---------- */
+
+  function madeItems() {
+    const items = new Map();
+    for (const roll of live('rolls')) items.set(roll.id, { id: roll.id, at: roll.at, block: roll.block, roll });
+    for (const rating of live('ratings')) {
+      const item = items.get(rating.id);
+      if (item) item.rating = rating;
+      else { const block = blockFromRating(rating); if (block) items.set(rating.id, { id: rating.id, at: rating.at, block, rating }); }
+    }
+    return [...items.values()].sort((a, b) => (a.at < b.at ? 1 : -1));
+  }
+  function reasonChips(item) {
+    const picked = item.rating.reasons;
+    const known = new Set(QUICK_REASONS.map(([id]) => id));
+    const extra = Object.entries(Forge.learn.REASONS).filter(([id]) => !known.has(id)).map(([id, reason]) => [id, reason.label]);
+    const list = state.openWhy === item.id ? QUICK_REASONS.concat(extra) : QUICK_REASONS.concat(extra.filter(([id]) => picked.includes(id)));
+    const chips = list.map(([id, label]) => el('button', { type: 'button', class: 'chip', 'data-reason': id, 'aria-pressed': String(picked.includes(id)), text: label }));
+    if (state.openWhy !== item.id) chips.push(el('button', { type: 'button', class: 'chip', 'data-more-why': item.id, text: 'Other' }));
+    return el('div', { class: 'why', role: 'group', 'aria-label': 'What was wrong' }, chips);
+  }
+  function renderMade() {
+    const items = madeItems();
+    $('made-count').textContent = String(items.length);
+    $('made-empty').hidden = items.length > 0;
+    $('made-more').hidden = items.length <= state.madeShown;
+    $('made-list').replaceChildren(...items.slice(0, state.madeShown).map((item) => {
+      const verdict = item.rating ? item.rating.verdict : '';
+      const key = (id, label) => el('button', { type: 'button', class: 'btn', 'data-verdict': id, 'aria-pressed': String(verdict === id), text: label });
+      return el('li', { class: 'made', 'data-id': item.id }, [
+        el('div', { class: 'made-head' }, [el('span', { class: 'made-title', text: item.block.title || 'Untitled' }), el('span', { class: 'made-when', text: when(item.at) })]),
+        el('p', { class: 'made-sub', text: describe(item.block) + (item.block.settings.model !== Forge.SUNO.models.default ? ' / ' + item.block.settings.model : '') }),
+        el('div', { class: 'verdicts', role: 'group', 'aria-label': 'How was ' + (item.block.title || 'it') }, [key('banger', 'Banger'), key('ok', 'OK'), key('trash', 'Trash'), el('button', { type: 'button', class: 'btn plain', 'data-open': item.id, text: 'Open' })]),
+        ...(verdict === 'trash' || verdict === 'ok' ? [reasonChips(item)] : []),
+      ]);
+    }));
+    const notes = live('notes').sort((a, b) => (a.at < b.at ? 1 : -1));
+    $('notes-block').hidden = notes.length === 0;
+    $('notes-list').replaceChildren(...notes.slice(0, 20).map((note) => el('li', { class: 'note-item' }, [
+      el('span', { class: 'made-when', text: when(note.at) + (note.about.length ? ' / about ' + note.about.length + (note.about.length === 1 ? ' beat' : ' beats') : '') }),
+      note.text,
+    ])));
+    renderSaveLine();
+  }
+  function setVerdict(id, verdict) {
+    const item = madeItems().find((x) => x.id === id);
+    if (!item) return;
+    if (item.rating && item.rating.verdict === verdict) {
+      remove('ratings', id);
+      say('Verdict taken back.');
+    } else {
+      put('ratings', ratingFor(item.block, verdict, item.rating));
+      say({ banger: 'Banger. The next beats lean toward every part of it. ', ok: 'OK. That does not move the odds. ', trash: 'Trash. Tap what was wrong so the right part takes the blame. ' }[verdict] + keptWhere());
+    }
+    renderMade();
+  }
+  function toggleReason(id, reason) {
+    const rating = liveOne('ratings', id);
+    if (!rating) return;
+    const reasons = rating.reasons.includes(reason) ? rating.reasons.filter((r) => r !== reason) : rating.reasons.concat(reason);
+    put('ratings', Object.assign({}, rating, { reasons, at: now(), synced: false }));
+    renderMade();
+  }
+
+  /* ---------- notes: sentences about a batch, the way the owner already gives them ---------- */
+
+  function beatsSinceLastNote() {
+    const notes = live('notes').sort((a, b) => (a.at < b.at ? 1 : -1));
+    const since = notes.length ? notes[0].at : '';
+    return live('rolls').filter((r) => r.at > since).sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 24);
+  }
+  function openSheet(id) {
+    $(id).hidden = false;
+    document.body.style.overflow = 'hidden';
+    const focus = $(id).querySelector('textarea') || $(id).querySelector('[data-close]');
+    if (focus) focus.focus();
+  }
+  function closeSheets() {
+    for (const sheet of document.querySelectorAll('.sheet')) sheet.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function openNote() {
+    const beats = beatsSinceLastNote();
+    $('note-about').textContent = beats.length
+      ? 'About the ' + (beats.length === 1 ? 'beat' : 'last ' + beats.length + ' beats') + ' you copied: ' + beats.slice(0, 6).map((r) => r.block.title).join(', ') + (beats.length > 6 ? ' and more.' : '.')
+      : 'Nothing copied since your last note. Say anything anyway.';
+    $('note-text').value = state.draft;
+    $('note-status').textContent = '';
+    openSheet('sheet-note');
+  }
+  function saveNote() {
+    const body = $('note-text').value.trim();
+    if (!body) { $('note-status').textContent = 'Nothing written yet.'; return; }
+    const at = now();
+    put('notes', { id: 'n-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), at, text: text(body, 4000), about: beatsSinceLastNote().map((r) => r.id), synced: false });
+    state.draft = '';
+    $('note-text').value = '';
+    saveSession();
+    renderMade();
+    closeSheets();
+    say('Note kept. ' + keptWhere());
+  }
+
+  /** One text that is a readable report and a full copy: `node cli.js report` reads the JSON line as it is. */
+  function buildExport() {
+    const ratings = live('ratings').sort((a, b) => (a.at < b.at ? -1 : 1));
+    const notes = live('notes').sort((a, b) => (a.at < b.at ? -1 : 1));
+    const rolls = live('rolls').sort((a, b) => (a.at < b.at ? -1 : 1)).slice(-80);
+    const lines = [Forge.format.formatSummary(Forge.learn.summarize(ratings)), '', rolls.length + ' beats copied, ' + notes.length + ' notes'];
+    for (const note of notes) lines.push('', 'NOTE ' + note.at + ' (about ' + note.about.length + ' beats)', note.text);
+    const data = {
+      v: 4,
+      ratings: ratings.map((r) => Object.assign({ id: r.id }, KINDS.ratings.doc(r))),
+      notes: notes.map((n) => Object.assign({ id: n.id }, KINDS.notes.doc(n))),
+      rolls: rolls.map((r) => ({ id: r.id, at: r.at, title: r.block.title, model: r.block.settings.model, instrumental: r.block.settings.instrumental, picks: r.block.picks, style: r.block.style, exclude: r.block.exclude })),
+    };
+    return lines.join('\n') + '\n\nSUNO-FORGE-RATINGS ' + JSON.stringify(data);
+  }
+
+  /* ---------- wiring ---------- */
 
   function wire() {
-    $('pads').addEventListener('click', (event) => {
-      const pad = event.target.closest('.pad');
-      if (pad) rollTake(pad.dataset.sound);
+    $('new-beat').addEventListener('click', newBeat);
+    $('copy-next').addEventListener('click', () => {
+      if (!nextField()) { state.done = []; saveSession(); renderTake(); say('From the top: ' + FIELD_NAME[nextField()] + ' first.'); return; }
+      copyField(nextField());
     });
-    $('vocal-chops').addEventListener('change', (event) => {
-      state.prefs.vocalChops = event.target.checked;
-      writeJson(PREFS_KEY, state.prefs);
-      rollTake(state.sound);
+    $('steps').addEventListener('click', (event) => {
+      const step = event.target.closest('.step');
+      if (step) copyField(step.dataset.field);
     });
-    $('anthem').addEventListener('change', (event) => {
-      state.prefs.anthem = event.target.checked;
-      writeJson(PREFS_KEY, state.prefs);
-      rollTake(state.sound);
+    $('copy-title').addEventListener('click', async () => {
+      const copied = await copyText(state.block.title);
+      if (!copied) selectNode($('title'));
+      say(copied ? 'Title copied.' : 'The title is selected: press Copy.');
     });
-    $('density').addEventListener('click', (event) => {
-      const button = event.target.closest('button');
-      if (!button) return;
-      state.prefs.density = button.dataset.density;
-      writeJson(PREFS_KEY, state.prefs);
-      rollTake(state.sound);
+    $('all-settings').addEventListener('click', () => { state.showAll = !state.showAll; renderTake(); });
+    $('other-form').addEventListener('click', () => variant({ changes: state.block.form === 'loop' ? 'sections' : 'loop' }, state.block.form === 'loop' ? 'now with sections' : 'now as one loop'));
+    $('other-model').addEventListener('click', () => {
+      const toWild = state.block.settings.model !== Forge.SUNO.models.wild;
+      variant({ model: toWild ? 'wild' : 'default' }, 'now on ' + (toWild ? Forge.SUNO.models.wild : Forge.SUNO.models.default));
     });
-    $('drums').addEventListener('click', (event) => {
-      const button = event.target.closest('button');
-      if (!button) return;
-      state.prefs.drums = button.dataset.drums;
-      writeJson(PREFS_KEY, state.prefs);
-      rollTake(state.sound);
+
+    $('sounds').addEventListener('click', (event) => {
+      const chip = event.target.closest('.chip');
+      if (chip) setDial('sound', chip.dataset.value);
     });
+    for (const dial of ['space', 'rhythm', 'changes', 'splice', 'model']) {
+      $('d-' + dial).addEventListener('click', (event) => {
+        const button = event.target.closest('button');
+        if (button && !button.disabled) setDial(dial, button.dataset.value);
+      });
+    }
+    $('anthem').addEventListener('change', (event) => setDial('anthem', event.target.checked));
+    $('vocal-chops').addEventListener('change', (event) => setDial('vocalChops', event.target.checked));
+
+    $('go-made').addEventListener('click', () => $('made').scrollIntoView({ block: 'start' }));
+    $('made-more').addEventListener('click', () => { state.madeShown += MADE_PAGE * 2; renderMade(); });
+    $('made-list').addEventListener('click', (event) => {
+      const row = event.target.closest('.made');
+      if (!row) return;
+      const id = row.dataset.id;
+      const verdict = event.target.closest('[data-verdict]');
+      const reason = event.target.closest('[data-reason]');
+      if (verdict) return setVerdict(id, verdict.dataset.verdict);
+      if (reason) return toggleReason(id, reason.dataset.reason);
+      if (event.target.closest('[data-more-why]')) { state.openWhy = id; return renderMade(); }
+      if (event.target.closest('[data-open]')) {
+        const item = madeItems().find((x) => x.id === id);
+        if (!item) return;
+        show(item.block, item.roll ? item.roll.asked : null, item.roll ? item.roll.rolledAt : '', item.block.title + ' is back on the screen.');
+        state.done = fieldsOf(item.block).slice();
+        saveSession();
+        renderTake();
+        window.scrollTo({ top: 0 });
+      }
+    });
+
+    $('open-note').addEventListener('click', openNote);
+    $('note-text').addEventListener('input', (event) => { state.draft = event.target.value; saveSession(); });
+    $('note-save').addEventListener('click', saveNote);
+    $('open-more').addEventListener('click', () => { $('more-status').textContent = ''; $('export').hidden = true; openSheet('sheet-more'); });
     document.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-copy]');
-      if (!button || !state.block) return;
-      const field = button.dataset.copy;
-      copyText(state.block[field], button, $(field));
+      if (event.target.closest('[data-close]') || event.target.classList.contains('sheet')) closeSheets();
     });
-    $('keys').addEventListener('click', (event) => {
-      const key = event.target.closest('.key');
-      if (!key || !state.block) return;
-      const existing = state.ratings.get(state.block.id);
-      const live = existing && !existing.deleted ? existing : null;
-      if (live && live.verdict === key.dataset.verdict) removeRating(state.block.id);
-      else putRating(ratingFor(state.block, key.dataset.verdict, live));
-    });
-    $('reason-chips').addEventListener('click', (event) => {
-      const chip = event.target.closest('.reason');
-      const rating = state.block && state.ratings.get(state.block.id);
-      if (!chip || !rating || rating.deleted) return;
-      const reason = chip.dataset.reason;
-      const reasons = rating.reasons.includes(reason) ? rating.reasons.filter((r) => r !== reason) : rating.reasons.concat(reason);
-      putRating(Object.assign({}, rating, { reasons, at: new Date().toISOString(), synced: false }));
-    });
-    $('note').addEventListener('change', (event) => {
-      const rating = state.block && state.ratings.get(state.block.id);
-      if (!rating || rating.deleted || rating.note === event.target.value) return;
-      putRating(Object.assign({}, rating, { note: text(event.target.value, 240), at: new Date().toISOString(), synced: false }));
-    });
-    $('history').addEventListener('click', (event) => {
-      const button = event.target.closest('[data-open]');
-      const rating = button && state.ratings.get(button.dataset.open);
-      if (!rating || rating.deleted) return;
-      state.block = blockFromRating(rating);
-      state.sound = '';
-      renderOptions();
-      renderTake();
-      renderRate();
-      $('take').scrollIntoView({ block: 'start' });
-    });
-    $('copy-report').addEventListener('click', async (event) => {
-      const report = buildReport();
-      $('report').textContent = report;
-      $('report').hidden = false; // visible while copying so a refused clipboard can still select it
-      const copied = await copyText(report, event.currentTarget, $('report'));
-      $('report').hidden = copied;
-      $('tool-status').textContent = copied ? 'Copied. Paste it into a note to keep it, or to Claude to tune the sounds.' : 'Select the text below and copy it.';
-    });
-    $('restore').addEventListener('click', () => {
-      const taken = restoreFrom($('restore-text').value);
-      $('restore-status').textContent = taken < 0 ? 'That is not a ratings backup. Paste all of the text from Copy my ratings.' : taken === 0 ? 'Nothing new: those ratings are already here.' : 'Brought back ' + taken + (taken === 1 ? ' rating.' : ' ratings.');
-      if (taken > 0) $('restore-text').value = '';
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeSheets(); });
+
+    $('copy-all').addEventListener('click', async () => {
+      const report = buildExport();
+      $('export').textContent = report;
+      $('export').hidden = false;
+      const copied = await copyText(report);
+      if (!copied) selectNode($('export'));
+      $('export').hidden = copied;
+      $('more-status').textContent = copied ? 'Copied. Paste it into the chat with Claude.' : 'This view would not copy by itself. The text below is selected: press Copy.';
     });
     let armed = null;
-    $('forget').addEventListener('click', (event) => {
+    $('erase').addEventListener('click', (event) => {
       const button = event.currentTarget;
-      const count = liveRatings().length;
-      if (!count) { $('tool-status').textContent = 'There are no ratings to forget.'; return; }
+      const count = live('rolls').length + live('ratings').length + live('notes').length;
+      if (!count) { $('more-status').textContent = 'There is nothing to erase.'; return; }
       if (!armed) {
-        button.textContent = 'Tap again to erase ' + count + (count === 1 ? ' rating' : ' ratings');
-        armed = setTimeout(() => { armed = null; button.textContent = 'Forget all ratings'; }, 5000);
+        button.textContent = 'Tap again to erase every beat, verdict and note';
+        armed = setTimeout(() => { armed = null; button.textContent = 'Erase everything'; }, 5000);
         return;
       }
       clearTimeout(armed);
       armed = null;
-      button.textContent = 'Forget all ratings';
-      for (const rating of liveRatings()) removeRating(rating.id);
-      $('report').hidden = true;
-      $('tool-status').textContent = 'Erased. The pads are back to even odds.';
+      button.textContent = 'Erase everything';
+      for (const kind of Object.keys(KINDS)) for (const record of live(kind)) remove(kind, record.id);
+      renderMade();
+      renderTake();
+      $('more-status').textContent = 'Erased. The odds are even again.';
     });
   }
 
   /* ---------- start ---------- */
 
-  renderPads();
-  $('reason-chips').replaceChildren(...Object.entries(Forge.learn.REASONS).map(([id, reason]) => el('button', { type: 'button', class: 'reason', 'data-reason': id, 'aria-pressed': 'false', text: reason.label })));
-  const savedPrefs = readJson(PREFS_KEY, {});
-  if (savedPrefs && typeof savedPrefs === 'object') {
-    if (typeof savedPrefs.vocalChops === 'boolean') state.prefs.vocalChops = savedPrefs.vocalChops;
-    if (typeof savedPrefs.anthem === 'boolean') state.prefs.anthem = savedPrefs.anthem;
-    if (['auto', 'sparse', 'full'].includes(savedPrefs.density)) state.prefs.density = savedPrefs.density;
-    if (['auto', 'plain', 'busy'].includes(savedPrefs.drums)) state.prefs.drums = savedPrefs.drums;
+  $('sounds').replaceChildren(...[['any', 'Any']].concat(Forge.SOUNDS.map((s) => [s.id, s.name]))
+    .map(([id, name]) => el('button', { type: 'button', class: 'chip', 'data-value': id, 'aria-pressed': 'false', text: name })));
+  for (const [dial, choices] of Object.entries(DIALS)) {
+    $('d-' + dial).replaceChildren(...choices.map(([id, name]) => el('button', { type: 'button', 'data-value': id, 'aria-pressed': 'false', text: name })));
   }
-  const savedRatings = readJson(RATINGS_KEY, []);
-  for (const raw of Array.isArray(savedRatings) ? savedRatings : []) {
-    const rating = raw && typeof raw.id === 'string' ? cleanRating(text(raw.id, 80), raw) : null;
-    if (rating) state.ratings.set(rating.id, rating);
+  $('sound-list').replaceChildren(...Forge.SOUNDS.map((s) => el('li', {}, [el('b', { text: s.name }), ' ' + (s.tagline.split(': ')[1] || s.tagline)])));
+
+  for (const kind of Object.keys(KINDS)) {
+    const saved = readJson(KINDS[kind].key, []);
+    for (const raw of Array.isArray(saved) ? saved : []) {
+      const record = raw && typeof raw.id === 'string' ? KINDS[kind].clean(text(raw.id, 80), raw) : null;
+      if (record) state.data[kind].set(record.id, record);
+    }
+  }
+  const session = readJson(SESSION_KEY, null);
+  const oldPrefs = readJson(OLD_PREFS_KEY, null);
+  const savedDials = (session && typeof session === 'object' && session.dials) || oldPrefs || {};
+  if (savedDials && typeof savedDials === 'object') {
+    const d = state.dials;
+    const ids = ['any'].concat(Forge.SOUNDS.map((s) => s.id));
+    d.sound = oneOf(savedDials.sound, ids, 'any');
+    for (const key of ['space', 'rhythm', 'changes', 'splice', 'model']) d[key] = oneOf(savedDials[key], DIALS[key].map(([id]) => id), d[key]);
+    d.anthem = savedDials.anthem === true;
+    d.vocalChops = savedDials.vocalChops !== false;
+    if (d.anthem) { if (d.space !== 'any' && d.space !== 'full') d.space = 'any'; if (d.changes === 'switch') d.changes = 'any'; }
   }
   wire();
-  rollTake('any');
-  renderLearned();
+  renderDials();
+  const kept = session && typeof session === 'object' ? cleanBlock(session.block) : null;
+  if (kept && kept.id) {
+    // A reload in the middle of pasting must come back to the same beat at the same step.
+    state.block = kept;
+    state.asked = cleanAsked(session.asked);
+    state.rolledAt = text(session.rolledAt, 40);
+    state.done = Array.isArray(session.done) ? session.done.filter((f) => fieldsOf(kept).includes(f)) : [];
+    state.draft = text(session.draft, 4000);
+    renderTake();
+    say(state.done.length && nextField() ? 'Back where you were: ' + FIELD_NAME[nextField()] + ' is next.' : kept.title + ' is still here.');
+  } else {
+    newBeat();
+  }
+  renderMade();
   connectStore();
 })();
 </script>

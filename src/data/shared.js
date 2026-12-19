@@ -38,6 +38,12 @@ const TREATMENTS = [
   // (research/12). "Hits", never "notes": that word brought keys and bells to the Odd pad.
   { id: 'blunt-figure', text: 'hammered out as one blunt four-hit figure over and over', fits: ['noise'] },
   { id: 'echo', text: 'slapped with a short echo that answers every hit', fits: ['noise'] },
+  // The owner (2026-12-19): "a possessed soul having an exorcism performed on it ... snap
+  // glitching as the soul and the demon having internal fight". Said as what happens to the sound.
+  // "Possessed", "demonic" and "haunting" are voice and film-score words in every published use
+  // (research/14 section 3), so the fight is written as two versions of one sound.
+  { id: 'two-versions', text: 'flipping between two warped versions of itself mid-hit', fits: ['noise'] },
+  { id: 'detuned-answer', text: 'a dissonant detuned copy of it answering every hit', fits: ['noise'] },
 ];
 
 /**
@@ -169,6 +175,12 @@ const DRUMS = [
   { id: 'plain', text: 'plain: one hit per drum and nothing extra' },
   { id: 'busy', text: 'busy: twitches, hat bursts and stumbles allowed' },
 ];
+/** How much is in a roll: full, sparse, or bare (a short prompt of drums, bass and the hook). */
+const DENSITIES = [
+  { id: 'full', text: 'full' },
+  { id: 'sparse', text: 'sparse, with empty space' },
+  { id: 'bare', text: 'bare: drums, bass and one sound' },
+];
 
 const FEELS = [
   { id: 'syncopated-kick', text: 'syncopated kick pattern' },
@@ -219,22 +231,45 @@ const ANTHEMS = [
 /**
  * Micro-timing: the owner's "twitchy, non-quantized, slurs off the beat and back on, a third-beat
  * or waltz cadence". The feel above says which voice moves; this says the hits do not sit on the
- * grid. Written straight after the tempo, where Suno weighs it most, on about seven rolls in ten.
+ * grid. Written straight after the head nod on every roll that is not straight (RHYTHMS below);
+ * `rhythm` says which kind of roll an entry belongs to.
  * "Off-grid" and "unquantized" are the only published words for this (research/11, one source);
  * "swing", "shuffle" and "bounce" are jazz and funk words and stay banned.
  */
-const TIMING_SHARE = 0.7;
 const TIMINGS = [
-  { id: 'unquantized', text: 'unquantized drums a little off the grid' },
-  { id: 'off-grid', text: 'off-grid broken kick placement' },
-  { id: 'late-snare', text: 'the snare always a hair late', avoidWith: ['backbeat'] },
-  { id: 'drag-snap', text: 'the snare drags late then jumps back on the beat', avoidWith: ['backbeat', 'plain'] },
-  { id: 'kick-early', text: 'the kick jumps in early then lands dead on the one', avoidWith: ['plain'] },
-  { id: 'lean-catch', text: 'the drum loop leans late then catches up every bar', avoidWith: ['plain'] },
-  { id: 'third-early', text: 'every third drum hit lands a little early' },
-  { id: 'three-count', text: 'a limping three-count cadence over the four-beat bar' },
-  { id: 'twitch-kick', text: 'a twitchy double kick that stumbles into the beat', avoidWith: ['plain'] },
+  { id: 'unquantized', text: 'unquantized drums a little off the grid', rhythm: 'twitchy' },
+  { id: 'off-grid', text: 'off-grid broken kick placement', rhythm: 'twitchy' },
+  { id: 'off-kilter', text: 'off-kilter drum programming', rhythm: 'twitchy' },
+  { id: 'late-snare', text: 'the snare always a hair late', rhythm: 'twitchy', avoidWith: ['backbeat'] },
+  { id: 'drag-snap', text: 'the snare drags late then jumps back on the beat', rhythm: 'twitchy', avoidWith: ['backbeat'] },
+  { id: 'kick-early', text: 'the kick jumps in early then lands dead on the one', rhythm: 'twitchy' },
+  { id: 'lean-catch', text: 'the drum loop leans late then catches up every bar', rhythm: 'twitchy' },
+  { id: 'twitch-kick', text: 'a twitchy double kick that stumbles into the beat', rhythm: 'twitchy' },
+  { id: 'third-early', text: 'every third drum hit lands a little early', rhythm: 'waltz' },
+  { id: 'three-count', text: 'a limping three-count cadence over the four-beat bar', rhythm: 'waltz' },
+  { id: 'three-against', text: 'the kick circles in threes against a four-beat snare', rhythm: 'waltz' },
 ];
+
+/**
+ * How the drums move: one of three on every roll (version 4), asked for or rolled. The owner's
+ * words are "twitchy", "off beat but on beat" and "a third-beat or waltz cadence"; until now those
+ * came up by chance in the timing pool and only the Twitch pad said one every time.
+ *   straight  plain drums: one hit per drum, on the grid, no timing phrase, no odd percussion
+ *   twitchy   busy drums and one timing phrase that leaves the grid and comes back
+ *   waltz     busy drums and a count of three against the four (the timing, and the percussion
+ *             and rhythmic idea lean the same way)
+ * `cue` is what a Lyrics tag calls the drums when the roll has sections ("off-kilter" is the
+ * one off-grid word that keeps hip hop company on every count: research/14 section 3; "waltz"
+ * and "6/8" bring carnival, folk and gospel, so the count of three is said plainly). A sound can lean or switch one
+ * off with `bias.rhythm` (Twitch is never straight).
+ */
+const RHYTHMS = [
+  { id: 'straight', text: 'straight: plain drums on the grid', weight: 0.4, cue: 'steady drums' },
+  { id: 'twitchy', text: 'twitchy: drums that leave the grid and come back', weight: 0.42, cue: 'off-kilter drums' },
+  { id: 'waltz', text: 'waltz: a count of three against the four', weight: 0.18, cue: 'three-count drums' },
+];
+/** What a waltz roll leans toward in the shared pools. */
+const WALTZ_BIAS = { perc: { threes: 5 }, feel: { 'threes-over-four': 5 } };
 
 /**
  * One odd percussion sound with a cadence of its own, on a little under half of rolls: the owner's "off
@@ -279,10 +314,20 @@ const BASS = [
 const SPACES = {
   sparse: [
     { id: 'empty', text: 'lots of empty space' },
-    { id: 'pockets', text: 'sparse with pockets of silence' },
+    // Reworded 2026-12-19: a silence that is named gets a staged re-entry (research/07 5.2).
+    { id: 'pockets', text: 'sparse with air around every hit' },
     { id: 'negative', text: 'minimal with negative space' },
     { id: 'three-elements', text: 'only three elements with air between them' },
     { id: 'hook-rests', text: 'the hook rests for half of every bar' },
+  ],
+  // A bare roll (version 4): the owner's "more minimalistic". Few things are named, so few are
+  // played: drums, bass, the hook and nothing optional (src/domain/roll.js). "Minimal" and
+  // "stripped back" are the published words for it (research/14 section 3).
+  bare: [
+    { id: 'stripped', text: 'minimal and stripped back' },
+    { id: 'negative', text: 'minimal with negative space' },
+    { id: 'three-elements', text: 'only three elements with air between them' },
+    { id: 'drums-bass-one', text: 'only drums and bass and one sound' },
   ],
   full: [
     { id: 'bass-heavy', text: 'bass-heavy and loud' },
@@ -312,99 +357,140 @@ const STEADY = [
 ];
 
 /**
- * Lyrics-field structures: the arrangement of the whole track. `name` is for people (the page and
- * reports); `lines` are bracket tags; {HOOK} is the hook sound's short name. `styleNote` is an
- * extra Style decision for structures that change state halfway.
+ * The form of a roll (version 4): how the prompt is laid out in Suno. Until now every roll had the
+ * Instrumental switch off and six to eight described sections in Lyrics; the owner's complaint
+ * about fills and transitions never moved with any change of wording (research/14), so the form
+ * itself is now a choice, asked for or rolled, and credited by the ratings like any other pick.
+ *   loop      Instrumental ON, no Lyrics. The standard instrumental recipe, the form most of the
+ *             owner's Bangers were made in (2026-12-01 to 12-08), and no live voice. Suno chooses
+ *             the arrangement.
+ *   sections  Instrumental off, Lyrics of section tags with a cue of a few words each.
+ *   switch    sections with a beat switch halfway.
+ * The form is rolled from its own random stream (src/domain/roll.js), so one seed gives the same
+ * Styles in the loop and the sections form: a pair that differs in one thing.
+ */
+const FORMS = [
+  { id: 'loop', text: 'one loop: Instrumental on and no Lyrics', weight: 0.5 },
+  { id: 'sections', text: 'sections: Lyrics tags with short cues', weight: 0.4 },
+  { id: 'switch', text: 'sections with a beat switch halfway', weight: 0.1 },
+];
+
+/**
+ * Lyrics-field structures, for a roll whose form has sections. `name` is for people; `lines` are
+ * bracket tags; {HOOK} is the hook sound's short name and {BEAT} is how the roll's drums move
+ * ("minimal off-kilter unquantized drums"), so the structure itself says minimal, twitchy or
+ * three-count when the roll is (the owner, 2026-12-19: "we need to be able to verbally or
+ * lyrically structure these"). `styleNote` is an extra Style decision for a beat switch.
  *
- * Section count is what sets a track's length (research/07 5.13). The first v3 structures had one
- * to four tags, to give Suno fewer boundaries to decorate; the owner's takes came back 1:11 to 2:43
- * with lead-ins anyway (research/12), and the owner asked for real song structure. So every
- * structure is now a full form of six to eight sections: Intro, Verse, Hook, Bridge, Beat Switch,
- * Outro.
- *
- * What is kept from the hit records (research/10): a section is written as a state, what is
- * playing in it, and the arrangement moves by muting (the hook sits out, the 808 leaves) or by a
- * hard cut into a second beat. A tag never names a build, a riser or a fill, because naming one
- * produces one (research/07 5.1), and there is no Build or Pre-Chorus tag for the same reason. The
- * two switches are rolled half as often as a plain structure unless a sound raises them with
- * `structureBias`. A structure with `styleNote` describes its own drums; every other roll takes a
- * STEADY phrase. An anthem roll takes a structure marked `anthem`: one that opens on the hook.
+ * A cue is a few words with no comma (research/14 section 2): Suno's own examples of a production
+ * cue are one to four words, long bracket text is what gets sung or turned to noise, and v6.1
+ * acts on a bracket "in a specific moment". The cues of version 3 ran 6 to 14 words and named a
+ * mute or a return in nearly every tag. A tag still never names a build, a riser or a fill, and
+ * there is no Build or Pre-Chorus tag. An anthem roll takes a structure marked `anthem`: one that
+ * opens on the hook.
  */
 const STRUCTURES = [
   {
+    id: 'one-loop', name: 'the same beat in every section', weight: 2, lines: [
+      '[Verse 1 | {BEAT}]', '[Hook | {BEAT}]', '[Verse 2 | {BEAT}]', '[Hook | {BEAT}]', '[Verse 3 | {BEAT}]', '[Hook | {BEAT}]',
+    ],
+  },
+  {
     id: 'hook-verse', name: 'hook, verse, hook', anthem: true, lines: [
-      '[Hook | full beat, {HOOK} up front]', '[Verse 1 | same drums, {HOOK} muted]', '[Hook | full beat, {HOOK} up front]',
-      '[Verse 2 | same drums, {HOOK} quieter]', '[Hook | full beat, {HOOK} up front]', '[Outro | {HOOK} alone]',
+      '[Hook | {HOOK} up front]', '[Verse 1 | {BEAT}]', '[Hook | {HOOK} up front]', '[Verse 2 | {BEAT}]', '[Hook | {HOOK} up front]', '[Outro | {HOOK} alone]',
     ],
   },
   {
     id: 'verse-hook', name: 'verse first, then the hook', weight: 0.5, lines: [
-      '[Verse 1 | drums and 808, {HOOK} muted]', '[Hook | same drums, {HOOK} up front]', '[Verse 2 | same drums, {HOOK} muted]',
-      '[Hook | same drums, {HOOK} up front]', '[Bridge | same drums, the 808 alone under them]', '[Hook | same drums, {HOOK} up front]',
-    ],
-  },
-  {
-    id: 'one-loop', name: 'one loop all song', weight: 2, lines: [
-      '[Verse 1 | the full loop, {HOOK} up front]', '[Hook | the same loop]', '[Verse 2 | the same loop]',
-      '[Hook | the same loop]', '[Verse 3 | the same loop]', '[Hook | the same loop]',
+      '[Verse 1 | {BEAT}]', '[Hook | {HOOK} up front]', '[Verse 2 | {BEAT}]', '[Hook | {HOOK} up front]', '[Bridge | 808 and drums alone]', '[Hook | {HOOK} up front]',
     ],
   },
   {
     // For a sound tagged `long` (Odd, whose takes all stopped at about 50 seconds): ten sections,
     // each stating its length. A bar count is a target at best (research/07 8.5); untested.
-    id: 'long-loop', name: 'one loop, ten sections of eight bars', weight: 8, needs: 'long', lines: [
-      '[Verse 1 | 8 bars, the full loop, {HOOK} up front]', '[Hook | 8 bars, the same loop]', '[Verse 2 | 8 bars, the same loop]',
-      '[Hook | 8 bars, the same loop]', '[Bridge | 8 bars, the same drums, {HOOK} muted]', '[Hook | 8 bars, the same loop, {HOOK} back]',
-      '[Verse 3 | 8 bars, the same loop]', '[Hook | 8 bars, the same loop]', '[Hook | 8 bars, the same loop again]', '[Outro | 8 bars, the same loop]',
+    id: 'long-loop', name: 'one beat, ten sections of eight bars', weight: 4, needs: 'long', lines: [
+      '[Verse 1 | 8 bars {BEAT}]', '[Hook | 8 bars]', '[Verse 2 | 8 bars]', '[Hook | 8 bars]', '[Bridge | 8 bars]', '[Hook | 8 bars]',
+      '[Verse 3 | 8 bars]', '[Hook | 8 bars]', '[Hook | 8 bars]', '[Outro | 8 bars]',
     ],
   },
   {
     id: 'bass-out', name: 'the 808 leaves for the verses', lines: [
-      '[Intro | {HOOK} alone]', '[Hook | full beat, {HOOK} up front]', '[Verse 1 | same drums, the 808 muted, {HOOK} quieter]',
-      '[Hook | full beat, the 808 back, {HOOK} up front]', '[Verse 2 | same drums, the 808 muted, {HOOK} quieter]',
-      '[Hook | full beat, the 808 back, {HOOK} up front]', '[Outro | {HOOK} alone]',
+      '[Intro | {HOOK} alone]', '[Hook | full beat]', '[Verse 1 | 808 out]', '[Hook | full beat]', '[Verse 2 | 808 out]', '[Hook | full beat]', '[Outro | {HOOK} alone]',
     ],
   },
   {
     id: 'drums-bridge', name: 'a bridge of drums alone', lines: [
-      '[Intro | {HOOK} alone]', '[Verse 1 | full drums and 808, {HOOK} quieter]', '[Hook | full beat, {HOOK} up front]',
-      '[Verse 2 | same drums, {HOOK} quieter]', '[Hook | full beat, {HOOK} up front]', '[Bridge | the drums alone, everything else muted]',
-      '[Hook | full beat, {HOOK} up front]', '[Outro | {HOOK} alone]',
+      '[Intro | {HOOK} alone]', '[Verse 1 | {BEAT}]', '[Hook | full beat]', '[Verse 2 | {BEAT}]', '[Hook | full beat]', '[Bridge | drums alone]',
+      '[Hook | full beat]', '[Outro | {HOOK} alone]',
     ],
   },
   {
     id: 'hook-first', name: 'the hook first at full size', weight: 0.75, anthem: true, lines: [
-      '[Hook | full beat from the first bar, {HOOK} up front]', '[Verse 1 | same drums, {HOOK} quieter]', '[Hook | full beat, {HOOK} up front]',
-      '[Verse 2 | same drums, the 808 alone under them]', '[Hook | full beat, {HOOK} up front]', '[Bridge | {HOOK} alone]',
-      '[Hook | full beat, {HOOK} up front]', '[Outro | the drums alone]',
+      '[Hook | full beat]', '[Verse 1 | {BEAT}]', '[Hook | full beat]', '[Verse 2 | 808 and drums alone]', '[Hook | full beat]', '[Bridge | {HOOK} alone]',
+      '[Hook | full beat]', '[Outro | drums alone]',
     ],
   },
   {
-    id: 'switch-half', name: 'hard cut into a slower second beat', weight: 0.5, styleNote: 'a hard cut halfway into a second slower heavier beat', lines: [
-      '[Hook | full beat, {HOOK} up front]', '[Verse 1 | same drums, {HOOK} muted]', '[Hook | full beat, {HOOK} up front]',
-      '[Beat Switch | hard cut to slower heavier drums, {HOOK} pitched down]', '[Verse 2 | slower heavier drums, {HOOK} muted]',
-      '[Hook | slower heavier drums, {HOOK} pitched down]', '[Outro | {HOOK} pitched down and alone]',
+    id: 'switch-half', name: 'a switch into a slower second beat', switch: true, styleNote: 'the beat switches halfway to a second slower heavier one', lines: [
+      '[Hook | full beat]', '[Verse 1 | {BEAT}]', '[Hook | full beat]', '[Beat Switch | slower heavier drums]', '[Verse 2 | slower heavier drums]',
+      '[Hook | {HOOK} pitched down]', '[Outro | {HOOK} alone]',
     ],
   },
   {
-    id: 'switch-key', name: 'hard cut into a second beat a minor third lower', weight: 0.5, styleNote: 'a hard cut halfway into a second beat a minor third lower', lines: [
-      '[Hook | full beat, {HOOK} up front]', '[Verse 1 | same drums, {HOOK} muted]', '[Hook | full beat, {HOOK} up front]',
-      '[Beat Switch | hard cut, everything a minor third lower]', '[Verse 2 | a minor third lower, same drums, {HOOK} muted]',
-      '[Hook | a minor third lower, {HOOK} up front]', '[Outro | {HOOK} alone a minor third lower]',
+    id: 'switch-key', name: 'a switch into a second beat a minor third lower', switch: true, styleNote: 'the beat switches halfway to a second one a minor third lower', lines: [
+      '[Hook | full beat]', '[Verse 1 | {BEAT}]', '[Hook | full beat]', '[Beat Switch | a minor third lower]', '[Verse 2 | a minor third lower]',
+      '[Hook | full beat]', '[Outro | {HOOK} alone]',
     ],
   },
 ];
 
 /**
- * Always in the Exclude Styles field: bare nouns, the genres and devices the owner named. A sound
- * adds the one nearest wrong genre of its own (`exclude` in src/data/sounds.js). Short lists work best (research/07).
+ * A splice (version 4): one strand of DNA from outside hip hop, injected into the roll. The owner
+ * (2026-12-19): "foundationally unique and mix DNA's even if just a little bit so that my tracks
+ * would be one of a kind"; "a drake paste sing rap song that also had an injection of" a pop punk
+ * band, "a glitchy offbeat" punk "drum track"; and for Odd and Twitch, "grungy gritty but sparse
+ * and spotlighted ... guitar riff hits. Like sporadic duh buh randomly as hell". The records and
+ * bands are in research/12; a splice names the sound, never the band (rule 1).
+ *
+ * A splice is the one place a rock, pop, funk, jazz or score word may be written
+ * (`SPLICE_FAMILIES`: the guard skips those families for this one phrase, and no other). It is
+ * one phrase and one element: a roll with a splice carries no odd percussion and no signature.
+ * Guitars are written as the instrument and what it does. "Guitar stabs" is the wording that
+ * stays in hip hop company in published prompts; "down-tuned", "chug", "palm-muted", "power
+ * chords", "riff" and "solo" bring a rock band, live drums and screams, and "nu metal" and "rap
+ * rock" sit beside DJ scratches three to five times as often as the average (research/14
+ * section 3). So the stabs say none of those. On about a quarter of rolls, half on
+ * Odd and Twitch; `vocal: true` goes with the page's switch for voices.
  */
-const EXCLUDE_BASE = ['drum fills', 'snare rolls', 'toms', 'reverse cymbal', 'risers', 'DJ scratches', 'jazz', 'funk', 'EDM', 'pop', 'country', 'guitar', 'banjo'];
+const SPLICE_SHARE = 0.25;
+const SPLICE_FAMILIES = ['rock', 'pop', 'funk', 'jazz', 'score'];
+const SPLICES = [
+  { id: 'guitar-stabs', text: 'sparse distorted guitar stabs that hit at random and choke dead', weight: 1.5 },
+  { id: 'bass-guitar-stabs', text: 'occasional distorted guitar stabs doubled by a low bass stab' },
+  { id: 'pop-punk-stabs', text: 'loud pop punk guitar stabs slamming in under the hook' },
+  { id: 'punk-kit', text: 'the drums played on a live pop punk kit' },
+  { id: 'southern-slide', text: 'a southern rock slide guitar lick answering the hook' },
+  { id: 'psych-lead', text: 'a weeping psychedelic guitar line drenched in echo far behind' },
+  { id: 'fuzz-stabs', text: 'fuzzy power pop guitar stabs on the hook' },
+  { id: 'cabaret-keys', text: 'theatrical cabaret piano stabs and pizzicato strings' },
+  { id: 'luxury-strings', text: 'huge luxurious orchestral strings behind the hook' },
+  { id: 'gospel-shout', text: 'a joyful gospel choir shout answering the hook', vocal: true },
+];
+
+/**
+ * Exclude Styles (version 4): at most six bare nouns. The voice terms, the two devices the owner
+ * hears on nearly every take, and one or two of a sound's own (`exclude` in src/data/sounds.js).
+ * Version 3 sent 17 or 18 terms on every prompt; every source says three to six, that a long list
+ * thins the take out, and that it is a bias and never a ban (research/14 section 2). The genre
+ * terms (jazz, funk, EDM, pop, country) are gone: the scene says the genre.
+ */
+const EXCLUDE_BASE = ['DJ scratches', 'drum fills'];
 /** Which vocal terms to exclude: a chopped vocal or choir hook must survive, sung and rapped lines must not. */
-const EXCLUDE_VOCALS = { instrumental: ['vocals', 'singing', 'humming'], vocalHook: ['lead vocals', 'rapping', 'singing'] };
+const EXCLUDE_VOCALS = { instrumental: ['vocals', 'humming'], vocalHook: ['lead vocals', 'rapping'] };
+const EXCLUDE_MAX = 6;
 
-/** Title words: neutral, short, never a genre. */
-const TITLE_A = ['Cold', 'Iron', 'Heavy', 'Last', 'Late', 'Black', 'Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Hard', 'Bare', 'Slow', 'Blood', 'Burnt', 'Steel', 'Dead', 'High', 'Low'];
-const TITLE_B = ['Crown', 'Verdict', 'Ledger', 'Altar', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Curfew', 'Oath', 'Furnace', 'Marble', 'Hunger', 'Rival', 'Sentence', 'Pulpit', 'Vault', 'Warning', 'Throne', 'Proof'];
+/** Title words: neutral, short, never a genre, and (version 4) never a dark or a church word. */
+const TITLE_A = ['Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Bare', 'Slow', 'High', 'Low', 'Late', 'Last', 'Loud', 'Wide', 'Clean', 'Tall', 'Plain', 'Half', 'Odd', 'Open', 'Still'];
+const TITLE_B = ['Crown', 'Ledger', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Oath', 'Marble', 'Rival', 'Vault', 'Throne', 'Proof', 'Signal', 'Corner', 'Harbor', 'Window', 'Ladder', 'Mirror', 'Engine', 'Meridian'];
 
-module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, DRUMS, FEELS, NODS, ANTHEMS, TIMINGS, TIMING_SHARE, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
+module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, DRUMS, DENSITIES, FEELS, NODS, ANTHEMS, TIMINGS, RHYTHMS, WALTZ_BIAS, FORMS, SPLICES, SPLICE_SHARE, SPLICE_FAMILIES, EXCLUDE_MAX, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };

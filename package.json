@@ -1,6 +1,6 @@
 {
   "name": "suno-forge",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "Suno prompt generator for label-quality hip hop instrumentals, with a rating loop that learns from the owner's ear.",
   "main": "src/index.js",
   "bin": { "forge": "./cli.js" },

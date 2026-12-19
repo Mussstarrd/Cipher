@@ -328,7 +328,7 @@ evidence of ours is the Odd pad on wild: "dope as fuck", and stopping at about 5
 changed: Odd stays on wild, every other pad on the regular model. Open test: one Twitch block on
 both models.
 
-## High-pitched plucked wire, and too dark (told 2026-12-20)
+## High-pitched plucked wire, and too dark (told 2026-12-19)
 
 "Hell no. It's all super high-pitched it just sounds like somebody plucking the highest pitch
 piano chord wire ever or guitar wire or whatever sounds f****** awful needs to be less dark more
@@ -352,3 +352,87 @@ at half weight. Odd was not changed.
 
 Open: whether Odd had the same problem since the reference-DNA change; whether "phonk" was the
 dark or only part of it (the owner asked for it the day before).
+
+## Guitar hits, an exorcism, and every take is transitional (told 2026-12-19)
+
+(A correction first: the entry above was written with the date 2026-12-20, a day that had not come
+yet. It and the two before it were told on 2026-12-18 or 2026-12-19.)
+
+"Odd and glitchy need to inject grungy gritty but spares and spotlighted Korn like guitar riff
+hits. Like sporadic duh buh randomly as hell just imagine a musical representation of like a
+possessed soul having an exorcism performed on it and I had just snap glitching as the soul and
+the demon having internal fight. It would also be cool if these things could be more minimalistic
+and even more off beat but on Beat . Also there's a lot of DJ scratches getting injected and it
+seems like all of our tracks now are transitional when they go from four bar Loop to four bar Loop
+to four bar Loop and there's always like DJ effect buildup fillers or DJ scratches or whatever to
+transition from one four bar set to the next four bar set always a lot of drum fillers somewhere
+in there too it's like four, four bars loops if that makes sense. We need to be able to verbally
+or lyrically structure these sometimes to me like minimalistic and Twitchy and offbeat but on beat
+and Walt's Cadence ish or whatever.
+
+Take all of this input, then take a self-awareness check of exactly what we started with what we
+built on where we are why were there how we can be better than spin up alternative resources so
+that there are multiple perspectives to do another round of research on best practices then
+determine if there are any refinements that can be made . I'm expecting a major new version. Don't
+just research the prompting research the way that it's laid out is it the most intuitive for an
+end user to use is there a way to automate it etc"
+
+"Glitchy" is read as the Twitch pad. Guitars have been on the owner's never-list since the first
+brief; this asks for them, on Odd and Twitch only, as rare spotlighted hits.
+
+What followed (version 4, same day; `docs/DESIGN.md` "Version 4" and `research/14-version-4-round.md`):
+
+- *The guitar hits* became a splice, rolled on about a third of Odd and Twitch rolls and leaned to
+  "sparse distorted guitar stabs that hit at random and choke dead" and "occasional distorted
+  guitar stabs doubled by a low bass stab". "Riff", "chug" and "down-tuned" were counted and left
+  out: nine prompts in ten that carry them are rock, with screamed vocals.
+- *The exorcism* could not be said in its own words ("possessed" and "demonic" are voice words in
+  published prompts). It is two edits on the hook, "flipping between two warped versions of itself
+  mid-hit" and "a dissonant detuned copy of it answering every hit", and the mood "woozy and
+  dissonant".
+- *More minimal, more off beat but on beat*: a bare roll (drums, bass and one sound) on three Odd
+  or Twitch rolls in ten; the rhythm is now a lever (straight, twitchy, waltz) and the section tags
+  say it ("minimal off-kilter drums", "three-count drums").
+- *Everything is transitional.* This was the eighth time in nineteen days. Every earlier answer was
+  new wording and none of them worked, so this one changes the things that had never changed: half
+  of rolls are now one loop with the Instrumental switch on and no Lyrics; cues are at most six
+  words; Exclude went from 17 or 18 terms to six; the sliders are fixed; the DJ-worded edits
+  ("stuck disc", "freeze mid-note") are gone.
+
+Not known: whether any of it removes the fills. Nothing was heard. The page's "Same beat as one
+loop / with sections" pair is the test.
+
+## The founding idea: mix DNA (told 2026-12-19)
+
+"Cool. When this journey started with Gemini like 9 months ago it was started with the bases that
+I was going to be foundationally unique and mix dNA's even if just a little bit so that my tracks
+would be one of a kind. I love maggot brain and I love chance the Rapper and I love mixtape era
+Drake and I love Jadakiss and I love Panic at the Disco and I love Weezer and Green Day and Lynyrd
+Skynyrd and Lil Wayne from The Carter 2 era and Rick Ross from Port of Miami but I also like
+minimalistic trunk like little scrappy. We need to have uniqueness. Imagined a drake paste sing rap
+song that also had an injection of all American Rejects dude or a glitchy offbeat Green Day drum
+track mixed with some jid.. Omfg"
+
+Sent while version 4 was being built. Read as: the splice is the point, not a garnish, and it is
+for every pad, not only Odd and Twitch.
+
+What followed: the splice pool was widened from guitar stabs to one entry per strand the owner
+named, each written as a sound and never as a band:
+
+| The owner's reference | The splice |
+|---|---|
+| Maggot Brain | a weeping psychedelic guitar line drenched in echo far behind |
+| Green Day, The All-American Rejects | loud pop punk guitar stabs slamming in under the hook; the drums played on a live pop punk kit |
+| Weezer | fuzzy power pop guitar stabs on the hook |
+| Lynyrd Skynyrd | a southern rock slide guitar lick answering the hook |
+| Panic at the Disco | theatrical cabaret piano stabs and pizzicato strings |
+| Port of Miami | huge luxurious orchestral strings behind the hook |
+| Chance the Rapper | a joyful gospel choir shout answering the hook (a sampled voice) |
+
+Mixtape-era Drake is the Radio pad, Jadakiss and Carter II the Boss and Triumph pads, and
+"minimalistic trunk" (Lil Scrappy) the bare roll with a booming 808. A splice is rolled on about a
+quarter of rolls (half asked for on Odd and Twitch, about a third after bare and beat-switch rolls
+give theirs up), and the page has a dial: Any, None, Always.
+
+Open: whether a guitar splice turns the whole take into rock. The "Went rock" reason blames the
+splice alone.

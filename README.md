@@ -1,31 +1,46 @@
 # suno-forge
 
-A prompt generator for [Suno](https://suno.com) that writes hip hop **instrumental** prompts and learns from your ear. Hit a pad, paste three fields into Suno, then tell it what you heard: Banger, OK or Trash. It rolls more of what you call a banger and less of what you throw out.
+A prompt generator for [Suno](https://suno.com) that writes hip hop **instrumental** prompts and learns from your ear. Tap **New beat**, paste two or three fields into Suno, and later say what you heard: Banger, OK or Trash, or a few sentences about the whole batch. It rolls more of what you call a banger and less of what you throw out.
 
-No artist names in any prompt, no audio uploads, no dependencies.
+No artist names in any prompt, no audio references, no dependencies.
 
 ## Use it
 
 **The page.** Open `app/index.html` (double-click; no server, no install) or the published copy.
 
-1. Hit a pad: **Boss**, **Triumph**, **Dark technical**, **Moody 808**, **Odd**, **Radio**, **Twitch**, or **Surprise me**. Hit it again for another. Tick **Anthems only** when you want every roll big from the first bar. **Drums** set to Plain leaves out the twitches, hat bursts and stumbles; Busy allows them; Mixed rolls either.
-2. In Suno set what the page shows under *Set in Suno*: Custom mode, Instrumental **Off**, Max Mode On, the duration. Suno hides the Lyrics box when Instrumental is on, and the Lyrics tags are the track's structure and length.
-3. Copy **Lyrics**, **Styles** and **Exclude Styles** into the fields of the same name, then set the sliders shown under Exclude Styles (Weirdness, Style Influence, Variety Off), where Suno has them.
-4. Make two takes. Then rate the prompt. For Trash, tap what was wrong.
+1. The beat on the screen is ready. **Set in Suno** lists what to set; after your first beat it lists only what changed since the last one.
+2. Tap the big **Copy** button at the bottom. It walks the fields in Suno's order: Lyrics, Styles, Exclude Styles. A beat rolled as **one loop** has no Lyrics: Instrumental is on and Suno hides the box.
+3. Hit Create in Suno. Every beat you copy lands in **Made** by itself.
+4. When you have heard it, open Made and tap Banger, OK or Trash, and what was wrong if anything was. Or tap **What I heard** and say it in your own words about the last few beats.
 
-Ratings save to your Claude account when the page is opened in a browser. The pop-up inside the Claude phone app does not keep them: the page warns you, and **Copy my ratings** at the bottom gives you every rating as text to keep in a note, restore later, or paste to Claude.
+**Next beat** holds the dials. They never change the beat on screen; they shape the next one.
 
-Two switches sit under the pads: **Vocal chops and choir hits** (sampled voices used as instruments; turn it off if they come back sung) and **Space** (Mixed, Sparse or Full).
+| Dial | Choices |
+|---|---|
+| Sound | Any, Boss, Triumph, Dark technical, Moody 808, Odd, Radio, Twitch |
+| Space | Any, Full, Sparse, Bare (drums, bass and one sound) |
+| Rhythm | Any, Straight, Twitchy (off the beat and back on), Waltz (a three-count against the four) |
+| Changes | Any, One loop (Instrumental on, no Lyrics), Sections (a song form in Lyrics tags), Switch (a second beat halfway) |
+| Splice | Any, None, Always: one strand from outside hip hop (distorted guitar stabs, a live pop punk kit, big strings) |
+
+**More** has Anthem, sampled voices as instruments, the Suno model, and **Copy everything for Claude**.
+
+Two buttons on the beat make a fair test: **Same beat as one loop / with sections** and **Same beat on the other model** roll the same seed with one thing changed. Make both and the difference you hear is that one thing.
+
+What you tap is saved to your Claude account when the page can reach it, and the page says so. When it says "Kept on this phone" or "Only in this window", use More, then Copy everything for Claude, and paste the text into the chat.
 
 **The terminal** (Node 20 or newer):
 
 ```bash
 node cli.js                              # one prompt, any sound
 node cli.js --sound boss --count 4       # four Boss prompts
-node cli.js --seed 42 --density sparse   # reproducible
+node cli.js --seed 42 --space bare       # reproducible; full, sparse or bare
+node cli.js --rhythm waltz               # straight, twitchy or waltz
+node cli.js --changes loop               # loop, sections or switch
+node cli.js --splice                     # or --no-splice
+node cli.js --model wild                 # regular or wild
 node cli.js --no-vocal-chops
 node cli.js --anthem --count 4           # four anthems
-node cli.js --drums plain --count 4      # four rolls with plain drums
 node cli.js --ratings ratings.json       # lean toward your bangers
 node cli.js report ratings.json          # what the ratings have taught it
 node cli.js sounds
@@ -41,19 +56,19 @@ node cli.js sounds
 | **Moody 808** | Few sounds, a muffled hook, long 808s, lots of space | 85-95 or 170-190 half-time; sometimes 138-168 half-time |
 | **Odd** | A found sound for a hook (a peacock squawk, a modem screech, a chainsaw, a sneaker squeak), mangled (vocoded, reverbed, gated, stuttered), with a second noise answering it. No key is written and `piano` and `bells` are excluded | 85-95 or 170-190 half-time; sometimes 96-104 |
 | **Radio** | Sweet late-night melody for singing and rapping over: a filtered slow jam sample, an R&B voice used as an instrument, hazy pads or soft keys, 808s, with stutters, skips, hard edits and more beat switches | 85-95 or 170-190 half-time; sometimes 140-160 half-time |
-| **Twitch** | Water and hollow sounds (dripping water, a struck pipe, a water tank, a foghorn) pitched down and twisted into a hypnotic loop, over drums that drag off the beat and come back: sparse, no samples and no key, nothing high or metallic, busy drums, a timing phrase and an edit on every roll, no dark mood | 85-95 or 170-190 half-time; sometimes 130-150 half-time |
+| **Twitch** | Water and hollow sounds (dripping water, a struck pipe, a water tank, a foghorn) pitched down and twisted into a hypnotic loop, over drums that drag off the beat and come back: sparse or bare, no samples and no key, nothing high or metallic, never straight drums unless asked, an edit on every roll, no dark mood | 85-95 or 170-190 half-time; sometimes 130-150 half-time |
 
 The blocks are set for Suno v6.1; Odd is set for v6.1-wild.
 
-The mood is rolled first, and only about one roll in three (Dark technical) to one in twelve (Boss) is a dark one; the rest are cocky, stately, hypnotic, sly, weightless or strange, and carry no dark word. Half the rolls have plain drums. Every roll says what the head nods to, straight after the tempo. About one Boss or Triumph roll in five (one Dark roll in ten) comes out as an **anthem**: a big hook, a full beat, a structure that opens on the hook.
+The mood is rolled first, and only about one roll in three (Dark technical) to one in twelve (Boss) is a dark one; the rest are cocky, stately, hypnotic, sly, weightless or strange, and carry no dark word. Every roll says what the head nods to, straight after the tempo. About one Boss or Triumph roll in five (one Dark roll in ten) comes out as an **anthem**: a big hook, a full beat, a structure that opens on the hook.
 
 ## How it works
 
-Each sound is a set of small pools: scenes, tempos, moods, hooks, and so on. A roll takes one entry from each and writes a short Styles field (about 330 to 640 characters), a Lyrics field of six to eight section tags that lay out the whole track, and a short Exclude list.
+Each sound is a set of small pools: scenes, tempos, moods, hooks, and so on. A roll first draws its levers (space, rhythm, form, splice), then takes one entry from each pool and writes a short Styles field (about 240 to 620 characters), an Exclude list of six terms at most, and, unless it is one loop, a Lyrics field of six to ten section tags with a few words each.
 
-The words come from two research passes: what is on 56 hit records by ten artists (`research/10-hit-anatomy.md`), and what those sounds are called in published Suno prompts (`research/11-suno-lexicon.md`). The second one explains why earlier versions drifted: words like "swagger", "defiant" and "tuba" sit in funk, rock and brass-band prompts. `docs/DESIGN.md` has the full reasoning and the rating math.
+The words come from research passes: what is on 56 hit records by ten artists (`research/10-hit-anatomy.md`), what those sounds are called in published Suno prompts (`research/11-suno-lexicon.md`), and a count of 5,558 public Suno style texts for the newer words (`research/14-version-4-round.md`). The second one explains why earlier versions drifted: words like "swagger", "defiant" and "tuba" sit in funk, rock and brass-band prompts. `docs/DESIGN.md` has the full reasoning and the rating math.
 
-Nothing here has been proven by listening yet. The research is about records and words; your ratings are the test.
+Nothing here has been proven by listening yet. The research is about records and words; your ratings and notes are the test.
 
 ## Develop
 

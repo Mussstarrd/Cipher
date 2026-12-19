@@ -33,6 +33,10 @@ test('the published page is a fragment and the standalone page is a document', (
   for (const page of Object.values(outputs)) assert.doesNotMatch(page, /<!--BUNDLE-->/);
   // The page itself never asks for audio: no file inputs, no reference clips.
   assert.doesNotMatch(fs.readFileSync(path.join(ROOT, 'app/src/page.html'), 'utf8'), /type="file"|Audio Influence|upload|MIDI/i);
+  // The page keeps what the owner does in three lists and never drives Suno itself.
+  const source = fs.readFileSync(path.join(ROOT, 'app/src/page.html'), 'utf8');
+  for (const needle of ["ratings: {", "rolls: {", "notes: {", 'id="d-space"', 'id="d-rhythm"', 'id="d-changes"', 'id="d-splice"', 'SUNO-FORGE-RATINGS']) assert.ok(source.includes(needle), needle);
+  assert.doesNotMatch(source, /auto_generate|api\.suno|cookie/i);
 });
 
 test('the CLI rolls reproducibly, lists sounds and reports ratings', () => {
@@ -48,4 +52,8 @@ test('the CLI rolls reproducibly, lists sounds and reports ratings', () => {
   fs.writeFileSync(file, `1 rated: 1 bangers, 0 ok, 0 trash\n\nSUNO-FORGE-RATINGS ${JSON.stringify({ v: 3, ratings: [{ id: 'x', verdict: 'banger', picks: forge.generate({ seed: 3 }).picks }] })}\n`);
   assert.match(run('report', file), /1 rated: 1 bangers/);
   assert.throws(() => run('--sound', 'polka'), /Unknown sound/);
+  // The levers of version 4.
+  assert.match(run('--seed', '9', '--sound', 'twitch', '--space', 'bare', '--rhythm', 'waltz', '--changes', 'loop'), /Twitch \| \d+ BPM( half-time)? \| bare \| waltz \| one loop \|[\s\S]*Instrumental On[\s\S]*LYRICS: none/);
+  assert.match(run('--seed', '9', '--sound', 'radio', '--splice', '--changes', 'sections', '--model', 'wild'), /\| sections \| splice \|[\s\S]*Model v6\.1-wild[\s\S]*Instrumental Off/);
+  assert.throws(() => run('--rhythm', 'polka'), /--rhythm must be straight, twitchy or waltz/);
 });

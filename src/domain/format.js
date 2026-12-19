@@ -20,15 +20,26 @@ function slidersLine(block) {
   return [`Weirdness ${block.sliders.weirdness}`, `Style Influence ${block.sliders.styleInfluence}`, `Variety ${block.settings.variety}`].join(' | ');
 }
 
-/** A copy-ready block in the order Suno lays it out: settings, Lyrics, Styles, Exclude Styles, then the sliders. */
+const DENSITY_WORD = { full: 'full', sparse: 'sparse', bare: 'bare' };
+const FORM_WORD = { loop: 'one loop', sections: 'sections', switch: 'beat switch' };
+
+/** What kind of roll it is, in the words of the page's dials. */
+function describeRoll(block) {
+  return [`${block.sound.name}${block.anthem ? ' anthem' : ''}`, `${block.bpm} BPM${block.halfTime ? ' half-time' : ''}`, DENSITY_WORD[block.density], block.rhythm, FORM_WORD[block.form], ...(block.splice ? ['splice'] : [])].join(' | ');
+}
+
+/**
+ * A copy-ready block in the order Suno lays it out: settings, Lyrics, Styles, Exclude Styles, then
+ * the sliders. A loop roll has the Instrumental switch on and no Lyrics box to fill.
+ */
 function formatBlock(block) {
   const lines = [
     `# ${block.title}`,
-    `${block.sound.name}${block.anthem ? ' anthem' : ''} | ${block.bpm} BPM${block.halfTime ? ' half-time' : ''} | ${block.density} | ${block.drums} drums | seed ${block.seed}`,
+    `${describeRoll(block)} | seed ${block.seed}`,
     '',
     `SETTINGS: ${settingsLine(block)}`,
     '',
-    'LYRICS', fence(block.lyrics), '',
+    ...(block.lyrics ? ['LYRICS', fence(block.lyrics), ''] : ['LYRICS: none. Instrumental is on, so Suno hides the box.', '']),
     `STYLES (${block.style.length} characters)`, fence(block.style), '',
     'EXCLUDE STYLES', fence(block.exclude), '',
     `SLIDERS: ${slidersLine(block)}`,
@@ -53,4 +64,4 @@ function formatSummary(summary) {
   return lines.join('\n');
 }
 
-module.exports = { formatBlock, formatSummary, settingsLine, slidersLine };
+module.exports = { formatBlock, formatSummary, settingsLine, slidersLine, describeRoll };

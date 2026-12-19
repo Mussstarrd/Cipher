@@ -7,7 +7,7 @@
  *   scene, tempo and feel, the head nod, the off-grid timing (most rolls), key colour with its
  *   tonic, mood, the anthem line (anthem rolls),
  *   "instrumental", the hook with its register, who and what the sample is (sample hooks), its treatment, the
- *   edit (how the sample breaks, on a sound that has edits), the signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd percussion
+ *   edit (how the hook sound is twisted, on a sound that has edits), the splice (a strand from outside hip hop), the signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd percussion
  *   sound (some rolls), hats, space, mix.
  */
 const { createRng } = require('../core/rng');
@@ -41,8 +41,9 @@ function renderStyle(recipe) {
     sampleCharacter(p),
     p.treatment && p.treatment.text,
     p.edit && p.edit.text,
+    p.splice && p.splice.text,
     p.signature && p.signature.text,
-    p.structure.styleNote,
+    p.structure && p.structure.styleNote,
     p.bass.text,
     p.kick.text,
     p.snarePitch ? `${p.snare.text} ${p.snarePitch.text}` : p.snare.text,
@@ -51,23 +52,36 @@ function renderStyle(recipe) {
     p.perc && p.perc.text,
     p.hats && p.hats.text,
     p.space.text,
-    p.mix.text,
+    p.mix && p.mix.text,
   ]);
 }
 
 /**
- * The Instrumental switch is off (it hides this field), so the voice is live and every section
- * has to say for itself that nobody sings in it: the owner (2026-12-16) heard takes "flooded with
- * AI vocal gibberish" on v6.1, which obeys bracket text more closely than v6 did.
+ * How a Lyrics tag names the roll's drums: "minimal off-kilter unquantized drums". The structure
+ * itself then says minimal, twitchy or three-count when the roll is.
+ */
+function beatCue(recipe) {
+  const rhythm = shared.RHYTHMS.find((r) => r.id === recipe.rhythm);
+  return `${recipe.density === 'full' ? '' : 'minimal '}${rhythm.cue}`;
+}
+
+/**
+ * The Lyrics field. A loop roll has none: the Instrumental switch is on and Suno hides the box.
+ * Any other roll is section tags with a cue of a few words each; the voice is live there, so the
+ * first line is [Instrumental] and no cue is long enough to be sung (research/14 section 2).
  */
 function renderLyrics(recipe) {
-  const lines = recipe.parts.structure.lines.map((line) => line.replace(/\{HOOK\}/g, recipe.parts.hook.name).replace(' | ', ' | instrumental, '));
+  if (recipe.form === 'loop') return '';
+  const lines = recipe.parts.structure.lines.map((line) => line.replace(/\{HOOK\}/g, recipe.parts.hook.name).replace(/\{BEAT\}/g, beatCue(recipe)));
   return ['[Instrumental]', ...lines, '[End]'].join('\n\n');
 }
 
+/** At most six bare nouns; a sound's own term gives way when the roll's splice names that very thing. */
 function renderExclude(recipe) {
-  const vocals = recipe.parts.hook.vocal ? shared.EXCLUDE_VOCALS.vocalHook : shared.EXCLUDE_VOCALS.instrumental;
-  return [...vocals, ...shared.EXCLUDE_BASE, ...(recipe.sound.exclude || [])].join(', ');
+  const { hook, splice } = recipe.parts;
+  const vocals = hook.vocal || (splice && splice.vocal) ? shared.EXCLUDE_VOCALS.vocalHook : shared.EXCLUDE_VOCALS.instrumental;
+  const own = (recipe.sound.exclude || []).filter((term) => !(splice && splice.text.includes(term)));
+  return [...vocals, ...shared.EXCLUDE_BASE, ...own].slice(0, shared.EXCLUDE_MAX).join(', ');
 }
 
 function renderTitle(recipe) {
@@ -75,10 +89,10 @@ function renderTitle(recipe) {
   return `${rng.pick(shared.TITLE_A)} ${rng.pick(shared.TITLE_B)}`.slice(0, SUNO.limits.title);
 }
 
+/** One fixed pair per sound (version 4): a slider that changed by a few points a roll was an untracked experiment. */
 function renderSliders(recipe) {
-  const rng = createRng(recipe.titleSeed + 1);
   const { weirdness, styleInfluence } = recipe.sound.sliders;
-  return { weirdness: rng.int(weirdness[0], weirdness[1]), styleInfluence: rng.int(styleInfluence[0], styleInfluence[1]) };
+  return { weirdness, styleInfluence };
 }
 
 /** @returns {{style: string, lyrics: string, exclude: string, title: string, sliders: {weirdness: number, styleInfluence: number}}} */

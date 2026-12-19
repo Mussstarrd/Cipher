@@ -15,16 +15,17 @@
  * with `model: 'wild'` (Odd) is set to the wild model; every other sound uses the default.
  */
 const SUNO = {
-  verifiedOn: '2026-12-14',
+  verifiedOn: '2026-12-19',
   models: { default: 'v6.1', wild: 'v6.1-wild' },
   limits: { style: 1000, lyrics: 5000, exclude: 1000, title: 80 },
   /** A Style field is a list of decisions. Nobody recommends filling the 1000 characters. */
-  styleTarget: { minChars: 260, maxChars: 640, minDecisions: 10, maxDecisions: 18 },
+  styleTarget: { minChars: 240, maxChars: 620, minDecisions: 10, maxDecisions: 18 },
   /**
    * Seen in the owner's own takes, 2026-12-08 (research/12-owner-takes.md): with the Instrumental
-   * switch on, Suno hides the Lyrics box and sends an empty one. The Lyrics tags are the track's
-   * structure and its length, so the switch stays off; the track is kept instrumental by the
-   * [Instrumental] first line, tags with no bare text, and "vocals" in Exclude.
+   * switch on, Suno hides the Lyrics box and sends an empty one. So the switch follows the roll's
+   * form (version 4, research/14): on for a loop roll, which has no Lyrics, and off for a roll
+   * with sections, which is kept instrumental by the [Instrumental] first line, tags with no
+   * bare text, and "vocals" in Exclude. `settings.instrumental` below is overwritten per block.
    */
   instrumentalHidesLyrics: true,
   settings: {

@@ -32,8 +32,8 @@ test('an unknown key falls back to its id instead of throwing', () => {
   assert.equal(catalogue.describe('nonsense').text, '');
 });
 
-test('a formatted block follows Suno\'s layout: settings, three fenced fields, then the sliders under Exclude', () => {
-  const block = generate({ seed: 5, sound: 'boss' });
+test('a formatted block follows Suno\'s layout: settings, the fenced fields, then the sliders under Exclude', () => {
+  const block = generate({ seed: 5, sound: 'boss', changes: 'sections' });
   const out = format.formatBlock(block);
   const order = ['SETTINGS', 'LYRICS', 'STYLES', 'EXCLUDE STYLES', 'SLIDERS'].map((label) => out.indexOf(`\n${label}`));
   assert.ok(order.every((at) => at > 0) && order.every((at, i) => i === 0 || order[i - 1] < at), out);
@@ -42,6 +42,12 @@ test('a formatted block follows Suno\'s layout: settings, three fenced fields, t
   assert.match(out, /SETTINGS: Model v6\.1(-wild)? \| Custom mode \| Instrumental Off \| Max Mode On \| Duration /);
   assert.match(out, /SLIDERS: Weirdness \d+ \| Style Influence \d+ \| Variety Off$/m);
   assert.doesNotMatch(out.slice(0, out.indexOf('\nLYRICS')), /Weirdness|Style Influence|Variety/);
+  // A loop roll has the switch on and no Lyrics box to fill: two fenced fields.
+  const loop = format.formatBlock(generate({ seed: 5, sound: 'boss', changes: 'loop' }));
+  assert.match(loop, /Instrumental On/);
+  assert.match(loop, /\nLYRICS: none/);
+  assert.equal(loop.match(/```/g).length, 4);
+  assert.match(out.split('\n')[1], /^Boss( anthem)? \| \d+ BPM( half-time)? \| (full|sparse|bare) \| (straight|twitchy|waltz) \| sections( \| splice)? \| seed 5$/);
 });
 
 test('a summary reads in plain words', () => {

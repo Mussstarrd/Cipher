@@ -12,6 +12,40 @@ Version 3 starts from two questions, each answered by research, and one mechanis
 
 Neither research pass rendered anything. Both are evidence about words and records, not about what Suno will do. The rating loop is how this project finds out.
 
+## Version 4 (2026-12-19): what never varied
+
+Where a paragraph further down disagrees with this section, this section is current. The older paragraphs are kept because they say why each thing was tried.
+
+**Where we were.** Nineteen days of version 3: seven pads, about 330 vocabulary entries, 64 tests, and eleven ratings. The complaint about fills, lead-ins and scratches was raised eight times in those nineteen days and never once came back better. Each time the answer was a wording change: a new Exclude term, a new "one unchanged loop" sentence, plain drums, shorter tags. It came back with one section tag, with three and with six, on v6 and on v6.1. So the wording was probably not the cause. The self-critique (`research/14-version-4-round.md` section 1) lists what stayed the same through every one of those takes:
+
+- the Instrumental switch was off and the Lyrics box held a list of sections, which is a list of places where something has to change;
+- Exclude ran to 17 or 18 terms and named the very things we did not want to hear;
+- about a third of every Styles field was prose about rhythm, full of event words;
+- the sliders were drawn at random inside a band on every roll, so no two takes shared settings;
+- nothing was ever changed one thing at a time, and nothing was judged on four takes (rule 8 was written and not kept).
+
+And the rating loop was not running: eleven ratings, none on Odd or Twitch, because the page asked for a verdict on one roll while that roll was on screen, and the owner gives feedback on a batch, in sentences, later (section 4). Six of the seven Bangers came from the first eight days, on the simplest form the generator ever had.
+
+**What version 4 does.** It turns the constants into levers that are rolled, recorded as picks and rateable, and it keeps vocabulary changes to what the owner asked for.
+
+| Lever | Choices | What it changes |
+|---|---|---|
+| Changes (`form`) | one loop (about half), sections (about 40%), beat switch (about 10%) | One loop: Instrumental **on**, no Lyrics at all. Sections: Lyrics tags with cues of at most six words. Switch: sections with a `Beat Switch` tag and one sentence in Styles |
+| Space (`density`) | full, sparse, bare | Bare is drums, bass and one sound: no signature, percussion, hats, snare tuning or sample feeling, and one rhythm phrase |
+| Rhythm (`rhythm`) | straight, twitchy, waltz | Straight is plain drums and says nothing about timing. Twitchy and waltz are busy drums with one timing phrase from their own group |
+| Splice (`splice`) | one strand from outside hip hop, or none | About a quarter of rolls, half on Odd and Twitch. A roll with a splice has no signature and no extra percussion |
+| Model | regular or wild | Auto is the sound's own (wild on Odd) |
+
+- **One seed, two forms.** The form and the structure are drawn from their own random stream, so one seed gives the same Styles, Exclude, sliders and title as one loop and with sections. That pair is the first fair test this project has had of whether the Lyrics plan is what stages the fills. The page has a button for it, and one for the same beat on the other model.
+- **Exclude is at most six terms**: the voice terms, `DJ scratches`, `drum fills`, and one or two for the sound. Published advice is three to six (section 2); a long list was our habit, not anyone's finding.
+- **Sliders are fixed per sound**: Style Influence 75 everywhere, Weirdness 40 (Radio) to 65 (Odd). A setting that changes on every roll cannot be compared and costs two drags.
+- **Cues are short.** Suno's own examples run one to four words and v6.1 acts on bracket text, so a long cue is an instruction for an event, or gets sung. A cue is at most six words with no comma: `[Verse 1 | minimal off-kilter drums]`.
+- **The splice** is the owner's founding idea put back (2026-12-19: "mix DNA's even if just a little bit so that my tracks would be one of a kind"): distorted guitar stabs, a live pop punk kit, a southern rock slide lick, a psychedelic guitar line, cabaret piano stabs, huge strings, a gospel shout. It is named as a sound, never as a band. The guard skips the rock, pop, funk, jazz and score families for that one phrase and nowhere else. Guitars were on the never-list from the first brief; they are allowed only here.
+- **The exorcism ask** (same day: a possessed soul and the demon fighting inside one sound) could not use its own words: "possessed", "demonic" and "unhinged" sit beside screamed vocals in published prompts (section 3). It became two things done to the hook, "flipping between two warped versions of itself mid-hit" and "a dissonant detuned copy of it answering every hit", and the mood "woozy and dissonant".
+- **The page** is rebuilt around how the owner works (section 4): the beat first, one fixed bar that copies Lyrics, Styles and Exclude in turn, only the settings that differ from the last beat, every copied beat logged by itself (`rolls`), verdicts and reasons given later in the Made list (`ratings`), and a free-text note about the last batch (`notes`).
+
+**What this does not claim.** Nothing was rendered or heard by us. Suno may stage fills whatever the text says; if the one-loop form with the switch on still comes back with them, the remedy is after the fact (Replace Section, crop, Split from Mix on the Pro plan), not another sentence. Guitar stabs may pull a take to rock: the "Went rock" reason blames the splice alone, so four takes will say.
+
 ## What the records share
 
 - One hook object, one or two bars long, that a listener could point at. Very often a sample.
@@ -41,7 +75,13 @@ A word steers Suno toward the prompts it has appeared in. Several of the owner's
 | syncopated | "syncopated kick pattern", "kicks in tight pairs then a beat of nothing" | bare "syncopated" is shared with funk; attached to the kick or 808 it is safe |
 | empty space | "lots of empty space", "pockets of silence", "negative space" | all three are in published use |
 | head nod, bounce, step | "a hard head-nod beat", "a kick and snare knock you nod to", "the snare dead on every two and four" | "knock" is published trap wording and "head-nod" the boom bap word; "bounce" appears in party and pop prompts and stays banned |
-| an anthem | a big hook, a full beat, a structure that opens on the hook, and "anthemic and larger than life" or "the hook hits at full size from the very first bar" | "anthem" appears in pop prompts; it is used on anthem rolls only, with `pop` in Exclude, and the ratings decide between the word and the description |
+| an anthem | a big hook, a full beat, a structure that opens on the hook, and "anthemic and larger than life" or "the hook hits at full size from the very first bar" | "anthem" appears in pop prompts; it is used on anthem rolls only, and the ratings decide between the word and the description |
+| guitar riff hits, grungy and spotlighted | "sparse distorted guitar stabs that hit at random and choke dead" (a splice) | "riff", "chug" and "down-tuned" sit in rock prompts nine times in ten, with screamed vocals; "guitar stabs" stays in hip hop company (research/14 section 3) |
+| a possessed soul, an exorcism | "flipping between two warped versions of itself mid-hit", "a dissonant detuned copy of it answering every hit", "woozy and dissonant" | "possessed", "demonic" and "unhinged" are voice words in published prompts |
+| waltz cadence | "the kick circles in threes against a four-beat snare"; the cue "three-count drums" | "waltz" and "6/8" keep carnival, folk and gospel company |
+| off beat but on beat | "off-kilter drum programming"; the cue "off-kilter drums" | the only off-grid word that stays near the baseline on every drift count |
+| minimalistic | a bare roll: "minimal and stripped back", "only drums and bass and one sound" | both phrases are published; the roll also drops every extra part |
+| mix DNA | one splice: a strand from outside hip hop named as a sound | a band name is an artist name (rule 1) |
 | experimental funky noises, "a peacock squawking reverbed and vocoded" | the Odd pad: "a peacock squawk sample ... as the hook, vocoded and drenched in reverb", with a second noise beside it | "funk", "glitch", "electronic", "crunk", "club" and "arp" each name a genre; the oddness is said as what the sound is and what is done to it. "Melody", "tuned" and "notes" brought keys and bells |
 | hits | "one huge orchestral hit", "orchestral string hits", "choir hits" | in use for trap and drill |
 | sermon in the street | "gritty street hip hop", "raw hardcore hip hop" | "gospel" and "church" bring church |
@@ -52,13 +92,13 @@ Scene words changed for the same reason: "boom bap" carries jazz and scratches i
 
 **Order of choosing**: plain or busy drums, then the mood, then the hook, then everything else beside them. **Styles**: scene, tempo, tempo feel, the head nod, off-grid timing (a little over half of rolls), key colour with a tonic, mood, `instrumental`, the hook, who and what the sample is (sample hooks), its treatment, a signature (full rolls only), a beat-switch note (when rolled), bass, kick, snare, rhythmic feel, a statement that the drums are one loop (every roll without a beat switch), one odd percussion sound with its own cadence (a little under half of rolls), hats (full rolls only), space, mix. Most important first, because the head of the field carries the most weight. The field stays at or under 640 characters: the timing and percussion extras are left out of a roll they would push past that.
 
-**Instrumental switch and Lyrics**: Suno hides the Lyrics box when Instrumental is on (research/12). The tags are the structure and the length, so the switch stays off on every roll.
+**Instrumental switch and Lyrics**: Suno hides the Lyrics box when Instrumental is on (research/12). Through version 3 the switch stayed off on every roll, because the tags are the structure and the length. Since version 4 it follows the form: on for a one-loop roll, off for sections and beat switches.
 
-**Voices in Lyrics** (owner, 2026-12-16: takes "flooded with AI vocal gibberish. Same tone", two days after the blocks moved to v6.1). With the Instrumental switch off the voice is live, and v6.1 obeys bracket text more closely. Two things in our tags asked for a voice: a sampled-voice hook was named in every section as "the choir", "the chant" or "the vocal chop", and no section said it was instrumental. Now a hook's name in the tags is never a voice noun, every section's cue begins with "instrumental", and Exclude on a roll without a voice hook reads `vocals, singing, humming`. If rolls without a voice hook still come back sung, the tags are not the cause: the choice is then Suno's Instrumental switch (no voice, no Lyrics, no structure) or v6.
+**Voices in Lyrics** (owner, 2026-12-16: takes "flooded with AI vocal gibberish. Same tone", two days after the blocks moved to v6.1). With the Instrumental switch off the voice is live, and v6.1 obeys bracket text more closely. Two things in our tags asked for a voice: a sampled-voice hook was named in every section as "the choir", "the chant" or "the vocal chop", and no section said it was instrumental. Now a hook's name in the tags is never a voice noun, and Exclude on a roll without a voice hook reads `vocals, humming`. (Until version 4 every section's cue also began with "instrumental"; short cues took its place, and the first line is still `[Instrumental]`.) If rolls without a voice hook still come back sung, the tags are not the cause: the choice is then Suno's Instrumental switch (no voice, no Lyrics, no structure) or v6.
 
 **Lyrics**: `[Instrumental]`, six to eight section tags, `[End]`. Odd's takes all stopped at about 50 seconds (same message), so about half its rolls take a ten-section form that states eight bars a section; untested, and our own v6 takes never showed section count setting the length. Version 3 began with one to four tags, to give Suno fewer boundaries to decorate. The owner's takes came back 1:11 to 2:43 with lead-ins anyway, and the owner asked for real structure (2026-12-08: "the lyrics section is supposed to describe the formatting and structure of the song"); published practice agrees that section count is the main lever on length (research/07 5.13). The forms now run Intro, Verse, Hook, Bridge, Beat Switch, Outro. Each tag is a state (what is playing), never an event: no build, riser, fill or entry is named, and `Build` and `Pre-Chorus` are still never written, because published layouts use them for risers and snare runs. Only `Hook`, `Verse` and `Beat Switch`.
 
-**Exclude Styles**: the vocal terms, then `drum fills, snare rolls, toms, reverse cymbal, risers, DJ scratches, jazz, funk, EDM, pop, country, guitar, banjo`, then one term for the sound. `reverse cymbal`, `risers`, `country` and `banjo` were added on 2026-12-08 from the first take the owner shared by link: a Boss roll ("dark southern trap ... raw and proud") came back with a tom-and-reversed lead-in on bar three, and its second take had banjos. "Southern" beside "proud" may be pulling country. No published Exclude list names fills, toms or scratches, so this is our own hypothesis.
+**Exclude Styles** (through version 3; version 4 cut it to six terms at most): the vocal terms, then `drum fills, snare rolls, toms, reverse cymbal, risers, DJ scratches, jazz, funk, EDM, pop, country, guitar, banjo`, then one term for the sound. `reverse cymbal`, `risers`, `country` and `banjo` were added on 2026-12-08 from the first take the owner shared by link: a Boss roll ("dark southern trap ... raw and proud") came back with a tom-and-reversed lead-in on bar three, and its second take had banjos. "Southern" beside "proud" may be pulling country. No published Exclude list names fills, toms or scratches, so this is our own hypothesis.
 
 **Lead-ins** (owner's ear, 2026-12-01: "lead in DJ like rimshot rolls or scratches" at the section changes of the first v3 takes). Every section change is a place for Suno to stage one, and no published prompt shows a way to remove them. So: the drums are stated positively as one unchanged loop, and `snare rolls` joined the Exclude list. (The single-section loop was also rolled four times in ten until 2026-12-08; it bought short tracks and no fewer lead-ins.) "Military snare" may itself invite snare runs; it is kept because the owner asked for it by name, and the "Fills, lead-ins, scratches" reason blames the snare so the ratings can settle it.
 
@@ -112,7 +152,7 @@ To make room, the sample's feeling is an extra on this pad (about four rolls in 
 
 Risks: phonk may bring the voices straight back, or a cowbell, or drift toward the EDM kind of phonk; a found sound with no key may come back as plain noise with no hook in it; and the pad now overlaps Odd (the difference is the palette, the timing phrase, the sparseness and the default model).
 
-**Twitch, fourth pass** (owner, 2026-12-20: "Hell no. It's all super high-pitched it just sounds like somebody plucking the highest pitch piano chord wire ever or guitar wire or whatever sounds fucking awful needs to be less dark more artistic and unique"). The third pass asked for metal (a pipe clanging, a grate rattling, a valve squealing, a chain, a steam hiss), let the hook be "pitched up an octave" or "pitched up high and thin" on four rolls in ten, and had edits that replay it "at five different pitches" or bend its pitch. A metal clang, pitched up and replayed as a pattern, is a plucked wire: the prompt described what the owner heard. And nearly every roll carried a dark word of some kind: "phonk", "sewer", "industrial", "nasty and heavy", "gritty and heavy", the distorted 808, the gritty mix.
+**Twitch, fourth pass** (owner, 2026-12-19: "Hell no. It's all super high-pitched it just sounds like somebody plucking the highest pitch piano chord wire ever or guitar wire or whatever sounds fucking awful needs to be less dark more artistic and unique"). The third pass asked for metal (a pipe clanging, a grate rattling, a valve squealing, a chain, a steam hiss), let the hook be "pitched up an octave" or "pitched up high and thin" on four rolls in ten, and had edits that replay it "at five different pitches" or bend its pitch. A metal clang, pitched up and replayed as a pattern, is a plucked wire: the prompt described what the owner heard. And nearly every roll carried a dark word of some kind: "phonk", "sewer", "industrial", "nasty and heavy", "gritty and heavy", the distorted 808, the gritty mix.
 
 - *The palette* is water and hollow things that boom: water dripping in a stone tunnel and a big rusty pipe "struck so it booms" (three times the weight of the rest), a shuddering pipe, wind through a hollow pipe, draining and rushing and bubbling water, a struck water tank, a thumped oil barrel, a foghorn. Nothing clangs, rattles, squeals or hisses.
 - *The register* is never up: `up-octave` and `high-thin` are switched off on the pad, and about eight rolls in ten pitch the hook down.
@@ -140,15 +180,15 @@ About a third of Twitch and Odd rolls carry at least one of the first three. "We
 
 ## The rating loop
 
-A roll is a set of picks: `{ sound, density, scene, tempo, timing, colour, mood, hook, register, voice, emotion, treatment, snarePitch, bass, kick, snare, feel, steady, perc, space, mix, structure, hats, signature }` (some only on some rolls).
+A roll is a set of picks: `{ sound, density, rhythm, form, splice, scene, tempo, timing, colour, mood, hook, register, voice, emotion, treatment, snarePitch, bass, kick, snare, feel, steady, perc, space, mix, structure, hats, signature }` (some only on some rolls).
 
 - **Banger**: every pick gets one vote up.
-- **Trash**, with reasons: only the slots a reason points at get a vote down ("Fills, lead-ins, scratches" blames the plain-or-busy choice, structure, hats, feel and snare). With no reason, every pick gets half a vote down.
+- **Trash**, with reasons: only the slots a reason points at get a vote down ("Fills, lead-ins, scratches" blames the form, the rhythm, the structure, hats, feel, snare, percussion, timing, the edit and the splice; "Went rock" blames the splice alone). With no reason, every pick gets half a vote down.
 - **OK**: recorded, changes nothing.
 
 A pick's weight is multiplied by `(2 * (up + 1) / (up + down + 2)) ^ 1.5`, clamped to 0.12 to 4. Three bangers roughly double an ingredient; three rejections cut it to a quarter. Nothing is ever removed, so the generator keeps exploring.
 
-Ratings are stored in the browser and mirrored to the page's `ratings` collection, where Claude can read them. The pop-up viewer in the Claude phone app keeps neither (seen 2026-12-01: ratings vanished on close and none reached the store), so the page warns when a rating has not reached the account, and **Copy my ratings** puts every rating on the clipboard as text that the page can restore and `cli.js report` can read. The loop tunes weights on its own; the bigger step is a person or Claude reading the tally and rewriting vocabulary (`.claude/skills/suno-tune/SKILL.md`).
+The page keeps three lists, in the browser and mirrored to the page's store where Claude can read them: `rolls` (every beat the owner copied, written by itself at the first copy, with the whole block), `ratings` (a verdict and reasons on a roll, in the shape version 3 used) and `notes` (free text, with the ids of the beats copied since the note before). The pop-up viewer in the Claude phone app may keep none of it (seen 2026-12-01), so the page says where each tap went ("Saved to your account", "Kept on this phone", or only in this window), and **Copy everything for Claude** in More puts all three on the clipboard as text that `cli.js report` can read. The loop tunes weights on its own; the bigger step is a person or Claude reading the notes and the tally and rewriting vocabulary (`.claude/skills/suno-tune/SKILL.md`).
 
 ## Limits, plainly
 
@@ -156,7 +196,7 @@ Ratings are stored in the browser and mirrored to the page's `ratings` collectio
 - A vote is shared by every pick in the roll, so early weights are noisy. They settle after a few dozen ratings.
 - A vocal chop or choir hook may come back sung. That is what the page's switch and the "Singing or rapping" reason are for.
 - A Suno share link carries the take's whole record (Styles, Lyrics, Exclude, sliders, model), so a shared take can be matched to its prompt without a rating. The audio of a non-public song is not served in a playable form to a link, so listening needs the song made public or the file itself.
-- That first shared take was generated with Suno's Instrumental switch off (`make_instrumental: false`) and the bracket tags in the Lyrics box. Whether the switch changes how many lead-ins Suno stages is untested, and is the first A/B to run.
+- That first shared take was generated with Suno's Instrumental switch off (`make_instrumental: false`) and the bracket tags in the Lyrics box. Whether the switch changes how many lead-ins Suno stages is untested, and is the first A/B to run: version 4's same-seed loop and sections pair is that test.
 - Key is nearly ignored by Suno and BPM is a soft hint: a tempo written 180 half-time and one written 90 may come back the same.
 - A rewrite of an old Banger prompt (2026-12-13) with a choir pitched down an octave, a soft kick, "slow" and an empty beat came back as "funeral music" with no head nod (research/12). Low plus sad plus slow is a funeral; the nod and the anthem rules come from that.
 - The first four ratings (2026-12-05) were all Bangers and all Triumph: three on the low-mids soul sample, three at 86 to 89 BPM. Good news, thin evidence.

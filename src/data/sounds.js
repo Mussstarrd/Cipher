@@ -41,11 +41,14 @@
  * technical, Moody 808 and Odd carry no dark word at all and say something else instead: regal,
  * cocky, hypnotic, sly, strange, weightless.
  *
- * `drums: 'busy'` fixes a sound's drums unless the roll asks otherwise, `timingShare` overrides
- * how often a roll says its drums sit off the grid, and `bias` multiplies the weight of named
- * entries in a shared pool (`{ timing: { 'drag-snap': 3 } }`; a zero switches the entry off for
- * the sound). `edits` is a pool of the sound's own: how the sample breaks (skips, stutters,
- * digital errors), one on every roll. The Twitch pad uses all four.
+ * `bias` multiplies the weight of named entries in a shared pool
+ * (`{ timing: { 'drag-snap': 3 } }`; a zero switches the entry off for the sound), and that
+ * includes the three levers of version 4: `bias.rhythm` (Twitch is never straight), `bias.form`
+ * (Dark technical and Radio switch beats more often) and `bias.splice`. `bareShare` and
+ * `spliceShare` say how often a roll of the sound is bare or carries a splice when nobody asked.
+ * `edits` is a pool of the sound's own: how the hook sound is twisted, one on every roll.
+ * `crowded: true` (Twitch, whose every roll has an edit and a timing) turns the snare tuning and
+ * the sample feeling into extras that give way for length.
  *
  * `anthemShare` is how often a roll of the sound comes out as an anthem when nobody asked for one;
  * `percShare` overrides how often a roll carries an odd percussion sound.
@@ -86,6 +89,10 @@ const SHARED_MOODS = {
   restlessSharp: { id: 'restless-sharp', text: 'restless and sharp' },
   slyPrecise: { id: 'sly-precise', text: 'sly and precise' },
   mischievousQuick: { id: 'mischievous-quick', text: 'mischievous and quick' },
+  // The owner's exorcism as a mood, on the two found-sound pads. "Possessed", "demonic" and
+  // "unhinged" describe a singer in published prompts; "woozy" and "dissonant" describe a sound
+  // (research/14 section 3).
+  unhinged: { id: 'woozy-dissonant', text: 'woozy and dissonant' },
 };
 const HYPNOTIC_MINOR = { id: 'minor-hypnotic', text: 'hypnotic minor key' };
 const FLAT_SECOND_MINOR = { id: 'minor-flat2', text: 'minor key with a flat second' };
@@ -160,7 +167,7 @@ const SOUNDS = [
     ],
     anthemShare: 0.2,
     exclude: ['brass band'],
-    sliders: { weirdness: [40, 52], styleInfluence: [72, 82] },
+    sliders: { weirdness: 45, styleInfluence: 75 },
   },
   {
     id: 'triumph',
@@ -215,7 +222,7 @@ const SOUNDS = [
     ],
     anthemShare: 0.2,
     exclude: ['neo-soul'],
-    sliders: { weirdness: [38, 50], styleInfluence: [72, 82] },
+    sliders: { weirdness: 45, styleInfluence: 75 },
   },
   {
     id: 'dark',
@@ -283,10 +290,10 @@ const SOUNDS = [
       SHARED_SIGNATURES.answerLow,
       SHARED_SIGNATURES.fullStop,
     ],
-    structureBias: { 'switch-half': 2.5, 'switch-key': 2.5 },
+    bias: { form: { switch: 2.5 } },
     anthemShare: 0.1,
     exclude: ['dubstep'],
-    sliders: { weirdness: [45, 58], styleInfluence: [70, 80] },
+    sliders: { weirdness: 50, styleInfluence: 75 },
   },
   {
     id: 'moody',
@@ -342,8 +349,8 @@ const SOUNDS = [
       SHARED_SIGNATURES.oneLoop,
     ],
     sparseBias: 0.7,
-    exclude: ['lo-fi'],
-    sliders: { weirdness: [40, 52], styleInfluence: [70, 80] },
+    exclude: ['lo-fi', 'guitar'],
+    sliders: { weirdness: 45, styleInfluence: 75 },
   },
   {
     // The owner (2026-12-13): "experimental funky noises mixed together that just create magic".
@@ -386,6 +393,7 @@ const SOUNDS = [
       SHARED_MOODS.mischievousQuick,
       SHARED_MOODS.cockyGrinning,
       SHARED_MOODS.hypnoticStrange,
+      SHARED_MOODS.unhinged,
     ],
     hooks: [
       { id: 'peacock-squawk', kind: 'noise', name: 'the peacock squawk', text: 'a peacock squawk sample' },
@@ -419,7 +427,7 @@ const SOUNDS = [
     ],
     signatures: [
       { id: 'noises-trade', text: 'two odd noises trade hits across the bar' },
-      { id: 'all-short', text: 'every sound short and dry with silence between' },
+      { id: 'all-short', text: 'every sound short and dry with air between' },
       { id: 'hook-as-perc', text: 'the hook noise doubles as percussion' },
       { id: 'noise-is-lead', text: 'the mangled noise is the only lead sound' },
       SHARED_SIGNATURES.hookWith808,
@@ -431,9 +439,13 @@ const SOUNDS = [
     tags: ['long', 'bass-lead'],
     sparseBias: 0.5,
     percShare: 1,
-    structureBias: { 'one-loop': 1.5 },
+    // More minimal (the owner, 2026-12-19): a third of rolls are bare. Half carry a splice, and
+    // on this pad that is nearly always the guitar hits the owner asked for; never the piano.
+    bareShare: 0.3,
+    spliceShare: 0.5,
+    bias: { splice: { 'guitar-stabs': 5, 'bass-guitar-stabs': 5, 'cabaret-keys': 0, 'luxury-strings': 0.5 } },
     exclude: ['piano', 'bells'],
-    sliders: { weirdness: [60, 75], styleInfluence: [68, 78] },
+    sliders: { weirdness: 65, styleInfluence: 75 },
   },
   {
     // The owner (2026-12-14): radio bangers "that can be sweet on ladies, rap with a little singy
@@ -490,16 +502,15 @@ const SOUNDS = [
       SHARED_HOOKS.oneWordVox,
     ],
     signatures: [
-      { id: 'stuck-skip', text: 'the hook skips and repeats like a stuck disc' },
+      { id: 'stuck-skip', text: 'the hook skips and repeats a split second at a time' },
       { id: 'stutter-hook', text: 'the hook stutters on its first syllable' },
-      { id: 'edit-silence', text: 'hard edits that cut the whole beat to silence for an instant' },
       { id: 'muffled-crisp', text: 'muffled underwater drums with one crisp snare on top' },
       { id: 'hook-808-turns', text: 'the hook and the 808 take turns' },
     ],
     sparseBias: 0.3,
-    structureBias: { 'switch-half': 2, 'switch-key': 2 },
+    bias: { form: { switch: 2 } },
     exclude: ['ballad', 'ambient'],
-    sliders: { weirdness: [35, 48], styleInfluence: [70, 80] },
+    sliders: { weirdness: 40, styleInfluence: 75 },
   },
   {
     // The owner (2026-12-18): "a twitchy, offbeat but on beat again, syncopated anomaly rendition"
@@ -518,7 +529,7 @@ const SOUNDS = [
     //     the drums, and has no bar count in it, so it does not read as a drum fill.
     //   - no key is written and "trap" is not said (both brought keys and bells to Odd).
     //   - most rolls are sparse.
-    // Then (2026-12-20): "It's all super high-pitched it just sounds like somebody plucking the
+    // Then (2026-12-19): "It's all super high-pitched it just sounds like somebody plucking the
     // highest pitch piano chord wire ever or guitar wire ... needs to be less dark more artistic
     // and unique". A metal clang or squeal, pitched up and replayed as a pattern, is a plucked
     // wire. So the palette is water and hollow things that boom, the hook is never
@@ -533,16 +544,21 @@ const SOUNDS = [
     name: 'Twitch',
     tagline: 'Twitch: dripping water and hollow pipes twisted into a low hypnotic beat that drags and snaps back',
     weight: 1,
-    drums: 'busy',
-    timingShare: 1,
+    crowded: true,
     sparseBias: 0.65,
+    // More minimal (the owner, 2026-12-19): a third of rolls are bare, and half carry a splice:
+    // the guitar hits, or a punk kit under it ("a glitchy offbeat" punk "drum track").
+    bareShare: 0.3,
+    spliceShare: 0.5,
     tags: ['bass-lead'],
     bias: {
+      rhythm: { straight: 0, twitchy: 2.5 },
+      splice: { 'guitar-stabs': 5, 'bass-guitar-stabs': 5, 'punk-kit': 2, 'pop-punk-stabs': 0, 'southern-slide': 0, 'psych-lead': 0, 'fuzz-stabs': 0, 'cabaret-keys': 0, 'luxury-strings': 0, 'gospel-shout': 0 },
       timing: { 'drag-snap': 3, 'lean-catch': 3, 'third-early': 2, 'kick-early': 0, 'twitch-kick': 0 },
       snare: { twitch: 2, 'military-twitch': 1.5, 'dry-clap': 1.5 },
       feel: { 'kick-skips': 0, 'stutter-step': 0, 'kick-pairs': 0, 'hook-between': 2, 'empty-strong-beat': 2, 'late-808': 1.5 },
       steady: { 'same-pattern': 3 },
-      // The owner (2026-12-20): "super high-pitched", like "plucking the highest pitch piano
+      // The owner (2026-12-19): "super high-pitched", like "plucking the highest pitch piano
       // chord wire", and too dark. The hook is never pitched up, the metallic percussion hit is
       // off, and the distorted 808 and gritty mix are rolled less, not more.
       register: { 'up-octave': 0, 'high-thin': 0, natural: 0.6, 'down-octave': 2, 'low-heavy': 2 },
@@ -565,7 +581,7 @@ const SOUNDS = [
       { id: 'twitch-stride', bpm: [100, 108], halfTime: false, weight: 0.75, text: 'a cocky mid-tempo stride' },
     ],
     colours: [],
-    // No heavy, nasty or gritty mood: the owner heard the pad as too dark (2026-12-20).
+    // No heavy, nasty or gritty mood: the owner heard the pad as too dark (2026-12-19).
     moods: [
       { ...SHARED_MOODS.hypnoticStrange, weight: 2 },
       { id: 'hypnotic-restless', text: 'hypnotic and restless', weight: 2 },
@@ -574,6 +590,7 @@ const SOUNDS = [
       SHARED_MOODS.slyPrecise,
       SHARED_MOODS.cockyGrinning,
       SHARED_MOODS.mischievousQuick,
+      SHARED_MOODS.unhinged,
       { id: 'jittery-sure', text: 'jittery and sure of itself' },
     ],
     // Found sounds, named and not described. Never "sample", never a voice, never a note or a key.
@@ -602,8 +619,15 @@ const SOUNDS = [
       { id: 'stretched-groan', text: 'stretched and warped until it drones' },
       { id: 'slowed-breathes', text: 'slowed down until it rises and falls like a tide' },
       { id: 'blunt-figure', text: 'hammered out as one blunt four-hit figure over and over' },
-      { id: 'stuck-disc', text: 'looped so it skips and repeats like a stuck disc' },
-      { id: 'freeze-mid-note', text: 'frozen mid-hit by sudden digital stutters' },
+      // The owner (2026-12-19): "a possessed soul having an exorcism performed on it", the soul
+      // and the demon fighting. These three took the place of the stuck-disc and digital-stutter
+      // edits: a disc that skips is a turntable, and "stutter" sits beside fill and riser words
+      // in published prompts more than any genre word does (research/14 section 2).
+      // "Possessed" is a voice word in every published use, so the fight is two versions of one
+      // sound; the skipping frame is the one buffer-repeat wording found outside EDM (one source).
+      { id: 'two-versions', text: 'flipping between two warped versions of itself mid-hit', weight: 1.5 },
+      { id: 'detuned-answer', text: 'a dissonant detuned copy of it answering every hit', weight: 1.5 },
+      { id: 'skipping-frame', text: 'freezing on a single hit and repeating it like a skipping frame' },
     ],
     signatures: [
       { id: 'drums-cut-hook', text: 'the drums cut the hook down each time they hit' },
@@ -613,7 +637,7 @@ const SOUNDS = [
       SHARED_SIGNATURES.oneLoop,
     ],
     exclude: ['piano', 'bells'],
-    sliders: { weirdness: [55, 68], styleInfluence: [70, 80] },
+    sliders: { weirdness: 60, styleInfluence: 75 },
   },
 ];
 

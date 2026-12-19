@@ -13,27 +13,35 @@ const { SOUNDS } = require('./data/sounds');
 const { SUNO } = require('./data/suno');
 
 /**
- * @param {import('./domain/roll').RollOptions & {ratings?: object[]}} [options]
- *   ratings: the owner's past verdicts; the roll leans toward what they called a banger
+ * @param {import('./domain/roll').RollOptions & {ratings?: object[], model?: 'default'|'wild'}} [options]
+ *   ratings: the owner's past verdicts; the roll leans toward what they called a banger.
+ *   model: set the block to Suno's regular or wild model whatever the sound's own is
  */
 function generate(options = {}) {
   const weight = options.weight || (options.ratings && options.ratings.length ? learn.weightsFrom(options.ratings) : undefined);
   const recipe = roll({ ...options, weight });
   const fields = render(recipe);
+  const ownModel = recipe.sound.model || 'default';
+  const modelKey = SUNO.models[options.model] ? options.model : ownModel;
   const block = {
-    id: `${recipe.sound.id}-${recipe.seed.toString(36)}`,
+    // One id per thing that can be heard: the same seed in another form or on another model is another take.
+    id: [recipe.sound.id, recipe.seed.toString(36), recipe.form, ...(modelKey === ownModel ? [] : [modelKey])].join('-'),
     seed: recipe.seed,
     sound: { id: recipe.sound.id, name: recipe.sound.name },
     bpm: recipe.bpm,
     halfTime: recipe.halfTime,
     tonic: recipe.tonic,
     density: recipe.density,
+    rhythm: recipe.rhythm,
+    form: recipe.form,
     anthem: recipe.anthem,
     drums: recipe.drums,
+    splice: recipe.parts.splice ? { id: recipe.parts.splice.id, text: recipe.parts.splice.text } : null,
     hook: { id: recipe.parts.hook.id, name: recipe.parts.hook.name, vocal: !!recipe.parts.hook.vocal },
     picks: recipe.picks,
     ...fields,
-    settings: { model: SUNO.models[recipe.sound.model] || SUNO.models.default, ...SUNO.settings },
+    // The Instrumental switch follows the form: on for a loop roll, which has no Lyrics.
+    settings: { model: SUNO.models[modelKey], ...SUNO.settings, instrumental: recipe.form === 'loop' },
   };
   block.qa = check(block);
   return block;

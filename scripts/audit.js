@@ -29,6 +29,7 @@ function audit(sound = 'any', count = 2000) {
     distinctStyles: styles.size,
     length: { min: lengths[0], median: lengths[Math.floor(count / 2)], max: lengths[count - 1] },
     sparse: (shares.get('density:sparse') || 0) / count,
+    bare: (shares.get('density:bare') || 0) / count,
     top,
   };
 }
@@ -38,7 +39,7 @@ if (require.main === module) {
   const report = audit(sound, Number(count));
   console.log(`${report.count} rolls of "${sound}": ${report.distinctStyles} distinct Style fields`);
   console.log(`Style length: min ${report.length.min}, median ${report.length.median}, max ${report.length.max}`);
-  console.log(`Sparse rolls: ${(report.sparse * 100).toFixed(0)}%`);
+  console.log(`Sparse rolls: ${(report.sparse * 100).toFixed(0)}%, bare rolls: ${(report.bare * 100).toFixed(0)}%`);
   console.log('Most repeated ingredients:');
   for (const { key, share } of report.top.slice(0, 12)) {
     const d = catalogue.describe(key);

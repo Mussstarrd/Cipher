@@ -79,23 +79,33 @@ test('samples come from more than one kind of record, and every key colour can t
   assert.ok(triumph.filter((h) => !/soul/.test(h.text)).length >= 3, 'Triumph needs samples that are not soul records');
 });
 
-test('a structure is a full song form of six to eight sections, each written as a state, never a build', () => {
+test('a structure is a full song form of six to eight sections, each with a cue of a few words, never a build', () => {
+  const longestName = Math.max(...SOUNDS.flatMap((x) => x.hooks.map((h) => h.name.split(' ').length)));
   for (const s of shared.STRUCTURES) {
     for (const line of s.lines) {
-      const tag = line.match(/^\[(Intro|Verse [123]|Hook|Bridge|Beat Switch|Outro) \| ([^\]]+)\]$/);
+      const tag = line.match(/^\[(Intro|Verse [123]|Hook|Bridge|Beat Switch|Outro) \| ([^\],]+)\]$/);
       assert.ok(tag, `${s.id}: ${line}`);
       // The section name is a label; what the section is said to contain is guarded like any prompt text.
       assert.deepEqual(findDrift(tag[2]), [], `${s.id}: ${line}`);
-      assert.doesNotMatch(tag[2], /build|rise|swell|enters|comes in|drop|fade/i, `${s.id}: a section is a state, not an event: ${line}`);
+      assert.doesNotMatch(tag[2], /build|rise|swell|enters|comes in|drop|fade|\bcut\b|back\b|muted/i, `${s.id}: a section is a state, not an event: ${line}`);
+      // Suno's own production cues are one to four words; long bracket text is what gets sung (research/14).
+      const words = tag[2].replace('{HOOK}', 'x '.repeat(longestName).trim()).replace('{BEAT}', 'minimal off-kilter drums').split(' ').length;
+      assert.ok(words <= 6, `${s.id}: a cue of ${words} words: ${line}`);
     }
     // The long form (for a sound whose takes come back short) states ten sections of eight bars.
-    if (s.needs === 'long') assert.ok(s.lines.length === 10 && s.lines.every((l) => / \| 8 bars, /.test(l)), `${s.id}: ${s.lines.length} sections`);
+    if (s.needs === 'long') assert.ok(s.lines.length === 10 && s.lines.every((l) => / \| 8 bars/.test(l)), `${s.id}: ${s.lines.length} sections`);
     else assert.ok(s.lines.length >= 6 && s.lines.length <= 8, `${s.id}: ${s.lines.length} sections`);
     assert.ok(s.lines.filter((l) => /^\[Hook /.test(l)).length >= 2, `${s.id}: the hook must come round at least twice`);
     assert.ok(s.lines.filter((l) => /^\[(Intro|Outro) /.test(l)).length <= 2 && s.lines.filter((l) => /^\[Outro /.test(l)).length <= 1, `${s.id}: one outro at most`);
-    assert.ok(s.lines.some((l) => l.includes('{HOOK}')), `${s.id}: never names the hook`);
+    assert.ok(s.lines.some((l) => /\{HOOK\}|\{BEAT\}/.test(l)), `${s.id}: names neither the hook nor the beat`);
+    assert.equal(!!s.switch, !!s.styleNote, `${s.id}: a beat switch says so in Styles, and nothing else does`);
     if (s.styleNote) assert.deepEqual(findDrift(s.styleNote), []);
   }
+  assert.ok(shared.STRUCTURES.filter((s) => s.switch).length >= 2 && shared.STRUCTURES.filter((s) => !s.switch && !s.needs).length >= 4);
+  // What a tag calls the drums: one cue per rhythm, clean, and never the word "waltz" (carnival and folk company).
+  assert.deepEqual(shared.RHYTHMS.map((r) => r.id), ['straight', 'twitchy', 'waltz']);
+  for (const r of shared.RHYTHMS) { assert.deepEqual(findDrift(r.cue), [], r.cue); assert.ok(r.cue.split(' ').length <= 3 && !/waltz/.test(r.cue), r.cue); }
+  assert.deepEqual(shared.FORMS.map((f) => f.id), ['loop', 'sections', 'switch']);
 });
 
 test('the owner\'s sounds are in the vocabulary', () => {
@@ -146,7 +156,7 @@ test('the Twitch pad is water and hollow sounds: no sample, no chop, no record, 
   // An edit is done to the hook, never to the drums, and names no bar count.
   for (const e of twitch.edits) assert.doesNotMatch(e.text, /drum|kick|snare|hat\b|\bbars?\b|beat/, e.text);
   assert.ok(twitch.edits.filter((e) => /hypnotic/.test(e.text)).length >= 2);
-  // The owner (2026-12-20): "plucking the highest pitch piano chord wire". Nothing clangs, squeals or is replayed as a tune.
+  // The owner (2026-12-19): "plucking the highest pitch piano chord wire". Nothing clangs, squeals or is replayed as a tune.
   assert.doesNotMatch(words, /clang|squeal|rattl|hiss|chain|grate|valve|pitches|pitch\b|metal/i);
   assert.doesNotMatch(words, /phonk|sewer|industrial|nasty|gritty|heavy/i, 'the owner heard the pad as too dark');
   assert.doesNotMatch(words, /moan|groan|breath|gulp|\bhum|sigh|whisper|howl|scream|cry/i, 'a word a mouth makes invites a voice');
@@ -192,10 +202,13 @@ test('a dark word is rolled only beside a grim mood, and every pad has plenty to
   }
 });
 
-test('plain drums leave a snare, hats, a timing and a rhythmic idea to choose from', () => {
+test('every rhythm has something to say: plain drums leave a snare, hats and an idea; twitchy and waltz each have their timings', () => {
   const plain = (pool) => pool.filter((item) => !(item.avoidWith || []).includes('plain'));
   assert.ok(plain(shared.SNARES).length >= 4 && plain(shared.HATS).length >= 3 && plain(shared.FEELS).length >= 5);
-  assert.ok(plain(shared.TIMINGS).filter((t) => !(t.avoidWith || []).includes('backbeat')).length >= 3);
+  const free = (rhythm) => shared.TIMINGS.filter((t) => t.rhythm === rhythm && !(t.avoidWith || []).includes('backbeat'));
+  assert.ok(free('twitchy').length >= 4 && free('waltz').length >= 3);
+  assert.ok(shared.TIMINGS.every((t) => ['twitchy', 'waltz'].includes(t.rhythm)), 'every timing belongs to a rhythm');
+  for (const t of shared.TIMINGS.filter((x) => x.rhythm === 'waltz')) assert.match(t.text, /three|third/, t.text);
   assert.deepEqual(shared.DRUMS.map((d) => d.id), ['plain', 'busy']);
 });
 
@@ -205,5 +218,45 @@ test('a Lyrics tag never names a voice: a sampled-voice hook goes by a plain nam
     assert.doesNotMatch(hook.name, /choir|chant|vocal|voice|shout|opera|sing|song|hum|baby/i, `${sound.id} ${hook.id}: "${hook.name}"`);
   }
   for (const s of shared.STRUCTURES) assert.doesNotMatch(s.lines.join(' '), /choir|chant|vocal|voice|sing|song/i, s.id);
-  assert.deepEqual(shared.EXCLUDE_VOCALS.instrumental, ['vocals', 'singing', 'humming']);
+  assert.deepEqual(shared.EXCLUDE_VOCALS.instrumental, ['vocals', 'humming']);
+});
+
+// The owner (2026-12-19): "mix DNA's even if just a little bit so that my tracks would be one of a kind".
+test('a splice names a sound from outside hip hop: an instrument and what it does, never a band, a rock arrangement or a DJ', () => {
+  assert.ok(shared.SPLICES.length >= 8);
+  assert.equal(new Set(shared.SPLICES.map((x) => x.id)).size, shared.SPLICES.length);
+  let foreign = 0;
+  for (const x of shared.SPLICES) {
+    assert.match(x.id, /^[a-z0-9-]+$/);
+    assert.ok(x.text.length >= 6 && x.text.length <= 72 && !x.text.includes(',') && !/\b(no|without|never)\b/i.test(x.text), x.text);
+    // The guard skips the families a splice exists to cross, and nothing else: no artist, no EDM, no transition word, no singer.
+    assert.deepEqual(findDrift(x.text, { skip: shared.SPLICE_FAMILIES }), [], x.text);
+    if (findDrift(x.text).length) foreign += 1;
+    // Words that bring a rock band, live drums, screams or DJ scratches with them in published prompts (research/14 section 3).
+    assert.doesNotMatch(x.text, /down-?tuned|drop-?tuned|chug|palm-?muted|power chords?|riffs?|\bsolo\b|nu metal|rap rock|rap metal|seven-string|7-string|grunge/i, x.text);
+  }
+  assert.ok(foreign >= 6, `${foreign} splices say a word the rest of the vocabulary may not`);
+  assert.ok(shared.SPLICES.filter((x) => /guitar stabs/.test(x.text)).length >= 3, '"guitar stabs" is the wording that stays in hip hop company');
+  // Nothing else in the vocabulary may say those words: the first test in this file guards every other pool.
+  assert.deepEqual(shared.SPLICE_FAMILIES, ['rock', 'pop', 'funk', 'jazz', 'score']);
+  for (const sound of SOUNDS) for (const id of Object.keys((sound.bias && sound.bias.splice) || {})) assert.ok(shared.SPLICES.some((x) => x.id === id), `${sound.id}: bias for an unknown splice "${id}"`);
+});
+
+test('Exclude is short: two devices, the voice terms, and room for a sound\'s own', () => {
+  assert.deepEqual(shared.EXCLUDE_BASE, ['DJ scratches', 'drum fills']);
+  assert.equal(shared.EXCLUDE_MAX, 6);
+  for (const sound of SOUNDS) for (const vocals of Object.values(shared.EXCLUDE_VOCALS)) assert.ok(vocals.length + shared.EXCLUDE_BASE.length + sound.exclude.length <= shared.EXCLUDE_MAX, sound.id);
+});
+
+test('a title is two neutral words: nothing dark, nothing from a church', () => {
+  for (const word of [...shared.TITLE_A, ...shared.TITLE_B]) assert.doesNotMatch(word, /Cold|Iron|Black|Blood|Burnt|Steel|Dead|Altar|Pulpit|Curfew|Sentence|Verdict|Warning|Furnace|Hunger|Heavy|Hard/, word);
+  assert.ok(shared.TITLE_A.length >= 20 && shared.TITLE_B.length >= 20);
+});
+
+test('sliders are one fixed pair per sound, in round numbers', () => {
+  for (const sound of SOUNDS) {
+    const { weirdness, styleInfluence } = sound.sliders;
+    assert.ok(Number.isInteger(weirdness) && weirdness % 5 === 0 && weirdness >= 35 && weirdness <= 65, `${sound.id}: weirdness ${weirdness}`);
+    assert.equal(styleInfluence, 75, sound.id);
+  }
 });
