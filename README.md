@@ -9,7 +9,7 @@ No artist names in any prompt, no audio references, no dependencies.
 **The page.** Open `app/index.html` (double-click; no server, no install) or the published copy.
 
 1. The beat on the screen is ready. **Set in Suno** lists what to set; after your first beat it lists only what changed since the last one.
-2. Tap the big **Copy** button at the bottom. It walks the fields in Suno's order: Lyrics, Styles, Exclude Styles. A beat rolled as **one loop** has no Lyrics: Instrumental is on and Suno hides the box.
+2. Tap the big **Copy** button at the bottom. It walks the fields in Suno's order: Lyrics, Styles, Exclude Styles, and then shows the sliders, which Suno has right under Exclude. A beat rolled as **one loop** has no Lyrics: Instrumental is on and Suno hides the box.
 3. Hit Create in Suno. Every beat you copy lands in **Made** by itself.
 4. When you have heard it, open Made and tap Banger, OK or Trash, and what was wrong if anything was. Or tap **What I heard** and say it in your own words about the last few beats.
 
@@ -21,9 +21,10 @@ No artist names in any prompt, no audio references, no dependencies.
 | Space | Any, Full, Sparse, Bare (drums, bass and one sound) |
 | Rhythm | Any, Straight, Twitchy (off the beat and back on), Waltz (a three-count against the four) |
 | Changes | Any, One loop (Instrumental on, no Lyrics), Sections (a song form in Lyrics tags), Switch (a second beat halfway) |
-| Splice | Any, None, Always: one strand from outside hip hop (distorted guitar stabs, a live pop punk kit, big strings) |
+| Splice | Any, None, Always: one strand from outside hip hop (raw guitar stabs, a live pop punk kit, big strings) |
+| Anthem | Now and then, Never, Always (always full; no guitar splice) |
 
-**More** has Anthem, sampled voices as instruments, the Suno model, and **Copy everything for Claude**.
+**More** has sampled voices as instruments, the Suno model, and **Copy everything for Claude**.
 
 Two buttons on the beat make a fair test: **Same beat as one loop / with sections** and **Same beat on the other model** roll the same seed with one thing changed. Make both and the difference you hear is that one thing.
 

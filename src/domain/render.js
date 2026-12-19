@@ -30,9 +30,11 @@ function renderStyle(recipe) {
   return joinDecisions([
     p.scene.text,
     `${recipe.bpm} BPM${recipe.halfTime ? ' half-time' : ''}`,
+    // How the drums leave the grid comes straight after the tempo: the head of the field carries
+    // the most weight, and syncopation is the first thing the owner listens for.
+    p.timing && p.timing.text,
     p.tempo.text,
     p.nod.text,
-    p.timing && p.timing.text,
     p.colour && withTonic(p.colour.text, recipe.tonic),
     p.mood.text,
     p.anthem && p.anthem.text,

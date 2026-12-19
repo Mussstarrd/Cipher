@@ -114,6 +114,8 @@
   .step .do { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; font-size: 0.9rem; }
   .step[data-done="true"] .num { background: var(--good); border-color: var(--good); color: var(--good-ink); }
   .step[data-next="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .step.sliders { cursor: default; border-style: dashed; }
+  .step.sliders .name b { font-family: var(--mono); font-weight: 500; }
   .info { background: var(--well); border: 1px dashed var(--line); border-radius: 8px; padding: 8px 12px; font-size: 0.92rem; }
 
   details { border-top: 1px solid var(--line); padding-top: 4px; }
@@ -222,14 +224,14 @@
     <p class="warn" id="qa" hidden></p>
 
     <div>
-      <p class="label">Set in Suno</p>
+      <p class="label">First, at the top of Suno</p>
       <p id="settings-same" hidden></p>
       <ul id="settings"></ul>
       <button type="button" class="linkish" id="all-settings" aria-expanded="false">Show every setting</button>
     </div>
 
     <div>
-      <p class="label">Then paste, top to bottom</p>
+      <p class="label">Then paste, top to bottom, and set the sliders last</p>
       <p class="info" id="loop-info" hidden>No Lyrics on this one. With Instrumental on, Suno hides the Lyrics box, and the beat runs as one loop.</p>
       <ol id="steps" style="margin-top:6px"></ol>
     </div>
@@ -260,6 +262,7 @@
     <div class="dial"><p class="label" id="l-rhythm">Rhythm</p><div class="seg" id="d-rhythm" role="group" aria-labelledby="l-rhythm"></div><p class="dial-note" id="n-rhythm"></p></div>
     <div class="dial"><p class="label" id="l-changes">Changes</p><div class="seg" id="d-changes" role="group" aria-labelledby="l-changes"></div><p class="dial-note" id="n-changes"></p></div>
     <div class="dial"><p class="label" id="l-splice">Splice: a strand from outside hip hop</p><div class="seg three" id="d-splice" role="group" aria-labelledby="l-splice"></div><p class="dial-note" id="n-splice"></p></div>
+    <div class="dial"><p class="label" id="l-anthem">Anthem: full and huge from the first bar</p><div class="seg three" id="d-anthem" role="group" aria-labelledby="l-anthem"></div><p class="dial-note" id="n-anthem"></p></div>
   </section>
 
   <section id="made" aria-labelledby="made-h">
@@ -300,7 +303,6 @@
   <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="more-h">
     <div class="sheet-head"><h2 id="more-h">More</h2><button type="button" class="btn plain" data-close>Close</button></div>
     <div>
-      <label class="toggle"><span><b>Anthem</b><br><span class="small muted">Huge the moment it comes on. Opens on the hook.</span></span><input type="checkbox" id="anthem"></label>
       <label class="toggle"><span><b>Sampled voices as instruments</b><br><span class="small muted">A chopped vocal or a choir may be the hook. Off keeps every voice out.</span></span><input type="checkbox" id="vocal-chops"></label>
     </div>
     <div>
@@ -1106,7 +1108,7 @@ const SOUNDS = [
     // on this pad that is nearly always the guitar hits the owner asked for; never the piano.
     bareShare: 0.3,
     spliceShare: 0.5,
-    bias: { splice: { 'guitar-stabs': 5, 'bass-guitar-stabs': 5, 'cabaret-keys': 0, 'luxury-strings': 0.5 } },
+    bias: { splice: { 'guitar-stabs': 5, 'muted-stabs': 4, 'guitar-chops': 4, 'cabaret-keys': 0, 'luxury-strings': 0.5 } },
     exclude: ['piano', 'bells'],
     sliders: { weirdness: 65, styleInfluence: 75 },
   },
@@ -1216,7 +1218,7 @@ const SOUNDS = [
     tags: ['bass-lead'],
     bias: {
       rhythm: { straight: 0, twitchy: 2.5 },
-      splice: { 'guitar-stabs': 5, 'bass-guitar-stabs': 5, 'punk-kit': 2, 'pop-punk-stabs': 0, 'southern-slide': 0, 'psych-lead': 0, 'fuzz-stabs': 0, 'cabaret-keys': 0, 'luxury-strings': 0, 'choir-shout': 0 },
+      splice: { 'guitar-stabs': 5, 'muted-stabs': 5, 'guitar-chops': 0, 'punk-kit': 2, 'pop-punk-stabs': 0, 'southern-slide': 0, 'psych-lead': 0, 'fuzz-stabs': 0, 'cabaret-keys': 0, 'luxury-strings': 0, 'choir-shout': 0 },
       timing: { 'drag-snap': 3, 'lean-catch': 3, 'third-early': 2, 'kick-early': 0, 'twitch-kick': 0 },
       snare: { twitch: 2, 'military-twitch': 1.5, 'dry-clap': 1.5 },
       feel: { 'kick-skips': 0, 'stutter-step': 0, 'kick-pairs': 0, 'hook-between': 2, 'empty-strong-beat': 2, 'late-808': 1.5 },
@@ -1574,9 +1576,9 @@ const TIMINGS = [
  * off with `bias.rhythm` (Twitch is never straight).
  */
 const RHYTHMS = [
-  { id: 'straight', text: 'straight: plain drums on the grid', weight: 0.4, cue: 'steady drums' },
-  { id: 'twitchy', text: 'twitchy: drums that leave the grid and come back', weight: 0.42, cue: 'off-kilter drums' },
-  { id: 'waltz', text: 'waltz: a count of three against the four', weight: 0.18, cue: 'three-count drums' },
+  { id: 'straight', text: 'straight: plain drums on the grid', weight: 0.15, cue: 'steady drums' },
+  { id: 'twitchy', text: 'twitchy: drums that leave the grid and come back', weight: 0.6, cue: 'off-kilter drums' },
+  { id: 'waltz', text: 'waltz: a count of three against the four', weight: 0.25, cue: 'three-count drums' },
 ];
 /** What a waltz roll leans toward in the shared pools. */
 const WALTZ_BIAS = { perc: { threes: 5 }, feel: { 'threes-over-four': 5 } };
@@ -1776,13 +1778,19 @@ const STRUCTURES = [
 const SPLICE_SHARE = 0.25;
 const SPLICE_FAMILIES = ['rock', 'pop', 'funk', 'jazz', 'score'];
 const SPLICES = [
-  { id: 'guitar-stabs', text: 'sparse distorted guitar stabs that hit at random and choke dead', weight: 1.5 },
-  { id: 'bass-guitar-stabs', text: 'occasional distorted guitar stabs doubled by a low bass stab' },
-  { id: 'pop-punk-stabs', text: 'loud pop punk guitar stabs slamming in under the hook' },
-  { id: 'punk-kit', text: 'the drums played on a live pop punk kit' },
-  { id: 'southern-slide', text: 'a southern rock slide guitar lick answering the hook' },
-  { id: 'psych-lead', text: 'a weeping psychedelic guitar line drenched in echo far behind' },
-  { id: 'fuzz-stabs', text: 'fuzzy power pop guitar stabs on the hook' },
+  // The owner heard the first guitar splice as "very Power Ranger" (2026-12-19): it was "distorted
+  // guitar stabs" on an anthem. "Distorted guitar" sits beside rock, metal, punk or anthem words in
+  // 47 of 51 hip hop style texts; "raw electric guitar stabs", "muted guitar stabs" and "sampled
+  // guitar chops" are how hip hop prompts write a guitar (research/14 section 3, addendum). So: no
+  // "distorted", nothing loud or slamming, and no guitar on an anthem.
+  { id: 'guitar-stabs', text: 'raw electric guitar stabs that cut in at random and choke dead', weight: 1.5, avoidWith: ['anthem'] },
+  { id: 'muted-stabs', text: 'muted guitar stabs with dead air after each one', avoidWith: ['anthem'] },
+  { id: 'guitar-chops', text: 'crunchy sampled guitar chops that cut in and choke dead', avoidWith: ['anthem'] },
+  { id: 'pop-punk-stabs', text: 'pop punk guitar stabs chopped up under the hook', weight: 0.5, avoidWith: ['anthem'] },
+  { id: 'punk-kit', text: 'the drums played on a live pop punk kit', avoidWith: ['anthem'] },
+  { id: 'southern-slide', text: 'a southern rock slide guitar lick answering the hook', avoidWith: ['anthem'] },
+  { id: 'psych-lead', text: 'a weeping psychedelic guitar line drenched in echo far behind', avoidWith: ['anthem'] },
+  { id: 'fuzz-stabs', text: 'fuzzy power pop guitar stabs on the hook', weight: 0.5, avoidWith: ['anthem'] },
   { id: 'cabaret-keys', text: 'theatrical cabaret piano stabs and pizzicato strings' },
   { id: 'luxury-strings', text: 'huge luxurious orchestral strings behind the hook' },
   // No "gospel": church feel is on the owner's never-list, and choirs are on the loved one.
@@ -1884,9 +1892,11 @@ function renderStyle(recipe) {
   return joinDecisions([
     p.scene.text,
     `${recipe.bpm} BPM${recipe.halfTime ? ' half-time' : ''}`,
+    // How the drums leave the grid comes straight after the tempo: the head of the field carries
+    // the most weight, and syncopation is the first thing the owner listens for.
+    p.timing && p.timing.text,
     p.tempo.text,
     p.nod.text,
-    p.timing && p.timing.text,
     p.colour && withTonic(p.colour.text, recipe.tonic),
     p.mood.text,
     p.anthem && p.anthem.text,
@@ -2369,6 +2379,7 @@ window.SunoForge = load('src/index.js');
     rhythm: [['any', 'Any'], ['straight', 'Straight'], ['twitchy', 'Twitchy'], ['waltz', 'Waltz']],
     changes: [['any', 'Any'], ['loop', 'One loop'], ['sections', 'Sections'], ['switch', 'Switch']],
     splice: [['any', 'Any'], ['off', 'None'], ['on', 'Always']],
+    anthem: [['any', 'Now and then'], ['off', 'Never'], ['on', 'Always']],
     model: [['auto', 'Auto'], ['default', Forge.SUNO.models.default], ['wild', Forge.SUNO.models.wild]],
   };
   const DIAL_NOTES = {
@@ -2376,6 +2387,7 @@ window.SunoForge = load('src/index.js');
     rhythm: { any: 'Any of the three.', straight: 'Plain drums that sit on the beat.', twitchy: 'Off the beat and back on.', waltz: 'A three-count against the four.' },
     changes: { any: 'Half of them one loop.', loop: 'One loop start to end. Nothing is told to change, so nothing has to be bridged.', sections: 'A song form: intro, verses, hooks.', switch: 'A second, slower beat halfway.' },
     splice: { any: 'About one beat in four.', off: 'Hip hop only.', on: 'Every beat gets one: guitar stabs, a punk kit, big strings.' },
+    anthem: { any: 'A few beats in ten on the pads that carry one.', off: 'No anthems.', on: 'Every beat is full and big. Space and emptiness are off while this is on.' },
   };
   /** The reasons worth a tap, in the owner's words; the ids are the generator's. */
   const QUICK_REASONS = [['fills', 'Fills or scratches'], ['vocals', 'Voices'], ['angry', 'Too dark'], ['high', 'Too high'], ['busy', 'Too busy'], ['nonod', 'No head nod'], ['rock', 'Went rock'], ['short', 'Too short'], ['generic', 'Heard it before']];
@@ -2385,7 +2397,7 @@ window.SunoForge = load('src/index.js');
     asked: null,        // the options it was rolled with: lets the same beat be rolled again in another form
     rolledAt: '',
     done: [],           // fields of this beat already copied
-    dials: { sound: 'any', space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: false, vocalChops: true, model: 'auto' },
+    dials: { sound: 'any', space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: 'any', vocalChops: true, model: 'auto' },
     draft: '',
     showAll: false,
     madeShown: MADE_PAGE,
@@ -2484,7 +2496,7 @@ window.SunoForge = load('src/index.js');
     if (['straight', 'twitchy', 'waltz'].includes(raw.rhythm)) asked.rhythm = raw.rhythm;
     if (['loop', 'sections', 'switch'].includes(raw.changes)) asked.changes = raw.changes;
     if (typeof raw.splice === 'boolean') asked.splice = raw.splice;
-    if (raw.anthem === true) asked.anthem = true;
+    if (typeof raw.anthem === 'boolean') asked.anthem = raw.anthem;
     if (['default', 'wild'].includes(raw.model)) asked.model = raw.model;
     return asked;
   }
@@ -2690,16 +2702,15 @@ window.SunoForge = load('src/index.js');
 
   const fieldsOf = (block) => (block.settings.instrumental || !block.lyrics ? ['style', 'exclude'] : ['lyrics', 'style', 'exclude']);
   const nextField = () => fieldsOf(state.block).find((f) => !state.done.includes(f)) || '';
-  const saveSession = () => writeJson(SESSION_KEY, { block: state.block, asked: state.asked, rolledAt: state.rolledAt, done: state.done, dials: state.dials, draft: state.draft });
+  const saveSession = () => writeJson(SESSION_KEY, { dialsV: 2, block: state.block, asked: state.asked, rolledAt: state.rolledAt, done: state.done, dials: state.dials, draft: state.draft });
 
   function settingsOf(block) {
     const s = block.settings;
-    return [
-      ['mode', 'Mode', s.mode], ['model', 'Model', s.model], ['instrumental', 'Instrumental', s.instrumental ? 'On' : 'Off'],
-      ['weirdness', 'Weirdness', String(block.sliders.weirdness)], ['styleInfluence', 'Style Influence', String(block.sliders.styleInfluence)],
-      ['variety', 'Variety', s.variety], ['maxMode', 'Max Mode', s.maxMode ? 'On' : 'Off'], ['duration', 'Duration', s.duration],
-    ];
+    return [['mode', 'Mode', s.mode], ['model', 'Model', s.model], ['instrumental', 'Instrumental', s.instrumental ? 'On' : 'Off'], ['maxMode', 'Max Mode', s.maxMode ? 'On' : 'Off'], ['duration', 'Duration', s.duration]];
   }
+  /** Suno has the sliders under Exclude Styles, so the page says them there: last, after the pasting. */
+  const slidersOf = (block) => [['Weirdness', String(block.sliders.weirdness)], ['Style Influence', String(block.sliders.styleInfluence)], ['Variety', block.settings.variety]];
+  const slidersText = (block) => slidersOf(block).map(([name, value]) => name + ' ' + value).join(', ');
   /** The beat copied before this one: what Suno's form was last set to. */
   function previousBlock() {
     const others = live('rolls').filter((r) => r.id !== state.block.id).sort((a, b) => (a.at < b.at ? 1 : -1));
@@ -2743,7 +2754,12 @@ window.SunoForge = load('src/index.js');
         el('span', { class: 'name' }, [FIELD_NAME[field], ...(same ? [el('span', { class: 'sub', text: 'Same as your last beat' })] : [])]),
         el('span', { class: 'do', text: done ? 'Copy again' : 'Copy' }),
       ])]);
-    }));
+    }), el('li', {}, [el('div', { class: 'step sliders' }, [
+      el('span', { class: 'num', text: String(fields.length + 1) }),
+      el('span', { class: 'name' }, ['Sliders, right under Exclude', el('span', { class: 'sub' }, slidersOf(b).flatMap(([name, value], index) => [(index ? '  /  ' : '') + name + ' ', el('b', { text: value })])),
+        ...(before && slidersText(before) === slidersText(b) ? [el('span', { class: 'sub', text: 'Same as your last beat' })] : [])]),
+      el('span', { class: 'do', text: 'Set' }),
+    ])]));
     $('field-lyrics').hidden = !b.lyrics;
     for (const field of ['lyrics', 'style', 'exclude']) $(field).textContent = b[field];
     $('suno-link').href = 'https://suno.com/create?style=' + encodeURIComponent(b.style);
@@ -2758,8 +2774,9 @@ window.SunoForge = load('src/index.js');
   function renderBar() {
     const fields = fieldsOf(state.block);
     const next = nextField();
-    $('copy-label').textContent = next ? 'Copy ' + FIELD_NAME[next] : 'All copied';
-    $('copy-sub').textContent = next ? (fields.indexOf(next) + 1) + ' of ' + fields.length : 'tap to start over';
+    // When the last field is copied the thumb is on this button, so it is where the sliders are said.
+    $('copy-label').textContent = next ? 'Copy ' + FIELD_NAME[next] : 'Weirdness ' + state.block.sliders.weirdness;
+    $('copy-sub').textContent = next ? (fields.indexOf(next) + 1) + ' of ' + fields.length : 'Style Influence ' + state.block.sliders.styleInfluence;
   }
   function flashScreen() {
     $('lcd').dataset.fresh = 'true';
@@ -2772,7 +2789,7 @@ window.SunoForge = load('src/index.js');
     if (dials.rhythm !== 'any') asked.rhythm = dials.rhythm;
     if (dials.changes !== 'any') asked.changes = dials.changes;
     if (dials.splice !== 'any') asked.splice = dials.splice === 'on';
-    if (dials.anthem) asked.anthem = true;
+    if (dials.anthem !== 'any') asked.anthem = dials.anthem === 'on';
     if (dials.model !== 'auto') asked.model = dials.model;
     return asked;
   }
@@ -2813,9 +2830,13 @@ window.SunoForge = load('src/index.js');
     put('rolls', { id: b.id, at: now(), rolledAt: state.rolledAt, asked: state.asked, block: b, synced: false });
     renderMade();
   }
+  let copying = false;
   async function copyField(field) {
+    if (copying) return; // a second tap while the clipboard is still answering would copy the same field twice
+    copying = true;
     const b = state.block;
-    const copied = await copyText(b[field]);
+    let copied = false;
+    try { copied = await copyText(b[field]); } finally { copying = false; }
     if (!copied) {
       $('prompt').open = true;
       selectNode($(field));
@@ -2828,7 +2849,7 @@ window.SunoForge = load('src/index.js');
     renderTake();
     if (copied) {
       const next = nextField();
-      say(FIELD_NAME[field] + ' copied. Paste it in Suno' + (next ? ', then come back for ' + FIELD_NAME[next] + '.' : ' and hit Create. Come back and say what you heard.'));
+      say(FIELD_NAME[field] + ' copied. Paste it in Suno' + (next ? ', then come back for ' + FIELD_NAME[next] + '.' : '. The sliders sit right under it: ' + slidersText(b) + '. Then Create.'));
     }
   }
 
@@ -2839,25 +2860,26 @@ window.SunoForge = load('src/index.js');
     for (const chip of $('sounds').children) chip.setAttribute('aria-pressed', String(chip.dataset.value === d.sound));
     const sound = Forge.SOUNDS.find((s) => s.id === d.sound);
     $('sound-note').textContent = sound ? sound.tagline : 'Any of the ' + Forge.SOUNDS.length + '.';
-    for (const [dial, key] of [['space', 'space'], ['rhythm', 'rhythm'], ['changes', 'changes'], ['splice', 'splice'], ['model', 'model']]) {
+    const anthemOn = d.anthem === 'on';
+    for (const [dial, key] of [['space', 'space'], ['rhythm', 'rhythm'], ['changes', 'changes'], ['splice', 'splice'], ['anthem', 'anthem'], ['model', 'model']]) {
       for (const button of $('d-' + dial).children) {
-        const blocked = d.anthem && ((dial === 'space' && button.dataset.value !== 'any' && button.dataset.value !== 'full') || (dial === 'changes' && button.dataset.value === 'switch'));
+        const blocked = anthemOn && ((dial === 'space' && button.dataset.value !== 'any' && button.dataset.value !== 'full') || (dial === 'changes' && button.dataset.value === 'switch'));
         button.disabled = blocked;
         button.setAttribute('aria-pressed', String(button.dataset.value === d[key]));
       }
       if ($('n-' + dial)) $('n-' + dial).textContent = DIAL_NOTES[dial][d[key]];
     }
-    if (d.anthem) {
-      $('n-space').textContent = 'Anthem is on (More): an anthem is always full.';
-      if (d.changes === 'any' || d.changes === 'switch') $('n-changes').textContent = 'Anthem is on (More): an anthem never switches beats.';
+    if (anthemOn) {
+      $('n-space').textContent = 'Anthem is set to Always below: an anthem is always full.';
+      if (d.changes === 'any' || d.changes === 'switch') $('n-changes').textContent = 'Anthem is set to Always below: an anthem never switches beats.';
+      if (d.splice !== 'off') $('n-splice').textContent = 'An anthem takes no guitar or punk splice: strings or a choir only.';
     }
     if (d.sound === 'twitch' && d.rhythm === 'any') $('n-rhythm').textContent = 'Twitch is never straight unless you ask.';
-    $('anthem').checked = d.anthem;
     $('vocal-chops').checked = d.vocalChops;
   }
   function setDial(key, value) {
     state.dials[key] = value;
-    if (state.dials.anthem) {
+    if (state.dials.anthem === 'on') {
       if (state.dials.space !== 'any' && state.dials.space !== 'full') state.dials.space = 'any';
       if (state.dials.changes === 'switch') state.dials.changes = 'any';
     }
@@ -2989,7 +3011,7 @@ window.SunoForge = load('src/index.js');
   function wire() {
     $('new-beat').addEventListener('click', newBeat);
     $('copy-next').addEventListener('click', () => {
-      if (!nextField()) { state.done = []; saveSession(); renderTake(); say('From the top: ' + FIELD_NAME[nextField()] + ' first.'); return; }
+      if (!nextField()) { state.done = []; saveSession(); renderTake(); say('Copying again from the top: ' + FIELD_NAME[nextField()] + ' first.'); return; }
       copyField(nextField());
     });
     $('steps').addEventListener('click', (event) => {
@@ -3012,13 +3034,12 @@ window.SunoForge = load('src/index.js');
       const chip = event.target.closest('.chip');
       if (chip) setDial('sound', chip.dataset.value);
     });
-    for (const dial of ['space', 'rhythm', 'changes', 'splice', 'model']) {
+    for (const dial of ['space', 'rhythm', 'changes', 'splice', 'anthem', 'model']) {
       $('d-' + dial).addEventListener('click', (event) => {
         const button = event.target.closest('button');
         if (button && !button.disabled) setDial(dial, button.dataset.value);
       });
     }
-    $('anthem').addEventListener('change', (event) => setDial('anthem', event.target.checked));
     $('vocal-chops').addEventListener('change', (event) => setDial('vocalChops', event.target.checked));
 
     $('go-made').addEventListener('click', () => $('made').scrollIntoView({ block: 'start' }));
@@ -3100,14 +3121,17 @@ window.SunoForge = load('src/index.js');
   const session = readJson(SESSION_KEY, null);
   const oldPrefs = readJson(OLD_PREFS_KEY, null);
   const savedDials = (session && typeof session === 'object' && session.dials) || oldPrefs || {};
+  // Anthem used to be a switch tucked away in More, and it carried over from the old page: a beat
+  // that is always full, with nothing on the screen saying why. It starts again at "now and then".
+  const anthemKept = !!(session && typeof session === 'object' && session.dialsV === 2);
   if (savedDials && typeof savedDials === 'object') {
     const d = state.dials;
     const ids = ['any'].concat(Forge.SOUNDS.map((s) => s.id));
     d.sound = oneOf(savedDials.sound, ids, 'any');
     for (const key of ['space', 'rhythm', 'changes', 'splice', 'model']) d[key] = oneOf(savedDials[key], DIALS[key].map(([id]) => id), d[key]);
-    d.anthem = savedDials.anthem === true;
+    d.anthem = anthemKept ? oneOf(savedDials.anthem, ['any', 'off', 'on'], 'any') : 'any';
     d.vocalChops = savedDials.vocalChops !== false;
-    if (d.anthem) { if (d.space !== 'any' && d.space !== 'full') d.space = 'any'; if (d.changes === 'switch') d.changes = 'any'; }
+    if (d.anthem === 'on') { if (d.space !== 'any' && d.space !== 'full') d.space = 'any'; if (d.changes === 'switch') d.changes = 'any'; }
   }
   wire();
   renderDials();

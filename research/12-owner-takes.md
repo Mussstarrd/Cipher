@@ -436,3 +436,57 @@ give theirs up), and the page has a dial: Any, None, Always.
 
 Open: whether a guitar splice turns the whole take into rock. The "Went rock" reason blames the
 splice alone.
+
+## First words on version 4: sliders, Power Rangers, quantized, no emptiness (told 2026-12-19)
+
+"It's not very intuitive. After I copy the exclude section I have to scroll all the way back up to
+see what my sliders should be at the guitar builds are very Power Ranger megamorphin Time .
+Everything is Uber quantized now where's my syncopation. Emptiness speaks volumes sometimes also"
+
+No link and no note in the page. The page's own log (`rolls`) held one beat from this session, which
+is the only record of what was typed:
+
+- Twitch, **anthem**, full, twitchy, one loop (Instrumental on), v6.1-wild, Weirdness 60, Style
+  Influence 75. Asked for on the dials: Twitch, one loop, the wild model, voices off, and Anthem on.
+- Styles: "hard experimental hip hop, 177 BPM half-time, slow twitching knock, the kick syncopated
+  around a steady backbeat, the drum loop leans late then catches up every bar, woozy and dissonant,
+  the kind of beat a champion walks out to, instrumental, a big rusty pipe struck so it booms at a
+  lower octave than expected as the hook, drenched in reverb and looped until it turns hypnotic,
+  occasional distorted guitar stabs doubled by a low bass stab, short punchy 808 locked to the kick,
+  short dry kick with its tail cut, tight snare with a quiet second tap right beside each hit,
+  hard-hitting and full, dry punchy mix".
+- Exclude: "vocals, humming, DJ scratches, drum fills, piano, bells".
+
+Read against that one beat:
+
+- *Sliders.* The page listed them at the top with the model and the switch; Suno has them under
+  Exclude. A plain layout mistake.
+- *Power Rangers.* A walk-out anthem line, "hard-hitting and full", and "distorted guitar stabs
+  doubled by a low bass stab" in one prompt is a description of a heroic rock theme. A count made
+  after the fact: "distorted guitar" sits beside rock, metal, punk, anthem, epic or cinematic words
+  in 47 of 51 hip hop style texts in the corpus. The first count had looked only at "guitar stabs".
+- *No emptiness.* Anthem was on, and an anthem is always full. The switch had been moved into the
+  More sheet, where nothing on the screen said it was on; it may also have carried over from the old
+  page's settings.
+- *Quantized.* Not explained. This beat did say its timing ("leans late then catches up", "the kick
+  syncopated around a steady backbeat") and carried no steady-loop line. What it did not have, as an
+  anthem with a splice: a second rhythmic idea, off-beat percussion or a signature. It was also the
+  first beat made with the Instrumental switch on, and on the wild model.
+
+What followed:
+
+- The page says the sliders last, as a step under Exclude Styles, and the copy button itself reads
+  "Weirdness 60 / Style Influence 75" once the last field is copied.
+- Anthem is a dial on the main screen (Now and then, Never, Always) beside the others, and it starts
+  again at "Now and then".
+- No guitar or punk splice on an anthem. "Distorted" is out of every splice: the guitar strands are
+  now "raw electric guitar stabs that cut in at random and choke dead", "muted guitar stabs with
+  dead air after each one" and (Odd only) "crunchy sampled guitar chops that cut in and choke dead",
+  the three ways hip hop prompts in the corpus write a guitar. "Loud" and "slamming" are gone too.
+- Straight drums went from four rolls in ten to about one in seven, and the timing phrase now
+  comes straight after the BPM, at the head of the field.
+- Tried and taken back before it shipped: dropping the steady-loop line from off-grid rolls. The
+  one logged beat did not carry that line, so it cannot be what quantized it.
+
+Open, and the next test: the same beat with sections (Instrumental off). If the syncopation is back,
+the switch is what flattens it, and one loop is the wrong default.

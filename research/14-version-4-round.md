@@ -219,6 +219,28 @@ mttkllr field guide). No test was found of whether a shorter prompt gives a spar
 | p | https://github.com/regiellis/suno-songwriter-agent-skill (2026-12-13, read) |
 | q | https://github.com/dirtyurch-pixel/Style-Prompt-Forge (2026-10-27, read); https://github.com/bitwize-music-studio/claude-ai-music-skills (2026-12-14, read) |
 
+### Addendum, same day: "distorted guitar" is a rock phrase
+
+Counted after the owner heard the first guitar splice as a heroic rock theme (research/12). Measured
+here, on the `tags` text of the 2,900 corpus entries that name hip hop, trap, rap, boom bap, drill
+or phonk. "Rock company" means the same text also says rock, metal, punk, grunge, anthem, epic or
+cinematic.
+
+| Phrase | Texts | With rock company |
+|---|---|---|
+| distorted guitar | 51 | 47 (92%) |
+| guitar stab(s), any wording | 33 | 15 (45%) |
+| muted guitar | 22 | 12 (55%) |
+| guitar lick | 34 | 12 (35%) |
+| guitar loop | 34 | 13 (38%) |
+| guitar chop(s), chopped guitar | 13 | 2 (15%) |
+| guitar sample, sampled guitar | 6 | 0 |
+
+The first count looked at "guitar stabs" and passed "distorted guitar stabs" on three examples. The
+word that carries the rock is "distorted". The guitar wordings found in texts that stay hip hop:
+"raw electric guitar stabs cut through sparse verses", "muted guitar stabs", "crunchy sampled guitar
+stabs", "sampled guitar chops". Small numbers throughout; a lead, not a result.
+
 ## 4. The page
 
 Audited against `app/index.html` at commit 4303c55 in Playwright Chromium at 400 x 900 with touch

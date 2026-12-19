@@ -37,6 +37,10 @@ test('the published page is a fragment and the standalone page is a document', (
   const source = fs.readFileSync(path.join(ROOT, 'app/src/page.html'), 'utf8');
   for (const needle of ["ratings: {", "rolls: {", "notes: {", 'id="d-space"', 'id="d-rhythm"', 'id="d-changes"', 'id="d-splice"', 'SUNO-FORGE-RATINGS']) assert.ok(source.includes(needle), needle);
   assert.doesNotMatch(source, /auto_generate|api\.suno|cookie/i);
+  // The sliders are said last, where Suno has them, and no dial that changes the beat hides in More.
+  for (const needle of ['id="d-anthem"', 'Sliders, right under Exclude']) assert.ok(source.includes(needle), needle);
+  assert.ok(source.indexOf('id="d-anthem"') < source.indexOf('id="sheet-more"'), 'Anthem sits with the dials');
+  assert.doesNotMatch(source, /type="checkbox" id="anthem"/);
 });
 
 test('the CLI rolls reproducibly, lists sounds and reports ratings', () => {

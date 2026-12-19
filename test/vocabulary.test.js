@@ -260,3 +260,13 @@ test('sliders are one fixed pair per sound, in round numbers', () => {
     assert.equal(styleInfluence, 75, sound.id);
   }
 });
+
+test('a guitar splice is written the way hip hop prompts write a guitar, and stays off anthems', () => {
+  const { SPLICES } = require('../src/data/shared');
+  for (const splice of SPLICES) {
+    // The owner (2026-12-19): "the guitar builds are very Power Ranger". "Distorted guitar" keeps rock company
+    // in 47 of 51 hip hop style texts (research/14 section 3, addendum); the never-list has church feel on it.
+    assert.doesNotMatch(splice.text, /distort|loud|slamm|huge guitar|power chord|riff|chug|solo|gospel|church/i, splice.id);
+    if (/guitar|punk|rock/.test(splice.text)) assert.ok((splice.avoidWith || []).includes('anthem'), `${splice.id} may land on an anthem`);
+  }
+});

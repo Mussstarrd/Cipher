@@ -264,9 +264,9 @@ const TIMINGS = [
  * off with `bias.rhythm` (Twitch is never straight).
  */
 const RHYTHMS = [
-  { id: 'straight', text: 'straight: plain drums on the grid', weight: 0.4, cue: 'steady drums' },
-  { id: 'twitchy', text: 'twitchy: drums that leave the grid and come back', weight: 0.42, cue: 'off-kilter drums' },
-  { id: 'waltz', text: 'waltz: a count of three against the four', weight: 0.18, cue: 'three-count drums' },
+  { id: 'straight', text: 'straight: plain drums on the grid', weight: 0.15, cue: 'steady drums' },
+  { id: 'twitchy', text: 'twitchy: drums that leave the grid and come back', weight: 0.6, cue: 'off-kilter drums' },
+  { id: 'waltz', text: 'waltz: a count of three against the four', weight: 0.25, cue: 'three-count drums' },
 ];
 /** What a waltz roll leans toward in the shared pools. */
 const WALTZ_BIAS = { perc: { threes: 5 }, feel: { 'threes-over-four': 5 } };
@@ -466,13 +466,19 @@ const STRUCTURES = [
 const SPLICE_SHARE = 0.25;
 const SPLICE_FAMILIES = ['rock', 'pop', 'funk', 'jazz', 'score'];
 const SPLICES = [
-  { id: 'guitar-stabs', text: 'sparse distorted guitar stabs that hit at random and choke dead', weight: 1.5 },
-  { id: 'bass-guitar-stabs', text: 'occasional distorted guitar stabs doubled by a low bass stab' },
-  { id: 'pop-punk-stabs', text: 'loud pop punk guitar stabs slamming in under the hook' },
-  { id: 'punk-kit', text: 'the drums played on a live pop punk kit' },
-  { id: 'southern-slide', text: 'a southern rock slide guitar lick answering the hook' },
-  { id: 'psych-lead', text: 'a weeping psychedelic guitar line drenched in echo far behind' },
-  { id: 'fuzz-stabs', text: 'fuzzy power pop guitar stabs on the hook' },
+  // The owner heard the first guitar splice as "very Power Ranger" (2026-12-19): it was "distorted
+  // guitar stabs" on an anthem. "Distorted guitar" sits beside rock, metal, punk or anthem words in
+  // 47 of 51 hip hop style texts; "raw electric guitar stabs", "muted guitar stabs" and "sampled
+  // guitar chops" are how hip hop prompts write a guitar (research/14 section 3, addendum). So: no
+  // "distorted", nothing loud or slamming, and no guitar on an anthem.
+  { id: 'guitar-stabs', text: 'raw electric guitar stabs that cut in at random and choke dead', weight: 1.5, avoidWith: ['anthem'] },
+  { id: 'muted-stabs', text: 'muted guitar stabs with dead air after each one', avoidWith: ['anthem'] },
+  { id: 'guitar-chops', text: 'crunchy sampled guitar chops that cut in and choke dead', avoidWith: ['anthem'] },
+  { id: 'pop-punk-stabs', text: 'pop punk guitar stabs chopped up under the hook', weight: 0.5, avoidWith: ['anthem'] },
+  { id: 'punk-kit', text: 'the drums played on a live pop punk kit', avoidWith: ['anthem'] },
+  { id: 'southern-slide', text: 'a southern rock slide guitar lick answering the hook', avoidWith: ['anthem'] },
+  { id: 'psych-lead', text: 'a weeping psychedelic guitar line drenched in echo far behind', avoidWith: ['anthem'] },
+  { id: 'fuzz-stabs', text: 'fuzzy power pop guitar stabs on the hook', weight: 0.5, avoidWith: ['anthem'] },
   { id: 'cabaret-keys', text: 'theatrical cabaret piano stabs and pizzicato strings' },
   { id: 'luxury-strings', text: 'huge luxurious orchestral strings behind the hook' },
   // No "gospel": church feel is on the owner's never-list, and choirs are on the loved one.
