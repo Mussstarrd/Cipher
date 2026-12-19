@@ -1,0 +1,98 @@
+# Where things stand
+
+The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever changes the project
+updates this file in the same commit, so the last commit on the branch is always a place to pick
+up from.
+
+**Last updated:** 2026-12-19, after the owner's first feedback on version 4.
+
+## Pick up in five minutes
+
+1. Branch `claude/suno-forge-toolkit-rmhoj7`. Never another branch, never a pull request unless the
+   owner asks for one.
+2. `npm test` (74 tests, all passing at this checkpoint) and `node scripts/build.js --check`.
+3. Read what the owner has done since: the page's three collections with the `ArtifactData` tool
+   (`notes`, `rolls`, `ratings` on the published page, see `CLAUDE.md`). `rolls` is the record of
+   what was actually typed into Suno; it explained the last complaint in one read.
+4. Read the last two entries of `research/12-owner-takes.md`: the owner's latest words, verbatim,
+   and what was changed for them.
+5. Then the "Next" list below.
+
+## The state of the thing
+
+- **Generator**: version 4. Seven sounds; levers `density` (full, sparse, bare), `rhythm`
+  (straight about 15%, twitchy, waltz), `form` (one loop about half, sections, beat switch),
+  `splice` (a strand from outside hip hop), anthem, model. One seed is the same Styles in loop and
+  sections form.
+- **Page**: the published page is at the same build as the branch head (page version 38). The beat
+  first, the top-of-form settings, a copy bar that walks Lyrics, Styles, Exclude, then the sliders
+  as the last step. Dials under it: Sound, Space, Rhythm, Changes, Splice, Anthem. Every copied beat
+  logs itself to `rolls`; verdicts go to `ratings`, free-text notes to `notes`.
+- **Evidence so far**: eleven ratings, all from version 3 (seven Bangers: five Triumph, one Dark,
+  one Radio). One version 4 beat logged, none rated. Nothing has ever been heard by us.
+
+## What the owner said last (2026-12-19) and what was done
+
+| Their words | Cause found | Change |
+|---|---|---|
+| "After I copy the exclude section I have to scroll all the way back up to see what my sliders should be" | The page listed the sliders at the top; Suno has them under Exclude | Sliders are the last step, and the copy button reads them after the last copy |
+| "the guitar builds are very Power Ranger" | The logged beat was an anthem with "distorted guitar stabs"; "distorted guitar" is a rock phrase in 47 of 51 hip hop texts | Guitar strands reworded (raw electric stabs, muted stabs, sampled chops); no guitar or punk splice on an anthem |
+| "Everything is Uber quantized now where's my syncopation" | **Not found.** The logged beat did state its timing | Straight drums 40% to about 15%; the timing phrase moved to straight after the BPM |
+| "Emptiness speaks volumes sometimes" | Anthem was on (always full) and hidden in the More sheet | Anthem is a dial on the main screen and was reset to "Now and then" |
+
+## Next, in order
+
+1. **Wait for the owner's ear.** The open test is the same beat as one loop and with sections (the
+   button on the beat). It answers two questions at once: do the fills go away with Instrumental on,
+   and is the switch what flattened the syncopation.
+2. If "quantized" comes back on beats with sections too: it is not the switch. Compare the logged
+   beats by lever before touching a word (rule 8 in `CLAUDE.md`). Candidates never tested: Style
+   Influence 75 against 50; the regular model against the wild one on one seed; an anthem's missing
+   second rhythm phrase.
+3. If a guitar splice still comes back as rock with the new wording: the "Went rock" reason blames
+   the splice alone. Two rock verdicts on the same strand and it goes.
+4. If the fills are gone on one-loop beats: raise the loop share and say so in `docs/DESIGN.md`. If
+   they are not: stop writing words at them and tell the owner about Suno's own Replace Section and
+   crop.
+
+## Waiting on the owner
+
+- Which view they open the page in. If the page says "Kept on this phone", nothing reaches the
+  store and they need More, then Copy everything for Claude.
+- Whether to connect Suno's official connector (set up at suno.com/mcp; untested by us).
+- Whether `scripts/take.js` may keep being used on share links. It is untouched until they say.
+- Whether the high plucked sound of 2026-12-19 was on Odd as well as Twitch.
+- Whether the test link in the prompt view opens Suno with Styles filled in.
+
+## Lines not to cross
+
+- No artist names in a prompt; no audio references of any kind (rules 1 and 4).
+- Suno serves the audio of non-public songs scrambled. Do not work around that. Audio only from a
+  file the owner attaches or a song they set Public.
+- No unofficial Suno API wrappers, cookie tools or form-filling extensions.
+- Share links, song ids and the owner's Suno handle stay out of the repo and out of chat.
+- Search queries sent outside stay generic: no person or project names.
+
+## How to ship a change
+
+```
+npm test && npm run build          # both must be clean
+git add -A && git commit           # say what the owner said and what changed
+git push -u origin claude/suno-forge-toolkit-rmhoj7
+```
+
+Then update the page: publish `app/artifact.html` to the artifact URL in `CLAUDE.md` with the
+`Artifact` tool, passing `url` and leaving `capabilities` out so the stored `db` declaration carries
+over. Then update the table and the "Next" list above, and add a line to the log below.
+
+Commit and push after every finished step, not at the end of the work: a session can stop without
+warning, and whatever is only in the working tree is lost with the container.
+
+## Checkpoint log
+
+| Date | Commit subject | Page |
+|---|---|---|
+| 2026-12-19 | Version 4: levers for what never varied, a splice, and a page built around the owner's flow | 36 |
+| 2026-12-19 | research/14 in its final form; the gospel splice becomes a choir shout | 37 |
+| 2026-12-19 | First feedback on version 4: sliders last, Anthem on the main screen, guitars reworded, drums off the grid | 38 |
+| 2026-12-19 | A checkpoint file and the rule to keep it | 38 |

@@ -79,4 +79,4 @@ npm run build    # bundle src/ into app/index.html and app/artifact.html
 npm run audit    # how varied the rolls are
 ```
 
-Vocabulary lives in `src/data/`. `CLAUDE.md` has the rules for editing it.
+Vocabulary lives in `src/data/`. `CLAUDE.md` has the rules for editing it, and `docs/STATE.md` says where the work stands and what comes next.

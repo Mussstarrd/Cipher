@@ -61,3 +61,11 @@ test('the CLI rolls reproducibly, lists sounds and reports ratings', () => {
   assert.match(run('--seed', '9', '--sound', 'radio', '--splice', '--changes', 'sections', '--model', 'wild'), /\| sections \| splice \|[\s\S]*Model v6\.1-wild[\s\S]*Instrumental Off/);
   assert.throws(() => run('--rhythm', 'polka'), /--rhythm must be straight, twitchy or waltz/);
 });
+
+test('the checkpoint file exists and names what a new session needs', () => {
+  const state = fs.readFileSync(path.join(ROOT, 'docs/STATE.md'), 'utf8');
+  for (const needle of ['## Pick up in five minutes', '## Next, in order', '## Waiting on the owner', '## Lines not to cross', '## Checkpoint log', 'claude/suno-forge-toolkit-rmhoj7']) assert.ok(state.includes(needle), needle);
+  // No share link, song id or account name in it.
+  assert.doesNotMatch(state, /suno\.com\/(s|song|@)|@gmail/i);
+  assert.match(fs.readFileSync(path.join(ROOT, 'CLAUDE.md'), 'utf8'), /Start here:\*\* `docs\/STATE\.md`/);
+});
