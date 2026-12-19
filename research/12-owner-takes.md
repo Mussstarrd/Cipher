@@ -490,3 +490,52 @@ What followed:
 
 Open, and the next test: the same beat with sections (Instrumental off). If the syncopation is back,
 the switch is what flattens it, and one loop is the wrong default.
+
+## The first audio: a finished verse (attached 2026-12-19)
+
+"First verse of album done". The owner attached an audio file of a verse, their own voice over a
+beat. It is the first audio this project has had in front of it. The file is not in the repo; what
+follows is measurement (`scripts/measure_audio.py`), not listening.
+
+The page's log held two more beats from the same day, both Twitch, both one loop on the regular
+model, both asked for as **bare**:
+
+- 95 BPM, twitchy, with the "drums played on a live pop punk kit" splice: "hard syncopated hip hop,
+  95 BPM, the drum loop leans late then catches up every bar, tight and restless, the snare dead on
+  every two and four, hypnotic and sly, instrumental, a big rusty pipe struck so it booms at a lower
+  octave than expected as the hook, twisted and morphed into a hypnotic loop, the drums played on a
+  live pop punk kit, long 808 notes that die away before the next hit, booming 808 kick, tight hard
+  snare crack, minimal and stripped back, heavy low end and a crisp top".
+- 183 BPM half-time, waltz: "percussive hip hop where every sound is a drum, 183 BPM half-time, a
+  limping three-count cadence over the four-beat bar, slow twitching knock, a kick and snare knock
+  you nod to, hypnotic and restless, instrumental, an old water pipe shuddering pitched down an
+  octave as the hook, reverbed then gated into a slow hypnotic pulse, short punchy 808 locked to the
+  kick, short dry kick with its tail cut, tight snare with a quiet second tap right beside each hit,
+  minimal and stripped back, bone-dry drums and a distant hook".
+
+Which beat the verse is on was not said. The measured tempo fits the first of the two (Suno treats
+a written BPM as a hint); that is a guess until the owner says.
+
+| Measured | Value |
+|---|---|
+| Length | 2:21, 56 bars |
+| Tempo | about 98 BPM |
+| Low end (under 120 Hz) by bar | Gone on the last bar of every eight for the first 32 bars (bars 7, 15, 23, 31, counted from a guessed downbeat), then gone on every second bar to the end |
+| Voice band by bar | Steady straight through those gaps: the voice carries the empty bars |
+| Top end by bar | Thins on bars 32, 40, 48, 56: the end of each eight |
+| Kick and 808 hits against a sixteenth grid | 28% within 15 ms, 40% more than 40 ms away. Not straight sixteenths; the figure cannot tell swing or triplets from loose placement |
+| Energy under 60 Hz | 64% of the total |
+| Loudness | about -11 LUFS integrated |
+
+What it is evidence of, and what it is not:
+
+- The beat the owner chose to write an album verse to has the bass leave for a whole bar on a
+  regular cycle and come back, and in its last third the bass is in for a bar and out for a bar.
+  That is "emptiness speaks volumes" and "empty meaningful space" as a measurable thing: whole bars
+  without low end, with the voice left alone in them.
+- It is one file. It says nothing about fills or scratches (a measurement of level cannot hear
+  one), nothing about whether the hits are off the grid on purpose, and nothing about quality.
+- No change to the generator follows from one file. If the owner confirms this is the kind of
+  space they mean, the thing to put into words is the cycle (the bass out for a bar, the voice
+  band left empty for a rapper), and it belongs in a structure cue or a signature, tested on four
+  takes.

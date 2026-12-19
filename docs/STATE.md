@@ -4,7 +4,7 @@ The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever change
 updates this file in the same commit, so the last commit on the branch is always a place to pick
 up from.
 
-**Last updated:** 2026-12-19, after the owner's first feedback on version 4.
+**Last updated:** 2026-12-19, after the owner attached their first finished verse.
 
 ## Pick up in five minutes
 
@@ -29,7 +29,9 @@ up from.
   as the last step. Dials under it: Sound, Space, Rhythm, Changes, Splice, Anthem. Every copied beat
   logs itself to `rolls`; verdicts go to `ratings`, free-text notes to `notes`.
 - **Evidence so far**: eleven ratings, all from version 3 (seven Bangers: five Triumph, one Dark,
-  one Radio). One version 4 beat logged, none rated. Nothing has ever been heard by us.
+  one Radio). Three version 4 beats logged (all Twitch, all one loop; the last two asked for as
+  bare), none rated, no notes. One audio file from the owner, measured: see the last entry of
+  `research/12-owner-takes.md`. Nothing has been heard by us; `scripts/measure_audio.py` measures.
 
 ## What the owner said last (2026-12-19) and what was done
 
@@ -41,6 +43,12 @@ up from.
 | "Emptiness speaks volumes sometimes" | Anthem was on (always full) and hidden in the More sheet | Anthem is a dial on the main screen and was reset to "Now and then" |
 
 ## Next, in order
+
+0. **Ask which beat the verse is on** (asked in chat 2026-12-19, not yet answered). If it is one of
+   the logged beats, that beat is a Banger by the strongest evidence there is, and its levers
+   (Twitch, bare, one loop, regular model) are the lead. The measured verse has the bass leave for a
+   whole bar on a regular cycle: if the owner says that is the space they mean, write it as a cue or
+   a signature and test it on four takes.
 
 1. **Wait for the owner's ear.** The open test is the same beat as one loop and with sections (the
    button on the beat). It answers two questions at once: do the fills go away with Instrumental on,
@@ -96,3 +104,4 @@ warning, and whatever is only in the working tree is lost with the container.
 | 2026-12-19 | research/14 in its final form; the gospel splice becomes a choir shout | 37 |
 | 2026-12-19 | First feedback on version 4: sliders last, Anthem on the main screen, guitars reworded, drums off the grid | 38 |
 | 2026-12-19 | A checkpoint file and the rule to keep it | 38 |
+| 2026-12-19 | The first audio: a finished verse, measured | 38 |

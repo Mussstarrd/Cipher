@@ -43,6 +43,7 @@ Never: jazz, funk, EDM, techno, Disney or party pop, reggae, elevator music, chu
 | `docs/STATE.md` | The checkpoint: current state, the owner's last words and what was done, the next steps, the checkpoint log |
 | `docs/DESIGN.md` | Why each thing is the way it is; the translation table; the rating math |
 | `scripts/audit.js` | How varied the rolls are |
+| `scripts/measure_audio.py` | Measures an audio file the owner attached (tempo, hits against the grid, where the low end drops out bar by bar, spectrum, loudness). Python with `librosa` and ffmpeg, not part of `npm test`. Measurement only; the audio never goes in the repo |
 | `scripts/take.js` | Reads a take's record (Styles, Lyrics, Exclude, sliders, length, Instrumental) from a Suno share link |
 | `test/` | `node --test`: guard, vocabulary rules, generation invariants, learning, bundle, CLI |
 | `research/` | `10` hit anatomy and `11` Suno lexicon drive this version; `12` is the log of the owner's own takes; `13` is what Suno says about v6.1 (2026-12-14); `14` is the version 4 round (the self-critique, transitions, word counts, the page audit, automation); `07`, `08` are still used; `01`-`06` and `handoff/` are history |
