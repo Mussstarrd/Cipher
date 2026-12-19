@@ -73,11 +73,11 @@ test('a sampled voice keeps its place in the Exclude list, and can be switched o
   let vocal = 0;
   for (const seed of SEEDS) {
     const b = generate({ sound: 'any', seed });
-    if (b.hook.vocal || b.picks.splice === 'gospel-shout') { vocal++; assert.match(b.exclude, /^lead vocals, rapping, DJ scratches, drum fills/); assert.ok(!/(^|, )vocals(,|$)/.test(b.exclude)); }
+    if (b.hook.vocal || b.picks.splice === 'choir-shout') { vocal++; assert.match(b.exclude, /^lead vocals, rapping, DJ scratches, drum fills/); assert.ok(!/(^|, )vocals(,|$)/.test(b.exclude)); }
     else assert.match(b.exclude, /^vocals, humming, DJ scratches, drum fills/);
     const off = generate({ sound: 'any', seed, vocalChops: false, splice: true });
     assert.equal(off.hook.vocal, false);
-    assert.notEqual(off.picks.splice, 'gospel-shout');
+    assert.notEqual(off.picks.splice, 'choir-shout');
   }
   assert.ok(vocal > SEEDS.length * 0.15 && vocal < SEEDS.length * 0.6, `${vocal}/${SEEDS.length} sampled voices`);
 });
@@ -574,7 +574,7 @@ test('a splice is one strand from outside hip hop: on about a quarter of rolls, 
   for (let seed = 0; seed < N; seed += 1) {
     const b = generate({ seed });
     assert.equal(!!b.splice, !!b.picks.splice);
-    if (!b.splice) { assert.doesNotMatch(b.style, /guitar|punk|cabaret|gospel/, b.style); continue; }
+    if (!b.splice) { assert.doesNotMatch(b.style, /guitar|punk|cabaret|choir shout/, b.style); continue; }
     n += 1;
     seen.add(b.picks.splice);
     // One phrase, after the hook and what is done to it; it is the roll's second voice, so no signature and no odd percussion.

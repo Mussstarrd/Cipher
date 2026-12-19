@@ -427,7 +427,7 @@ named, each written as a sound and never as a band:
 | Lynyrd Skynyrd | a southern rock slide guitar lick answering the hook |
 | Panic at the Disco | theatrical cabaret piano stabs and pizzicato strings |
 | Port of Miami | huge luxurious orchestral strings behind the hook |
-| Chance the Rapper | a joyful gospel choir shout answering the hook (a sampled voice) |
+| Chance the Rapper | a bright choir shout answering the hook (a sampled voice; "gospel" is not written, because church feel is on the never-list) |
 
 Mixtape-era Drake is the Radio pad, Jadakiss and Carter II the Boss and Triumph pads, and
 "minimalistic trunk" (Lil Scrappy) the bare roll with a booming 808. A splice is rolled on about a

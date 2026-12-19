@@ -322,7 +322,8 @@ const SPACES = {
   ],
   // A bare roll (version 4): the owner's "more minimalistic". Few things are named, so few are
   // played: drums, bass, the hook and nothing optional (src/domain/roll.js). "Minimal" and
-  // "stripped back" are the published words for it (research/14 section 3).
+  // "stripped back" are published words, though thinly: "stripped back" is mostly written for one
+  // section, and nobody shows a result for either (research/14 section 3).
   bare: [
     { id: 'stripped', text: 'minimal and stripped back' },
     { id: 'negative', text: 'minimal with negative space' },
@@ -474,7 +475,8 @@ const SPLICES = [
   { id: 'fuzz-stabs', text: 'fuzzy power pop guitar stabs on the hook' },
   { id: 'cabaret-keys', text: 'theatrical cabaret piano stabs and pizzicato strings' },
   { id: 'luxury-strings', text: 'huge luxurious orchestral strings behind the hook' },
-  { id: 'gospel-shout', text: 'a joyful gospel choir shout answering the hook', vocal: true },
+  // No "gospel": church feel is on the owner's never-list, and choirs are on the loved one.
+  { id: 'choir-shout', text: 'a bright choir shout answering the hook', vocal: true },
 ];
 
 /**

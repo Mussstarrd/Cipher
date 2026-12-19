@@ -553,7 +553,7 @@ const SOUNDS = [
     tags: ['bass-lead'],
     bias: {
       rhythm: { straight: 0, twitchy: 2.5 },
-      splice: { 'guitar-stabs': 5, 'bass-guitar-stabs': 5, 'punk-kit': 2, 'pop-punk-stabs': 0, 'southern-slide': 0, 'psych-lead': 0, 'fuzz-stabs': 0, 'cabaret-keys': 0, 'luxury-strings': 0, 'gospel-shout': 0 },
+      splice: { 'guitar-stabs': 5, 'bass-guitar-stabs': 5, 'punk-kit': 2, 'pop-punk-stabs': 0, 'southern-slide': 0, 'psych-lead': 0, 'fuzz-stabs': 0, 'cabaret-keys': 0, 'luxury-strings': 0, 'choir-shout': 0 },
       timing: { 'drag-snap': 3, 'lean-catch': 3, 'third-early': 2, 'kick-early': 0, 'twitch-kick': 0 },
       snare: { twitch: 2, 'military-twitch': 1.5, 'dry-clap': 1.5 },
       feel: { 'kick-skips': 0, 'stutter-step': 0, 'kick-pairs': 0, 'hook-between': 2, 'empty-strong-beat': 2, 'late-808': 1.5 },
