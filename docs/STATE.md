@@ -71,6 +71,9 @@ was added earlier the same day).
 
 ## Waiting on the owner
 
+- On the hand-written one-off (2026-12-20): whether the drums twitched, whether the empty verses
+  stayed empty, and whether "still soulful" was praise or a complaint.
+
 - Which view they open the page in. If the page says "Kept on this phone", nothing reaches the
   store and they need More, then Copy everything for Claude.
 - Whether to connect Suno's official connector (set up at suno.com/mcp; untested by us).

@@ -595,3 +595,13 @@ what the generator and the page suggest. How Suno lays out its fields when a voi
 is not known here and was said so. The owner was told the sung line belongs to a 1964 song that
 is still in copyright, and was not helped with getting it past Suno's filter.
 
+What came back (the owner, same day, verbatim):
+
+> It's still Soulful like Otis Redding or whatever but I had to sing my own so it wouldn't get
+> flagged so I sang - I sent the deviiillll back to Cleveland (small pause) in a (blues pause)
+> rusty raiiill caaarr. And the deviiill won't come back (pause) long as I set the bar
+
+So the 1964 line was flagged and the owner wrote and sang a hook of their own; the take kept its
+soul character. Nothing was said about the drums, the verses or whether "still soulful" is a
+complaint; asked in chat. One take with a sung input: no evidence about the generator.
+
