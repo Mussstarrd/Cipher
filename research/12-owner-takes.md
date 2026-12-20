@@ -605,3 +605,27 @@ So the 1964 line was flagged and the owner wrote and sang a hook of their own; t
 soul character. Nothing was said about the drums, the verses or whether "still soulful" is a
 complaint; asked in chat. One take with a sung input: no evidence about the generator.
 
+The second pass, by hand again (the owner, same day, verbatim):
+
+> I'm saying dude I need you to rewrite the lyrics prompt for me to give to suno so just give me
+> the whole thing again and make it 91 beat per minute and also have it have like an E-40 type
+> sliding phasing alien Club tube sub like a reversed laser thongs pop type Cadence. Let's make
+> this minimalistic Soul E-40
+
+Counts behind the wording (the 5,558-text corpus of research/14): "808 slides" and "sliding 808"
+are hip hop in 94 of 97 texts and "sliding sub" in 11 of 15; "phaser" only 8 of 31, "laser" 11 of
+18 with EDM and rock beside it, "alien" 9 of 23; "club", "reversed" and "hyphy" are banned words
+here. "Bay Area" appears six times in all. "Thongs pop" was read as a tongue pop: a popping
+percussion click with a cadence of its own; that reading was said to the owner as a guess.
+
+- Styles: "minimal Bay Area mob music with a soul sample, 91 BPM, the snare drags late then jumps
+  back on the beat, a kick and snare knock you nod to, bittersweet minor key, cocky and grinning,
+  one bar of a 1960s soul string sample looped as the hook, a hollow sliding sub that swoops up
+  into every note, long 808 slides with a slow phaser on them, one dry popping percussion hit
+  hopping on and off the beat, the lead voice dry and up front, hard knocking kick, one loud
+  bone-dry clap, one drum loop unchanged from start to finish, only three elements with air
+  between them, huge clean low end"
+- Exclude: "DJ scratches, drum fills, rapping, gospel choir, organ, funk"
+- Weirdness 60, Style Influence 75. Instrumental off.
+- Lyrics: the owner's own hook, four lines, a line break at each pause, between verse tags.
+
