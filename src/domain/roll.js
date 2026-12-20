@@ -108,7 +108,7 @@ function roll(options = {}) {
   // Where the hook sits in pitch, unless its text already says or it is a voice that gets described.
   const register = !hook.voice && !shared.STATES_REGISTER.test(hook.text) ? choose('register', shared.REGISTERS, lean('register')) : null;
   // The head nod: what stays fixed in the drums. Its tags keep away anything that would move it.
-  const nod = choose('nod', shared.NODS);
+  const nod = choose('nod', shared.NODS, lean('nod'));
   const besideHook = fitting([...rollTags, ...(hook.tags || []), ...((register && register.tags) || []), ...(nod.tags || [])]);
   const tempo = choose('tempo', besideHook(sound.tempos));
   const parts = {
@@ -118,7 +118,7 @@ function roll(options = {}) {
     mood,
     hook,
     bass: choose('bass', besideHook(shared.BASS), lean('bass')),
-    kick: choose('kick', besideHook(shared.KICKS)),
+    kick: choose('kick', besideHook(shared.KICKS), lean('kick')),
     snare: choose('snare', besideHook(shared.SNARES), lean('snare')),
     space: choose('space', shared.SPACES[density]),
     mix: choose('mix', besideHook(shared.MIXES), lean('mix')),
@@ -156,7 +156,7 @@ function roll(options = {}) {
   // A beat switch describes its own drums; every other roll but a bare one says its drums are one loop.
   if (form !== 'switch' && !bare) parts.steady = choose('steady', shared.STEADY, lean('steady'));
   // Only a full roll carries hats.
-  if (density === 'full') parts.hats = choose('hats', besideHook(shared.HATS));
+  if (density === 'full') parts.hats = choose('hats', besideHook(shared.HATS), lean('hats'));
 
   const recipe = {
     seed, sound, bpm: rng.int(tempo.bpm[0], tempo.bpm[1]), halfTime: tempo.halfTime, tonic: rng.pick(shared.TONICS), density, anthem, drums, rhythm, form, parts,

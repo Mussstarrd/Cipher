@@ -418,7 +418,7 @@ const GRIM_MOODS = new Set(SOUNDS.flatMap((s) => s.moods.filter((m) => (m.tags |
 
 test('a roll is dark-worded only when its mood is: most rolls of every pad say something else', () => {
   const N = 1500;
-  const expected = { boss: [0.03, 0.15], triumph: [0, 0], dark: [0.22, 0.42], moody: [0.14, 0.32], odd: [0.09, 0.25], radio: [0, 0], twitch: [0, 0] };
+  const expected = { boss: [0.03, 0.15], triumph: [0, 0], dark: [0.22, 0.42], moody: [0.14, 0.32], odd: [0.09, 0.25], radio: [0, 0], twitch: [0, 0], slab: [0, 0] };
   for (const sound of SOUND_IDS) {
     let grim = 0;
     for (let seed = 0; seed < N; seed += 1) {
@@ -623,4 +623,28 @@ test('an anthem never carries a guitar or punk splice, even when a splice is ask
     assert.doesNotMatch(b.style, /guitar|punk/, b.style);
   }
   assert.ok(anthems > 300 && spliced > 50, `${anthems} anthems, ${spliced} with strings, keys or a choir`);
+});
+
+test('Slab: sub hits near the head of the field, a lean or a count of three on nearly every roll, and none of the words it was asked for in', () => {
+  const N = 600;
+  const rhythms = { straight: 0, twitchy: 0, waltz: 0 };
+  let subBass = 0;
+  for (let seed = 0; seed < N; seed += 1) {
+    const b = generate({ sound: 'slab', seed });
+    rhythms[b.picks.rhythm] += 1;
+    if (['sub-hits', 'sub-one-three'].includes(b.picks.bass)) subBass += 1;
+    // The tempo line names the low end, in the first 160 characters.
+    assert.ok(/sub-heavy/.test(b.style.slice(0, 160)), `${seed}: ${b.style}`);
+    // The owner's words for it are jazz, country and a rapper's name: none is written.
+    assert.doesNotMatch(b.style + b.lyrics, /sw[iu]ng|country|screwed|drawl|cadence of a/i, b.style);
+    assert.ok(!['kick-early', 'twitch-kick'].includes(b.picks.timing) && b.picks.feel !== 'stutter-step', b.style);
+    if (!b.halfTime) assert.ok(b.bpm >= 85 && b.bpm <= 95, `${b.bpm}`);
+    assert.match(b.exclude, /funk, crunk$/);
+    assert.deepEqual(b.sliders, { weirdness: 45, styleInfluence: 75 });
+  }
+  assert.ok(rhythms.waltz > N * 0.4 && rhythms.waltz < N * 0.62, `waltz ${rhythms.waltz}/${N}`);
+  assert.ok(rhythms.straight < N * 0.1, `straight ${rhythms.straight}/${N}`);
+  assert.ok(subBass > N * 0.4, `sub hits on ${subBass}/${N}`);
+  // The pad's bass entries stay on the pad.
+  for (const sound of SOUND_IDS.filter((id) => id !== 'slab')) for (let seed = 0; seed < 150; seed += 1) assert.ok(!['sub-hits', 'sub-one-three'].includes(generate({ sound, seed }).picks.bass), sound);
 });

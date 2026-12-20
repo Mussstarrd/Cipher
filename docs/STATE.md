@@ -4,13 +4,13 @@ The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever change
 updates this file in the same commit, so the last commit on the branch is always a place to pick
 up from.
 
-**Last updated:** 2026-12-19, after the owner attached their first finished verse.
+**Last updated:** 2026-12-20, after the owner asked for a pad for a feature (Slab).
 
 ## Pick up in five minutes
 
 1. Branch `claude/suno-forge-toolkit-rmhoj7`. Never another branch, never a pull request unless the
    owner asks for one.
-2. `npm test` (74 tests, all passing at this checkpoint) and `node scripts/build.js --check`.
+2. `npm test` (75 tests, all passing at this checkpoint) and `node scripts/build.js --check`.
 3. Read what the owner has done since: the page's three collections with the `ArtifactData` tool
    (`notes`, `rolls`, `ratings` on the published page, see `CLAUDE.md`). `rolls` is the record of
    what was actually typed into Suno; it explained the last complaint in one read.
@@ -20,7 +20,7 @@ up from.
 
 ## The state of the thing
 
-- **Generator**: version 4. Seven sounds; levers `density` (full, sparse, bare), `rhythm`
+- **Generator**: version 4. Eight sounds (Slab added 2026-12-20, for the owner's feature); levers `density` (full, sparse, bare), `rhythm`
   (straight about 15%, twitchy, waltz), `form` (one loop about half, sections, beat switch),
   `splice` (a strand from outside hip hop), anthem, model. One seed is the same Styles in loop and
   sections form.
@@ -43,6 +43,11 @@ up from.
 | "Emptiness speaks volumes sometimes" | Anthem was on (always full) and hidden in the More sheet | Anthem is a dial on the main screen and was reset to "Now and then" |
 
 ## Next, in order
+
+00. **Slab needs four takes and the owner's ear** (new 2026-12-20, nothing rated). The questions,
+   in order: is the sub there and deep; does it lean the way the owner means by that swing; is the
+   count of three the "third beat" or is it the sub on the three (`sub-one-three`) or neither. One
+   wrong answer is one change (rule 8), starting with the lever, not the words.
 
 0. **Ask which beat the verse is on** (asked in chat 2026-12-19, not yet answered). If it is one of
    the logged beats, that beat is a Banger by the strongest evidence there is, and its levers
@@ -79,7 +84,9 @@ up from.
   file the owner attaches or a song they set Public.
 - No unofficial Suno API wrappers, cookie tools or form-filling extensions.
 - Share links, song ids and the owner's Suno handle stay out of the repo and out of chat.
-- Search queries sent outside stay generic: no person or project names.
+- Search queries sent outside stay generic: no person or project names. The one exception so far:
+  a public artist the owner asked to have looked up (2026-12-20), by stage name only.
+- The owner's dealings with other artists (fees, offers, messages) stay out of the repo.
 
 ## How to ship a change
 
@@ -105,3 +112,4 @@ warning, and whatever is only in the working tree is lost with the container.
 | 2026-12-19 | First feedback on version 4: sliders last, Anthem on the main screen, guitars reworded, drums off the grid | 38 |
 | 2026-12-19 | A checkpoint file and the rule to keep it | 38 |
 | 2026-12-19 | The first audio: a finished verse, measured | 38 |
+| 2026-12-20 | Slab: a pad for the owner's feature (deep sub hits, a late lean, a count of three) | 39 |

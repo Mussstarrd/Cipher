@@ -539,3 +539,29 @@ What it is evidence of, and what it is not:
   space they mean, the thing to put into words is the cycle (the bass out for a bar, the voice
   band left empty for a rapper), and it belongs in a structure cue or a signature, tested on four
   takes.
+
+## A pad for a feature: Slab (2026-12-20)
+
+The owner is lining up a feature with a southern rapper who goes by JDSnevermissin (the owner's
+words for him: "an up-and-coming Big Boy white boy rapper South Style"). Then, verbatim:
+
+> Now that you've looked them up I'm assuming you know a bit of his dna. See if you think you can
+> structure a button for the generators specifically for him. Let's see if we can make a really
+> dope beat he has those deep sub hits and that Mike Jones swing. That country third beat rapping
+
+What was looked up is public and is about size, not sound: a few hundred thousand monthly
+listeners, a 2023 album, a single from the summer of 2026, a co-sign reported in 2022. No write-up
+describes his beats and nobody here has heard one. So "his DNA" in this project is the owner's
+three phrases, and the reference the owner named for the swing is a Houston rapper of the middle
+2000s: slow tempos, sparse heavy kicks and long subs, a string loop or a synth lead, a slowed
+vocal phrase for a hook.
+
+| The owner's phrase | In the pad |
+|---|---|
+| deep sub hits | "sub-heavy" in every tempo line; bass entries `sub-hits` and `sub-one-three`, on the pad only |
+| that swing | the lean timings and the late 808 rolled three to four times as often; Houston and Texas scenes; "swing" itself stays banned |
+| country third beat rapping | the count of three on about half of rolls; `sub-one-three` puts the bigger hit on the three |
+
+Both names went on the names list (`src/data/banned.js`). Nothing is rated. See
+`docs/DESIGN.md`, "Slab".
+

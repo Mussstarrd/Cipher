@@ -495,7 +495,7 @@ function roll(options = {}) {
   // Where the hook sits in pitch, unless its text already says or it is a voice that gets described.
   const register = !hook.voice && !shared.STATES_REGISTER.test(hook.text) ? choose('register', shared.REGISTERS, lean('register')) : null;
   // The head nod: what stays fixed in the drums. Its tags keep away anything that would move it.
-  const nod = choose('nod', shared.NODS);
+  const nod = choose('nod', shared.NODS, lean('nod'));
   const besideHook = fitting([...rollTags, ...(hook.tags || []), ...((register && register.tags) || []), ...(nod.tags || [])]);
   const tempo = choose('tempo', besideHook(sound.tempos));
   const parts = {
@@ -505,7 +505,7 @@ function roll(options = {}) {
     mood,
     hook,
     bass: choose('bass', besideHook(shared.BASS), lean('bass')),
-    kick: choose('kick', besideHook(shared.KICKS)),
+    kick: choose('kick', besideHook(shared.KICKS), lean('kick')),
     snare: choose('snare', besideHook(shared.SNARES), lean('snare')),
     space: choose('space', shared.SPACES[density]),
     mix: choose('mix', besideHook(shared.MIXES), lean('mix')),
@@ -543,7 +543,7 @@ function roll(options = {}) {
   // A beat switch describes its own drums; every other roll but a bare one says its drums are one loop.
   if (form !== 'switch' && !bare) parts.steady = choose('steady', shared.STEADY, lean('steady'));
   // Only a full roll carries hats.
-  if (density === 'full') parts.hats = choose('hats', besideHook(shared.HATS));
+  if (density === 'full') parts.hats = choose('hats', besideHook(shared.HATS), lean('hats'));
 
   const recipe = {
     seed, sound, bpm: rng.int(tempo.bpm[0], tempo.bpm[1]), halfTime: tempo.halfTime, tonic: rng.pick(shared.TONICS), density, anthem, drums, rhythm, form, parts,
@@ -665,7 +665,7 @@ module.exports = { createRng, toSeed, randomSeed };
 'src/data/sounds.js': function (module, exports, require) {
 'use strict';
 /**
- * The seven sounds: one pad each. A sound is a production recipe distilled from hit records
+ * The eight sounds: one pad each. A sound is a production recipe distilled from hit records
  * (research/10-hit-anatomy.md, twelve archetypes) and written in the words Suno has seen next to
  * trap and hard hip hop (research/11-suno-lexicon.md). The records and artists are named only in
  * research and docs, never in a prompt.
@@ -1304,6 +1304,90 @@ const SOUNDS = [
     exclude: ['piano', 'bells'],
     sliders: { weirdness: 60, styleInfluence: 75 },
   },
+  {
+    // The owner (2026-12-20) lined up a feature with a southern rapper (named in research/12) and
+    // asked for a pad for him: "he has those deep sub hits and that" mid-2000s Houston "swing.
+    // That country third beat rapping". Nobody here has heard his records, so the pad is built on
+    // those three phrases and nothing else:
+    //   - deep sub hits: the tempo line says sub-heavy or trunk-rattling near the head of the
+    //     field, and two bass entries of the pad's own (`needs: 'slab'` in src/data/shared.js)
+    //     are sub hits, one of them with the bigger hit on the three.
+    //   - the swing: "swing" and "swung" are jazz words (src/data/banned.js), so it is said as the
+    //     timings that lean late and catch up, the 808 that lands late, and slow tempos.
+    //   - the third beat: about half of rolls are the count of three against the four (the waltz
+    //     lever), which is what the owner's "third-beat or waltz cadence" was built as.
+    // "Houston" is hip hop in 15 of 16 published prompts and "trunk-rattling" in 20 of 20;
+    // "screwed" brings slowed voices and is not said. The slow end of that sound is written
+    // half-time (144 to 164), since the owner's baseline has no straight tempo under 85. The
+    // Exclude names the two nearest wrong neighbours of that era. All of it unproven.
+    id: 'slab',
+    name: 'Slab',
+    tagline: 'Slab: slow Houston-style knock, deep sub hits, a late lean and a count of three',
+    weight: 1,
+    tags: ['slab'],
+    scenes: [
+      { id: 'houston-2000s', text: 'mid-2000s Houston hip hop' },
+      { id: 'houston-slow', text: 'slow trunk-rattling Houston trap' },
+      { id: 'texas-slow', text: 'slow heavy Texas hip hop' },
+      { id: 'southern-slow', text: 'slow heavy southern trap' },
+      { id: 'texas-hard', text: 'hard Texas trap' },
+    ],
+    tempos: [
+      { id: 'slab-straight', bpm: BASE, halfTime: false, weight: 2, text: 'slow sub-heavy knock' },
+      { id: 'slab-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1, text: 'deep sub-heavy knock' },
+      { id: 'slab-crawl', bpm: [144, 164], halfTime: true, weight: 1.25, text: 'slow sub-heavy crawl' },
+    ],
+    colours: [
+      { id: 'minor-proud', text: 'proud minor key' },
+      { id: 'minor-regal', text: 'regal minor key' },
+      HYPNOTIC_MINOR,
+      { id: 'major-regal', text: 'regal major key', weight: 0.4 },
+    ],
+    moods: [
+      SHARED_MOODS.cockyGrinning,
+      { id: 'unbothered', text: 'confident and unbothered' },
+      { id: 'smug-expensive', text: 'smug and expensive' },
+      { id: 'raw-proud', text: 'raw and proud' },
+      { id: 'stately-sure', text: 'stately and sure of itself' },
+      SHARED_MOODS.hypnoticHeavy,
+    ],
+    hooks: [
+      { id: 'staccato-strings', big: true, kind: 'line', name: 'the string loop', text: 'a short staccato string loop of four notes' },
+      { id: 'slow-synth-lead', kind: 'line', name: 'the synth lead', text: 'a thin slow synth lead holding three long notes' },
+      { id: 'orch-hit', big: true, kind: 'hit', name: 'the orchestral hit', text: 'one huge orchestral hit' },
+      { id: 'string-hits', big: true, kind: 'hit', name: 'the string hits', text: 'orchestral string hits' },
+      { id: 'synth-brass-stabs', big: true, kind: 'hit', name: 'the brass stabs', text: 'low synth brass stabs', tags: ['brass'] },
+      SHARED_HOOKS.lowChoirHits,
+      SHARED_HOOKS.lowPianoRecord,
+      SHARED_HOOKS.soulLowMids,
+      SHARED_HOOKS.oneWordVox,
+      { id: 'slowed-vox', kind: 'sample', name: 'the slowed sample', text: 'a slowed pitched-down vocal sample of one phrase', vocal: true, voice: 'solo', treated: true },
+    ],
+    signatures: [
+      { id: 'hit-then-air', text: 'a huge hit followed by empty air' },
+      { id: 'hook-808-turns', text: 'the hook and the 808 take turns' },
+      { id: 'sub-under-hook', text: 'a sub hit lands under every hit of the hook' },
+      SHARED_SIGNATURES.oneLoop,
+    ],
+    sparseBias: 0.45,
+    bareShare: 0.15,
+    spliceShare: 0.2,
+    anthemShare: 0.12,
+    bias: {
+      rhythm: { waltz: 2.4, straight: 0.5 },
+      timing: { 'lean-catch': 4, 'late-snare': 3, 'drag-snap': 2, 'off-grid': 0.5, 'kick-early': 0, 'twitch-kick': 0 },
+      feel: { 'late-808': 3, 'empty-strong-beat': 2, 'kick-pairs': 0.5, 'kick-skips': 0.5, 'stutter-step': 0 },
+      bass: { 'sub-hits': 3, 'sub-one-three': 3, 'glide-808': 0.3, 'punch-808': 0.5, 'two-note-808': 0.5 },
+      kick: { boom: 3, 'dry-short': 0.5 },
+      snare: { military: 0.5, 'military-twitch': 0.5, 'clap-snare': 2, 'dry-clap': 2 },
+      hats: { sparse: 2, quiet: 1.5, skitter: 0.3 },
+      mix: { 'clean-low': 3, 'low-crisp': 2, 'dry-drums-far-hook': 0.5 },
+      register: { 'high-thin': 0.3 },
+      splice: { 'southern-slide': 3, 'luxury-strings': 2, 'cabaret-keys': 0, 'pop-punk-stabs': 0, 'fuzz-stabs': 0, 'punk-kit': 0.5 },
+    },
+    exclude: ['funk', 'crunk'],
+    sliders: { weirdness: 45, styleInfluence: 75 },
+  },
 ];
 
 module.exports = { SOUNDS };
@@ -1617,6 +1701,11 @@ const BASS = [
   // pads only. "Bassline" has no count in research/11 and its nearest neighbour there is a funk
   // prompt, so it is rolled on about one roll in six and nowhere else.
   { id: 'lead-bassline', text: 'a thick 808 bassline that is the lead and carries the tune', weight: 1.5, needs: 'bass-lead' },
+  // The Slab pad's own (the owner, 2026-12-20: "those deep sub hits", "that country third beat").
+  // "Deep sub" is hip hop in 111 of 161 published prompts; "sub hits" in 8 of 16, thin. The
+  // bigger hit on the three is our reading of the third beat and has no count behind it.
+  { id: 'sub-hits', text: 'deep sub hits with dead air between them', needs: 'slab' },
+  { id: 'sub-one-three', text: 'a deep sub hit on the one and a bigger one on the three', needs: 'slab' },
 ];
 
 /**
@@ -2118,6 +2207,7 @@ const NAMES = [
   'dj toomp', 'lil jon', 'metro boomin', 'zaytoven', 'bangladesh', 'boi-?1da', 'alchemist', 'dj premier', 'dr\\.? dre', 'kendrick', 'travis scott',
   'future', 'young thug', 'gucci mane', 'jeezy', 'rick ross', 'three 6 mafia', 'dj screw', 'j dilla', 'madlib', 'tay keith', 'mike will', 'southside',
   'pi\'erre', 'wheezy', 'cash money', 'roc-?a-?fella', 'dreamville', 'ovo',
+  'mike jones', 'swishahouse', 'paul wall', 'slim thug', 'jdsnevermissin', 'josh jds',
 ];
 
 module.exports = { DRIFT, NAMES };

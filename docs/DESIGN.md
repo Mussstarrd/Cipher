@@ -48,6 +48,12 @@ And the rating loop was not running: eleven ratings, none on Odd or Twitch, beca
 
 **What this does not claim.** Nothing was rendered or heard by us. Suno may stage fills whatever the text says; if the one-loop form with the switch on still comes back with them, the remedy is after the fact (Replace Section, crop, Split from Mix on the Pro plan), not another sentence. Guitar stabs may pull a take to rock: the "Went rock" reason blames the splice alone, so four takes will say.
 
+## Slab (2026-12-20): a pad for a feature
+
+The owner lined up a feature with a southern rapper (named in `research/12-owner-takes.md`) and asked for a pad for him in three phrases: "those deep sub hits", "that" mid-2000s Houston "swing", "that country third beat rapping". Nobody here has heard his records; what could be looked up is how big he is, not how he sounds. So the pad is those three phrases put through the translation table and nothing else. The scene says Houston or Texas. The tempo line, third or fourth in the field, says sub-heavy. Two bass entries belong to the pad alone and are sub hits. The timings that lean late and catch up are rolled three and four times as often, the 808 that lands late three times as often, and about half the rolls are the count of three. The hooks are the hits and loops of that era (a staccato string loop, one orchestral hit, synth brass stabs, low choir hits, a slowed vocal phrase), the moods are the cocky ones from Boss, and no mood is dark. The slow end of that sound, 72 to 82, is written half-time because the owner's baseline has no straight tempo under 85. The Exclude is `funk` and `crunk`, the two nearest wrong neighbours of the era. Sliders are Boss's. To make the pad possible a sound's `bias` now also leans the head nod, the kick and the hats; no other pad uses that, so no other pad's rolls changed.
+
+What this does not claim: that it sounds like him, or like the record the owner named. It is eight guesses rolled together, and rule 8 applies: four takes and the owner's ear.
+
 ## What the records share
 
 - One hook object, one or two bars long, that a listener could point at. Very often a sample.
@@ -84,6 +90,9 @@ A word steers Suno toward the prompts it has appeared in. Several of the owner's
 | off beat but on beat | "off-kilter drum programming"; the cue "off-kilter drums" | the only off-grid word that stays near the baseline on every drift count |
 | minimalistic | a bare roll: "minimal and stripped back", "only drums and bass and one sound" | both phrases are published; the roll also drops every extra part |
 | mix DNA | one splice: a strand from outside hip hop named as a sound | a band name is an artist name (rule 1) |
+| deep sub hits | "sub-heavy" in the tempo line; "deep sub hits with dead air between them" | "sub-heavy" is hip hop in 72 of 88 texts and "deep sub" in 111 of 161; "sub hits" only 8 of 16 |
+| that Houston swing | "the drum loop leans late then catches up every bar"; "the 808 lands late and holds"; "Houston" in the scene | "swing" and "swung" are jazz words; "Houston" is hip hop in 15 of 16 texts; "screwed" is written beside slowed voices |
+| country third beat rapping | the waltz lever on half the pad's rolls; "a deep sub hit on the one and a bigger one on the three" | "country" brings the genre; the sub on the three is our reading and has no count |
 | experimental funky noises, "a peacock squawking reverbed and vocoded" | the Odd pad: "a peacock squawk sample ... as the hook, vocoded and drenched in reverb", with a second noise beside it | "funk", "glitch", "electronic", "crunk", "club" and "arp" each name a genre; the oddness is said as what the sound is and what is done to it. "Melody", "tuned" and "notes" brought keys and bells |
 | hits | "one huge orchestral hit", "orchestral string hits", "choir hits" | in use for trap and drill |
 | sermon in the street | "gritty street hip hop", "raw hardcore hip hop" | "gospel" and "church" bring church |

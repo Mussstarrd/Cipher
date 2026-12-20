@@ -305,6 +305,11 @@ const BASS = [
   // pads only. "Bassline" has no count in research/11 and its nearest neighbour there is a funk
   // prompt, so it is rolled on about one roll in six and nowhere else.
   { id: 'lead-bassline', text: 'a thick 808 bassline that is the lead and carries the tune', weight: 1.5, needs: 'bass-lead' },
+  // The Slab pad's own (the owner, 2026-12-20: "those deep sub hits", "that country third beat").
+  // "Deep sub" is hip hop in 111 of 161 published prompts; "sub hits" in 8 of 16, thin. The
+  // bigger hit on the three is our reading of the third beat and has no count behind it.
+  { id: 'sub-hits', text: 'deep sub hits with dead air between them', needs: 'slab' },
+  { id: 'sub-one-three', text: 'a deep sub hit on the one and a bigger one on the three', needs: 'slab' },
 ];
 
 /**
