@@ -4,7 +4,8 @@ The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever change
 updates this file in the same commit, so the last commit on the branch is always a place to pick
 up from.
 
-**Last updated:** 2026-12-20, after the owner asked for a pad for a feature (Slab).
+**Last updated:** 2026-12-20, after a hand-written one-off for the owner's sung hook (the Slab pad
+was added earlier the same day).
 
 ## Pick up in five minutes
 
@@ -113,3 +114,4 @@ warning, and whatever is only in the working tree is lost with the container.
 | 2026-12-19 | A checkpoint file and the rule to keep it | 38 |
 | 2026-12-19 | The first audio: a finished verse, measured | 38 |
 | 2026-12-20 | Slab: a pad for the owner's feature (deep sub hits, a late lean, a count of three) | 39 |
+| 2026-12-20 | A one-off by hand for the owner's sung hook, logged in research/12 (no generator change) | 39 |

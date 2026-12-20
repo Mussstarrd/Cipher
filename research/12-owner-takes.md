@@ -565,3 +565,33 @@ vocal phrase for a hook.
 Both names went on the names list (`src/data/banned.js`). Nothing is rated. See
 `docs/DESIGN.md`, "Slab".
 
+## A one-off by hand: the owner's voice on a soul-sample beat (2026-12-20)
+
+Verbatim:
+
+> Using our current recipes or whatever I want you to do a one-off right here and give me the
+> prompts and slider info I would need to recreate a twitchy me version of Lil Wayne
+> Misunderstood . I am going to sing oh Lord Please Don't Let Me Be Misunderstood into suno and
+> see if it will let me get through the copyright infringement stuff
+
+The record is the closing track of a 2008 album, built on a loop of a 1964 recording by Nina
+Simone. Nobody here has heard either; no tempo or key was looked up. What was handed over in chat
+was written by hand from the Triumph and Twitch vocabulary, not rolled, so it is not in `rolls`:
+
+- Styles: "hard sample-based hip hop, 88 BPM, the snare drags late then jumps back on the beat,
+  steady and heavy, a kick and snare knock you nod to, bittersweet minor key, hard-won and proud,
+  a 1960s soul sample of weeping strings and low piano as the hook, freezing on a single hit and
+  repeating it like a skipping frame, the drums cut the sample down each time they hit, the lead
+  voice dry and up front, booming long 808, hard knocking kick, tight snare with a quiet second
+  tap right beside each hit, one drum loop unchanged from start to finish, sparse with air around
+  every hit, loud dry mix with the drums on top"
+- Exclude: "DJ scratches, drum fills, rapping, gospel choir, organ"
+- Weirdness 60, Style Influence 75 (Twitch's pair). Instrumental off. No tonic written, so the
+  key can follow the owner's sung line.
+- Lyrics: section tags with the one sung line under each `[Hook]`.
+
+This is the owner's own choice to sing into Suno; rule 4 (no audio references) still governs
+what the generator and the page suggest. How Suno lays out its fields when a voice is recorded
+is not known here and was said so. The owner was told the sung line belongs to a 1964 song that
+is still in copyright, and was not helped with getting it past Suno's filter.
+
