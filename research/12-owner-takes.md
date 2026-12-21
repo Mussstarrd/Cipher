@@ -829,3 +829,26 @@ voice alone, one quick skipping bar]` tag with no blank line around it; "acciden
 silence cue are gone. "Lets the beat drop" was read as the drums going out under that bar and
 coming back on the word; that reading was said to the owner. Styles and Exclude unchanged.
 
+"My absolute favorite so far" (the owner, same day, verbatim):
+
+> This is my absolute favorite so far. Let's see if we can find a way to turn Funk down about
+> 11%, inject minimalistic empty space, and we need to figure out a way to have something
+> infectious like a signature randomly injected off beat double tap snare every third bar or
+> something [...] twitchy and memorable like that
+
+The favorite is the remix made with the pass before this one (the juke joint voice phrase, the
+four-line hook with "and use the word" under a Break tag). Three small edits were handed back,
+each a swap so the Styles stays under 1,000 characters:
+
+- "clipped hat bursts" became "lots of empty space" (a thing named is a thing played)
+- "a shaker ruffle in two fast hits and one late one" became "a signature off-beat double-tap
+  snare every third bar". This names a bar count, which this project avoids because it can stage
+  a fill; here it is the owner's ask, and a three-bar cycle against four-bar phrases matches the
+  prompt's own three-beat kick figure.
+- the Drop tag's "psychedelic funk groove" became "psychedelic soul groove": the one place the
+  word funk was written.
+- the first half of each verse is now "drums and bass only", the second half brings the keys back.
+
+For the generator: the owner's signature is a recurring twitch on a cycle that is not the
+phrase length. The shared snare pool has the twitch beside every hit; none has it on a cycle.
+

@@ -49,7 +49,7 @@ up from.
    `research/12-owner-takes.md`). 993 characters, labelled `lead:`/`bass:`/`drums:` paragraphs, a
    mode for a key, damped drums described physically, "the snare fixed on 3", and several words the
    guard bans ("boom bap", "dusty", "warm", "riff"). Ask where it came from and what the sliders
-   were. Then, if the owner wants it: a pad built on that prompt's shape, with those words allowed
+   were. A remix of it with the owner's hook is "my absolute favorite so far" (2026-12-21). Then, if the owner wants it: a pad built on that prompt's shape, with those words allowed
    on that pad only, tested on four takes against the short form. Do not loosen the guard
    everywhere on one take.
 
