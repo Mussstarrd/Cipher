@@ -801,3 +801,20 @@ the hook, a deep baritone man drops the word love, a vocoded voice behind"; Intr
 "small wooden room, a few people whooping"; Hook tag "soul woman, loose live take, skipping off
 the grid".
 
+The vision, not a concert (the owner, same day, verbatim):
+
+> I didn't mean a literal concert. I was given a a vision of black folks having a secret jamming
+> place they weren't supposed to have in older sadder racist days and a diamond platinum best song
+> ever made came from that shack
+
+So the crowd came out of the tags (a named crowd is a played crowd) and the place went in as the
+recording it would have left behind: Styles voice phrase "a lost old juke joint soul recording,
+raw and joyful, a woman skips the hook, a deep baritone man drops the word love"; Hook tag "soul
+woman, raw old juke joint soul, loose and skipping". "Juke joint" is the exact name for that
+place and has no hip hop count in the corpus (one prompt in 5,558); it may bring blues guitar,
+said to the owner. The vocoded voice moved from Styles to the Drop tag for room.
+
+This is a feeling worth keeping for the generator: joy made in a hidden room in a hard time. It
+is the opposite of "dark and angry" and of "funeral music", and close to why the Triumph pad's
+soul samples are the owner's Bangers.
+
