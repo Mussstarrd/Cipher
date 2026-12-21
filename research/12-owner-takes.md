@@ -748,3 +748,20 @@ pause is in the voice and not the drums; each verse as two tags of eight bars. B
 target at best (research/02), said to the owner. What the Remix button does to the beat is not
 known here.
 
+The hook corrected (the owner, same day, verbatim):
+
+> Do it again but I'm sorry I accidentally half-stepped it it's not supposed to be four bar
+> supposed to be two. Bouncy As hell. Love the sung by soulful ass woman but it can be a Paak like
+> dude too or a duet. I want love to be like a funkadelic maggot Brain fuckin drop and the groove
+> kicks in deep chef southoark funkadelic LOVE. while background vocode love takes the melody in
+> the back
+
+Handed back: the hook as two lines (two bars) sung by a woman, then a `[Drop]` tag where a deep
+baritone man sings the one word in capitals and a vocoded voice repeats it in parentheses behind;
+the pair written twice per hook. Styles: the voice phrase became "a soul woman sings the hook fast
+and bouncy, a deep baritone soul man drops the one word love, a vocoded voice carries it behind",
+and the closing `hint:` sentence (a repeat of the headline's "hidden hint of the pocket keys") was
+cut to stay under 1,000 characters. The band and the record the owner named are not in the
+prompt; "psychedelic funk" stands for them in the Drop tag. "Baritone" is right here for the
+reason the generator bans it: it is always a singer.
+
