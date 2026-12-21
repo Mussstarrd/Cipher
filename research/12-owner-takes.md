@@ -629,3 +629,27 @@ percussion click with a cadence of its own; that reading was said to the owner a
 - Weirdness 60, Style Influence 75. Instrumental off.
 - Lyrics: the owner's own hook, four lines, a line break at each pause, between verse tags.
 
+## A third one-off by hand: bare Houston, a piano figure (2026-12-20)
+
+Verbatim:
+
+> Listen brother I need a really specific like Houston super minimalistic like deep free sub hits
+> with like a quick Two Piano hit followed by like three piano keys and besides like too high hats
+> coming in the hook that's pretty much it
+
+Written from the Slab vocabulary as a bare roll with sections (the hats are asked for in the hook
+only, which a one-loop roll cannot say). "Free" was read as nothing in particular and "too high
+hats" as two hi-hats; both readings were said to the owner.
+
+- Styles: "minimal mid-2000s Houston hip hop, 88 BPM, the drum loop leans late then catches up
+  every bar, slow sub-heavy knock, proud minor key, confident and unbothered, instrumental, two
+  quick piano chords hit hard then three single piano notes as the hook, deep sub hits with dead
+  air between them, booming 808 kick, one loud bone-dry clap, sparse ticking hi-hats in the hook
+  sections only, only drums and bass and one sound, huge clean low end"
+- Exclude: "vocals, humming, DJ scratches, drum fills, funk, crunk"
+- Weirdness 45, Style Influence 75 (Slab's pair). Instrumental off.
+- Lyrics: `[Instrumental]`, then Verse and Hook tags whose cues are "sub hits and piano" and
+  "sub hits piano and hi-hats", `[End]`.
+
+If the owner calls it a Banger, the piano figure becomes a Slab hook.
+
