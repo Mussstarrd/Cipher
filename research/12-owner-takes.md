@@ -777,3 +777,15 @@ which reads as a long pause (research/02: a blank line is a pause). Handed back 
 line inside the hook, a `[one beat of silence]` cue, and the Drop tag straight after it. Styles
 and Exclude unchanged from the pass before.
 
+Where each word lands (the owner, same day, verbatim):
+
+> Up is on first snare liquor starts on second snare, excuse starts on third snare slip on fourth
+> snare, accidently had dent hitting on fifth snare, sixth snare whole beat drops then beat one is
+> LOVE
+
+Read as two snares a bar (beats two and four): "up" and "licka" in bar one, "excuse" and "slip" in
+bar two, "dent" on beat two of bar three, silence where the sixth snare would be, and the word on
+beat one of bar four. That agrees with "last beat third bar silenced". No text field places a
+syllable on a beat; the stressed syllables were written in capitals and the Hook tag says the
+accents fall on the backbeat, and the owner was told this is a lean and not a guarantee.
+
