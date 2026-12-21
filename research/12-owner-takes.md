@@ -818,3 +818,14 @@ This is a feeling worth keeping for the generator: joy made in a hidden room in 
 is the opposite of "dark and angry" and of "funeral music", and close to why the Triumph pad's
 soul samples are the owner's Bangers.
 
+The third bar rewritten (the owner, same day, verbatim):
+
+> Fuck it let's keep it the same until third part. That's where it'll be a skippy lead in single
+> bar that let's the beat drop that quickly says "and use the word" in 4 quick beats non quantized
+> more skipping. Then beat drops on LOVE
+
+Bar three is now the four words "and use the word", one to a beat, under a `[Break | drums out,
+voice alone, one quick skipping bar]` tag with no blank line around it; "accidentally" and the
+silence cue are gone. "Lets the beat drop" was read as the drums going out under that bar and
+coming back on the word; that reading was said to the owner. Styles and Exclude unchanged.
+
