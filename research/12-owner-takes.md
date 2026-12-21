@@ -841,7 +841,7 @@ four-line hook with "and use the word" under a Break tag). Three small edits wer
 each a swap so the Styles stays under 1,000 characters:
 
 - "clipped hat bursts" became "lots of empty space" (a thing named is a thing played)
-- "a shaker ruffle in two fast hits and one late one" became "a signature off-beat double-tap
+- "a shaker ruffle in two fast hits and one late one" became "an off-beat double-tap
   snare every third bar". This names a bar count, which this project avoids because it can stage
   a fill; here it is the owner's ask, and a three-bar cycle against four-bar phrases matches the
   prompt's own three-beat kick figure.
