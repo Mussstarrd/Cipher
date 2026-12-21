@@ -4,8 +4,8 @@ The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever change
 updates this file in the same commit, so the last commit on the branch is always a place to pick
 up from.
 
-**Last updated:** 2026-12-20, after a hand-written one-off for the owner's sung hook (the Slab pad
-was added earlier the same day).
+**Last updated:** 2026-12-21, after the owner called a hand-written Houston one-off sad, serious and
+not empty (the Slab pad was added the day before; nothing in the generator changed today).
 
 ## Pick up in five minutes
 
@@ -44,6 +44,11 @@ was added earlier the same day).
 | "Emptiness speaks volumes sometimes" | Anthem was on (always full) and hidden in the More sheet | Anthem is a dial on the main screen and was reset to "Now and then" |
 
 ## Next, in order
+
+000. **Slab may read as serious** (2026-12-21). A hand-written beat in Slab's words came back "sad and
+   angry and serious" and "nowhere near empty"; the owner wants "a club" banger. If Slab's own
+   takes get the same verdict: drop the written key or add a major one, add a zone near 98 BPM, and
+   take "slow" out of the tempo lines. See the last entry of `research/12-owner-takes.md`.
 
 00. **Slab needs four takes and the owner's ear** (new 2026-12-20, nothing rated). The questions,
    in order: is the sub there and deep; does it lean the way the owner means by that swing; is the

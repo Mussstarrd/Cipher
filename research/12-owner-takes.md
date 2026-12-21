@@ -653,3 +653,32 @@ hats" as two hi-hats; both readings were said to the owner.
 
 If the owner calls it a Banger, the piano figure becomes a Slab hook.
 
+What came back from it (the owner, 2026-12-21, verbatim):
+
+> That is nowhere near empty and it's sad and angry and serious it needs to be a club Banker I
+> need to see titties
+
+One take, not heard here. What the prompt carried that could read as sad and serious: a written
+minor key, piano chords, "slow" in the tempo line, a lean-late timing, the mood "confident and
+unbothered" (low, sad and slow together was "funeral music" on 2026-12-13, and a piano in a minor
+key is that again). What could have filled it: seventeen decisions in the Styles field and the
+sections form with the voice live. So the second pass changes levers, not adjectives:
+
+- form: one loop, Instrumental on, no Lyrics (the form of the beat the owner wrote a verse to)
+- no key written; the piano moved high and short ("stabs", "single notes")
+- 98 BPM and no "slow" word
+- eleven decisions in place of seventeen; hats dropped
+- "club banger" written on the owner's word: hip hop in 16 of 22 published prompts, EDM in 3.
+  "Club" alone stays banned in the generator.
+
+- Styles: "minimal Houston club banger, 98 BPM, a heavy knock that makes heads bob, cocky and
+  flirtatious, instrumental, two quick high piano stabs then three single high piano notes as
+  the hook, deep sub hits with dead air between them, one loud bone-dry clap, only drums and bass
+  and one sound, lots of empty space, huge clean low end"
+- Exclude: "vocals, humming, DJ scratches, drum fills, strings, pads"
+- Weirdness 45, Style Influence 75. Instrumental on.
+
+For Slab: the first pass was written from that pad's own words (a minor key on every roll, "slow"
+in every tempo line). If the owner hears Slab beats as serious too, the pad needs a major or
+unwritten key and a faster zone; not changed on one hand-written take.
+
