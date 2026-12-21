@@ -682,3 +682,46 @@ For Slab: the first pass was written from that pad's own words (a minor key on e
 in every tempo line). If the owner hears Slab beats as serious too, the pad needs a major or
 unwritten key and a faster zone; not changed on one hand-written take.
 
+## A Banger from a prompt that is not ours (2026-12-21)
+
+The owner, verbatim: "Here's a prompt for a head nod soulful headbanger absolutely love it it's
+going to be a song here is the prompt", then the Styles text below (993 characters; where it came
+from was not said, asked in chat), then a hook of their own and a request for full song prompts
+with that hook sung in or set in the background.
+
+> a pitched-down soul loop over dead-tuned kick and snare, 95 BPM, in A Mixolydian, dusty library-
+> sample boom bap, instrumental, wrong on purpose, loud about it, the keys loop, riff starts a
+> beat early, three-beat kick cycle, played by hand, off the grid, clipped hat bursts, the drum
+> loop never varies, a hidden hint of the pocket keys, lead parked in the low mids, dusty warm
+> mix, the snare on top. lead: a pitched-down soul loop, just the keys and room, the low end
+> filtered away, low-passed so it sits behind the drums. bass: a picked bass guitar with the tone
+> rolled off, sitting a hair behind the kick. drums: a dead-tuned kick with a pillow in it,
+> thumping, a snare played with a towel over the head, dead and dry, late, a three-beat kick
+> figure repeating over four-beat bars so it lands somewhere new each bar, the snare fixed on 3, a
+> shaker ruffle in two fast hits and one late one, the drum loop runs flat all the way through.
+> hint: keys jangling in a pocket, filtered dark, in rhythm.
+
+This is the strongest verdict since the first Bangers, and the prompt breaks this project's rules
+in ways worth reading slowly before anything is changed:
+
+- It is 993 characters, against a target of 240 to 620 (rule 6), and is written as a headline
+  list followed by labelled paragraphs: `lead:`, `bass:`, `drums:`, `hint:`. Suno said v6.1
+  follows longer, more detailed prompts more closely (research/13).
+- It uses words the guard bans: "boom bap", "dusty" (twice), "warm", "riff", "bass guitar",
+  "rolled" (rule 5). The owner's taste list says a little jazz or funk colour inside hip hop is
+  welcome; this is that.
+- It names a mode ("A Mixolydian") where we write a tonic and a minor or major key.
+- It says how each drum is damped (a pillow in the kick, a towel over the snare), which no pool
+  of ours does, and puts "the snare fixed on 3": the owner's third beat, said outright.
+- What it shares with ours: one loop that never varies, a three-beat kick figure over four-beat
+  bars, off the grid, the lead filtered behind the drums, drums on top.
+
+One take, not heard here, settings unknown. Nothing in the generator was changed. The next step
+is in `docs/STATE.md`.
+
+What was handed back, by hand: the owner's Styles with "instrumental" swapped for one voice phrase
+and one repeated drum-loop sentence cut to stay under 1,000 characters; Lyrics with the owner's
+hook ("I've been up all night drinkin liquor / So excuse me if slip up / Accidentally use the
+word... / love") sung up front in one version and set far back in parentheses in the other. The
+owner was told a prompt cannot recreate the same beat, only a relative of it.
+

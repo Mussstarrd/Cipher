@@ -4,8 +4,8 @@ The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever change
 updates this file in the same commit, so the last commit on the branch is always a place to pick
 up from.
 
-**Last updated:** 2026-12-21, after the owner called a hand-written Houston one-off sad, serious and
-not empty (the Slab pad was added the day before; nothing in the generator changed today).
+**Last updated:** 2026-12-21, after the owner brought a Banger made from a prompt that is not ours
+(logged, nothing in the generator changed; the Slab pad was added the day before).
 
 ## Pick up in five minutes
 
@@ -44,6 +44,14 @@ not empty (the Slab pad was added the day before; nothing in the generator chang
 | "Emptiness speaks volumes sometimes" | Anthem was on (always full) and hidden in the More sheet | Anthem is a dial on the main screen and was reset to "Now and then" |
 
 ## Next, in order
+
+0000. **A Banger from a prompt that is not ours** (2026-12-21, last entry of
+   `research/12-owner-takes.md`). 993 characters, labelled `lead:`/`bass:`/`drums:` paragraphs, a
+   mode for a key, damped drums described physically, "the snare fixed on 3", and several words the
+   guard bans ("boom bap", "dusty", "warm", "riff"). Ask where it came from and what the sliders
+   were. Then, if the owner wants it: a pad built on that prompt's shape, with those words allowed
+   on that pad only, tested on four takes against the short form. Do not loosen the guard
+   everywhere on one take.
 
 000. **Slab may read as serious** (2026-12-21). A hand-written beat in Slab's words came back "sad and
    angry and serious" and "nowhere near empty"; the owner wants "a club" banger. If Slab's own
@@ -123,3 +131,4 @@ warning, and whatever is only in the working tree is lost with the container.
 | 2026-12-19 | The first audio: a finished verse, measured | 38 |
 | 2026-12-20 | Slab: a pad for the owner's feature (deep sub hits, a late lean, a count of three) | 39 |
 | 2026-12-20 | A one-off by hand for the owner's sung hook, logged in research/12 (no generator change) | 39 |
+| 2026-12-21 | A Banger from a prompt that is not ours, logged with what it breaks (no generator change) | 39 |
