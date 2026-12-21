@@ -789,3 +789,15 @@ beat one of bar four. That agrees with "last beat third bar silenced". No text f
 syllable on a beat; the stressed syllables were written in capitals and the Hook tag says the
 accents fall on the backbeat, and the owner was told this is a lean and not a guarantee.
 
+The feel of it (the owner, same day, verbatim):
+
+> Needs to be non quantized middle of the woods shack got a fucking impromptu concert going on
+> skipping like hip hop third beat cadence ish
+
+"Juke joint" and "shack" appear in no hip hop prompt in the corpus; "live room" is hip hop in 11
+of 21, "loose" in 70 of 94, "behind the beat" in 37 of 43, "syncopated delivery" in 9 of 10. So it
+was written as a room and a take: Styles voice phrase "a loose live room jam, a soul woman skips
+the hook off the grid, a deep baritone man drops the word love, a vocoded voice behind"; Intro tag
+"small wooden room, a few people whooping"; Hook tag "soul woman, loose live take, skipping off
+the grid".
+
