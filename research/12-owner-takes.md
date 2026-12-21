@@ -852,3 +852,20 @@ each a swap so the Styles stays under 1,000 characters:
 For the generator: the owner's signature is a recurring twitch on a cycle that is not the
 phrase length. The shared snare pool has the twitch beside every hit; none has it on a cycle.
 
+The opening and the hook's place in the mix (the owner, same day, verbatim, a repeated stretch of
+dictation left out):
+
+> Less screamish also let's structure it to begin the song with this hook being song like
+> acapella maybe with like a single tuning check Strum or two of a guitar or a couple piano keys
+> and then quiet blasts open with loooooovvvveeee dropping the beat. Also this is meant to be like
+> a background hook with me singing a different Cadence from the hook on top of it which will
+> sound really good finished
+
+"Screamish" follows the pass that put stressed syllables in capitals and said "raw" and "loud
+about it" (the owner had been warned the capitals might be shouted). Handed back: no capitals;
+"raw" became "soft", "loud about it" cut, "screaming, shouting" added to Exclude; the song opens
+on the hook sung alone over two piano keys, then the beat comes in on the held word; every later
+hook is in parentheses under a tag that says background, so it sits behind the lead the owner
+will sing. Piano was chosen over the guitar strum (guitars are on the never-list; the beat is a
+keys loop), and the swap was offered.
+
