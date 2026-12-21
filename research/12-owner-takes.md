@@ -797,7 +797,7 @@ The feel of it (the owner, same day, verbatim):
 "Juke joint" and "shack" appear in no hip hop prompt in the corpus; "live room" is hip hop in 11
 of 21, "loose" in 70 of 94, "behind the beat" in 37 of 43, "syncopated delivery" in 9 of 10. So it
 was written as a room and a take: Styles voice phrase "a loose live room jam, a soul woman skips
-the hook off the grid, a deep baritone man drops the word love, a vocoded voice behind"; Intro tag
+the hook, a deep baritone man drops the word love, a vocoded voice behind"; Intro tag
 "small wooden room, a few people whooping"; Hook tag "soul woman, loose live take, skipping off
 the grid".
 
