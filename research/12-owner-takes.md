@@ -765,3 +765,15 @@ cut to stay under 1,000 characters. The band and the record the owner named are 
 prompt; "psychedelic funk" stands for them in the Drop tag. "Baritone" is right here for the
 reason the generator bans it: it is always a singer.
 
+Corrected again (the owner, same day, verbatim):
+
+> I actually messed up again it's not too boring and it wasn't half step it is supposed to be four
+> bar but you're dragging it. Last beat third bar silenced fourth bar first beat Maggot brain
+
+So the hook is four bars after all: one line a bar for three bars, the last beat of the third bar
+silent, and the one word on the first beat of the fourth with the groove coming in. The first
+four-bar version dragged: it had a blank line and a `[Break | drums stop]` tag before the word,
+which reads as a long pause (research/02: a blank line is a pause). Handed back with no blank
+line inside the hook, a `[one beat of silence]` cue, and the Drop tag straight after it. Styles
+and Exclude unchanged from the pass before.
+
