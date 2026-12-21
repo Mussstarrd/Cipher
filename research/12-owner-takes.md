@@ -741,7 +741,7 @@ What came back, and the remix (the owner, same day, verbatim):
 
 Learned: an empty `[Verse | instrumental]` tag came back four bars long (research/02 says the
 same of instrumental sections). The vocoded "love" that carried into the verse was liked. Handed
-back: the same Styles with the voice phrase changed to "a raspy grinning soul singer half-singing
+back: the same Styles with the voice phrase changed to "a raspy grinning soul singer
 half-rapping the hook" (the artist is on the names list, not in the prompt); the hook written one
 bar per line with hyphens where the owner wants it to skip and the "Break" tag removed, so the
 pause is in the voice and not the drums; each verse as two tags of eight bars. Bar counts are a

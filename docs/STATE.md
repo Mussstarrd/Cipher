@@ -25,7 +25,7 @@ up from.
   (straight about 15%, twitchy, waltz), `form` (one loop about half, sections, beat switch),
   `splice` (a strand from outside hip hop), anthem, model. One seed is the same Styles in loop and
   sections form.
-- **Page**: the published page is at the same build as the branch head (page version 38). The beat
+- **Page**: the published page is at the same build as the branch head (page version 40). The beat
   first, the top-of-form settings, a copy bar that walks Lyrics, Styles, Exclude, then the sliders
   as the last step. Dials under it: Sound, Space, Rhythm, Changes, Splice, Anthem. Every copied beat
   logs itself to `rolls`; verdicts go to `ratings`, free-text notes to `notes`.
@@ -132,3 +132,4 @@ warning, and whatever is only in the working tree is lost with the container.
 | 2026-12-20 | Slab: a pad for the owner's feature (deep sub hits, a late lean, a count of three) | 39 |
 | 2026-12-20 | A one-off by hand for the owner's sung hook, logged in research/12 (no generator change) | 39 |
 | 2026-12-21 | A Banger from a prompt that is not ours, logged with what it breaks (no generator change) | 39 |
+| 2026-12-21 | The remix pass on that Banger logged; three names added to the names list | 40 |
