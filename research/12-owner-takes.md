@@ -725,3 +725,26 @@ hook ("I've been up all night drinkin liquor / So excuse me if slip up / Acciden
 word... / love") sung up front in one version and set far back in parentheses in the other. The
 owner was told a prompt cannot recreate the same beat, only a relative of it.
 
+What came back, and the remix (the owner, same day, verbatim):
+
+> Lyric structure is pretty close. I want the beat the exact same so I'm actually just clicking
+> the remix button and suno and I paste it in the lyric structure. Here's a problem. The song
+> leads in with the hook and then as love this song it's like a whaling soulful vocoded love which
+> turns into part of the back end Melody it's pretty cool to lead into the first verse. The verse
+> only goes for four bars and then the hook kicks in so that's bad. Also the Cadence of the hook
+> is a bit off it's more dancy. Bar one skipping on the beat, I been up all night drinking liquor
+> (licka). Bar 2 is so ex-cuse me if I slip up. Bar 3 acc-id-ent-ly use the word (one beat pause)
+> [where the unsaid word would fit] but this song is light-hearted and we are obviously not saying
+> it. Then bar 4 is softly sung spoken with funk and soul like Anderson Paak, Love....
+> Speaking of which I want this entire vibe to be Anderson paak . Now taking all of this into
+> account give me what I need to put in the remix prompt
+
+Learned: an empty `[Verse | instrumental]` tag came back four bars long (research/02 says the
+same of instrumental sections). The vocoded "love" that carried into the verse was liked. Handed
+back: the same Styles with the voice phrase changed to "a raspy grinning soul singer half-singing
+half-rapping the hook" (the artist is on the names list, not in the prompt); the hook written one
+bar per line with hyphens where the owner wants it to skip and the "Break" tag removed, so the
+pause is in the voice and not the drums; each verse as two tags of eight bars. Bar counts are a
+target at best (research/02), said to the owner. What the Remix button does to the beat is not
+known here.
+

@@ -40,7 +40,7 @@ const NAMES = [
   'dj toomp', 'lil jon', 'metro boomin', 'zaytoven', 'bangladesh', 'boi-?1da', 'alchemist', 'dj premier', 'dr\\.? dre', 'kendrick', 'travis scott',
   'future', 'young thug', 'gucci mane', 'jeezy', 'rick ross', 'three 6 mafia', 'dj screw', 'j dilla', 'madlib', 'tay keith', 'mike will', 'southside',
   'pi\'erre', 'wheezy', 'cash money', 'roc-?a-?fella', 'dreamville', 'ovo',
-  'mike jones', 'swishahouse', 'paul wall', 'slim thug', 'jdsnevermissin', 'josh jds',
+  'mike jones', 'swishahouse', 'paul wall', 'slim thug', 'jdsnevermissin', 'josh jds', 'anderson \\.?paak', 'paak', 'e-?40',
 ];
 
 module.exports = { DRIFT, NAMES };
