@@ -886,3 +886,15 @@ went into Exclude. The double-tap snare line in Styles was left alone and named 
 the next suspect. For the echo: the Intro tag's "quiet small room" became "dry close voice".
 Styles unchanged.
 
+Ad-libs in the verse and a corny deep voice (the owner, 2026-12-22, verbatim):
+
+> It's adlibbing although the verse, should just be love vocoded. It's putting in corny deep "I
+> been up all" in a corny 90's west coast vibe
+
+Two known causes. An empty verse tag with the voice live gets filled (the "AI vocal gibberish" of
+2026-12-16 again), and a voice that is named gets used everywhere: the "deep baritone man" asked
+for on one word sang the hook lines. Changed: the baritone is out of Styles and every tag, and the
+word is "held long through a vocoder"; each verse now has four bracketed lines of the vocoded
+word, so the verse is occupied by what the owner wants there; "ad-libs, male vocals, G-funk" went
+into Exclude. The owner was told how to bring the deep voice back.
+
