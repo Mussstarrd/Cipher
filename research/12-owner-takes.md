@@ -972,3 +972,25 @@ syllables ("yo oh oh"). The word was rewritten whole with its last letter repeat
 "duuude"), and the album title respelled by sound ("Uh-kwem-in-eye"), where separate syllables
 are what is wanted. Styles and Exclude unchanged.
 
+The Detroit side quest, second pass (the owner, same day, verbatim):
+
+> The beat is to hippity hoppity with pianos in a key exactly like Dre from The Chronic 2001 it's
+> like we go to that exact key every time. And why does it have to be a piano. I want short Crisp
+> bouncy head snap synth. Also the lyrics need to be structured into the prompt as only the hook
+> and then we need to make sure we're structuring versus and maybe a bridge in there as well.
+> Change of plans on The Voice . I want it to be like a children's group like an assembly standing
+> on bleachers
+
+Causes in the prompt: the piano was named ("a staccato two-note piano stab"), and a staccato
+piano over early-2000s drums with no key written is that record's sound. "The exact key every
+time" is worth keeping for the generator: with no key written Suno goes to its default, and the
+one take the owner loved this week had a mode written ("A Mixolydian").
+
+- Styles: "minimal early 2000s Detroit hip hop, 90 BPM, in D Mixolydian, cocky and unbothered, a
+  short crisp bouncy synth stab as the hook, a mechanical synth bassline under it, hard dry kick,
+  dry snapping snare, lots of empty space, the drum loop never varies, a group of kids sings the
+  hook in unison like a school assembly, drums on top"
+- Exclude: "piano, rapping, ad-libs, DJ scratches, drum fills, snare rolls"
+- Lyrics: words only under the Hook tags; two verses of two eight-bar tags each; a bridge of
+  bassline and kick.
+

@@ -45,6 +45,10 @@ up from.
 
 ## Next, in order
 
+00000. **Written keys** (2026-12-22). The owner on a hand-written take with no key: "it's like we go to
+   that exact key every time". The take they love has a mode written ("A Mixolydian"); our pads write
+   a tonic and "minor key" or nothing. Worth one test on a pad: a mode in place of the key colour.
+
 0000. **A Banger from a prompt that is not ours** (2026-12-21, last entry of
    `research/12-owner-takes.md`). 993 characters, labelled `lead:`/`bass:`/`drums:` paragraphs, a
    mode for a key, damped drums described physically, "the snare fixed on 3", and several words the
