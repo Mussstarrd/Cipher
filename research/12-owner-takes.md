@@ -925,7 +925,7 @@ What caused each, as far as the prompt shows:
 Handed back, by taking things out: no parentheses anywhere; the verses are instrumental tags with
 no words; the hook appears four times in the whole song (the a cappella opening, once after each
 verse, once as the bridge); the word is one plain "Love" after a one-beat stop; the vocoder is
-named only in the Bridge tag; "juke joint" became "old southern soul"; "a faint muted pop punk
+named only in the Bridge tag; "juke joint" became "old southern soul"; "a faint pop punk
 guitar twitch far back" went into Styles and "jazz guitar" into Exclude.
 
 The lesson for this project is rule 8 again, from the other side: six passes each added a thing
