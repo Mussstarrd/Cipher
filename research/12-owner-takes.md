@@ -869,3 +869,20 @@ hook is in parentheses under a tag that says background, so it sits behind the l
 will sing. Piano was chosen over the guitar strum (guitars are on the never-list; the beat is a
 keys loop), and the swap was offered.
 
+"Really close to being almost perfect" (the owner, 2026-12-22, verbatim):
+
+> It's really close to being almost perfect but there are a couple parts where in 4th beat it
+> does like an EDM type Club drum roll crap. Also at the very beginning the stripped down nearly
+> acapella intro, I don't want it to echo and seed and reverb when the intro singer says
+> accidentally use the word boom right there I want love to drive and we're dancing
+
+Reading of the roll: it is on the fourth beat in "a couple parts", not on a three-bar cycle, so
+the likeliest cause is the re-entry and not the double-tap snare line. The last pass wrote a tag
+named `Drop` with "full beat blasts in" and "groove slams back in" after a `Break | drums out`:
+a drop is an EDM event and a named silence gets a staged re-entry (research/07 5.2). One lever
+changed: the tags. `Drop` became `Hook`, "blasts in" and "slams back in" became "in on the one"
+and "back on the one", "drums out" became "drums cut dead for one bar"; "snare rolls, risers"
+went into Exclude. The double-tap snare line in Styles was left alone and named to the owner as
+the next suspect. For the echo: the Intro tag's "quiet small room" became "dry close voice".
+Styles unchanged.
+
