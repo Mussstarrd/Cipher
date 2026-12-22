@@ -994,3 +994,27 @@ one take the owner loved this week had a mode written ("A Mixolydian").
 - Lyrics: words only under the Hook tags; two verses of two eight-bar tags each; a bridge of
   bassline and kick.
 
+The Detroit side quest, third pass (the owner, same day, verbatim):
+
+> a couple things here. The kids are just like saying it conversationally and it needs to be like
+> panels back and forth with some Swagger bro. The two yoouuu's need to be like sneeze cadence if
+> that makes sense like the chhoooooo sound. Witcho self needs self sung out like Witcho selll-llf
+> where self is two beat. Then 4th beat of that bar ends with I Got a, then next bar starts
+> kwem-in-eye bangin in the deck!.. The vibe here is that you can't blow my buzz I got Outcast
+> Aquenini playing. Oh my God you just keep going keep going keep going well I got Jay Z to take
+> over about to start playing and that means somebody's head might start getting busted . You get
+> it?
+
+Likely cause of the talking: "like a school assembly" and "dry" in the hook tag, with nothing
+that says chant. "Call and response" is in 282 published texts (185 hip hop) and "chant" in 502
+(330); "kids choir" and "playground" are almost unseen (3 and 1), so the kids are a lean at best.
+
+- Styles voice phrase: "two groups of kids trade the hook call and response, a loud cocky chant
+  sung with attitude"; mood "cocky and taunting". The rest unchanged.
+- Hook tag: "[Hook | kids chant, two groups trading lines, call and response, cocky]". The second
+  group's lines are in parentheses (two of six), which Suno gives to a backing group.
+- The held word is written "yoooooou" (one word, no hyphen, after "yo-o-o-ou" was sung "yo oh
+  oh"). "Self" is "se-elf" for two beats, where a hyphen's split is wanted. The album title is
+  split over the line end: "I got Uh" / "kwem-in-eye bangin' in the deck!".
+- Exclude gained "spoken word".
+
