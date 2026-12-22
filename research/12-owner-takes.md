@@ -943,3 +943,23 @@ syncopated drums" in Styles (two of our own phrases were shortened to make room)
 sample, the piano chords and the beat switch were left out and named to the owner as options.
 Lyrics and Exclude unchanged.
 
+## A last side quest: a minimal early-2000s Detroit beat with a new hook (2026-12-22)
+
+Verbatim: "Minimalistic D12 blow my buzz type. Try it with this as hook and give me all prompts.
+Last side quest", then six lines of the owner's own hook (not copied here; they are the owner's
+lyrics and are in the chat).
+
+Not heard here. An automated analysis lists that 2001 track at about 90 BPM with an uncertain key;
+no producer credit or description of the beat was found. The wording came from two published
+prompts for that city and era in the corpus ("quirky mechanical synth bassline", "dry snapping
+snare", "mid-tempo"), with their "sinister" and "dark carnival" left out. "Detroit" is hip hop in
+32 of 38 texts. Kept short on purpose after "you're injecting too much".
+
+- Styles: "minimal early 2000s Detroit hip hop, 90 BPM, mischievous and cocky, a quirky
+  mechanical synth bassline as the hook, a staccato two-note piano stab answering it, hard dry
+  kick, dry snapping snare, lots of empty space, the drum loop never varies, a lazy sing-song
+  hook from one voice, dry and close, drums on top"
+- Exclude: "rapping, ad-libs, DJ scratches, drum fills, snare rolls"
+- Weirdness 45, Style Influence 75. Instrumental off. A new generation, not a remix.
+- Lyrics: the hook three times between instrumental verse tags.
+
