@@ -898,3 +898,36 @@ word is "held long through a vocoder"; each verse now has four bracketed lines o
 word, so the verse is occupied by what the owner wants there; "ad-libs, male vocals, G-funk" went
 into Exclude. The owner was told how to bring the deep voice back.
 
+Too much injected (the owner, 2026-12-22, verbatim, one word masked by the owner):
+
+> You're injecting too much here it's starting to sound like a 90s pop ballot love love love love
+> all over the place half the Hook song All the Way throughout the song all the time and after it
+> says use the word, where does it need to Echo 50 times and turn into a vocoded techno buildup
+> like just cut it off because the listeners are like oh hell no that's white boy is not about to
+> do what he's about to oh damn he said love not the n-word [laughing] let's go man get this s***
+> started right this mother fucker got bars.
+> I'm really enjoying the drop with vocoded voice like saying the whole hook as a bridge
+> instrumental just because it's mad vocoded but I don't want it being chopped and screwed all
+> throughout the entire song . Also we're getting very very liberal with our lucky Jazzy guitar
+> s***. I think we have enough jazz funk in there if we're going to be putting guitar plugs maybe
+> it should be very faint like Green Day or all American Rejects twitching in there
+
+What caused each, as far as the prompt shows:
+
+- "love love love": the pass before put sixteen bracketed lines of the word into the verses to
+  keep ad-libs out. The cure was worse than the complaint.
+- the echo and the vocoded buildup after "use the word": the line was in parentheses (a backing
+  vocal, which Suno echoes), under a Break tag, with "held long through a vocoder" in Styles.
+- vocoder everywhere: it was named in Styles, so it was played everywhere.
+- the jazzy guitar licks: "juke joint" (said to the owner as a risk when it went in) beside "A
+  Mixolydian", "riff" and "bass guitar".
+
+Handed back, by taking things out: no parentheses anywhere; the verses are instrumental tags with
+no words; the hook appears four times in the whole song (the a cappella opening, once after each
+verse, once as the bridge); the word is one plain "Love" after a one-beat stop; the vocoder is
+named only in the Bridge tag; "juke joint" became "old southern soul"; "a faint muted pop punk
+guitar twitch far back" went into Styles and "jazz guitar" into Exclude.
+
+The lesson for this project is rule 8 again, from the other side: six passes each added a thing
+to fix the last complaint, and the take got further from the favorite. What is named is played.
+
