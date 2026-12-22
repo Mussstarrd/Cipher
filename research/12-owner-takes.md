@@ -931,3 +931,15 @@ guitar twitch far back" went into Styles and "jazz guitar" into Exclude.
 The lesson for this project is rule 8 again, from the other side: six passes each added a thing
 to fix the last complaint, and the take got further from the favorite. What is named is played.
 
+A reframe toward one record (the owner, 2026-12-22, verbatim):
+
+> You think there's any way you can reframe it to be twitchy and syncopated like Jid glory.
+
+Not heard here. What reviews say of that 2025 track: stark drums and dark piano chords under a
+soaring gospel sample, a sermon sampled in it, and a switch-up for the last verse; no tempo or key
+was found. The twitch on that record is largely the rapper's, which on this song is the owner.
+After "you're injecting too much", one swap only: "lots of empty space" became "stark twitchy
+syncopated drums" in Styles (two of our own phrases were shortened to make room). The gospel
+sample, the piano chords and the beat switch were left out and named to the owner as options.
+Lyrics and Exclude unchanged.
+
