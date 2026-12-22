@@ -963,3 +963,12 @@ snare", "mid-tempo"), with their "sinister" and "dark carnival" left out. "Detro
 - Weirdness 45, Style Influence 75. Instrumental off. A new generation, not a remix.
 - Lyrics: the hook three times between instrumental verse tags.
 
+What came back (the owner, same day, verbatim): "However you framed it it is saying yo oh oh
+instead of you drawn out on the you . It is also not pronouncing the Outcast album Aquemini
+correctly uh-kwem-in-eye".
+
+Learned about the Lyrics field: a vowel stretched with hyphens ("yo-o-o-ou") is sung as separate
+syllables ("yo oh oh"). The word was rewritten whole with its last letter repeated ("youuuu",
+"duuude"), and the album title respelled by sound ("Uh-kwem-in-eye"), where separate syllables
+are what is wanted. Styles and Exclude unchanged.
+
