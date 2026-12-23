@@ -1018,3 +1018,19 @@ that says chant. "Call and response" is in 282 published texts (185 hip hop) and
   split over the line end: "I got Uh" / "kwem-in-eye bangin' in the deck!".
 - Exclude gained "spoken word".
 
+Back to the favourite: the hook line reworded so the timing does the work (the owner, 2026-12-23,
+verbatim):
+
+> Well I'm sorry but we got to give this lyrical structure on the I've been up all night drinking
+> liquor one again. We got to try it one more time. I don't think that you understand that please
+> excuse me if I slip up let's get rid of accidentally and make it please excuse me if I slip up
+> and say the word so that's a timing set a point that the beat would already have to drop and
+> then we don't have to force it
+
+The owner's point: the second line, said in full, fills its bars, so the last word lands on the
+one by itself. Every pass since 2026-12-21 tried to stage that landing with tags (a Break, a Drop,
+a dead stop), and each tag brought an event: a roll, an echo, a buildup. Changed: the hook is now
+"I been up all night drink-in' licka / Please ex-cuse me if I slip up and say the word / Love",
+the second line on one line, and every stop tag is gone. The only tag left at that point is the
+one that brings the beat in after the a cappella opening. Styles and Exclude unchanged.
+
