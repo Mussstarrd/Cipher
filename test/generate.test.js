@@ -38,7 +38,8 @@ test('a sparse roll is few sounds and says its space; a bare roll is a short pro
     if (b.density === 'full') {
       // The hats and the signature yield only in a roll that is already long; a splice or the Odd pad's second noise takes the signature's place.
       assert.ok(b.picks.hats || b.style.length > 560, JSON.stringify(b.picks));
-      assert.ok(b.picks.signature || b.picks.splice || b.style.length > 560 || b.sound.id === 'odd', JSON.stringify(b.picks));
+      // (A long signature gives way a little sooner: one of 66 characters will not fit a 554-character roll.)
+      assert.ok(b.picks.signature || b.picks.splice || b.style.length > 545 || b.sound.id === 'odd', JSON.stringify(b.picks));
       continue;
     }
     assert.ok(!b.picks.hats && !b.picks.signature && !/hi-hats|hats\b/.test(b.style), b.style);
@@ -73,11 +74,11 @@ test('a sampled voice keeps its place in the Exclude list, and can be switched o
   let vocal = 0;
   for (const seed of SEEDS) {
     const b = generate({ sound: 'any', seed });
-    if (b.hook.vocal || b.picks.splice === 'choir-shout') { vocal++; assert.match(b.exclude, /^lead vocals, rapping, DJ scratches, drum fills/); assert.ok(!/(^|, )vocals(,|$)/.test(b.exclude)); }
+    if (b.hook.vocal || (b.splice && b.splice.vocal)) { vocal++; assert.match(b.exclude, /^lead vocals, rapping, DJ scratches, drum fills/); assert.ok(!/(^|, )vocals(,|$)/.test(b.exclude)); }
     else assert.match(b.exclude, /^vocals, humming, DJ scratches, drum fills/);
     const off = generate({ sound: 'any', seed, vocalChops: false, splice: true });
     assert.equal(off.hook.vocal, false);
-    assert.notEqual(off.picks.splice, 'choir-shout');
+    assert.ok(!off.splice.vocal, off.picks.splice);
   }
   assert.ok(vocal > SEEDS.length * 0.15 && vocal < SEEDS.length * 0.6, `${vocal}/${SEEDS.length} sampled voices`);
 });
@@ -93,7 +94,7 @@ test('a treatment always fits its hook: nothing sped-up is slowed, no pad is dry
 test('"any" reaches every sound; the wording varies', () => {
   const sounds = {}, styles = new Set(), hooks = new Set();
   for (const seed of SEEDS) { const b = generate({ seed }); sounds[b.sound.id] = (sounds[b.sound.id] || 0) + 1; styles.add(b.style); hooks.add(b.picks.hook); }
-  for (const id of SOUND_IDS) assert.ok(sounds[id] > SEEDS.length * 0.1, `${id}: ${sounds[id]}`);
+  for (const id of SOUND_IDS) assert.ok(sounds[id] > SEEDS.length * 0.08, `${id}: ${sounds[id]}`);
   assert.ok(styles.size > SEEDS.length * 0.99, `${styles.size} distinct prompts`);
   assert.ok(hooks.size >= 24, `${hooks.size} distinct hooks`);
 });
@@ -331,11 +332,11 @@ test('every roll moves one of three ways: straight says no timing, twitchy and w
   assert.ok(count.twitchy > N * 0.5 && count.twitchy < N * 0.72, JSON.stringify(count));
   assert.ok(count.waltz > N * 0.17 && count.waltz < N * 0.33, JSON.stringify(count));
   assert.ok(threes > waltzPerc * 0.4, `${threes}/${waltzPerc} waltz percussion counts in threes`);
-  // Asked for, a rhythm is given on every sound that can carry it; Twitch is never straight.
+  // Asked for, a rhythm is given on every sound that can carry it; Twitch and Rebel are never straight.
   for (const sound of SOUND_IDS) for (const rhythm of ['straight', 'twitchy', 'waltz']) for (let seed = 0; seed < 60; seed += 1) {
     const b = generate({ sound, seed, rhythm });
     assert.ok(b.qa.ok, b.qa.errors.join(' | '));
-    if (sound === 'twitch' && rhythm === 'straight') assert.notEqual(b.rhythm, 'straight'); else assert.equal(b.rhythm, rhythm);
+    if (['twitch', 'rebel'].includes(sound) && rhythm === 'straight') assert.notEqual(b.rhythm, 'straight'); else assert.equal(b.rhythm, rhythm);
   }
   assert.doesNotMatch(generate({ seed: 1 }).style + JSON.stringify(shared.FEELS), /dead on the grid/);
 });
@@ -418,7 +419,7 @@ const GRIM_MOODS = new Set(SOUNDS.flatMap((s) => s.moods.filter((m) => (m.tags |
 
 test('a roll is dark-worded only when its mood is: most rolls of every pad say something else', () => {
   const N = 1500;
-  const expected = { boss: [0.03, 0.15], triumph: [0, 0], dark: [0.22, 0.42], moody: [0.14, 0.32], odd: [0.09, 0.25], radio: [0, 0], twitch: [0, 0], slab: [0, 0] };
+  const expected = { boss: [0.03, 0.15], triumph: [0, 0], dark: [0.22, 0.42], moody: [0.14, 0.32], odd: [0.09, 0.25], radio: [0, 0], twitch: [0, 0], slab: [0, 0], rebel: [0, 0] };
   for (const sound of SOUND_IDS) {
     let grim = 0;
     for (let seed = 0; seed < N; seed += 1) {
@@ -452,7 +453,7 @@ test('straight rolls have plain drums: one hit per drum, no bursts or stumbles, 
     const b = generate({ seed });
     assert.ok(['plain', 'busy'].includes(b.drums) && b.picks.drums === b.drums);
     if (b.drums === 'plain') plain += 1;
-    for (const sound of SOUND_IDS.filter((id) => id !== 'twitch')) {
+    for (const sound of SOUND_IDS.filter((id) => !['twitch', 'rebel'].includes(id))) {
       const p = generate({ sound, seed, drums: 'plain' });
       assert.deepEqual([p.drums, p.rhythm], ['plain', 'straight']);
       assert.ok(!EXTRA_HITS.test(p.style), `${sound}/${seed}\n${p.style}`);
@@ -648,3 +649,42 @@ test('Slab: sub hits near the head of the field, a lean or a count of three on n
   // The pad's bass entries stay on the pad.
   for (const sound of SOUND_IDS.filter((id) => id !== 'slab')) for (let seed = 0; seed < 150; seed += 1) assert.ok(!['sub-hits', 'sub-one-three'].includes(generate({ sound, seed }).picks.bass), sound);
 });
+
+test('Rebel: a strand from outside hip hop on nearly every roll, drums that are never straight, and a different lead from roll to roll', () => {
+  const N = 600;
+  const own = ['fuzz-line', 'fuzz-chops', 'pop-punk-line', 'psych-wail', 'acoustic-strum', 'soul-shout', 'soul-horns'];
+  const hooks = new Set();
+  const splices = new Set();
+  let spliced = 0;
+  let repeats = 0;
+  let last = null;
+  for (let seed = 0; seed < N; seed += 1) {
+    const b = generate({ sound: 'rebel', seed });
+    hooks.add(b.picks.hook);
+    if (b.picks.hook === last) repeats += 1;
+    last = b.picks.hook;
+    assert.notEqual(b.picks.rhythm, 'straight', b.style);
+    assert.notEqual(b.picks.form, 'switch', b.style);
+    assert.ok(!['punk-kit', 'cabaret-keys', 'luxury-strings'].includes(b.picks.splice), b.style);
+    assert.deepEqual(b.sliders, { weirdness: 50, styleInfluence: 75 });
+    assert.match(b.exclude, /metal, folk$/);
+    if (!b.splice) { assert.equal(b.picks.density, 'bare', b.style); continue; }
+    spliced += 1;
+    splices.add(b.picks.splice);
+    // The guitar and the band words are in the splice and nowhere else.
+    assert.doesNotMatch(b.style.replace(b.splice.text, '') + b.lyrics, /guitar|punk|rock|fuzz/i, b.style);
+    // The owner's word for the mask brings a whole band with it and is never written.
+    assert.doesNotMatch(b.style + b.lyrics, /grunge|seattle/i, b.style);
+  }
+  assert.ok(spliced > N * 0.88, `a splice on ${spliced}/${N}`);
+  assert.ok(hooks.size >= 13, `${hooks.size} different leads`);
+  assert.ok(splices.size >= 10, `${splices.size} different strands`);
+  assert.ok(repeats < N * 0.12, `the same lead twice running on ${repeats}/${N}`);
+  // The pad's strands stay on the pad.
+  for (const sound of SOUND_IDS.filter((id) => id !== 'rebel')) {
+    for (let seed = 0; seed < 150; seed += 1) {
+      assert.ok(!own.includes(generate({ sound, seed, splice: true }).picks.splice), sound);
+    }
+  }
+});
+

@@ -47,7 +47,7 @@ node cli.js report ratings.json          # what the ratings have taught it
 node cli.js sounds
 ```
 
-## The eight sounds
+## The nine sounds
 
 | Pad | What it is | Written tempo |
 |---|---|---|
@@ -59,6 +59,7 @@ node cli.js sounds
 | **Radio** | Sweet late-night melody for singing and rapping over: a filtered slow jam sample, an R&B voice used as an instrument, hazy pads or soft keys, 808s, with stutters, skips, hard edits and more beat switches | 85-95 or 170-190 half-time; sometimes 140-160 half-time |
 | **Twitch** | Water and hollow sounds (dripping water, a struck pipe, a water tank, a foghorn) pitched down and twisted into a hypnotic loop, over drums that drag off the beat and come back: sparse or bare, no samples and no key, nothing high or metallic, never straight drums unless asked, an edit on every roll, no dark mood | 85-95 or 170-190 half-time; sometimes 130-150 half-time |
 | **Slab** | Slow Houston-style knock for a southern rapper to ride: deep sub hits, a string loop or one huge hit, drums that lean late and catch up or count in threes against the four | 85-95 or 170-190 half-time; sometimes 144-164 half-time |
+| **Rebel** | Twitchy hip hop drums under a fuzzy or pop punk guitar strand (or an old soul shout); a different lead sound on every roll |
 
 The blocks are set for Suno v6.1; Odd is set for v6.1-wild.
 

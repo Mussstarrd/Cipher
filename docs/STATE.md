@@ -4,14 +4,15 @@ The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever change
 updates this file in the same commit, so the last commit on the branch is always a place to pick
 up from.
 
-**Last updated:** 2026-12-21, after the owner brought a Banger made from a prompt that is not ours
-(logged, nothing in the generator changed; the Slab pad was added the day before).
+**Last updated:** 2026-12-24, after the Rebel pad was added (the ninth sound: twitchy hip hop drums
+under a guitar or old-soul strand, a new lead every roll). Between 2026-12-21 and then: hand-written
+prompts for two of the owner's own songs, all logged in `research/12-owner-takes.md`.
 
 ## Pick up in five minutes
 
 1. Branch `claude/suno-forge-toolkit-rmhoj7`. Never another branch, never a pull request unless the
    owner asks for one.
-2. `npm test` (75 tests, all passing at this checkpoint) and `node scripts/build.js --check`.
+2. `npm test` (76 tests, all passing at this checkpoint) and `node scripts/build.js --check`.
 3. Read what the owner has done since: the page's three collections with the `ArtifactData` tool
    (`notes`, `rolls`, `ratings` on the published page, see `CLAUDE.md`). `rolls` is the record of
    what was actually typed into Suno; it explained the last complaint in one read.
@@ -21,11 +22,11 @@ up from.
 
 ## The state of the thing
 
-- **Generator**: version 4. Eight sounds (Slab added 2026-12-20, for the owner's feature); levers `density` (full, sparse, bare), `rhythm`
+- **Generator**: version 4. Nine sounds (Slab added 2026-12-20, for the owner's feature; Rebel added 2026-12-24); levers `density` (full, sparse, bare), `rhythm`
   (straight about 15%, twitchy, waltz), `form` (one loop about half, sections, beat switch),
   `splice` (a strand from outside hip hop), anthem, model. One seed is the same Styles in loop and
   sections form.
-- **Page**: the published page is at the same build as the branch head (page version 40). The beat
+- **Page**: the published page is at the same build as the branch head (page version 41). The beat
   first, the top-of-form settings, a copy bar that walks Lyrics, Styles, Exclude, then the sliders
   as the last step. Dials under it: Sound, Space, Rhythm, Changes, Splice, Anthem. Every copied beat
   logs itself to `rolls`; verdicts go to `ratings`, free-text notes to `notes`.
@@ -44,6 +45,14 @@ up from.
 | "Emptiness speaks volumes sometimes" | Anthem was on (always full) and hidden in the More sheet | Anthem is a dial on the main screen and was reset to "Now and then" |
 
 ## Next, in order
+
+000000. **Rebel needs four takes and the owner's ear** (2026-12-24). Nothing on it is proven. What to
+   listen for, and the lever for each: the guitar too faint (write the splice second in the field,
+   straight after the scene); a rock band with live drums (drop `pop-punk-line` and `pop-punk-stabs`
+   first, they are the only strands that name a genre); the leads all alike (cut the three
+   synth leads to one); not hip hop enough underneath (lower `spliceShare`). The owner also asked
+   for a pop singer on the hook "sometimes": told how to do it by hand; a page switch with a box
+   for the hook words was offered and waits on their answer.
 
 00000. **Written keys** (2026-12-22). The owner on a hand-written take with no key: "it's like we go to
    that exact key every time". The take they love has a mode written ("A Mixolydian"); our pads write
@@ -137,3 +146,5 @@ warning, and whatever is only in the working tree is lost with the container.
 | 2026-12-20 | A one-off by hand for the owner's sung hook, logged in research/12 (no generator change) | 39 |
 | 2026-12-21 | A Banger from a prompt that is not ours, logged with what it breaks (no generator change) | 39 |
 | 2026-12-21 | The remix pass on that Banger logged; three names added to the names list | 40 |
+| 2026-12-22 to 23 | Hand-written prompts for two of the owner's songs, each pass logged (no generator change) | 40 |
+| 2026-12-24 | Rebel: the ninth sound, a guitar or old-soul strand over twitchy hip hop drums; 76 tests | 41 |

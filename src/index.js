@@ -36,7 +36,7 @@ function generate(options = {}) {
     form: recipe.form,
     anthem: recipe.anthem,
     drums: recipe.drums,
-    splice: recipe.parts.splice ? { id: recipe.parts.splice.id, text: recipe.parts.splice.text } : null,
+    splice: recipe.parts.splice ? { id: recipe.parts.splice.id, text: recipe.parts.splice.text, vocal: !!recipe.parts.splice.vocal } : null,
     hook: { id: recipe.parts.hook.id, name: recipe.parts.hook.name, vocal: !!recipe.parts.hook.vocal },
     picks: recipe.picks,
     ...fields,

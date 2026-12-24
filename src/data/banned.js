@@ -40,6 +40,7 @@ const NAMES = [
   'dj toomp', 'lil jon', 'metro boomin', 'zaytoven', 'bangladesh', 'boi-?1da', 'alchemist', 'dj premier', 'dr\\.? dre', 'kendrick', 'travis scott',
   'future', 'young thug', 'gucci mane', 'jeezy', 'rick ross', 'three 6 mafia', 'dj screw', 'j dilla', 'madlib', 'tay keith', 'mike will', 'southside',
   'pi\'erre', 'wheezy', 'cash money', 'roc-?a-?fella', 'dreamville', 'ovo',
+  'machine gun kelly', 'mgk', 'post malone', 'otis redding', 'green day', 'all-?american rejects', 'funkadelic', 'maggot brain', 'justin bieber', 'bieber',
   'mike jones', 'swishahouse', 'paul wall', 'slim thug', 'jdsnevermissin', 'josh jds', 'anderson \\.?paak', 'paak', 'e-?40',
 ];
 

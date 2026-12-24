@@ -1,6 +1,6 @@
 'use strict';
 /**
- * The eight sounds: one pad each. A sound is a production recipe distilled from hit records
+ * The nine sounds: one pad each. A sound is a production recipe distilled from hit records
  * (research/10-hit-anatomy.md, twelve archetypes) and written in the words Suno has seen next to
  * trap and hard hip hop (research/11-suno-lexicon.md). The records and artists are named only in
  * research and docs, never in a prompt.
@@ -722,6 +722,96 @@ const SOUNDS = [
     },
     exclude: ['funk', 'crunk'],
     sliders: { weirdness: 45, styleInfluence: 75 },
+  },
+  {
+    // The owner (2026-12-24): "a syncopated twitchy technical hip Hop undertone masked with the
+    // infectious music coming up on my feed", a "seattle Rebel grunge vibe", a blend of five
+    // artists and bands (named in research/12), a pop singer on the hook "sometimes", and "each
+    // generation need to produce a new sound/vibe as a lead form of melody while also ensuring it
+    // will instantly click with the masses". The song on the feed could not be found, so the pad
+    // is built on those words:
+    //   - the undertone is the hip hop: the scene is one hip hop prompts write for this lane
+    //     ("emo trap" 18 of 18, "alternative trap" 16 of 16, "melodic trap" 47 of 47), the drums
+    //     are never straight, and the timing and the rhythmic idea lean to the twitchy ones.
+    //   - the mask is a splice, on every roll that can carry one: a fuzzy detuned or pop punk guitar
+    //     strand (the word "grunge" is not written: src/data/shared.js says why), a wailing fuzz note, an acoustic strum, or an old soul shout or horn sample. A
+    //     guitar is still named nowhere else, and still as stabs, chops and lines (CLAUDE.md, "A
+    //     splice"). It sits where every splice sits, after the hook; if the mask comes back too
+    //     faint, moving it to the head of the field is the lever to try (docs/STATE.md).
+    //   - a new lead every roll: fifteen hooks that are fifteen different sounds, each a short
+    //     simple figure. "Catchy" is a pop word (banned); a figure of four or five notes on one
+    //     loop is how it is said.
+    //   - never a beat switch and seldom bare (about one roll in fourteen): neither carries a splice.
+    // The sung hook is not built: the generator is instrumental (rule 2) and has no words to
+    // sing. The owner was told how to add a singer by hand. All of it unproven.
+    id: 'rebel',
+    name: 'Rebel',
+    tagline: 'Rebel: twitchy hip hop drums under a fuzzy or pop punk guitar strand, a new lead every roll',
+    weight: 1,
+    tags: ['rebel'],
+    scenes: [
+      { id: 'emo-trap', text: 'melodic emo trap' },
+      { id: 'alt-trap', text: 'alternative trap' },
+      { id: 'alt-hiphop', text: 'melodic alternative hip hop' },
+      { id: 'melodic-trap', text: 'hard melodic trap' },
+    ],
+    tempos: [
+      { id: 'rebel-straight', bpm: BASE, halfTime: false, weight: 2, text: 'tight and restless' },
+      { id: 'rebel-double', bpm: BASE_DOUBLE, halfTime: true, weight: 1.25, text: 'urgent and tight' },
+      { id: 'rebel-fast', bpm: [150, 166], halfTime: true, weight: 1.25, text: 'quick and restless' },
+    ],
+    colours: [
+      { id: 'major-reckless', text: 'reckless major key' },
+      { id: 'major-bittersweet', text: 'bittersweet major key' },
+      { id: 'minor-bittersweet', text: 'bittersweet minor key' },
+      { id: 'minor-restless', text: 'restless minor key' },
+    ],
+    moods: [
+      { id: 'reckless-grinning', text: 'reckless and grinning' },
+      { id: 'bratty-proud', text: 'bratty and proud' },
+      { id: 'heartbroken-proud', text: 'heartbroken but proud' },
+      { id: 'bittersweet-reckless', text: 'bittersweet and reckless' },
+      SHARED_MOODS.restlessSharp,
+      SHARED_MOODS.cockyGrinning,
+    ],
+    hooks: [
+      { id: 'whine-synth', kind: 'line', name: 'the synth lead', text: 'a whining detuned synth lead of five notes' },
+      { id: 'siren-synth', kind: 'line', name: 'the siren lead', text: 'a siren synth lead rising and falling over four notes' },
+      { id: 'crying-synth', kind: 'line', name: 'the synth lead', text: 'a thin crying synth lead bending between notes', weight: 0.7 },
+      { id: 'detuned-upright', kind: 'line', name: 'the piano', text: 'a detuned upright piano figure of three notes' },
+      { id: 'vocoder-line', kind: 'line', name: 'the vocoder line', text: 'a robotic vocoder line of four notes', vocal: true, treated: true },
+      { id: 'tune-chop', kind: 'sped', name: 'the chop', text: 'a pitched-up vocal chop looping a simple five-note tune', vocal: true, voice: 'solo' },
+      { id: 'nasal-synth', kind: 'line', name: 'the lead', text: 'a nasal synth lead playing a simple four-note tune' },
+      { id: 'bent-lead', kind: 'line', name: 'the lead', text: 'one synth note bent up and down into a simple tune' },
+      { id: 'tape-strings', kind: 'sample', name: 'the string sample', text: 'a wobbly tape string phrase of four notes' },
+      { id: 'organ-drone-lead', kind: 'line', name: 'the lead', text: 'a buzzing reed organ lead of three long notes', weight: 0.6 },
+      SHARED_HOOKS.soulLowMids,
+      SHARED_HOOKS.soulStringsUp,
+      SHARED_HOOKS.oldStringsRecord,
+      SHARED_HOOKS.reedRecord,
+      SHARED_HOOKS.oneWordVox,
+    ],
+    signatures: [
+      SHARED_SIGNATURES.oneLoop,
+      SHARED_SIGNATURES.fullStop,
+      { id: 'hook-808-turns', text: 'the hook and the 808 take turns' },
+      { id: 'stutter-hook', text: 'the hook stutters on its first syllable' },
+    ],
+    sparseBias: 0.4,
+    bareShare: 0.07,
+    spliceShare: 1,
+    bias: {
+      rhythm: { straight: 0, waltz: 0.7 },
+      form: { switch: 0 },
+      timing: { 'off-kilter': 2, unquantized: 2, 'drag-snap': 2, 'off-grid': 1.5 },
+      feel: { 'syncopated-kick': 2, 'stutter-step': 2, 'kick-skips': 1.5, 'hook-between': 1.5 },
+      splice: {
+        'fuzz-line': 3, 'fuzz-chops': 3, 'pop-punk-line': 3, 'pop-punk-stabs': 3, 'fuzz-stabs': 2, 'psych-wail': 2, 'acoustic-strum': 2,
+        'soul-shout': 1.5, 'soul-horns': 1.5, 'punk-kit': 0, 'southern-slide': 0.3, 'cabaret-keys': 0, 'luxury-strings': 0, 'choir-shout': 0.3,
+      },
+    },
+    exclude: ['metal', 'folk'],
+    sliders: { weirdness: 50, styleInfluence: 75 },
   },
 ];
 

@@ -1034,3 +1034,28 @@ a dead stop), and each tag brought an event: a roll, an echo, a buildup. Changed
 the second line on one line, and every stop tag is gone. The only tag left at that point is the
 one that brings the beat in after the a cappella opening. Styles and Exclude unchanged.
 
+## A ninth pad: Rebel (2026-12-24)
+
+Verbatim:
+
+> I need to figure out how to make a syncopated twitchy technical hip Hop undertone masked with the
+> infectious music coming up on my feed like "I don't want to chat with GPT" seattle Rebel grunge
+> vibe. How do we do a version of machine gun Kelly but is also post Malone but also appreciates
+> Otis but we can't forget green day and maggot brain. But it need to be able have Justin Bieber
+> sing the hook sometimes. Ya know? And all the while, each generation need to produce a new
+> sound/vibe as a lead form of melody while also ensuring it will instantly click with the masses
+
+The song on the feed could not be found by its quoted line, so nothing here is built on it. What
+was built: the Rebel pad (`src/data/sounds.js`, with the reasoning in its comment and in
+`docs/DESIGN.md`). In short: a hip hop scene that already keeps rock company in published prompts
+("emo trap", "alternative trap"), drums that are never straight, a guitar or old-soul strand on
+every roll that can carry one, and fifteen different lead sounds. "Grunge" and "Seattle" are not
+written: the first brings a live band and screams (research/14 section 3). The names above went
+into the names list.
+
+The singer was not built. The owner was told the hand method for a sections roll: add a voice
+phrase to Styles, put the hook words under each Hook tag, and swap "vocals, humming" in Exclude
+for "rapping". Offered: a Sung hook switch on the page with a box for the words.
+
+Unproven, all of it. Four takes and the owner's ear decide (docs/STATE.md, step 000000).
+

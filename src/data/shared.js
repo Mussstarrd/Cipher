@@ -486,6 +486,17 @@ const SPLICES = [
   { id: 'fuzz-stabs', text: 'fuzzy power pop guitar stabs on the hook', weight: 0.5, avoidWith: ['anthem'] },
   { id: 'cabaret-keys', text: 'theatrical cabaret piano stabs and pizzicato strings' },
   { id: 'luxury-strings', text: 'huge luxurious orchestral strings behind the hook' },
+  // Rebel's own strands (2026-12-24; `needs: 'rebel'`): the mask over that pad's hip hop. The
+  // owner's word is "grunge"; it is hip hop in 24 of 133 published texts and brings a whole band
+  // with live drums and screams (research/14 section 3), which would bury the drums this pad is
+  // for. So it is said as what that guitar sounds like: fuzzy, detuned, thick.
+  { id: 'fuzz-line', text: 'a fuzzy detuned guitar line looping under the hook', needs: 'rebel', avoidWith: ['anthem'] },
+  { id: 'fuzz-chops', text: 'thick fuzzy guitar chops that cut in and choke dead', needs: 'rebel', avoidWith: ['anthem'] },
+  { id: 'pop-punk-line', text: 'a fast clean pop punk guitar line far behind the hook', needs: 'rebel', avoidWith: ['anthem'] },
+  { id: 'psych-wail', text: 'one wailing fuzz guitar note held long and soaked in echo', needs: 'rebel', avoidWith: ['anthem'] },
+  { id: 'acoustic-strum', text: 'a dry acoustic guitar strum loop chopped short', needs: 'rebel', avoidWith: ['anthem'] },
+  { id: 'soul-shout', text: 'a raw old soul shout sample answering the hook', needs: 'rebel', vocal: true },
+  { id: 'soul-horns', text: 'a raw old soul horn sample that stabs twice and stops', needs: 'rebel' },
   // No "gospel": church feel is on the owner's never-list, and choirs are on the loved one.
   { id: 'choir-shout', text: 'a bright choir shout answering the hook', vocal: true },
 ];
