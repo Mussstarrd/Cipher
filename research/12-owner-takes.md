@@ -1119,3 +1119,29 @@ build-up was that word retriggered.
 Not known: whether Suno's Duration was set on those takes. No hand-written prompt in this log ever
 said to set it; the page's blocks do. Asked.
 
+## The page itself (2026-12-25)
+
+The owner sent four screenshots of the page on their phone, in the Claude app's pop-up viewer, and
+said (verbatim, one word masked by the owner):
+
+> This is your UI and it is pretty trash it is not intuitive and I'm skipping all over the place
+> and I don't know what the f*** is going on . Absorb this while I'm print screening Suno UI on the
+> phone
+
+What the screenshots show, read against that:
+
+- The beat on screen was a day old ("Tall Oath is still here", a Twitch loop from the morning
+  before). The dials for the next beat are a full screen below it, and the Made list below those:
+  pick at the bottom, tap New beat, scroll back to the top to copy.
+- The big orange button in the bottom bar read "WEIRDNESS 60 / Style Influence 75": the next step
+  was the sliders, so the main button is a pair of numbers, not an action.
+- "First, at the top of Suno: Same settings as your last beat. Nothing to change." with the real
+  settings behind a "Show every setting" link. Duration is one of those settings, and the takes
+  have been 50 seconds long.
+- The Stitched hook box shows its placeholder, "Who gon stop me now", in a tone close to typed
+  text, over a note that says the box is empty.
+- Two sets of orange: the selected dial segments and the copy button.
+
+Nothing changed yet. The owner is sending screenshots of Suno's own form; the page is to be laid
+out against those.
+

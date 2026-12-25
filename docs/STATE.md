@@ -48,6 +48,13 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
 
 ## Next, in order
 
+000000000. **The page is to be rebuilt against Suno's own screen** (2026-12-25). The owner: "pretty
+   trash it is not intuitive and I'm skipping all over the place". Four screenshots of the page are
+   read in the last entry of `research/12-owner-takes.md`; screenshots of Suno's form were promised
+   next. Do not redesign before they arrive. Known faults: the dials are a screen below the beat, the
+   main button turns into slider numbers, the settings (Duration among them) hide behind a link, and
+   the hook box's placeholder reads as typed text.
+
 00000000. **The stitched hook: verses and length are unproven** (2026-12-25). The hook itself worked by
    hand three times. Those takes were "just 4 loops of the hook ... 50 second tracks" with no
    verses, and some had a build-up of the last word hammered. Built in with three changes: every
