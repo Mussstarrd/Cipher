@@ -4,7 +4,8 @@ The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever change
 updates this file in the same commit, so the last commit on the branch is always a place to pick
 up from.
 
-**Last updated:** 2026-12-24, after the Rebel pad was added (the ninth sound: twitchy hip hop drums
+**Last updated:** 2026-12-25, after the owner's first words on Rebel and on one-loop takes (the form
+weights, Rebel's strands and Rebel's leads changed; page version 42). The day before: the Rebel pad was added (the ninth sound: twitchy hip hop drums
 under a guitar or old-soul strand, a new lead every roll). Between 2026-12-21 and then: hand-written
 prompts for two of the owner's own songs, all logged in `research/12-owner-takes.md`.
 
@@ -23,10 +24,10 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
 ## The state of the thing
 
 - **Generator**: version 4. Nine sounds (Slab added 2026-12-20, for the owner's feature; Rebel added 2026-12-24); levers `density` (full, sparse, bare), `rhythm`
-  (straight about 15%, twitchy, waltz), `form` (one loop about half, sections, beat switch),
+  (straight about 15%, twitchy, waltz), `form` (one loop about a quarter since 2026-12-25, sections, beat switch),
   `splice` (a strand from outside hip hop), anthem, model. One seed is the same Styles in loop and
   sections form.
-- **Page**: the published page is at the same build as the branch head (page version 41). The beat
+- **Page**: the published page is at the same build as the branch head (page version 42). The beat
   first, the top-of-form settings, a copy bar that walks Lyrics, Styles, Exclude, then the sliders
   as the last step. Dials under it: Sound, Space, Rhythm, Changes, Splice, Anthem. Every copied beat
   logs itself to `rolls`; verdicts go to `ratings`, free-text notes to `notes`.
@@ -45,6 +46,13 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
 | "Emptiness speaks volumes sometimes" | Anthem was on (always full) and hidden in the More sheet | Anthem is a dial on the main screen and was reset to "Now and then" |
 
 ## Next, in order
+
+0000000. **The page's dials were stuck** (2026-12-25). All eight logged beats asked for One loop, and all
+   but one for Bare, with Splice on and Vocal chops off: the owner's dials, kept by the browser. That
+   is where "50 second tracks ... a sample pack" came from. The owner was told to set Changes to
+   Sections (or Any) and Space to Any. Read `rolls` first next time: what was asked is in `asked`.
+   A stitched-vocal hook (a sentence made of chopped words, for hard New York beats) was tried by
+   hand the same day; if it works on four takes, build it with a box for the hook words.
 
 000000. **Rebel needs four takes and the owner's ear** (2026-12-24). Nothing on it is proven. What to
    listen for, and the lever for each: the guitar too faint (write the splice second in the field,
@@ -148,3 +156,4 @@ warning, and whatever is only in the working tree is lost with the container.
 | 2026-12-21 | The remix pass on that Banger logged; three names added to the names list | 40 |
 | 2026-12-22 to 23 | Hand-written prompts for two of the owner's songs, each pass logged (no generator change) | 40 |
 | 2026-12-24 | Rebel: the ninth sound, a guitar or old-soul strand over twitchy hip hop drums; 76 tests | 41 |
+| 2026-12-25 | Loop is one roll in four; Rebel rolls sections, loses its funk-leaning strands and its sample hooks, gains a hum, a whistle and a grunt | 42 |

@@ -376,8 +376,9 @@ test('the form: a loop roll has the Instrumental switch on and no Lyrics; a roll
     assert.doesNotMatch(b.lyrics, /choir|chant|vocal|voice|shout|opera|sing|song|hum|instrumental,/i, b.lyrics);
     assert.doesNotMatch(b.lyrics, /\{HOOK\}|\{BEAT\}|[()]/);
   }
-  assert.ok(count.loop > N * 0.4 && count.loop < N * 0.58, JSON.stringify(count));
-  assert.ok(count.sections > N * 0.3 && count.sections < N * 0.48, JSON.stringify(count));
+  // The owner (2026-12-25): loop takes came back as "50 second tracks ... a sample pack". One roll in four, not one in two.
+  assert.ok(count.loop > N * 0.15 && count.loop < N * 0.3, JSON.stringify(count));
+  assert.ok(count.sections > N * 0.58 && count.sections < N * 0.78, JSON.stringify(count));
   assert.ok(count.switch > N * 0.06 && count.switch < N * 0.2, JSON.stringify(count));
 });
 
@@ -652,7 +653,7 @@ test('Slab: sub hits near the head of the field, a lean or a count of three on n
 
 test('Rebel: a strand from outside hip hop on nearly every roll, drums that are never straight, and a different lead from roll to roll', () => {
   const N = 600;
-  const own = ['fuzz-line', 'fuzz-chops', 'pop-punk-line', 'psych-wail', 'acoustic-strum', 'soul-shout', 'soul-horns'];
+  const own = ['fuzz-line', 'fuzz-chops', 'pop-punk-line', 'soul-horns'];
   const hooks = new Set();
   const splices = new Set();
   let spliced = 0;
@@ -664,10 +665,14 @@ test('Rebel: a strand from outside hip hop on nearly every roll, drums that are 
     if (b.picks.hook === last) repeats += 1;
     last = b.picks.hook;
     assert.notEqual(b.picks.rhythm, 'straight', b.style);
-    assert.notEqual(b.picks.form, 'switch', b.style);
-    assert.ok(!['punk-kit', 'cabaret-keys', 'luxury-strings'].includes(b.picks.splice), b.style);
+    // The first takes (2026-12-25): one-loop takes were 50-second sample packs, the guitars came back as funk,
+    // and every take had a chipmunk voice. Sections unless a loop is asked for; no strand a funk guitar plays;
+    // no hook that is a sample of a record and nothing chopped and rearranged.
+    assert.equal(b.picks.form, 'sections', b.style);
+    assert.ok(!['punk-kit', 'cabaret-keys', 'luxury-strings', 'muted-stabs', 'southern-slide', 'psych-lead', 'choir-shout'].includes(b.picks.splice), b.style);
+    assert.doesNotMatch(b.style, /acoustic|wailing|weeping|slide|muted guitar|sample\b|record|chopped and rearranged|pitched-up vocal/i, b.style);
     assert.deepEqual(b.sliders, { weirdness: 50, styleInfluence: 75 });
-    assert.match(b.exclude, /metal, folk$/);
+    assert.match(b.exclude, /funk, metal$/);
     if (!b.splice) { assert.equal(b.picks.density, 'bare', b.style); continue; }
     spliced += 1;
     splices.add(b.picks.splice);
@@ -678,7 +683,12 @@ test('Rebel: a strand from outside hip hop on nearly every roll, drums that are 
   }
   assert.ok(spliced > N * 0.88, `a splice on ${spliced}/${N}`);
   assert.ok(hooks.size >= 13, `${hooks.size} different leads`);
-  assert.ok(splices.size >= 10, `${splices.size} different strands`);
+  assert.ok(splices.size >= 7, `${splices.size} different strands`);
+  // A hum, a whistle and a grunt are three of the leads; the whistle is said nowhere else in the generator.
+  for (const id of ['low-hum', 'whistle-tune', 'grunt-hit']) assert.ok(hooks.has(id), id);
+  assert.equal(generate({ sound: 'rebel', seed: 5, changes: 'loop' }).picks.form, 'loop');
+  for (let seed = 0; seed < 200; seed += 1) assert.ok(!['low-hum', 'grunt-hit'].includes(generate({ sound: 'rebel', seed, vocalChops: false }).picks.hook));
+  for (const sound of SOUND_IDS.filter((id) => id !== 'rebel')) for (let seed = 0; seed < 150; seed += 1) assert.doesNotMatch(generate({ sound, seed }).style, /whistl/i, sound);
   assert.ok(repeats < N * 0.12, `the same lead twice running on ${repeats}/${N}`);
   // The pad's strands stay on the pad.
   for (const sound of SOUND_IDS.filter((id) => id !== 'rebel')) {

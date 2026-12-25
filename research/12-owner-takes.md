@@ -1059,3 +1059,44 @@ for "rapping". Offered: a Sung hook switch on the page with a box for the words.
 
 Unproven, all of it. Four takes and the owner's ear decide (docs/STATE.md, step 000000).
 
+## Rebel's first takes, and the one-loop form (2026-12-25)
+
+Verbatim (one word masked by the owner):
+
+> Without the lyrics structured into a text prompt it's just giving me like 50 second tracks that
+> are split into four different four bar loops and it pretty much just sounds like a sample pack.
+> Acoustic and or bass guitars sometimes sound very Jazz and funky like corny funky like pornos bow
+> chickie wah wah. There's also always a chipmunk voice and why does it always have to be illegible
+> voice there's also always a chipmunk voice and why does it always have to be illegible voice but
+> can it just be hum or whistle or a grunt. Also I don't know if you would be able to even try but
+> theoretically I would think that we might be able to make like some Jadakiss or D Block New York
+> Banger type of hits that have a hook already injected that is like a phrase that's made up of
+> chopped up vocal samples making each word, like somebody on an MPC just stitching a hip hop
+> sentence together like a f****** Ransom note made out of magazine letters
+
+What the page's `rolls` collection showed (eight beats logged since 2026-12-19, two since Rebel):
+every one asked for One loop, seven of the eight for Bare, with Splice on and Vocal chops off. Those
+are the owner's dials, kept by the browser from 2026-12-19. The one Rebel beat logged: bare, one
+loop, "an old soul sample with thick low mids as the hook, looped with the splice left audible, one
+wailing fuzz guitar note held long and soaked in echo".
+
+Changes (docs/DESIGN.md has the table): a loop is one roll in four; Rebel rolls sections; Rebel's
+funk-leaning strands and its sample hooks are gone; a hum, a whistle and a grunt are leads there.
+The owner was told to move the Changes dial off One loop and the Space dial off Bare, and that the
+hum and the grunt need the Vocal chops switch on.
+
+The ransom-note hook was tried by hand, as a one-off, before anything is built:
+
+- Styles: "hard early 2000s New York street hip hop, 92 BPM, cocky and loud, the hook is one
+  sentence stitched together from chopped vocal samples, every word cut from a different old
+  record, a different voice and pitch on each word, punched in one word at a time on an MPC, a
+  short stabbing string loop of four notes, hard-hitting drums on top, booming kick, cracking
+  snare, lots of empty space, the drum loop never varies"
+- Lyrics: the phrase one word to a line under each Hook tag, every second word in parentheses so a
+  second voice takes it; instrumental verse tags between. The phrase given was a placeholder
+  ("Who gon' stop me now") for the owner to replace.
+- Exclude: "rapping, ad-libs, DJ scratches, drum fills". Weirdness 50, Style Influence 75.
+
+"New York" is hip hop in 25 of 33 published texts, "MPC" in 45 of 64, "chopped vocal" in 94 of
+129. Suno cannot pull words off real records; whether it can imitate the cut-up is the test.
+

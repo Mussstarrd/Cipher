@@ -372,12 +372,16 @@ const STEADY = [
  *             the arrangement.
  *   sections  Instrumental off, Lyrics of section tags with a cue of a few words each.
  *   switch    sections with a beat switch halfway.
+ * The owner on the loop form (2026-12-25): "Without the lyrics structured into a text prompt it's
+ * just giving me like 50 second tracks that are split into four different four bar loops and it
+ * pretty much just sounds like a sample pack." Every beat logged since version 4 had asked for it
+ * (the page's Changes dial was left on One loop). So a loop is now one roll in four, not one in two.
  * The form is rolled from its own random stream (src/domain/roll.js), so one seed gives the same
  * Styles in the loop and the sections form: a pair that differs in one thing.
  */
 const FORMS = [
-  { id: 'loop', text: 'one loop: Instrumental on and no Lyrics', weight: 0.5 },
-  { id: 'sections', text: 'sections: Lyrics tags with short cues', weight: 0.4 },
+  { id: 'loop', text: 'one loop: Instrumental on and no Lyrics', weight: 0.25 },
+  { id: 'sections', text: 'sections: Lyrics tags with short cues', weight: 0.65 },
   { id: 'switch', text: 'sections with a beat switch halfway', weight: 0.1 },
 ];
 
@@ -493,10 +497,10 @@ const SPLICES = [
   { id: 'fuzz-line', text: 'a fuzzy detuned guitar line looping under the hook', needs: 'rebel', avoidWith: ['anthem'] },
   { id: 'fuzz-chops', text: 'thick fuzzy guitar chops that cut in and choke dead', needs: 'rebel', avoidWith: ['anthem'] },
   { id: 'pop-punk-line', text: 'a fast clean pop punk guitar line far behind the hook', needs: 'rebel', avoidWith: ['anthem'] },
-  { id: 'psych-wail', text: 'one wailing fuzz guitar note held long and soaked in echo', needs: 'rebel', avoidWith: ['anthem'] },
-  { id: 'acoustic-strum', text: 'a dry acoustic guitar strum loop chopped short', needs: 'rebel', avoidWith: ['anthem'] },
-  { id: 'soul-shout', text: 'a raw old soul shout sample answering the hook', needs: 'rebel', vocal: true },
-  { id: 'soul-horns', text: 'a raw old soul horn sample that stabs twice and stops', needs: 'rebel' },
+  // Gone after the first takes (the owner, 2026-12-25): the wailing fuzz note and the acoustic strum
+  // ("very Jazz and funky like corny funky"), and the soul shout ("why does it always have to be
+  // illegible voice"). The horns no longer say "sample", a word that brings voice chops.
+  { id: 'soul-horns', text: 'raw old soul horns hitting twice then stopping', needs: 'rebel' },
   // No "gospel": church feel is on the owner's never-list, and choirs are on the loved one.
   { id: 'choir-shout', text: 'a bright choir shout answering the hook', vocal: true },
 ];

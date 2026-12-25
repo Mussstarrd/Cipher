@@ -738,10 +738,17 @@ const SOUNDS = [
     //     guitar is still named nowhere else, and still as stabs, chops and lines (CLAUDE.md, "A
     //     splice"). It sits where every splice sits, after the hook; if the mask comes back too
     //     faint, moving it to the head of the field is the lever to try (docs/STATE.md).
-    //   - a new lead every roll: fifteen hooks that are fifteen different sounds, each a short
+    //   - a new lead every roll: fourteen hooks that are fourteen different sounds, each a short
     //     simple figure. "Catchy" is a pop word (banned); a figure of four or five notes on one
     //     loop is how it is said.
     //   - never a beat switch and seldom bare (about one roll in fourteen): neither carries a splice.
+    // The first takes (2026-12-25, research/12): "50 second tracks ... a sample pack" (every one had
+    // asked for one loop: the pad now rolls sections unless a loop is asked for); guitars "very Jazz
+    // and funky like corny funky" (the acoustic strum, the wailing note and the muted, slide and
+    // weeping strands are gone or off, and funk is in the Exclude); "always a chipmunk voice ...
+    // illegible voice but can it just be hum or whistle or a grunt" (no hook is a sample of a
+    // record any more, nothing is "chopped and rearranged", and a hum, a whistle and a grunt are
+    // three of the leads).
     // The sung hook is not built: the generator is instrumental (rule 2) and has no words to
     // sing. The owner was told how to add a singer by hand. All of it unproven.
     id: 'rebel',
@@ -778,18 +785,20 @@ const SOUNDS = [
       { id: 'whine-synth', kind: 'line', name: 'the synth lead', text: 'a whining detuned synth lead of five notes' },
       { id: 'siren-synth', kind: 'line', name: 'the siren lead', text: 'a siren synth lead rising and falling over four notes' },
       { id: 'crying-synth', kind: 'line', name: 'the synth lead', text: 'a thin crying synth lead bending between notes', weight: 0.7 },
-      { id: 'detuned-upright', kind: 'line', name: 'the piano', text: 'a detuned upright piano figure of three notes' },
-      { id: 'vocoder-line', kind: 'line', name: 'the vocoder line', text: 'a robotic vocoder line of four notes', vocal: true, treated: true },
-      { id: 'tune-chop', kind: 'sped', name: 'the chop', text: 'a pitched-up vocal chop looping a simple five-note tune', vocal: true, voice: 'solo' },
       { id: 'nasal-synth', kind: 'line', name: 'the lead', text: 'a nasal synth lead playing a simple four-note tune' },
       { id: 'bent-lead', kind: 'line', name: 'the lead', text: 'one synth note bent up and down into a simple tune' },
-      { id: 'tape-strings', kind: 'sample', name: 'the string sample', text: 'a wobbly tape string phrase of four notes' },
+      { id: 'detuned-upright', kind: 'line', name: 'the piano', text: 'a detuned upright piano figure of three notes' },
       { id: 'organ-drone-lead', kind: 'line', name: 'the lead', text: 'a buzzing reed organ lead of three long notes', weight: 0.6 },
-      SHARED_HOOKS.soulLowMids,
-      SHARED_HOOKS.soulStringsUp,
-      SHARED_HOOKS.oldStringsRecord,
-      SHARED_HOOKS.reedRecord,
-      SHARED_HOOKS.oneWordVox,
+      { id: 'tape-strings', kind: 'line', name: 'the string line', text: 'a wobbly tape string phrase of four notes' },
+      { id: 'staccato-strings', big: true, kind: 'line', name: 'the string loop', text: 'a short staccato string loop of four notes' },
+      { id: 'dial-tone-lead', kind: 'line', name: 'the lead', text: 'a phone dial tone bent into a simple four-note tune' },
+      { id: 'bottle-lead', kind: 'line', name: 'the lead', text: 'a blown glass bottle playing a three-note tune' },
+      // The owner (2026-12-25): "can it just be hum or whistle or a grunt". "Whistle" was a banned
+      // pop word until then (src/data/banned.js); the hum and the grunt are voices, so the page's
+      // vocal switch turns them off and the Exclude gives up "humming" for them.
+      { id: 'low-hum', kind: 'line', name: 'the tune', text: 'a low hummed tune of four notes', vocal: true, treated: true, weight: 1.5 },
+      { id: 'whistle-tune', kind: 'line', name: 'the whistle', text: 'a whistled tune of five notes', treated: true, weight: 1.5 },
+      { id: 'grunt-hit', kind: 'hit', name: 'the grunt', text: 'one deep grunt repeated as a short rhythmic hit', vocal: true, treated: true },
     ],
     signatures: [
       SHARED_SIGNATURES.oneLoop,
@@ -802,15 +811,17 @@ const SOUNDS = [
     spliceShare: 1,
     bias: {
       rhythm: { straight: 0, waltz: 0.7 },
-      form: { switch: 0 },
+      form: { switch: 0, loop: 0 },
+      treatment: { chopped: 0 },
       timing: { 'off-kilter': 2, unquantized: 2, 'drag-snap': 2, 'off-grid': 1.5 },
       feel: { 'syncopated-kick': 2, 'stutter-step': 2, 'kick-skips': 1.5, 'hook-between': 1.5 },
       splice: {
-        'fuzz-line': 3, 'fuzz-chops': 3, 'pop-punk-line': 3, 'pop-punk-stabs': 3, 'fuzz-stabs': 2, 'psych-wail': 2, 'acoustic-strum': 2,
-        'soul-shout': 1.5, 'soul-horns': 1.5, 'punk-kit': 0, 'southern-slide': 0.3, 'cabaret-keys': 0, 'luxury-strings': 0, 'choir-shout': 0.3,
+        'fuzz-line': 3, 'fuzz-chops': 3, 'pop-punk-line': 3, 'pop-punk-stabs': 3, 'fuzz-stabs': 2, 'soul-horns': 1.5,
+        // Off after the first takes: muted stabs and a slide or weeping line are what a funk guitar plays.
+        'muted-stabs': 0, 'southern-slide': 0, 'psych-lead': 0, 'punk-kit': 0, 'cabaret-keys': 0, 'luxury-strings': 0, 'choir-shout': 0,
       },
     },
-    exclude: ['metal', 'folk'],
+    exclude: ['funk', 'metal'],
     sliders: { weirdness: 50, styleInfluence: 75 },
   },
 ];

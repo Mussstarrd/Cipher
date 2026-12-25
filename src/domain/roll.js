@@ -135,7 +135,7 @@ function roll(options = {}) {
   // A hook whose text already says how it is processed takes no treatment; nor does a sound with
   // edits of its own, which says on every roll how the hook sound is twisted instead.
   if (register) parts.register = register;
-  if (!hook.treated && !sound.edits) parts.treatment = choose('treatment', besideHook(shared.TREATMENTS).filter((t) => t.fits.includes(hook.kind)));
+  if (!hook.treated && !sound.edits) parts.treatment = choose('treatment', besideHook(shared.TREATMENTS).filter((t) => t.fits.includes(hook.kind)), lean('treatment'));
   if (sound.edits) parts.edit = choose('edit', besideHook(sound.edits));
   // A splice: one strand from outside hip hop. Asked for, or on a share of rolls; a bare roll
   // takes one only when asked.
