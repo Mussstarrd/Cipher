@@ -1181,3 +1181,29 @@ hand prompt with three hooks and two verses, measured by Suno's own clock.
 Open: in the shot with words in the Lyrics box the Instrumental pill shows a tick. Whether a tick
 means on is not known; asked.
 
+## The two side by side, and the page rebuilt (2026-12-25)
+
+Three more screenshots: Suno and the page side by side on the unfolded phone, the Claude app on the
+whole unfolded screen, and Suno alone on it. The owner:
+
+> Here are a couple screenshots with both Claude opened in full screen just for your situational
+> awareness ( please take note of this so that you can use that nugget of knowledge to engineer
+> something one of a kind and absolutely beautiful specifically created for this wonderful screen
+> with all of its beautiful availability but that's later) and with chrome opened next to suno
+> because you said the generator should be opened in Chrome
+
+What they add:
+
+- Side by side, each app gets half the open screen: a tall narrow column, about 340 CSS px wide.
+  The page's half also carries the browser's bar and the viewer's bar, so it sees about 530 px of
+  height. Three step rows of the old page fit in it.
+- **The Instrumental pill, settled.** On: a dark pill with a pink tick, and the Lyrics box shows
+  only "Type in your lyrics". Off: a white outlined pill with a black tick, and the lyrics are
+  there. (The earlier shots with words in the box had it off.)
+- The unfolded screen is close to square. The "one of a kind" layout for it is asked for and is
+  "later".
+
+Done the same day (docs/DESIGN.md, "The page"): three views, the form's order, the title pasted
+last, one lit button, Duration and Max Mode out of the generator. Nothing about it is confirmed by
+the owner yet.
+

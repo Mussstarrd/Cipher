@@ -38,8 +38,14 @@ test('the published page is a fragment and the standalone page is a document', (
   for (const needle of ["ratings: {", "rolls: {", "notes: {", 'id="d-space"', 'id="d-rhythm"', 'id="d-changes"', 'id="d-splice"', 'SUNO-FORGE-RATINGS']) assert.ok(source.includes(needle), needle);
   assert.doesNotMatch(source, /auto_generate|api\.suno|cookie/i);
   // The sliders are said last, where Suno has them, and no dial that changes the beat hides in More.
-  for (const needle of ['id="d-anthem"', 'Sliders, right under Exclude']) assert.ok(source.includes(needle), needle);
-  assert.ok(source.indexOf('id="d-anthem"') < source.indexOf('id="sheet-more"'), 'Anthem sits with the dials');
+  for (const needle of ['id="d-anthem"', 'Sliders, under Exclude in More Options']) assert.ok(source.includes(needle), needle);
+  for (const dial of ['d-anthem', 'd-model', 'vocal-chops', 'hook-words']) assert.ok(source.indexOf(`id="${dial}"`) < source.indexOf('id="sheet-more"'), `${dial} sits with the dials`);
+  // The page follows Suno's form as it is on the owner's phone (research/12, 2026-12-25): the title is
+  // the last thing pasted, and nothing names a setting that form does not have.
+  assert.match(source, /\['lyrics', 'style', 'exclude', 'title'\]/);
+  assert.doesNotMatch(source, /Max Mode|Duration|Custom mode|Exclude Styles/);
+  assert.deepEqual(Object.keys(forge.SUNO.settings), ['mode', 'instrumental', 'variety']);
+  assert.equal(forge.SUNO.settings.mode, 'Advanced Song');
   assert.doesNotMatch(source, /type="checkbox" id="anthem"/);
 });
 

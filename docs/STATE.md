@@ -4,8 +4,9 @@ The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever change
 updates this file in the same commit, so the last commit on the branch is always a place to pick
 up from.
 
-**Last updated:** 2026-12-25, after the stitched hook was built in (a box on the page for the owner's
-phrase; page version 43). Earlier the same day: the owner's first words on Rebel and on one-loop
+**Last updated:** 2026-12-25, after the page was rebuilt against the owner's screenshots of Suno's
+phone form (three views, the form's own order, Duration and Max Mode gone; page version 44). Earlier
+the same day: the stitched hook was built in (a box for the owner's phrase), and the owner's first words on Rebel and on one-loop
 takes (the form weights, Rebel's strands and Rebel's leads changed). The day before: the Rebel pad was added (the ninth sound: twitchy hip hop drums
 under a guitar or old-soul strand, a new lead every roll). Between 2026-12-21 and then: hand-written
 prompts for two of the owner's own songs, all logged in `research/12-owner-takes.md`.
@@ -28,9 +29,11 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
   (straight about 15%, twitchy, waltz), `form` (one loop about a quarter since 2026-12-25, sections, beat switch),
   `splice` (a strand from outside hip hop), anthem, model. One seed is the same Styles in loop and
   sections form.
-- **Page**: the published page is at the same build as the branch head (page version 43). The beat
-  first, the top-of-form settings, a copy bar that walks Lyrics, Styles, Exclude, then the sliders
-  as the last step. Dials under it: Sound, Space, Rhythm, Changes, Splice, Anthem. Every copied beat
+- **Page**: the published page is at the same build as the branch head (page version 44). Three
+  views. **This beat**: one numbered list in the order of Suno's phone form (model and the
+  Instrumental pill, Lyrics, Styles, Exclude in More Options, the sliders, Song Title last). **Next
+  beat**: Sound, Space, Rhythm, Changes, Stitched hook, Splice, Anthem, model, sampled voices.
+  **Made**. A bar with two buttons, New beat and Copy; only the one to tap next is orange. Every copied beat
   logs itself to `rolls`; verdicts go to `ratings`, free-text notes to `notes`.
 - **Evidence so far**: eleven ratings, all from version 3 (seven Bangers: five Triumph, one Dark,
   one Radio). Three version 4 beats logged (all Twitch, all one loop; the last two asked for as
@@ -48,26 +51,23 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
 
 ## Next, in order
 
-000000000. **The page is to be rebuilt against Suno's own screen** (2026-12-25). The owner: "pretty
-   trash it is not intuitive and I'm skipping all over the place". Four screenshots of the page are
-   read in the last entry of `research/12-owner-takes.md`; screenshots of Suno's form were promised
-   next. Do not redesign before they arrive. Suno's phone form is now logged there too, top to bottom: mode menu
-   "Advanced Song", model menu, Lyrics (the Instrumental pill is inside this card), Styles, More
-   Options (Exclude, Weirdness, Style influence, Variety), Song Title last, Create. **It has no
-   Duration control and no Max Mode**: `src/data/suno.js` and every block name both, and that must
-   be fixed with the page. Still to come: a screenshot of the phone unfolded with both side by side.
-   Known faults: the dials are a screen below the beat, the
-   main button turns into slider numbers, the settings (Duration among them) hide behind a link, and
-   the hook box's placeholder reads as typed text.
+000000000. **The page was rebuilt; the owner has not used it yet** (2026-12-25). They called the old
+   one "pretty trash ... not intuitive and I'm skipping all over the place" and sent screenshots of
+   it, of Suno's phone form, and of the two side by side on their folding phone (all read in
+   `research/12-owner-takes.md`). Wait for their word on the new one before touching it again.
+   **Owed, "later" in the owner's words:** a layout for the whole unfolded screen, "something one of
+   a kind and absolutely beautiful specifically created for this wonderful screen". That screen is
+   near square, about 690 CSS px wide; the page today is one 640 px column on it. Do not start it
+   until the split-screen flow is confirmed.
 
 00000000. **The stitched hook: verses and length are unproven** (2026-12-25). The hook itself worked by
    hand three times. Those takes were "just 4 loops of the hook ... 50 second tracks" with no
    verses, and some had a build-up of the last word hammered. Built in with three changes: every
    verse is two eight-bar tags, "punched in" became "placed by hand", and one phrase says the words
-   lurch off the beat and snap back. None of the hand prompts said to set Suno's **Duration**; the
-   page's blocks ask for Custom, about 3:00, and whether the owner sets it is not known: ask. If
-   takes are still short with Duration set, the next lever is Suno's own Extend from the last
-   hook, not more tags. If the build-up survives, take out the lurch phrase first (it is the
+   lurch off the beat and snap back. **Suno's phone form has no Duration
+   control** (the owner's screenshots, same day), so length is set by what is in the Lyrics box and
+   nothing else. If takes are still about a minute, the levers left are Suno's own Extend from the
+   last hook, or words: more tags did not do it by hand. If the build-up survives, take out the lurch phrase first (it is the
    newest), then the parentheses. The page also reset Changes and Space to Any once (dialsV 3).
 
 0000000. **The page's dials were stuck** (2026-12-25). All eight logged beats asked for One loop, and all
@@ -181,3 +181,4 @@ warning, and whatever is only in the working tree is lost with the container.
 | 2026-12-24 | Rebel: the ninth sound, a guitar or old-soul strand over twitchy hip hop drums; 76 tests | 41 |
 | 2026-12-25 | Loop is one roll in four; Rebel rolls sections, loses its funk-leaning strands and its sample hooks, gains a hum, a whistle and a grunt | 42 |
 | 2026-12-25 | The stitched hook: the owner's phrase chopped in one word at a time, a box on the page; Changes and Space reset to Any once; 77 tests | 43 |
+| 2026-12-25 | The page rebuilt against Suno's phone form: three views, the form's order, title pasted last, one lit button; Duration and Max Mode taken out of the Suno facts | 44 |

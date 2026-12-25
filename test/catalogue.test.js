@@ -39,7 +39,7 @@ test('a formatted block follows Suno\'s layout: settings, the fenced fields, the
   assert.ok(order.every((at) => at > 0) && order.every((at, i) => i === 0 || order[i - 1] < at), out);
   assert.equal(out.match(/```/g).length, 6);
   for (const field of [block.lyrics, block.style, block.exclude]) assert.ok(out.includes(field));
-  assert.match(out, /SETTINGS: Model v6\.1(-wild)? \| Custom mode \| Instrumental Off \| Max Mode On \| Duration /);
+  assert.match(out, /SETTINGS: Advanced Song \| Model v6\.1(-wild)? \| Instrumental Off\n/);
   assert.match(out, /SLIDERS: Weirdness \d+ \| Style Influence \d+ \| Variety Off$/m);
   assert.doesNotMatch(out.slice(0, out.indexOf('\nLYRICS')), /Weirdness|Style Influence|Variety/);
   // A loop roll has the switch on and no Lyrics box to fill: two fenced fields.

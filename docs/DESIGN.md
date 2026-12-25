@@ -73,11 +73,27 @@ The owner asked whether a hook could come "already injected": "a phrase that's m
 | What the owner heard on the hand takes | Cause, as far as the prompt shows | What the built version does |
 |---|---|---|
 | "worked beautifully three times in a row" | The Style wording and the phrase one word to a line, every second word in parentheses | Kept as it was (`STITCH` in `src/data/shared.js`) |
-| "just 4 loops of the hook ... 50 second tracks there's no actual verses" | The verses were one or two empty tags; with words in the song Suno sizes it by the words. No hand prompt said to set Duration | Every verse is two tags of eight bars; the block's settings ask for Duration Custom, about 3:00, as every block does. Unproven |
+| "just 4 loops of the hook ... 50 second tracks there's no actual verses" | The verses were one or two empty tags; with words in the song Suno sizes it by the words. Suno's phone form has no Duration control, so nothing else sets the length | Every verse is two tags of eight bars. Unproven |
 | "EDM or DJ techno like fourth bar build up the now button just getting tapped a hundred times" | "punched in one word at a time on an MPC" reads as finger-drumming; the last word was retriggered into a build | "each word placed by hand on an MPC" |
 | "psycho twitch exorcism ... seizure off the beat then back on the beat" | Asked for | "the words lurch off the beat then snap back on it": where the words land, with no stutter or retrigger word |
 
 Suno cannot take words off real records; what it does is imitate the cut-up. The phrase is the owner's and is never checked by the guard. A stitched roll is not a pick yet, so the ratings cannot weigh it.
+
+## The page (2026-12-25): Suno's form, not ours
+
+The owner works with Suno in one half of a folding phone and the page in the other, about 340 px wide and 530 tall. The page before this day was one long scroll (the beat, six dials, the Made list), and the owner's word for it was "pretty trash ... not intuitive and I'm skipping all over the place". Their screenshots of Suno's form settled what the page should be.
+
+| What was wrong | What the page does now |
+|---|---|
+| The beat, the dials and the list on one scroll: pick at the bottom, copy at the top | Three views, one at a time: This beat, Next beat, Made. New beat always lands on This beat |
+| The page's order was its own (title first, a settings list, then the fields) | This beat is one numbered list in the order of Suno's form: model and the Instrumental pill, Lyrics, Styles, Exclude, the sliders, Song Title |
+| The main button turned into "Weirdness 60 / Style Influence 75" | The button only ever says Copy and the name of a box. The sliders are a row in the list and in the line said after Exclude is copied |
+| Orange on the dials and on the button | Orange is the thing to tap next, nothing else. A chosen dial is dark |
+| "Nothing to change" over a hidden list that named Duration and Max Mode | Suno's phone form has neither. They are out of `src/data/suno.js`; the first row names the model and the pill and says only what differs from the last beat |
+| Dials out of sight once scrolled | New beat carries a small line (the sound and how many dials are pinned); Next beat opens with a sentence of everything pinned and a way to clear it |
+| A placeholder that read as a typed hook | The example is gone; the empty box says "type your hook here" in faint italics |
+
+The model and sampled-voices dials moved out of More and into Next beat (no dial that shapes a beat hides in More). Still owed: a layout for the whole unfolded screen, which the owner asked for "later".
 
 ## Slab (2026-12-20): a pad for a feature
 

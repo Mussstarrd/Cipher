@@ -302,7 +302,7 @@ test('the Radio pad is sweet: no grieving sample, no military snare, its own fee
 
 test('the model is v6.1, and the wild one for the Odd pad, unless the roll is told otherwise', () => {
   for (const sound of SOUND_IDS) assert.equal(generate({ sound, seed: 1 }).settings.model, sound === 'odd' ? 'v6.1-wild' : 'v6.1');
-  assert.match(require('../src').format.formatBlock(generate({ sound: 'odd', seed: 1 })), /SETTINGS: Model v6\.1-wild \| Custom mode \| Instrumental (On|Off)/);
+  assert.match(require('../src').format.formatBlock(generate({ sound: 'odd', seed: 1 })), /SETTINGS: Advanced Song \| Model v6\.1-wild \| Instrumental (On|Off)\n/);
   // The same prompt on the other model: the one comparison that costs no second paste.
   const [regular, wild] = [generate({ sound: 'boss', seed: 1 }), generate({ sound: 'boss', seed: 1, model: 'wild' })];
   assert.equal(wild.settings.model, 'v6.1-wild');

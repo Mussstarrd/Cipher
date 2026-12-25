@@ -12,7 +12,7 @@ const onOff = (value) => (value ? 'On' : 'Off');
 /** What is set at the top of Suno's Create form, before the text fields. */
 function settingsLine(block) {
   const s = block.settings;
-  return [`Model ${s.model}`, `${s.mode} mode`, `Instrumental ${onOff(s.instrumental)}`, `Max Mode ${onOff(s.maxMode)}`, `Duration ${s.duration}`].join(' | ');
+  return [`${s.mode}`, `Model ${s.model}`, `Instrumental ${onOff(s.instrumental)}`].join(' | ');
 }
 
 /** The sliders, which Suno shows under Exclude Styles. */

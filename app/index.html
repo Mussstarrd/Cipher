@@ -7,12 +7,14 @@
 </head>
 <body>
 <title>Suno Forge</title>
-<meta name="claude:search" content="A prompt generator for hip hop instrumentals made in an AI music app. Pick one of nine sounds and a few dials, tap New beat, then copy the Styles, Lyrics and Exclude text and set the sliders it shows. One column for a phone, with a copy bar fixed to the bottom and a log of every beat copied, with verdicts and notes. Also called a beat prompt builder or style prompt roller.">
+<meta name="claude:search" content="A prompt generator for hip hop instrumentals made in an AI music app. Pick one of nine sounds and a few dials, tap New beat, then copy the Lyrics, Styles, Exclude text and title in the order the music app has its boxes, and set the sliders it shows. Made for half of a folding phone screen beside the music app: three views (this beat, next beat, made), two buttons fixed to the bottom, and a log of every beat copied with verdicts and notes. Also called a beat prompt builder or style prompt roller.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-  /* Layout: one column for a phone. The beat on the screen first, the dials for the next beat under
-     it, then everything that was made. One bar fixed to the bottom does the copying. */
+  /* Layout (2026-12-25): made for half of a folding phone's open screen, about 340 px wide and 530
+     tall, with Suno in the other half. Three views, one at a time: This beat, Next beat, Made. This
+     beat is Suno's own form, top to bottom, so nothing is hunted for. One bar fixed to the bottom
+     holds the two buttons that matter, and only the one to tap next is lit. */
   :root {
     --bg: #d8d5cd;          /* putty chassis */
     --panel: #e7e4dd;       /* raised plate */
@@ -56,12 +58,20 @@
   *, *::before, *::after { box-sizing: border-box; }
   body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; }
   .wrap {
-    max-width: 640px; margin: 0 auto; padding-block: 16px 190px;
+    max-width: 640px; margin: 0 auto; padding-block: 0 150px;
     padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-    display: flex; flex-direction: column; gap: 22px;
   }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+  .tabs {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding-block: 10px 8px;
+  }
+  .tabs .seg { margin-top: 0; }
+  .tabs .seg button { min-height: 44px; font-size: 0.92rem; }
+  .tabs .btn { min-height: 44px; padding: 6px 10px; font-size: 0.92rem; }
+  .view { display: flex; flex-direction: column; gap: 8px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   h1, h2, h3, .label, .seg button, .chip, .btn { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; }
-  h1 { font-size: 1.5rem; font-weight: 700; line-height: 1; margin: 0; }
   h2 { font-size: 1.15rem; font-weight: 700; margin: 0; }
   h3 { font-size: 1rem; font-weight: 700; margin: 0; }
   p { margin: 0; }
@@ -82,41 +92,33 @@
   .btn[disabled] { opacity: 0.45; cursor: default; }
   .linkish { background: none; border: 0; padding: 10px 0; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); font-size: 0.95rem; text-align: left; }
 
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .top-actions { display: flex; gap: 8px; }
-  .top-actions .btn { min-height: 44px; padding: 6px 12px; }
   .count { font-family: var(--mono); font-weight: 500; letter-spacing: 0; }
 
   /* ---- the beat on the screen ---- */
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 14px; }
-  .lcd { background: var(--lcd); color: var(--lcd-ink); border-radius: 8px; padding: 12px 14px; }
+  .lcd { background: var(--lcd); color: var(--lcd-ink); border-radius: 8px; padding: 10px 12px; }
   .lcd .label { color: var(--lcd-dim); }
-  .lcd-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-  #title { font-size: clamp(1.7rem, 8vw, 2.3rem); line-height: 1; text-wrap: balance; overflow-wrap: anywhere; }
-  #meta { font-family: var(--mono); font-size: 0.82rem; color: var(--lcd-ink); margin-top: 8px; }
-  #splice-line { font-size: 0.9rem; color: var(--lcd-dim); margin-top: 6px; }
-  .lcd .tiny { background: none; border: 1px solid var(--lcd-dim); color: var(--lcd-ink); border-radius: 6px; min-height: 44px; padding: 4px 10px; font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+  #title { font-size: 1.6rem; line-height: 1; text-wrap: balance; overflow-wrap: anywhere; }
+  #meta { font-family: var(--mono); font-size: 0.76rem; color: var(--lcd-ink); margin-top: 6px; }
+  #splice-line { font-size: 0.85rem; color: var(--lcd-dim); margin-top: 4px; }
   .warn { background: var(--bad); color: var(--bad-ink); border-radius: 8px; padding: 10px 12px; font-weight: 500; }
 
-  #settings { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
-  #settings li { display: flex; gap: 8px; align-items: baseline; }
-  #settings li::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); flex: none; transform: translateY(-1px); }
-  #settings b { font-weight: 600; }
-  #settings-same { margin-top: 4px; }
-
-  #steps { display: flex; flex-direction: column; gap: 6px; }
+  #steps { display: flex; flex-direction: column; gap: 5px; }
   .step {
-    width: 100%; min-height: 48px; display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px;
-    background: var(--well); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; text-align: left;
+    width: 100%; min-height: 46px; display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 10px;
+    background: var(--well); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; text-align: left; line-height: 1.25;
   }
   .step .num { font-family: var(--mono); font-weight: 500; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 0.85rem; }
   .step .name { font-weight: 600; }
-  .step .sub { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+  .step .sub { display: block; font-weight: 400; font-size: 0.82rem; color: var(--muted); }
   .step .do { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; font-size: 0.9rem; }
+  .step { scroll-margin: 70px 0 150px; }
   .step[data-done="true"] .num { background: var(--good); border-color: var(--good); color: var(--good-ink); }
-  .step[data-next="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-  .step.sliders { cursor: default; border-style: dashed; }
-  .step.sliders .name b { font-family: var(--mono); font-weight: 500; }
+  .step[data-next="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+  /* A step that is set by hand in Suno, not pasted: no button, a dashed edge. */
+  .step.state { grid-template-columns: 26px 1fr; border-style: dashed; background: transparent; padding-block: 6px; }
+  .step.state[data-change="true"] .name > .sub { color: var(--ink); font-weight: 500; }
+  .step .vals b { font-family: var(--mono); font-weight: 500; font-size: 1.05rem; }
+  #then { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; padding-left: 46px; }
   .info { background: var(--well); border: 1px dashed var(--line); border-radius: 8px; padding: 8px 12px; font-size: 0.92rem; }
 
   details { border-top: 1px solid var(--line); padding-top: 4px; }
@@ -134,18 +136,18 @@
   /* ---- the dials ---- */
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .chip { min-height: 44px; padding: 6px 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--panel); font-size: 1rem; font-weight: 700; }
-  .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .dial { margin-top: 14px; }
   .seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-top: 4px; background: var(--panel); }
   .seg.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .seg button { min-height: 46px; padding: 4px 2px; border: 0; border-right: 1px solid var(--line); background: transparent; font-size: 0.95rem; font-weight: 700; }
   .seg button:last-child { border-right: 0; }
-  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
   .seg button[disabled] { color: var(--muted); opacity: 0.55; cursor: default; text-decoration: line-through; }
   .dial-note { font-size: 0.85rem; color: var(--muted); margin-top: 4px; min-height: 1.2em; }
 
   /* ---- made ---- */
-  #made-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  #made-list { display: flex; flex-direction: column; gap: 10px; }
   .made { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
   .made-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
   .made-title { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; font-size: 1.1rem; overflow-wrap: anywhere; }
@@ -172,10 +174,10 @@
     padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
   .bar-in { max-width: 608px; margin: 0 auto; display: flex; flex-direction: column; gap: 6px; }
-  #status { font-size: 0.88rem; min-height: 1.3em; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  .bar-keys { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr) minmax(0, 0.9fr); gap: 8px; }
+  #status { font-size: 0.88rem; line-height: 1.3; min-height: 1.3em; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+  .bar-keys { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 8px; }
   .bar-keys .btn { min-height: 54px; padding: 4px 6px; font-size: 1rem; line-height: 1.1; flex-direction: column; gap: 0; }
-  .bar-keys .btn small { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0; text-transform: none; font-weight: 500; opacity: 0.85; }
+  .bar-keys .btn small { font-family: var(--body); font-size: 0.74rem; letter-spacing: 0; text-transform: none; font-weight: 500; opacity: 0.85; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   /* ---- sheets ---- */
   .sheet { position: fixed; inset: 0; z-index: 40; background: var(--veil); display: flex; align-items: flex-end; justify-content: center; }
@@ -190,6 +192,8 @@
     width: 100%; min-height: 48px; margin-top: 4px; background: var(--well); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
     padding: 10px 12px; font: inherit; font-size: 1rem; line-height: 1.45;
   }
+  /* An example in an empty box must not read as something typed. */
+  input[type="text"]::placeholder { color: var(--muted); opacity: 0.6; font-style: italic; }
   textarea {
     width: 100%; min-height: 180px; resize: vertical; background: var(--well); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
     padding: 10px 12px; font: inherit; font-size: 1rem; line-height: 1.45;
@@ -206,59 +210,48 @@
 </style>
 
 <div class="wrap">
-  <header class="top">
-    <h1>Suno Forge</h1>
-    <div class="top-actions">
-      <button type="button" class="btn" id="go-made">Made <span class="count" id="made-count">0</span></button>
-      <button type="button" class="btn" id="open-more" aria-haspopup="dialog">More</button>
+  <h1 class="sr">Suno Forge</h1>
+  <nav class="tabs" aria-label="Views">
+    <div class="seg three" id="tabs" role="group" aria-label="What to show">
+      <button type="button" data-view="beat" aria-pressed="true">This beat</button>
+      <button type="button" data-view="next" aria-pressed="false">Next beat</button>
+      <button type="button" data-view="made" aria-pressed="false">Made <span class="count" id="made-count">0</span></button>
     </div>
-  </header>
+    <button type="button" class="btn" id="open-more" aria-haspopup="dialog">More</button>
+  </nav>
 
-  <section class="card" id="take" aria-label="This beat">
+  <!-- This beat: Suno's own form, top to bottom, as it is on the owner's phone (research/12, 2026-12-25). -->
+  <section class="view" id="view-beat" aria-label="This beat">
     <div class="lcd" id="lcd">
-      <div class="lcd-row">
-        <div style="min-width:0">
-          <p class="label">This beat</p>
-          <h2 id="title"></h2>
-        </div>
-        <button type="button" class="tiny" id="copy-title">Copy title</button>
-      </div>
+      <h2 id="title"></h2>
       <p id="meta"></p>
       <p id="splice-line" hidden></p>
     </div>
     <p class="warn" id="qa" hidden></p>
-
-    <div>
-      <p class="label">First, at the top of Suno</p>
-      <p id="settings-same" hidden></p>
-      <ul id="settings"></ul>
-      <button type="button" class="linkish" id="all-settings" aria-expanded="false">Show every setting</button>
-    </div>
-
-    <div>
-      <p class="label">Then paste, top to bottom, and set the sliders last</p>
-      <p class="info" id="loop-info" hidden>No Lyrics on this one. With Instrumental on, Suno hides the Lyrics box, and the beat runs as one loop.</p>
-      <ol id="steps" style="margin-top:6px"></ol>
-    </div>
-
-    <div class="pair" id="compare" hidden>
-      <button type="button" class="btn" id="other-form"></button>
-      <button type="button" class="btn" id="other-model"></button>
-    </div>
+    <p class="label" id="steps-h"></p>
+    <ol id="steps" aria-labelledby="steps-h"></ol>
+    <p id="then">Then tap Create</p>
 
     <details id="prompt">
-      <summary>Show the prompt</summary>
+      <summary>Read the prompt / test one change</summary>
       <div class="field" id="field-lyrics"><p class="label">Lyrics</p><pre id="lyrics"></pre></div>
       <div class="field"><p class="label">Styles</p><pre id="style"></pre></div>
-      <div class="field"><p class="label">Exclude Styles</p><pre id="exclude"></pre></div>
-      <div class="field"><p class="small muted">A test, not a promise: <a id="suno-link" href="https://suno.com/create" target="_blank" rel="noopener noreferrer">open Suno with these Styles already typed in</a>. If the box comes up empty, paste as usual.</p></div>
+      <div class="field"><p class="label">Exclude</p><pre id="exclude"></pre></div>
+      <div class="field" id="compare" hidden>
+        <p class="small muted">The same beat with one thing changed. Make both and hear what that one thing does.</p>
+        <div class="pair" style="margin-top:6px">
+          <button type="button" class="btn" id="other-form"></button>
+          <button type="button" class="btn" id="other-model"></button>
+        </div>
+      </div>
     </details>
   </section>
 
-  <section id="next" aria-labelledby="next-h">
+  <section class="view" id="view-next" hidden aria-labelledby="next-h">
     <h2 id="next-h">Next beat</h2>
-    <p class="small muted">Pick what you want, then tap New beat. Nothing here changes the beat above.</p>
-    <div class="dial">
+    <p class="info" id="next-summary"></p>
+    <button type="button" class="linkish" id="reset-dials" hidden>Set every dial back to Any</button>
+    <div class="dial" style="margin-top:0">
       <p class="label" id="l-sound">Sound</p>
       <div class="chips" id="sounds" role="group" aria-labelledby="l-sound"></div>
       <p class="dial-note" id="sound-note"></p>
@@ -266,15 +259,24 @@
     <div class="dial"><p class="label" id="l-space">Space</p><div class="seg" id="d-space" role="group" aria-labelledby="l-space"></div><p class="dial-note" id="n-space"></p></div>
     <div class="dial"><p class="label" id="l-rhythm">Rhythm</p><div class="seg" id="d-rhythm" role="group" aria-labelledby="l-rhythm"></div><p class="dial-note" id="n-rhythm"></p></div>
     <div class="dial"><p class="label" id="l-changes">Changes</p><div class="seg" id="d-changes" role="group" aria-labelledby="l-changes"></div><p class="dial-note" id="n-changes"></p></div>
-    <div class="dial"><label class="label" for="hook-words">Stitched hook: your phrase, chopped in one word at a time</label><input type="text" id="hook-words" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Who gon stop me now"><p class="dial-note" id="n-hook"></p></div>
+    <div class="dial"><label class="label" for="hook-words">Stitched hook: your phrase, chopped in one word at a time</label><input type="text" id="hook-words" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="type your hook here"><p class="dial-note" id="n-hook"></p></div>
     <div class="dial"><p class="label" id="l-splice">Splice: a strand from outside hip hop</p><div class="seg three" id="d-splice" role="group" aria-labelledby="l-splice"></div><p class="dial-note" id="n-splice"></p></div>
     <div class="dial"><p class="label" id="l-anthem">Anthem: full and huge from the first bar</p><div class="seg three" id="d-anthem" role="group" aria-labelledby="l-anthem"></div><p class="dial-note" id="n-anthem"></p></div>
+    <div class="dial">
+      <p class="label" id="l-model">Suno model</p>
+      <div class="seg three" id="d-model" role="group" aria-labelledby="l-model"></div>
+      <p class="dial-note">Auto uses the wild model on Odd and the regular one everywhere else.</p>
+    </div>
+    <div class="dial">
+      <label class="toggle"><span><b>Sampled voices as instruments</b><br><span class="small muted">A chopped vocal, a hum or a choir may be the hook. Off keeps every voice out.</span></span><input type="checkbox" id="vocal-chops"></label>
+    </div>
   </section>
 
-  <section id="made" aria-labelledby="made-h">
+  <section class="view" id="view-made" hidden aria-labelledby="made-h">
     <h2 id="made-h">Made</h2>
     <p class="save-line" id="save-line" data-state="local"></p>
-    <p class="small muted" id="made-empty" style="margin-top:8px">Every beat you copy lands here by itself. Come back after you have heard it and tap what it was.</p>
+    <button type="button" class="btn" id="open-note" aria-haspopup="dialog">Say what you heard</button>
+    <p class="small muted" id="made-empty">Every beat you copy lands here by itself. Come back after you have heard it and tap what it was.</p>
     <ul id="made-list"></ul>
     <button type="button" class="linkish" id="made-more" hidden>Show older beats</button>
     <div id="notes-block" hidden>
@@ -288,9 +290,8 @@
   <div class="bar-in">
     <p id="status" role="status"></p>
     <div class="bar-keys">
-      <button type="button" class="btn dark" id="new-beat">New beat</button>
+      <button type="button" class="btn dark" id="new-beat"><span>New beat</span><small id="new-sub"></small></button>
       <button type="button" class="btn lit" id="copy-next"><span id="copy-label">Copy</span><small id="copy-sub"></small></button>
-      <button type="button" class="btn" id="open-note" aria-haspopup="dialog">What I heard</button>
     </div>
   </div>
 </div>
@@ -308,14 +309,6 @@
 <div class="sheet" id="sheet-more" hidden>
   <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="more-h">
     <div class="sheet-head"><h2 id="more-h">More</h2><button type="button" class="btn plain" data-close>Close</button></div>
-    <div>
-      <label class="toggle"><span><b>Sampled voices as instruments</b><br><span class="small muted">A chopped vocal or a choir may be the hook. Off keeps every voice out.</span></span><input type="checkbox" id="vocal-chops"></label>
-    </div>
-    <div>
-      <p class="label" id="l-model">Suno model</p>
-      <div class="seg three" id="d-model" role="group" aria-labelledby="l-model"></div>
-      <p class="dial-note">Auto uses the wild model on Odd and the regular one everywhere else.</p>
-    </div>
     <div>
       <h3>The sounds</h3>
       <ul class="sounds small" id="sound-list" style="margin-top:6px"></ul>
@@ -2090,7 +2083,7 @@ module.exports = { STITCH, TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STAT
  * with `model: 'wild'` (Odd) is set to the wild model; every other sound uses the default.
  */
 const SUNO = {
-  verifiedOn: '2026-12-19',
+  verifiedOn: '2026-12-25',
   models: { default: 'v6.1', wild: 'v6.1-wild' },
   limits: { style: 1000, lyrics: 5000, exclude: 1000, title: 80 },
   /** A Style field is a list of decisions. Nobody recommends filling the 1000 characters. */
@@ -2103,13 +2096,25 @@ const SUNO = {
    * bare text, and "vocals" in Exclude. `settings.instrumental` below is overwritten per block.
    */
   instrumentalHidesLyrics: true,
+  /**
+   * The settings a block names are the ones on the owner's own form, read from their screenshots of
+   * the Suno phone app on 2026-12-25 (research/12-owner-takes.md, "Suno's own form"). The mode menu
+   * reads "Advanced Song". There is no Duration control and no Max Mode on that form: both were
+   * listed here until that day, from community notes about another screen, and every block told the
+   * owner to set two things they could not find.
+   */
   settings: {
-    mode: 'Custom',
+    mode: 'Advanced Song',
     instrumental: false,
     variety: 'Off',
-    maxMode: true,
-    duration: 'Custom, about 3:00',
   },
+  /**
+   * The form's own order on the phone, top to bottom. The page lays a beat out in this order and
+   * `formatBlock` prints it in this order. The Instrumental pill sits inside the Lyrics card; the
+   * Exclude box and the three sliders are inside More Options, which is shut until tapped; the
+   * title is the last box.
+   */
+  formOrder: ['model', 'instrumental', 'lyrics', 'style', 'exclude', 'sliders', 'title'],
 };
 
 module.exports = { SUNO };
@@ -2594,7 +2599,7 @@ const onOff = (value) => (value ? 'On' : 'Off');
 /** What is set at the top of Suno's Create form, before the text fields. */
 function settingsLine(block) {
   const s = block.settings;
-  return [`Model ${s.model}`, `${s.mode} mode`, `Instrumental ${onOff(s.instrumental)}`, `Max Mode ${onOff(s.maxMode)}`, `Duration ${s.duration}`].join(' | ');
+  return [`${s.mode}`, `Model ${s.model}`, `Instrumental ${onOff(s.instrumental)}`].join(' | ');
 }
 
 /** The sliders, which Suno shows under Exclude Styles. */
@@ -2675,7 +2680,10 @@ window.SunoForge = load('src/index.js');
     rolls: { key: 'sunoForge.v4.rolls', clean: cleanRoll, doc: (r) => ({ at: r.at, rolledAt: r.rolledAt, asked: r.asked, block: r.block, v: 4 }) },
     notes: { key: 'sunoForge.v4.notes', clean: cleanNote, doc: (n) => ({ at: n.at, text: n.text, about: n.about, v: 4 }) },
   };
-  const FIELD_NAME = { lyrics: 'Lyrics', style: 'Styles', exclude: 'Exclude Styles' };
+  /** The names Suno's own form uses on the owner's phone, and where each box is on it. */
+  const FIELD_NAME = { lyrics: 'Lyrics', style: 'Styles', exclude: 'Exclude', title: 'Song Title' };
+  const FIELD_WHERE = { lyrics: 'the Lyrics box', style: 'the Styles box', exclude: 'More Options: the box with the crossed-out note', title: 'Song Title, the last box' };
+  const VIEWS = ['beat', 'next', 'made'];
   const FORM_WORD = { loop: 'one loop', sections: 'sections', switch: 'beat switch' };
   const DIALS = {
     space: [['any', 'Any'], ['full', 'Full'], ['sparse', 'Sparse'], ['bare', 'Bare']],
@@ -2696,13 +2704,13 @@ window.SunoForge = load('src/index.js');
   const QUICK_REASONS = [['fills', 'Fills or scratches'], ['vocals', 'Voices'], ['angry', 'Too dark'], ['high', 'Too high'], ['busy', 'Too busy'], ['nonod', 'No head nod'], ['rock', 'Went rock'], ['short', 'Too short'], ['generic', 'Heard it before']];
 
   const state = {
+    view: 'beat',       // which of the three views is up
     block: null,        // the beat on the screen
     asked: null,        // the options it was rolled with: lets the same beat be rolled again in another form
     rolledAt: '',
     done: [],           // fields of this beat already copied
     dials: { sound: 'any', space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: 'any', vocalChops: true, model: 'auto', hookWords: '' },
     draft: '',
-    showAll: false,
     madeShown: MADE_PAGE,
     openWhy: '',
     data: { ratings: new Map(), rolls: new Map(), notes: new Map() },
@@ -2787,8 +2795,8 @@ window.SunoForge = load('src/index.js');
       style: text(raw.style, 1000), lyrics: text(raw.lyrics, 5000), exclude: text(raw.exclude, 1000), title: text(raw.title, 80),
       sliders: { weirdness: num(sliders.weirdness), styleInfluence: num(sliders.styleInfluence) },
       settings: {
-        model: text(settings.model, 24) || Forge.SUNO.models.default, mode: text(settings.mode, 24) || Forge.SUNO.settings.mode, instrumental: !!settings.instrumental,
-        variety: text(settings.variety, 24) || Forge.SUNO.settings.variety, maxMode: settings.maxMode !== false, duration: text(settings.duration, 40) || Forge.SUNO.settings.duration,
+        model: text(settings.model, 24) || Forge.SUNO.models.default, mode: Forge.SUNO.settings.mode, instrumental: !!settings.instrumental,
+        variety: text(settings.variety, 24) || Forge.SUNO.settings.variety,
       },
       qa: { ok: true, errors: [], warnings: [] },
     };
@@ -3005,16 +3013,13 @@ window.SunoForge = load('src/index.js');
 
   /* ---------- the beat on the screen ---------- */
 
-  const fieldsOf = (block) => (block.settings.instrumental || !block.lyrics ? ['style', 'exclude'] : ['lyrics', 'style', 'exclude']);
+  /** What is pasted, in the order Suno's form has the boxes: the title is its last box. */
+  const fieldsOf = (block) => (block.settings.instrumental || !block.lyrics ? ['style', 'exclude', 'title'] : ['lyrics', 'style', 'exclude', 'title']);
   const nextField = () => fieldsOf(state.block).find((f) => !state.done.includes(f)) || '';
   const saveSession = () => writeJson(SESSION_KEY, { dialsV: 3, block: state.block, asked: state.asked, rolledAt: state.rolledAt, done: state.done, dials: state.dials, draft: state.draft });
 
-  function settingsOf(block) {
-    const s = block.settings;
-    return [['mode', 'Mode', s.mode], ['model', 'Model', s.model], ['instrumental', 'Instrumental', s.instrumental ? 'On' : 'Off'], ['maxMode', 'Max Mode', s.maxMode ? 'On' : 'Off'], ['duration', 'Duration', s.duration]];
-  }
-  /** Suno has the sliders under Exclude Styles, so the page says them there: last, after the pasting. */
-  const slidersOf = (block) => [['Weirdness', String(block.sliders.weirdness)], ['Style Influence', String(block.sliders.styleInfluence)], ['Variety', block.settings.variety]];
+  /** The three sliders, which Suno keeps under the Exclude box inside More Options. */
+  const slidersOf = (block) => [['Weirdness', String(block.sliders.weirdness)], ['Style influence', String(block.sliders.styleInfluence)], ['Variety', block.settings.variety]];
   const slidersText = (block) => slidersOf(block).map(([name, value]) => name + ' ' + value).join(', ');
   /** The beat copied before this one: what Suno's form was last set to. */
   function previousBlock() {
@@ -3026,6 +3031,48 @@ window.SunoForge = load('src/index.js');
       .filter(Boolean).join(' / ');
   }
 
+  function setView(view, keepScroll) {
+    state.view = view;
+    for (const name of VIEWS) $('view-' + name).hidden = name !== view;
+    for (const button of $('tabs').children) button.setAttribute('aria-pressed', String(button.dataset.view === view));
+    if (!keepScroll) window.scrollTo({ top: 0 });
+  }
+
+  /** What is set by hand at the top of Suno: the model (top right) and the Instrumental pill (in the Lyrics box). */
+  function setupStep(b, before, number) {
+    const on = b.settings.instrumental;
+    const modelChanged = !!before && before.settings.model !== b.settings.model;
+    const pillChanged = !!before && before.settings.instrumental !== on;
+    const pill = on ? 'Tap the Instrumental pill in the Lyrics box so it turns dark. The lyrics go.' : 'Tap the Instrumental pill in the Lyrics box so it turns white.';
+    const sub = !before ? 'Model: top right. Pill: in the Lyrics box, ' + (on ? 'dark.' : 'white.')
+      : [modelChanged ? 'Change the model, top right of Suno.' : '', pillChanged ? pill : ''].filter(Boolean).join(' ') || 'Same as your last beat. Nothing to change.';
+    return el('li', {}, [el('div', { class: 'step state', 'data-change': String(!before || modelChanged || pillChanged) }, [
+      el('span', { class: 'num', text: String(number) }),
+      el('span', { class: 'name' }, [b.settings.model + ' / Instrumental ' + (on ? 'on' : 'off'), el('span', { class: 'sub', text: sub })]),
+    ])]);
+  }
+  function slidersStep(b, before, number) {
+    const same = !!before && slidersText(before) === slidersText(b);
+    return el('li', {}, [el('div', { class: 'step state' }, [
+      el('span', { class: 'num', text: String(number) }),
+      el('span', { class: 'name' }, [
+        el('span', { class: 'vals' }, slidersOf(b).flatMap(([name, value], index) => [(index ? ' / ' : '') + name + ' ', el('b', { text: value })])),
+        el('span', { class: 'sub', text: 'Sliders, under Exclude in More Options' + (same ? ', same as last beat' : '') }),
+      ]),
+    ])]);
+  }
+  function copyStep(b, before, field, number, next) {
+    const done = state.done.includes(field);
+    const sub = field === 'exclude' ? 'In More Options' + (before && before.exclude === b.exclude ? ', same as last beat' : '')
+      : field === 'title' ? 'The last box in Suno'
+      : field === 'lyrics' && b.stitched ? 'Your hook is in it.' : '';
+    return el('li', {}, [el('button', { type: 'button', class: 'step', 'data-field': field, 'data-done': String(done), 'data-next': String(field === next) }, [
+      el('span', { class: 'num', text: done ? '\u2713' : String(number) }),
+      el('span', { class: 'name' }, [FIELD_NAME[field], ...(sub ? [el('span', { class: 'sub', text: sub })] : [])]),
+      el('span', { class: 'do', text: done ? 'Again' : 'Copy' }),
+    ])]);
+  }
+
   function renderTake() {
     const b = state.block;
     $('title').textContent = b.title;
@@ -3035,39 +3082,18 @@ window.SunoForge = load('src/index.js');
     $('qa').hidden = b.qa.ok;
     $('qa').textContent = b.qa.ok ? '' : 'This beat failed its own checks. Tap New beat.';
 
-    const all = settingsOf(b);
+    // One list in the order of Suno's form: what is set at the top, the boxes, the sliders, the title.
+    $('steps-h').textContent = 'In Suno (' + b.settings.mode + '), top to bottom';
     const before = previousBlock();
-    const was = before ? new Map(settingsOf(before).map(([key, , value]) => [key, value])) : null;
-    const changed = was ? all.filter(([key, , value]) => was.get(key) !== value) : all;
-    const shown = state.showAll || !was ? all : changed;
-    $('settings-same').hidden = !was || state.showAll;
-    $('settings-same').textContent = !was ? '' : changed.length ? 'Change these from your last beat. The rest stays.' : 'Same settings as your last beat. Nothing to change.';
-    $('settings').replaceChildren(...shown.map(([key, name, value]) => el('li', {}, [el('span', {}, [name + ' ', el('b', { text: value })]),
-      ...(key === 'instrumental' && was && was.get(key) !== value ? [el('span', { class: 'small muted', text: value === 'On' ? '(the Lyrics box goes away)' : '(the Lyrics box comes back)' })] : [])])));
-    $('all-settings').hidden = !was;
-    $('all-settings').textContent = state.showAll ? 'Show only what changed' : 'Show every setting';
-    $('all-settings').setAttribute('aria-expanded', String(state.showAll));
-
-    const fields = fieldsOf(b);
     const next = nextField();
-    $('loop-info').hidden = fields.includes('lyrics');
-    $('steps').replaceChildren(...fields.map((field, index) => {
-      const done = state.done.includes(field);
-      const same = field === 'exclude' && before && before.exclude === b.exclude;
-      return el('li', {}, [el('button', { type: 'button', class: 'step', 'data-field': field, 'data-done': String(done), 'data-next': String(field === next) }, [
-        el('span', { class: 'num', text: done ? '\u2713' : String(index + 1) }),
-        el('span', { class: 'name' }, [FIELD_NAME[field], ...(same ? [el('span', { class: 'sub', text: 'Same as your last beat' })] : [])]),
-        el('span', { class: 'do', text: done ? 'Copy again' : 'Copy' }),
-      ])]);
-    }), el('li', {}, [el('div', { class: 'step sliders' }, [
-      el('span', { class: 'num', text: String(fields.length + 1) }),
-      el('span', { class: 'name' }, ['Sliders, right under Exclude', el('span', { class: 'sub' }, slidersOf(b).flatMap(([name, value], index) => [(index ? '  /  ' : '') + name + ' ', el('b', { text: value })])),
-        ...(before && slidersText(before) === slidersText(b) ? [el('span', { class: 'sub', text: 'Same as your last beat' })] : [])]),
-      el('span', { class: 'do', text: 'Set' }),
-    ])]));
+    const rows = [setupStep(b, before, 1)];
+    for (const field of fieldsOf(b)) {
+      if (field === 'title') rows.push(slidersStep(b, before, rows.length + 1));
+      rows.push(copyStep(b, before, field, rows.length + 1, next));
+    }
+    $('steps').replaceChildren(...rows);
     $('field-lyrics').hidden = !b.lyrics;
     for (const field of ['lyrics', 'style', 'exclude']) $(field).textContent = b[field];
-    $('suno-link').href = 'https://suno.com/create?style=' + encodeURIComponent(b.style);
 
     const canCompare = !!state.asked && !b.stitched && (b.form === 'loop' || b.form === 'sections');
     $('compare').hidden = !state.asked;
@@ -3076,12 +3102,14 @@ window.SunoForge = load('src/index.js');
     $('other-model').textContent = 'Same beat on ' + (b.settings.model === Forge.SUNO.models.wild ? Forge.SUNO.models.default : Forge.SUNO.models.wild);
     renderBar();
   }
+  /** Only one button is lit: the copy while there is something left to paste, New beat after that. */
   function renderBar() {
     const fields = fieldsOf(state.block);
     const next = nextField();
-    // When the last field is copied the thumb is on this button, so it is where the sliders are said.
-    $('copy-label').textContent = next ? 'Copy ' + FIELD_NAME[next] : 'Weirdness ' + state.block.sliders.weirdness;
-    $('copy-sub').textContent = next ? (fields.indexOf(next) + 1) + ' of ' + fields.length : 'Style Influence ' + state.block.sliders.styleInfluence;
+    $('copy-label').textContent = next ? 'Copy ' + FIELD_NAME[next] : 'Copy again';
+    $('copy-sub').textContent = next ? (fields.indexOf(next) + 1) + ' of ' + fields.length + ' to paste' : 'from the top';
+    $('copy-next').className = next ? 'btn lit' : 'btn';
+    $('new-beat').className = next ? 'btn dark' : 'btn lit';
   }
   function flashScreen() {
     $('lcd').dataset.fresh = 'true';
@@ -3106,7 +3134,6 @@ window.SunoForge = load('src/index.js');
     state.asked = asked;
     state.rolledAt = rolledAt;
     state.done = [];
-    state.showAll = false;
     saveSession();
     renderTake();
     flashScreen();
@@ -3115,10 +3142,9 @@ window.SunoForge = load('src/index.js');
   function newBeat() {
     const asked = optionsFrom(state.dials);
     const block = Forge.generate(Object.assign({}, asked, { ratings: live('ratings') }));
-    const fields = fieldsOf(block);
-    show(block, asked, now(), block.title + '. ' + (block.settings.instrumental ? 'Two things to paste.' : fields.length + ' things to paste.'));
+    show(block, asked, now(), block.title + '. Start at the top of Suno and work down.');
     $('prompt').open = false;
-    window.scrollTo({ top: 0 });
+    setView('beat');
   }
   /** The same seed and the same asks with one thing changed: the only fair way to hear what that thing does. */
   function variant(change, what) {
@@ -3156,15 +3182,34 @@ window.SunoForge = load('src/index.js');
     saveSession();
     renderTake();
     if (copied) {
-      const next = nextField();
-      say(FIELD_NAME[field] + ' copied. Paste it in Suno' + (next ? ', then come back for ' + FIELD_NAME[next] + '.' : '. The sliders sit right under it: ' + slidersText(b) + '. Then Create.'));
+      const after = field === 'exclude' ? ' Under it: ' + slidersText(b) + '.' : field === 'title' ? ' Then tap Create.' : '';
+      say(FIELD_NAME[field] + ' copied. Paste it in ' + FIELD_WHERE[field] + '.' + after);
+      const node = $('steps').querySelector('[data-next="true"]');
+      if (node && state.view === 'beat') node.scrollIntoView({ block: 'nearest' });
     }
   }
 
   /* ---------- the dials ---------- */
 
+  /** Everything the dials pin, in words: nothing that shapes the next beat is out of sight. */
+  function pinned(d) {
+    const label = (dial) => DIALS[dial].find(([id]) => id === d[dial])[1].toLowerCase();
+    return [
+      ...['space', 'rhythm', 'changes'].filter((dial) => d[dial] !== 'any').map(label),
+      ...(d.splice === 'on' ? ['a splice every time'] : d.splice === 'off' ? ['no splice'] : []),
+      ...(d.anthem === 'on' ? ['an anthem every time'] : d.anthem === 'off' ? ['no anthems'] : []),
+      ...(hookWordCount(d.hookWords) >= 2 ? ['your stitched hook'] : []),
+      ...(d.model !== 'auto' ? [label('model')] : []),
+      ...(d.vocalChops ? [] : ['no sampled voices']),
+    ];
+  }
   function renderDials() {
     const d = state.dials;
+    const pins = pinned(d);
+    const picked = Forge.SOUNDS.find((s) => s.id === d.sound);
+    $('next-summary').textContent = 'New beat will roll ' + (picked ? picked.name : 'any sound') + (pins.length ? ': ' + pins.join(', ') + '.' : ', with nothing else pinned.');
+    $('reset-dials').hidden = !picked && !pins.length;
+    $('new-sub').textContent = (picked ? picked.name : 'Any sound') + (pins.length ? ' +' + pins.length : '');
     for (const chip of $('sounds').children) chip.setAttribute('aria-pressed', String(chip.dataset.value === d.sound));
     const sound = Forge.SOUNDS.find((s) => s.id === d.sound);
     $('sound-note').textContent = sound ? sound.tagline : 'Any of the ' + Forge.SOUNDS.length + '.';
@@ -3324,19 +3369,24 @@ window.SunoForge = load('src/index.js');
   function wire() {
     $('new-beat').addEventListener('click', newBeat);
     $('copy-next').addEventListener('click', () => {
-      if (!nextField()) { state.done = []; saveSession(); renderTake(); say('Copying again from the top: ' + FIELD_NAME[nextField()] + ' first.'); return; }
+      if (state.view !== 'beat') setView('beat');
+      if (!nextField()) { state.done = []; saveSession(); renderTake(); }
       copyField(nextField());
     });
     $('steps').addEventListener('click', (event) => {
       const step = event.target.closest('.step');
       if (step) copyField(step.dataset.field);
     });
-    $('copy-title').addEventListener('click', async () => {
-      const copied = await copyText(state.block.title);
-      if (!copied) selectNode($('title'));
-      say(copied ? 'Title copied.' : 'The title is selected: press Copy.');
+    $('tabs').addEventListener('click', (event) => {
+      const tab = event.target.closest('button');
+      if (tab) setView(tab.dataset.view);
     });
-    $('all-settings').addEventListener('click', () => { state.showAll = !state.showAll; renderTake(); });
+    $('reset-dials').addEventListener('click', () => {
+      Object.assign(state.dials, { sound: 'any', space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: 'any', model: 'auto', vocalChops: true, hookWords: '' });
+      saveSession();
+      renderDials();
+      say('Every dial is back to Any, and the hook box is empty.');
+    });
     $('other-form').addEventListener('click', () => variant({ changes: state.block.form === 'loop' ? 'sections' : 'loop' }, state.block.form === 'loop' ? 'now with sections' : 'now as one loop'));
     $('other-model').addEventListener('click', () => {
       const toWild = state.block.settings.model !== Forge.SUNO.models.wild;
@@ -3356,7 +3406,6 @@ window.SunoForge = load('src/index.js');
     $('vocal-chops').addEventListener('change', (event) => setDial('vocalChops', event.target.checked));
     $('hook-words').addEventListener('input', (event) => setDial('hookWords', event.target.value.slice(0, 120)));
 
-    $('go-made').addEventListener('click', () => $('made').scrollIntoView({ block: 'start' }));
     $('made-more').addEventListener('click', () => { state.madeShown += MADE_PAGE * 2; renderMade(); });
     $('made-list').addEventListener('click', (event) => {
       const row = event.target.closest('.made');
@@ -3374,7 +3423,7 @@ window.SunoForge = load('src/index.js');
         state.done = fieldsOf(item.block).slice();
         saveSession();
         renderTake();
-        window.scrollTo({ top: 0 });
+        setView('beat');
       }
     });
 

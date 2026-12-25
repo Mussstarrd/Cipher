@@ -15,7 +15,7 @@
  * with `model: 'wild'` (Odd) is set to the wild model; every other sound uses the default.
  */
 const SUNO = {
-  verifiedOn: '2026-12-19',
+  verifiedOn: '2026-12-25',
   models: { default: 'v6.1', wild: 'v6.1-wild' },
   limits: { style: 1000, lyrics: 5000, exclude: 1000, title: 80 },
   /** A Style field is a list of decisions. Nobody recommends filling the 1000 characters. */
@@ -28,13 +28,25 @@ const SUNO = {
    * bare text, and "vocals" in Exclude. `settings.instrumental` below is overwritten per block.
    */
   instrumentalHidesLyrics: true,
+  /**
+   * The settings a block names are the ones on the owner's own form, read from their screenshots of
+   * the Suno phone app on 2026-12-25 (research/12-owner-takes.md, "Suno's own form"). The mode menu
+   * reads "Advanced Song". There is no Duration control and no Max Mode on that form: both were
+   * listed here until that day, from community notes about another screen, and every block told the
+   * owner to set two things they could not find.
+   */
   settings: {
-    mode: 'Custom',
+    mode: 'Advanced Song',
     instrumental: false,
     variety: 'Off',
-    maxMode: true,
-    duration: 'Custom, about 3:00',
   },
+  /**
+   * The form's own order on the phone, top to bottom. The page lays a beat out in this order and
+   * `formatBlock` prints it in this order. The Instrumental pill sits inside the Lyrics card; the
+   * Exclude box and the three sliders are inside More Options, which is shut until tapped; the
+   * title is the last box.
+   */
+  formOrder: ['model', 'instrumental', 'lyrics', 'style', 'exclude', 'sliders', 'title'],
 };
 
 module.exports = { SUNO };
