@@ -1207,3 +1207,27 @@ Done the same day (docs/DESIGN.md, "The page"): three views, the form's order, t
 last, one lit button, Duration and Max Mode out of the generator. Nothing about it is confirmed by
 the owner yet.
 
+## A one-off: silence, "get up", the beat back in (2026-12-25)
+
+The owner, verbatim (voice-typed; a television scene they named is left out of the prompt):
+
+> I wanted one to have the track drop to complete silence and then just have a rash before spring
+> voice say get up and then the Beat Drops back in. [...] in the darkness his old Master says get
+> up and that's the only thing that kept that boy alive and I can relate to that resilience and I
+> want it to be chopped into a track but I'm trying to let the reigns go of what the creative path
+> to that actual track but I need the beat to go to silence and I needed to say get up
+
+Read "a rash before spring voice" as a raspy, hoarse voice. The beat was left to the generator
+(`node cli.js --sound triumph --changes sections --no-splice --seed 37`: a 1970s soul sample that
+sounds pleading, three-count kick, gritty and triumphant). Changed by hand, and nothing else:
+
+- "instrumental" out of the Styles, `[Instrumental]` off the top of the Lyrics.
+- Every verse and hook tag starts "instrumental".
+- One section between the second verse and the second hook:
+  `[Spoken Word | a cappella, one old man's raspy voice, low and close, dry, no music]` with the
+  line `Get up.` under it, then `[Hook | instrumental, full beat starts on the one]`.
+- Exclude: `rapping, singing, ad-libs, risers, DJ scratches, drum fills`.
+
+The stop is written only as "a cappella" in that one tag: tags named Break, Drop or "dead stop"
+each brought a roll, an echo or a build on the love-song takes. Not heard yet.
+
