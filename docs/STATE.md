@@ -51,7 +51,12 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
 000000000. **The page is to be rebuilt against Suno's own screen** (2026-12-25). The owner: "pretty
    trash it is not intuitive and I'm skipping all over the place". Four screenshots of the page are
    read in the last entry of `research/12-owner-takes.md`; screenshots of Suno's form were promised
-   next. Do not redesign before they arrive. Known faults: the dials are a screen below the beat, the
+   next. Do not redesign before they arrive. Suno's phone form is now logged there too, top to bottom: mode menu
+   "Advanced Song", model menu, Lyrics (the Instrumental pill is inside this card), Styles, More
+   Options (Exclude, Weirdness, Style influence, Variety), Song Title last, Create. **It has no
+   Duration control and no Max Mode**: `src/data/suno.js` and every block name both, and that must
+   be fixed with the page. Still to come: a screenshot of the phone unfolded with both side by side.
+   Known faults: the dials are a screen below the beat, the
    main button turns into slider numbers, the settings (Duration among them) hide behind a link, and
    the hook box's placeholder reads as typed text.
 

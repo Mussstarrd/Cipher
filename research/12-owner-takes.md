@@ -1145,3 +1145,39 @@ What the screenshots show, read against that:
 Nothing changed yet. The owner is sending screenshots of Suno's own form; the page is to be laid
 out against those.
 
+## Suno's own form on the owner's phone (2026-12-25)
+
+Five screenshots of the Suno phone app, sent so the page can be laid out against it. The owner:
+"Here are the screenshots for suno. Absorb these and then I will show you what dual window on my
+fold looks like with it open". (The phone folds; the page and Suno will sit side by side.)
+
+The form, top to bottom, as it is on the phone:
+
+1. Header: a mode menu that reads **Advanced Song** (not "Custom"), and the **model** menu at the
+   top right: v6.1 Pro, v6.1-wild Pro, v6 Pro, v6-wild Pro, v6-mini, and a custom model of the
+   owner's own.
+2. A row with **+ Audio** and **+ Voice** (rule 4: never used).
+3. The **Lyrics** card. The **Instrumental** switch is a pill at the bottom of this card, not a
+   switch above the fields.
+4. The **Styles** card.
+5. **More Options**, shut by default. Inside, in this order: Vocal Gender, the **Exclude** field
+   (no label, a crossed-out note icon), **Weirdness**, **Style influence**, **Variety** (five
+   steps, Off at the left).
+6. **Song Title**, last, under More Options.
+7. **Create**.
+
+What this corrects:
+
+- **There is no Duration control and no Max Mode on this form.** `src/data/suno.js` lists both and
+  every block tells the owner to set them. The owner was asked whether Duration was set; it cannot
+  be set here. The 50-second takes are not a setting the owner missed.
+- The title is pasted last, not first; the page has Copy title at the top.
+- The page's order (model and switch, then Lyrics, Styles, Exclude, sliders) is right except for
+  where Instrumental sits and where the title goes, and it never says to open More Options.
+
+The library in the same screenshots shows the stitched-hook takes at 0:40, 0:55 and 1:07: the
+hand prompt with three hooks and two verses, measured by Suno's own clock.
+
+Open: in the shot with words in the Lyrics box the Instrumental pill shows a tick. Whether a tick
+means on is not known; asked.
+
