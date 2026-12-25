@@ -178,6 +178,10 @@
     display: flex; flex-direction: column; gap: 14px;
   }
   .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  input[type="text"] {
+    width: 100%; min-height: 48px; margin-top: 4px; background: var(--well); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+    padding: 10px 12px; font: inherit; font-size: 1rem; line-height: 1.45;
+  }
   textarea {
     width: 100%; min-height: 180px; resize: vertical; background: var(--well); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
     padding: 10px 12px; font: inherit; font-size: 1rem; line-height: 1.45;
@@ -254,6 +258,7 @@
     <div class="dial"><p class="label" id="l-space">Space</p><div class="seg" id="d-space" role="group" aria-labelledby="l-space"></div><p class="dial-note" id="n-space"></p></div>
     <div class="dial"><p class="label" id="l-rhythm">Rhythm</p><div class="seg" id="d-rhythm" role="group" aria-labelledby="l-rhythm"></div><p class="dial-note" id="n-rhythm"></p></div>
     <div class="dial"><p class="label" id="l-changes">Changes</p><div class="seg" id="d-changes" role="group" aria-labelledby="l-changes"></div><p class="dial-note" id="n-changes"></p></div>
+    <div class="dial"><label class="label" for="hook-words">Stitched hook: your phrase, chopped in one word at a time</label><input type="text" id="hook-words" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Who gon stop me now"><p class="dial-note" id="n-hook"></p></div>
     <div class="dial"><p class="label" id="l-splice">Splice: a strand from outside hip hop</p><div class="seg three" id="d-splice" role="group" aria-labelledby="l-splice"></div><p class="dial-note" id="n-splice"></p></div>
     <div class="dial"><p class="label" id="l-anthem">Anthem: full and huge from the first bar</p><div class="seg three" id="d-anthem" role="group" aria-labelledby="l-anthem"></div><p class="dial-note" id="n-anthem"></p></div>
   </section>
@@ -362,7 +367,7 @@
     asked: null,        // the options it was rolled with: lets the same beat be rolled again in another form
     rolledAt: '',
     done: [],           // fields of this beat already copied
-    dials: { sound: 'any', space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: 'any', vocalChops: true, model: 'auto' },
+    dials: { sound: 'any', space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: 'any', vocalChops: true, model: 'auto', hookWords: '' },
     draft: '',
     showAll: false,
     madeShown: MADE_PAGE,
@@ -445,6 +450,7 @@
       tonic: text(raw.tonic, 8), density: oneOf(raw.density, ['full', 'sparse', 'bare'], 'full'), rhythm: oneOf(raw.rhythm, ['straight', 'twitchy', 'waltz'], ''),
       form: oneOf(raw.form, ['loop', 'sections', 'switch'], 'sections'), anthem: !!raw.anthem, drums: text(raw.drums, 12), splice,
       hook: { id: text(hook.id, 60), name: text(hook.name, 80), vocal: !!hook.vocal }, picks: cleanPicks(raw.picks),
+      stitched: Array.isArray(raw.stitched) && raw.stitched.length ? raw.stitched.slice(0, 12).map((word) => text(word, 24)).filter(Boolean) : null,
       style: text(raw.style, 1000), lyrics: text(raw.lyrics, 5000), exclude: text(raw.exclude, 1000), title: text(raw.title, 80),
       sliders: { weirdness: num(sliders.weirdness), styleInfluence: num(sliders.styleInfluence) },
       settings: {
@@ -463,6 +469,7 @@
     if (typeof raw.splice === 'boolean') asked.splice = raw.splice;
     if (typeof raw.anthem === 'boolean') asked.anthem = raw.anthem;
     if (['default', 'wild'].includes(raw.model)) asked.model = raw.model;
+    if (typeof raw.hookWords === 'string' && raw.hookWords.trim()) asked.hookWords = text(raw.hookWords.trim(), 120);
     return asked;
   }
   const tombstone = (id, raw) => ({ id, deleted: true, at: text(raw.at, 40), synced: !!raw.synced });
@@ -667,7 +674,7 @@
 
   const fieldsOf = (block) => (block.settings.instrumental || !block.lyrics ? ['style', 'exclude'] : ['lyrics', 'style', 'exclude']);
   const nextField = () => fieldsOf(state.block).find((f) => !state.done.includes(f)) || '';
-  const saveSession = () => writeJson(SESSION_KEY, { dialsV: 2, block: state.block, asked: state.asked, rolledAt: state.rolledAt, done: state.done, dials: state.dials, draft: state.draft });
+  const saveSession = () => writeJson(SESSION_KEY, { dialsV: 3, block: state.block, asked: state.asked, rolledAt: state.rolledAt, done: state.done, dials: state.dials, draft: state.draft });
 
   function settingsOf(block) {
     const s = block.settings;
@@ -682,7 +689,7 @@
     return others.length ? others[0].block : null;
   }
   function describe(block) {
-    return [block.sound.name + (block.anthem ? ' anthem' : ''), block.bpm ? block.bpm + ' BPM' + (block.halfTime ? ' half-time' : '') : '', block.density, block.rhythm, FORM_WORD[block.form], block.splice ? 'splice' : '']
+    return [block.sound.name + (block.anthem ? ' anthem' : ''), block.bpm ? block.bpm + ' BPM' + (block.halfTime ? ' half-time' : '') : '', block.density, block.rhythm, FORM_WORD[block.form], block.splice ? 'splice' : '', block.stitched ? 'stitched hook' : '']
       .filter(Boolean).join(' / ');
   }
 
@@ -729,7 +736,7 @@
     for (const field of ['lyrics', 'style', 'exclude']) $(field).textContent = b[field];
     $('suno-link').href = 'https://suno.com/create?style=' + encodeURIComponent(b.style);
 
-    const canCompare = !!state.asked && (b.form === 'loop' || b.form === 'sections');
+    const canCompare = !!state.asked && !b.stitched && (b.form === 'loop' || b.form === 'sections');
     $('compare').hidden = !state.asked;
     $('other-form').hidden = !canCompare;
     $('other-form').textContent = b.form === 'loop' ? 'Same beat with sections' : 'Same beat as one loop';
@@ -748,6 +755,8 @@
     setTimeout(() => { delete $('lcd').dataset.fresh; }, 300);
   }
 
+  /** A stitched hook is a sentence: two words or more. */
+  const hookWordCount = (phrase) => String(phrase || '').trim().split(/\s+/).filter(Boolean).length;
   function optionsFrom(dials) {
     const asked = { sound: dials.sound, vocalChops: dials.vocalChops };
     if (dials.space !== 'any') asked.density = dials.space;
@@ -756,6 +765,7 @@
     if (dials.splice !== 'any') asked.splice = dials.splice === 'on';
     if (dials.anthem !== 'any') asked.anthem = dials.anthem === 'on';
     if (dials.model !== 'auto') asked.model = dials.model;
+    if (hookWordCount(dials.hookWords) >= 2) asked.hookWords = dials.hookWords.trim();
     return asked;
   }
   function show(block, asked, rolledAt, message) {
@@ -841,6 +851,11 @@
     }
     if (d.sound === 'twitch' && d.rhythm === 'any') $('n-rhythm').textContent = 'Twitch is never straight unless you ask.';
     $('vocal-chops').checked = d.vocalChops;
+    // Never rewrite the box while it is being typed in.
+    if ($('hook-words').value !== d.hookWords) $('hook-words').value = d.hookWords;
+    const words = hookWordCount(d.hookWords);
+    $('n-hook').textContent = words >= 2 ? 'On. Every beat gets sections, with this phrase under each Hook tag. Not an instrumental.' : words === 1 ? 'Two words or more.' : 'Empty: an instrumental. Type two to twelve words to stitch a hook in.';
+    if (words >= 2 && (d.changes === 'any' || d.changes === 'loop') && !anthemOn) $('n-changes').textContent = 'A stitched hook needs sections: no beat comes as one loop.';
   }
   function setDial(key, value) {
     state.dials[key] = value;
@@ -1006,6 +1021,7 @@
       });
     }
     $('vocal-chops').addEventListener('change', (event) => setDial('vocalChops', event.target.checked));
+    $('hook-words').addEventListener('input', (event) => setDial('hookWords', event.target.value.slice(0, 120)));
 
     $('go-made').addEventListener('click', () => $('made').scrollIntoView({ block: 'start' }));
     $('made-more').addEventListener('click', () => { state.madeShown += MADE_PAGE * 2; renderMade(); });
@@ -1088,7 +1104,10 @@
   const savedDials = (session && typeof session === 'object' && session.dials) || oldPrefs || {};
   // Anthem used to be a switch tucked away in More, and it carried over from the old page: a beat
   // that is always full, with nothing on the screen saying why. It starts again at "now and then".
-  const anthemKept = !!(session && typeof session === 'object' && session.dialsV === 2);
+  const anthemKept = !!(session && typeof session === 'object' && session.dialsV >= 2);
+  // Version 3 (2026-12-25): every beat logged since 2026-12-19 had asked for One loop, and most for Bare,
+  // from dials set once and kept; the owner heard those as 50-second sample packs. Both start again at Any.
+  const formKept = !!(session && typeof session === 'object' && session.dialsV >= 3);
   if (savedDials && typeof savedDials === 'object') {
     const d = state.dials;
     const ids = ['any'].concat(Forge.SOUNDS.map((s) => s.id));
@@ -1096,6 +1115,8 @@
     for (const key of ['space', 'rhythm', 'changes', 'splice', 'model']) d[key] = oneOf(savedDials[key], DIALS[key].map(([id]) => id), d[key]);
     d.anthem = anthemKept ? oneOf(savedDials.anthem, ['any', 'off', 'on'], 'any') : 'any';
     d.vocalChops = savedDials.vocalChops !== false;
+    d.hookWords = typeof savedDials.hookWords === 'string' ? savedDials.hookWords.slice(0, 120) : '';
+    if (!formKept) { d.changes = 'any'; d.space = 'any'; }
     if (d.anthem === 'on') { if (d.space !== 'any' && d.space !== 'full') d.space = 'any'; if (d.changes === 'switch') d.changes = 'any'; }
   }
   wire();

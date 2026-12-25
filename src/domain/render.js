@@ -38,8 +38,10 @@ function renderStyle(recipe) {
     p.colour && withTonic(p.colour.text, recipe.tonic),
     p.mood.text,
     p.anthem && p.anthem.text,
-    'instrumental',
-    `${p.hook.text}${p.register ? ` ${p.register.text}` : ''} as the hook`,
+    // A stitched roll is not instrumental: the hook is the owner's sentence, and the roll's own
+    // hook sound is the lead under it.
+    ...(recipe.stitched ? shared.STITCH.style : ['instrumental']),
+    `${p.hook.text}${p.register ? ` ${p.register.text}` : ''} as the ${recipe.stitched ? 'lead' : 'hook'}`,
     sampleCharacter(p),
     p.treatment && p.treatment.text,
     p.edit && p.edit.text,
@@ -75,13 +77,28 @@ function beatCue(recipe) {
 function renderLyrics(recipe) {
   if (recipe.form === 'loop') return '';
   const lines = recipe.parts.structure.lines.map((line) => line.replace(/\{HOOK\}/g, recipe.parts.hook.name).replace(/\{BEAT\}/g, beatCue(recipe)));
+  if (recipe.stitched) return [...lines.flatMap(stitchedSection(recipe.stitched)), '[End]'].join('\n\n');
   return ['[Instrumental]', ...lines, '[End]'].join('\n\n');
 }
+
+/**
+ * A stitched roll's sections. Every Hook tag becomes the stitched one with the phrase under it, one
+ * word to a line and every second word in parentheses (a second voice takes those). Every verse is
+ * said twice, eight bars each, with nothing under it: the takes made by hand skipped a verse that
+ * was one tag (research/12, 2026-12-25).
+ */
+const stitchedSection = (words) => (line) => {
+  if (/^\[Hook\b/.test(line)) return [[shared.STITCH.hookTag, ...words.map((word, i) => (i % 2 ? `(${word})` : word))].join('\n')];
+  const verse = line.match(/^\[(Verse \d) \| ([^\]]+)\]$/);
+  if (verse) return [`[${verse[1]} | instrumental, ${verse[2]}, 8 bars]`, `[${verse[1]} part two | instrumental, ${verse[2]}, 8 bars]`];
+  return [line];
+};
 
 /** At most six bare nouns; a sound's own term gives way when the roll's splice names that very thing. */
 function renderExclude(recipe) {
   const { hook, splice } = recipe.parts;
-  const vocals = hook.vocal || (splice && splice.vocal) ? shared.EXCLUDE_VOCALS.vocalHook : shared.EXCLUDE_VOCALS.instrumental;
+  const sampled = hook.vocal || (splice && splice.vocal) ? shared.EXCLUDE_VOCALS.vocalHook : shared.EXCLUDE_VOCALS.instrumental;
+  const vocals = recipe.stitched ? shared.STITCH.exclude : sampled;
   const own = (recipe.sound.exclude || []).filter((term) => !(splice && splice.text.includes(term)));
   return [...vocals, ...shared.EXCLUDE_BASE, ...own].slice(0, shared.EXCLUDE_MAX).join(', ');
 }

@@ -32,6 +32,8 @@ const isSample = (hook) => hook.kind === 'sample' || hook.kind === 'sped' || !!h
  *   omitted: a sound's own share
  * @property {boolean} [anthem] true: every roll is an anthem; false: none is; omitted: a sound's own share
  * @property {'plain'|'busy'} [drums] the older name for rhythm: plain is straight, busy is one of the other two
+ * @property {string} [hookWords] the owner's hook phrase: the roll gets sections, and the phrase is stitched
+ *   under every Hook tag out of chopped vocal samples, one word at a time (STITCH in src/data/shared.js)
  * @property {(slot: string, id: string) => number} [weight] learned multiplier per ingredient (default: 1)
  */
 
@@ -98,6 +100,9 @@ function roll(options = {}) {
   const chooseForm = chooseFrom(createRng((seed ^ FORM_STREAM) >>> 0));
   let form = chooseForm('form', shared.FORMS, lean('form')).id;
   if (options.changes) form = options.changes;
+  // A stitched hook needs Hook tags to sit under, so such a roll has sections whatever was asked.
+  const stitched = stitchWords(options.hookWords);
+  if (stitched && form === 'loop') form = 'sections';
   const structuresFor = (kind) => fitting(rollTags)(shared.STRUCTURES).filter((s) => !!s.switch === (kind === 'switch') && (!anthem || s.anthem));
   // An anthem opens on its hook; no beat switch does, so an anthem with a switch is given sections.
   // A bare roll is one beat: it switches only when asked.
@@ -162,6 +167,7 @@ function roll(options = {}) {
     seed, sound, bpm: rng.int(tempo.bpm[0], tempo.bpm[1]), halfTime: tempo.halfTime, tonic: rng.pick(shared.TONICS), density, anthem, drums, rhythm, form, parts,
     titleSeed: rng.int(0, 1e9),
   };
+  if (stitched) recipe.stitched = stitched;
   // Extras, each kept only while the Style field stays short. A full roll carries a signature; a
   // roll that is not straight may carry one odd percussion sound with a cadence of its own. A
   // splice is the second voice of its roll and takes the place of both, and a bare roll has none.
@@ -184,6 +190,15 @@ function roll(options = {}) {
   recipe.picks = { sound: sound.id, density, drums, rhythm, form };
   for (const [slot, item] of Object.entries(parts)) recipe.picks[slot] = item.id;
   return recipe;
+}
+
+/**
+ * The owner's phrase as words: two to twelve of them, with nothing Suno would read as a tag or a
+ * backing vocal. Fewer than two words is no sentence, and the roll stays instrumental.
+ */
+function stitchWords(phrase) {
+  const words = String(phrase || '').replace(/[\[\](){}|]/g, ' ').split(/\s+/).map((w) => w.slice(0, 24)).filter(Boolean).slice(0, shared.STITCH.maxWords);
+  return words.length >= 2 ? words : null;
 }
 
 /** Adds an optional part unless it would push the Style field past its target length. */

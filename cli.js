@@ -30,6 +30,7 @@ const OPTIONS = {
   rhythm: { type: 'string' },
   changes: { type: 'string' },
   splice: { type: 'boolean', default: false },
+  hook: { type: 'string' },
   'no-splice': { type: 'boolean', default: false },
   model: { type: 'string' },
   ratings: { type: 'string' },
@@ -51,6 +52,7 @@ Options
       --rhythm <r>       straight, twitchy or waltz (rolled when omitted)
       --changes <c>      loop (Instrumental on, no Lyrics), sections or switch (rolled when omitted)
       --splice           every roll carries one strand from outside hip hop; --no-splice: none does
+      --hook "words"     stitch this phrase in as the hook, out of chopped vocal samples one word at a time
       --model <m>        regular or wild, whatever the sound's own is
       --no-vocal-chops   leave out chopped-vocal and choir hooks
       --anthem           every roll an anthem: a big hook at full size from the first bar
@@ -106,7 +108,7 @@ function main(argv) {
     if (numericSeed !== null) seed = numericSeed + i;
     else if (seed !== undefined && count > 1) seed = `${seed}#${i}`;
     blocks.push(generate({
-      sound: values.sound, seed, density, rhythm: values.rhythm, changes: values.changes, drums: values.drums, vocalChops: !values['no-vocal-chops'],
+      sound: values.sound, seed, density, rhythm: values.rhythm, changes: values.changes, drums: values.drums, vocalChops: !values['no-vocal-chops'], hookWords: values.hook,
       anthem: values.anthem || undefined, splice: values.splice ? true : values['no-splice'] ? false : undefined,
       model: values.model && (values.model === 'wild' ? 'wild' : 'default'), ratings,
     }));

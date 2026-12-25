@@ -186,6 +186,10 @@
     display: flex; flex-direction: column; gap: 14px;
   }
   .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  input[type="text"] {
+    width: 100%; min-height: 48px; margin-top: 4px; background: var(--well); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+    padding: 10px 12px; font: inherit; font-size: 1rem; line-height: 1.45;
+  }
   textarea {
     width: 100%; min-height: 180px; resize: vertical; background: var(--well); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
     padding: 10px 12px; font: inherit; font-size: 1rem; line-height: 1.45;
@@ -262,6 +266,7 @@
     <div class="dial"><p class="label" id="l-space">Space</p><div class="seg" id="d-space" role="group" aria-labelledby="l-space"></div><p class="dial-note" id="n-space"></p></div>
     <div class="dial"><p class="label" id="l-rhythm">Rhythm</p><div class="seg" id="d-rhythm" role="group" aria-labelledby="l-rhythm"></div><p class="dial-note" id="n-rhythm"></p></div>
     <div class="dial"><p class="label" id="l-changes">Changes</p><div class="seg" id="d-changes" role="group" aria-labelledby="l-changes"></div><p class="dial-note" id="n-changes"></p></div>
+    <div class="dial"><label class="label" for="hook-words">Stitched hook: your phrase, chopped in one word at a time</label><input type="text" id="hook-words" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Who gon stop me now"><p class="dial-note" id="n-hook"></p></div>
     <div class="dial"><p class="label" id="l-splice">Splice: a strand from outside hip hop</p><div class="seg three" id="d-splice" role="group" aria-labelledby="l-splice"></div><p class="dial-note" id="n-splice"></p></div>
     <div class="dial"><p class="label" id="l-anthem">Anthem: full and huge from the first bar</p><div class="seg three" id="d-anthem" role="group" aria-labelledby="l-anthem"></div><p class="dial-note" id="n-anthem"></p></div>
   </section>
@@ -360,7 +365,7 @@ function generate(options = {}) {
   const modelKey = SUNO.models[options.model] ? options.model : ownModel;
   const block = {
     // One id per thing that can be heard: the same seed in another form or on another model is another take.
-    id: [recipe.sound.id, recipe.seed.toString(36), recipe.form, ...(modelKey === ownModel ? [] : [modelKey])].join('-'),
+    id: [recipe.sound.id, recipe.seed.toString(36), recipe.form, ...(recipe.stitched ? ['stitched'] : []), ...(modelKey === ownModel ? [] : [modelKey])].join('-'),
     seed: recipe.seed,
     sound: { id: recipe.sound.id, name: recipe.sound.name },
     bpm: recipe.bpm,
@@ -372,6 +377,8 @@ function generate(options = {}) {
     anthem: recipe.anthem,
     drums: recipe.drums,
     splice: recipe.parts.splice ? { id: recipe.parts.splice.id, text: recipe.parts.splice.text, vocal: !!recipe.parts.splice.vocal } : null,
+    // The owner's hook phrase as words, when the roll stitches one in; otherwise null.
+    stitched: recipe.stitched || null,
     hook: { id: recipe.parts.hook.id, name: recipe.parts.hook.name, vocal: !!recipe.parts.hook.vocal },
     picks: recipe.picks,
     ...fields,
@@ -420,6 +427,8 @@ const isSample = (hook) => hook.kind === 'sample' || hook.kind === 'sped' || !!h
  *   omitted: a sound's own share
  * @property {boolean} [anthem] true: every roll is an anthem; false: none is; omitted: a sound's own share
  * @property {'plain'|'busy'} [drums] the older name for rhythm: plain is straight, busy is one of the other two
+ * @property {string} [hookWords] the owner's hook phrase: the roll gets sections, and the phrase is stitched
+ *   under every Hook tag out of chopped vocal samples, one word at a time (STITCH in src/data/shared.js)
  * @property {(slot: string, id: string) => number} [weight] learned multiplier per ingredient (default: 1)
  */
 
@@ -486,6 +495,9 @@ function roll(options = {}) {
   const chooseForm = chooseFrom(createRng((seed ^ FORM_STREAM) >>> 0));
   let form = chooseForm('form', shared.FORMS, lean('form')).id;
   if (options.changes) form = options.changes;
+  // A stitched hook needs Hook tags to sit under, so such a roll has sections whatever was asked.
+  const stitched = stitchWords(options.hookWords);
+  if (stitched && form === 'loop') form = 'sections';
   const structuresFor = (kind) => fitting(rollTags)(shared.STRUCTURES).filter((s) => !!s.switch === (kind === 'switch') && (!anthem || s.anthem));
   // An anthem opens on its hook; no beat switch does, so an anthem with a switch is given sections.
   // A bare roll is one beat: it switches only when asked.
@@ -550,6 +562,7 @@ function roll(options = {}) {
     seed, sound, bpm: rng.int(tempo.bpm[0], tempo.bpm[1]), halfTime: tempo.halfTime, tonic: rng.pick(shared.TONICS), density, anthem, drums, rhythm, form, parts,
     titleSeed: rng.int(0, 1e9),
   };
+  if (stitched) recipe.stitched = stitched;
   // Extras, each kept only while the Style field stays short. A full roll carries a signature; a
   // roll that is not straight may carry one odd percussion sound with a cadence of its own. A
   // splice is the second voice of its roll and takes the place of both, and a bare roll has none.
@@ -572,6 +585,15 @@ function roll(options = {}) {
   recipe.picks = { sound: sound.id, density, drums, rhythm, form };
   for (const [slot, item] of Object.entries(parts)) recipe.picks[slot] = item.id;
   return recipe;
+}
+
+/**
+ * The owner's phrase as words: two to twelve of them, with nothing Suno would read as a tag or a
+ * backing vocal. Fewer than two words is no sentence, and the roll stays instrumental.
+ */
+function stitchWords(phrase) {
+  const words = String(phrase || '').replace(/[\[\](){}|]/g, ' ').split(/\s+/).map((w) => w.slice(0, 24)).filter(Boolean).slice(0, shared.STITCH.maxWords);
+  return words.length >= 2 ? words : null;
 }
 
 /** Adds an optional part unless it would push the Style field past its target length. */
@@ -2004,6 +2026,34 @@ const SPLICES = [
 ];
 
 /**
+ * The stitched hook (2026-12-25). The owner asked for "a hook already injected that is like a
+ * phrase that's made up of chopped up vocal samples making each word, like somebody on an MPC just
+ * stitching a hip hop sentence together like a ... Ransom note made out of magazine letters". Tried
+ * by hand first (research/12): "it worked beautifully three times in a row". The Style wording
+ * below is that prompt's, with two changes for what the owner heard on those takes:
+ *   - "punched in one word at a time on an MPC" became "each word placed by hand on an MPC": the
+ *     last word came back retriggered into a build-up ("the now button just getting tapped a
+ *     hundred times").
+ *   - one phrase added for "that psycho twitch exorcism flashy shit that's seizure off the beat then
+ *     back on the beat". It says where the words land and names no stutter or retrigger.
+ * The owner's phrase goes under every Hook tag one word to a line, every second word in
+ * parentheses, which is what made a second voice take it. Such a roll is not instrumental: it has
+ * no [Instrumental] line, and its Exclude bans rapping and ad-libs, not vocals.
+ */
+const STITCH = {
+  maxWords: 12,
+  style: [
+    'the hook is one sentence stitched together from chopped vocal samples',
+    'every word cut from a different old record',
+    'a different voice and pitch on each word',
+    'each word placed by hand on an MPC',
+    'the words lurch off the beat then snap back on it',
+  ],
+  hookTag: '[Hook | chopped vocal samples, one word at a time, each word a different voice]',
+  exclude: ['rapping', 'ad-libs'],
+};
+
+/**
  * Exclude Styles (version 4): at most six bare nouns. The voice terms, the two devices the owner
  * hears on nearly every take, and one or two of a sound's own (`exclude` in src/data/sounds.js).
  * Version 3 sent 17 or 18 terms on every prompt; every source says three to six, that a long list
@@ -2019,7 +2069,7 @@ const EXCLUDE_MAX = 6;
 const TITLE_A = ['Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Bare', 'Slow', 'High', 'Low', 'Late', 'Last', 'Loud', 'Wide', 'Clean', 'Tall', 'Plain', 'Half', 'Odd', 'Open', 'Still'];
 const TITLE_B = ['Crown', 'Ledger', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Oath', 'Marble', 'Rival', 'Vault', 'Throne', 'Proof', 'Signal', 'Corner', 'Harbor', 'Window', 'Ladder', 'Mirror', 'Engine', 'Meridian'];
 
-module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, DRUMS, DENSITIES, FEELS, NODS, ANTHEMS, TIMINGS, RHYTHMS, WALTZ_BIAS, FORMS, SPLICES, SPLICE_SHARE, SPLICE_FAMILIES, EXCLUDE_MAX, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
+module.exports = { STITCH, TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, DRUMS, DENSITIES, FEELS, NODS, ANTHEMS, TIMINGS, RHYTHMS, WALTZ_BIAS, FORMS, SPLICES, SPLICE_SHARE, SPLICE_FAMILIES, EXCLUDE_MAX, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
 
 },
 'src/data/suno.js': function (module, exports, require) {
@@ -2106,8 +2156,10 @@ function renderStyle(recipe) {
     p.colour && withTonic(p.colour.text, recipe.tonic),
     p.mood.text,
     p.anthem && p.anthem.text,
-    'instrumental',
-    `${p.hook.text}${p.register ? ` ${p.register.text}` : ''} as the hook`,
+    // A stitched roll is not instrumental: the hook is the owner's sentence, and the roll's own
+    // hook sound is the lead under it.
+    ...(recipe.stitched ? shared.STITCH.style : ['instrumental']),
+    `${p.hook.text}${p.register ? ` ${p.register.text}` : ''} as the ${recipe.stitched ? 'lead' : 'hook'}`,
     sampleCharacter(p),
     p.treatment && p.treatment.text,
     p.edit && p.edit.text,
@@ -2143,13 +2195,28 @@ function beatCue(recipe) {
 function renderLyrics(recipe) {
   if (recipe.form === 'loop') return '';
   const lines = recipe.parts.structure.lines.map((line) => line.replace(/\{HOOK\}/g, recipe.parts.hook.name).replace(/\{BEAT\}/g, beatCue(recipe)));
+  if (recipe.stitched) return [...lines.flatMap(stitchedSection(recipe.stitched)), '[End]'].join('\n\n');
   return ['[Instrumental]', ...lines, '[End]'].join('\n\n');
 }
+
+/**
+ * A stitched roll's sections. Every Hook tag becomes the stitched one with the phrase under it, one
+ * word to a line and every second word in parentheses (a second voice takes those). Every verse is
+ * said twice, eight bars each, with nothing under it: the takes made by hand skipped a verse that
+ * was one tag (research/12, 2026-12-25).
+ */
+const stitchedSection = (words) => (line) => {
+  if (/^\[Hook\b/.test(line)) return [[shared.STITCH.hookTag, ...words.map((word, i) => (i % 2 ? `(${word})` : word))].join('\n')];
+  const verse = line.match(/^\[(Verse \d) \| ([^\]]+)\]$/);
+  if (verse) return [`[${verse[1]} | instrumental, ${verse[2]}, 8 bars]`, `[${verse[1]} part two | instrumental, ${verse[2]}, 8 bars]`];
+  return [line];
+};
 
 /** At most six bare nouns; a sound's own term gives way when the roll's splice names that very thing. */
 function renderExclude(recipe) {
   const { hook, splice } = recipe.parts;
-  const vocals = hook.vocal || (splice && splice.vocal) ? shared.EXCLUDE_VOCALS.vocalHook : shared.EXCLUDE_VOCALS.instrumental;
+  const sampled = hook.vocal || (splice && splice.vocal) ? shared.EXCLUDE_VOCALS.vocalHook : shared.EXCLUDE_VOCALS.instrumental;
+  const vocals = recipe.stitched ? shared.STITCH.exclude : sampled;
   const own = (recipe.sound.exclude || []).filter((term) => !(splice && splice.text.includes(term)));
   return [...vocals, ...shared.EXCLUDE_BASE, ...own].slice(0, shared.EXCLUDE_MAX).join(', ');
 }
@@ -2181,7 +2248,7 @@ module.exports = { render, renderStyle };
  */
 const { findDrift } = require('src/domain/guard.js');
 const { SUNO } = require('src/data/suno.js');
-const { SPLICE_FAMILIES, EXCLUDE_MAX } = require('src/data/shared.js');
+const { SPLICE_FAMILIES, EXCLUDE_MAX, STITCH } = require('src/data/shared.js');
 
 const CUE_MAX_WORDS = 6;
 
@@ -2199,22 +2266,48 @@ function check(block) {
     return { ok: errors.length === 0, errors, warnings };
   };
 
+  // A stitched roll has words: the phrase under every Hook tag and nowhere else, one word to a line.
+  const finishStitched = () => {
+    if (/\binstrumental\b/.test(style)) errors.push('A stitched roll has a hook with words; its Style does not say "instrumental".');
+    if (!/\b\d{2,3} BPM\b/.test(style)) errors.push('Style must state the tempo.');
+    if (!/^rapping, ad-libs/.test(exclude) || /\bvocals\b/.test(exclude)) errors.push('A stitched roll excludes rapping and ad-libs, never vocals.');
+    if (exclude.split(', ').length > EXCLUDE_MAX) errors.push(`Exclude names more than ${EXCLUDE_MAX} things; a long list thins the take out.`);
+    if (block.settings.instrumental) errors.push('A stitched roll has Lyrics: the Instrumental switch is off.');
+    const sections = lyrics.split('\n\n');
+    if (sections[sections.length - 1] !== '[End]') errors.push('Lyrics must end with [End].');
+    const phrase = stitched.map((word, i) => (i % 2 ? `(${word})` : word)).join('\n');
+    let hooks = 0;
+    for (const section of sections) {
+      const [tag, ...under] = section.split('\n');
+      if (!/^\[[^\]]+\]$/.test(tag)) errors.push('Every Lyrics section must start with a bracket tag.');
+      if (tag === STITCH.hookTag) { hooks += 1; if (under.join('\n') !== phrase) errors.push('The phrase must sit whole under every Hook tag.'); }
+      else if (under.length) errors.push('Words sit under a Hook tag and nowhere else; bare text gets sung.');
+    }
+    if (hooks < 2) errors.push('A stitched roll says its hook at least twice.');
+    return finish();
+  };
+
   if (style.length > limits.style) errors.push(`Style is ${style.length} characters; the limit is ${limits.style}.`);
   if (lyrics.length > limits.lyrics) errors.push(`Lyrics is ${lyrics.length} characters; the limit is ${limits.lyrics}.`);
   if (exclude.length > limits.exclude) errors.push(`Exclude is ${exclude.length} characters; the limit is ${limits.exclude}.`);
   if (title.length > limits.title) errors.push(`Title is ${title.length} characters; the limit is ${limits.title}.`);
 
   // A section name (Intro, Bridge, Outro) is a label; what is guarded is how the section is described.
-  const described = lyrics.split('\n').map((line) => line.replace(/^\[[^|\]]*\|?/, '')).join('\n');
+  // (The words of a stitched hook are the owner's own and are not guarded; the tags still are.)
+  const stitched = block.stitched || null;
+  const described = lyrics.split('\n').filter((line) => !stitched || /^\[/.test(line)).map((line) => line.replace(/^\[[^|\]]*\|?/, '')).join('\n');
   // A splice is the one phrase that may name a sound from outside hip hop; the rest of the Style may not.
   const splice = block.splice ? block.splice.text : '';
-  const styleProper = splice ? style.replace(splice, '') : style;
+  const withoutSplice = splice ? style.replace(splice, '') : style;
+  // The stitched-hook wording is fixed text of its own (STITCH in src/data/shared.js).
+  const styleProper = stitched ? STITCH.style.reduce((text, phrase) => text.replace(phrase, ''), withoutSplice) : withoutSplice;
   for (const [field, text] of [['Style', styleProper], ['Lyrics', described], ['Title', title]]) {
     for (const hit of findDrift(text)) errors.push(`${field} carries "${hit.word}" (${hit.family}).`);
   }
   for (const hit of findDrift(splice, { skip: SPLICE_FAMILIES })) errors.push(`The splice carries "${hit.word}" (${hit.family}).`);
   if (/\b(no|without)\s+[a-z]/i.test(style)) errors.push('Style contains a negation; naming a thing to forbid it plants it.');
 
+  if (stitched) return finishStitched();
   if (!/\binstrumental\b/.test(style)) errors.push('Style must say "instrumental".');
   if (!/\b\d{2,3} BPM\b/.test(style)) errors.push('Style must state the tempo.');
   if (!/\bvocals\b/.test(exclude)) errors.push('Exclude must ban vocals (or lead vocals when the hook is a sampled voice).');
@@ -2607,7 +2700,7 @@ window.SunoForge = load('src/index.js');
     asked: null,        // the options it was rolled with: lets the same beat be rolled again in another form
     rolledAt: '',
     done: [],           // fields of this beat already copied
-    dials: { sound: 'any', space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: 'any', vocalChops: true, model: 'auto' },
+    dials: { sound: 'any', space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: 'any', vocalChops: true, model: 'auto', hookWords: '' },
     draft: '',
     showAll: false,
     madeShown: MADE_PAGE,
@@ -2690,6 +2783,7 @@ window.SunoForge = load('src/index.js');
       tonic: text(raw.tonic, 8), density: oneOf(raw.density, ['full', 'sparse', 'bare'], 'full'), rhythm: oneOf(raw.rhythm, ['straight', 'twitchy', 'waltz'], ''),
       form: oneOf(raw.form, ['loop', 'sections', 'switch'], 'sections'), anthem: !!raw.anthem, drums: text(raw.drums, 12), splice,
       hook: { id: text(hook.id, 60), name: text(hook.name, 80), vocal: !!hook.vocal }, picks: cleanPicks(raw.picks),
+      stitched: Array.isArray(raw.stitched) && raw.stitched.length ? raw.stitched.slice(0, 12).map((word) => text(word, 24)).filter(Boolean) : null,
       style: text(raw.style, 1000), lyrics: text(raw.lyrics, 5000), exclude: text(raw.exclude, 1000), title: text(raw.title, 80),
       sliders: { weirdness: num(sliders.weirdness), styleInfluence: num(sliders.styleInfluence) },
       settings: {
@@ -2708,6 +2802,7 @@ window.SunoForge = load('src/index.js');
     if (typeof raw.splice === 'boolean') asked.splice = raw.splice;
     if (typeof raw.anthem === 'boolean') asked.anthem = raw.anthem;
     if (['default', 'wild'].includes(raw.model)) asked.model = raw.model;
+    if (typeof raw.hookWords === 'string' && raw.hookWords.trim()) asked.hookWords = text(raw.hookWords.trim(), 120);
     return asked;
   }
   const tombstone = (id, raw) => ({ id, deleted: true, at: text(raw.at, 40), synced: !!raw.synced });
@@ -2912,7 +3007,7 @@ window.SunoForge = load('src/index.js');
 
   const fieldsOf = (block) => (block.settings.instrumental || !block.lyrics ? ['style', 'exclude'] : ['lyrics', 'style', 'exclude']);
   const nextField = () => fieldsOf(state.block).find((f) => !state.done.includes(f)) || '';
-  const saveSession = () => writeJson(SESSION_KEY, { dialsV: 2, block: state.block, asked: state.asked, rolledAt: state.rolledAt, done: state.done, dials: state.dials, draft: state.draft });
+  const saveSession = () => writeJson(SESSION_KEY, { dialsV: 3, block: state.block, asked: state.asked, rolledAt: state.rolledAt, done: state.done, dials: state.dials, draft: state.draft });
 
   function settingsOf(block) {
     const s = block.settings;
@@ -2927,7 +3022,7 @@ window.SunoForge = load('src/index.js');
     return others.length ? others[0].block : null;
   }
   function describe(block) {
-    return [block.sound.name + (block.anthem ? ' anthem' : ''), block.bpm ? block.bpm + ' BPM' + (block.halfTime ? ' half-time' : '') : '', block.density, block.rhythm, FORM_WORD[block.form], block.splice ? 'splice' : '']
+    return [block.sound.name + (block.anthem ? ' anthem' : ''), block.bpm ? block.bpm + ' BPM' + (block.halfTime ? ' half-time' : '') : '', block.density, block.rhythm, FORM_WORD[block.form], block.splice ? 'splice' : '', block.stitched ? 'stitched hook' : '']
       .filter(Boolean).join(' / ');
   }
 
@@ -2974,7 +3069,7 @@ window.SunoForge = load('src/index.js');
     for (const field of ['lyrics', 'style', 'exclude']) $(field).textContent = b[field];
     $('suno-link').href = 'https://suno.com/create?style=' + encodeURIComponent(b.style);
 
-    const canCompare = !!state.asked && (b.form === 'loop' || b.form === 'sections');
+    const canCompare = !!state.asked && !b.stitched && (b.form === 'loop' || b.form === 'sections');
     $('compare').hidden = !state.asked;
     $('other-form').hidden = !canCompare;
     $('other-form').textContent = b.form === 'loop' ? 'Same beat with sections' : 'Same beat as one loop';
@@ -2993,6 +3088,8 @@ window.SunoForge = load('src/index.js');
     setTimeout(() => { delete $('lcd').dataset.fresh; }, 300);
   }
 
+  /** A stitched hook is a sentence: two words or more. */
+  const hookWordCount = (phrase) => String(phrase || '').trim().split(/\s+/).filter(Boolean).length;
   function optionsFrom(dials) {
     const asked = { sound: dials.sound, vocalChops: dials.vocalChops };
     if (dials.space !== 'any') asked.density = dials.space;
@@ -3001,6 +3098,7 @@ window.SunoForge = load('src/index.js');
     if (dials.splice !== 'any') asked.splice = dials.splice === 'on';
     if (dials.anthem !== 'any') asked.anthem = dials.anthem === 'on';
     if (dials.model !== 'auto') asked.model = dials.model;
+    if (hookWordCount(dials.hookWords) >= 2) asked.hookWords = dials.hookWords.trim();
     return asked;
   }
   function show(block, asked, rolledAt, message) {
@@ -3086,6 +3184,11 @@ window.SunoForge = load('src/index.js');
     }
     if (d.sound === 'twitch' && d.rhythm === 'any') $('n-rhythm').textContent = 'Twitch is never straight unless you ask.';
     $('vocal-chops').checked = d.vocalChops;
+    // Never rewrite the box while it is being typed in.
+    if ($('hook-words').value !== d.hookWords) $('hook-words').value = d.hookWords;
+    const words = hookWordCount(d.hookWords);
+    $('n-hook').textContent = words >= 2 ? 'On. Every beat gets sections, with this phrase under each Hook tag. Not an instrumental.' : words === 1 ? 'Two words or more.' : 'Empty: an instrumental. Type two to twelve words to stitch a hook in.';
+    if (words >= 2 && (d.changes === 'any' || d.changes === 'loop') && !anthemOn) $('n-changes').textContent = 'A stitched hook needs sections: no beat comes as one loop.';
   }
   function setDial(key, value) {
     state.dials[key] = value;
@@ -3251,6 +3354,7 @@ window.SunoForge = load('src/index.js');
       });
     }
     $('vocal-chops').addEventListener('change', (event) => setDial('vocalChops', event.target.checked));
+    $('hook-words').addEventListener('input', (event) => setDial('hookWords', event.target.value.slice(0, 120)));
 
     $('go-made').addEventListener('click', () => $('made').scrollIntoView({ block: 'start' }));
     $('made-more').addEventListener('click', () => { state.madeShown += MADE_PAGE * 2; renderMade(); });
@@ -3333,7 +3437,10 @@ window.SunoForge = load('src/index.js');
   const savedDials = (session && typeof session === 'object' && session.dials) || oldPrefs || {};
   // Anthem used to be a switch tucked away in More, and it carried over from the old page: a beat
   // that is always full, with nothing on the screen saying why. It starts again at "now and then".
-  const anthemKept = !!(session && typeof session === 'object' && session.dialsV === 2);
+  const anthemKept = !!(session && typeof session === 'object' && session.dialsV >= 2);
+  // Version 3 (2026-12-25): every beat logged since 2026-12-19 had asked for One loop, and most for Bare,
+  // from dials set once and kept; the owner heard those as 50-second sample packs. Both start again at Any.
+  const formKept = !!(session && typeof session === 'object' && session.dialsV >= 3);
   if (savedDials && typeof savedDials === 'object') {
     const d = state.dials;
     const ids = ['any'].concat(Forge.SOUNDS.map((s) => s.id));
@@ -3341,6 +3448,8 @@ window.SunoForge = load('src/index.js');
     for (const key of ['space', 'rhythm', 'changes', 'splice', 'model']) d[key] = oneOf(savedDials[key], DIALS[key].map(([id]) => id), d[key]);
     d.anthem = anthemKept ? oneOf(savedDials.anthem, ['any', 'off', 'on'], 'any') : 'any';
     d.vocalChops = savedDials.vocalChops !== false;
+    d.hookWords = typeof savedDials.hookWords === 'string' ? savedDials.hookWords.slice(0, 120) : '';
+    if (!formKept) { d.changes = 'any'; d.space = 'any'; }
     if (d.anthem === 'on') { if (d.space !== 'any' && d.space !== 'full') d.space = 'any'; if (d.changes === 'switch') d.changes = 'any'; }
   }
   wire();

@@ -25,7 +25,7 @@ function generate(options = {}) {
   const modelKey = SUNO.models[options.model] ? options.model : ownModel;
   const block = {
     // One id per thing that can be heard: the same seed in another form or on another model is another take.
-    id: [recipe.sound.id, recipe.seed.toString(36), recipe.form, ...(modelKey === ownModel ? [] : [modelKey])].join('-'),
+    id: [recipe.sound.id, recipe.seed.toString(36), recipe.form, ...(recipe.stitched ? ['stitched'] : []), ...(modelKey === ownModel ? [] : [modelKey])].join('-'),
     seed: recipe.seed,
     sound: { id: recipe.sound.id, name: recipe.sound.name },
     bpm: recipe.bpm,
@@ -37,6 +37,8 @@ function generate(options = {}) {
     anthem: recipe.anthem,
     drums: recipe.drums,
     splice: recipe.parts.splice ? { id: recipe.parts.splice.id, text: recipe.parts.splice.text, vocal: !!recipe.parts.splice.vocal } : null,
+    // The owner's hook phrase as words, when the roll stitches one in; otherwise null.
+    stitched: recipe.stitched || null,
     hook: { id: recipe.parts.hook.id, name: recipe.parts.hook.name, vocal: !!recipe.parts.hook.vocal },
     picks: recipe.picks,
     ...fields,

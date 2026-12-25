@@ -4,8 +4,9 @@ The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever change
 updates this file in the same commit, so the last commit on the branch is always a place to pick
 up from.
 
-**Last updated:** 2026-12-25, after the owner's first words on Rebel and on one-loop takes (the form
-weights, Rebel's strands and Rebel's leads changed; page version 42). The day before: the Rebel pad was added (the ninth sound: twitchy hip hop drums
+**Last updated:** 2026-12-25, after the stitched hook was built in (a box on the page for the owner's
+phrase; page version 43). Earlier the same day: the owner's first words on Rebel and on one-loop
+takes (the form weights, Rebel's strands and Rebel's leads changed). The day before: the Rebel pad was added (the ninth sound: twitchy hip hop drums
 under a guitar or old-soul strand, a new lead every roll). Between 2026-12-21 and then: hand-written
 prompts for two of the owner's own songs, all logged in `research/12-owner-takes.md`.
 
@@ -13,7 +14,7 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
 
 1. Branch `claude/suno-forge-toolkit-rmhoj7`. Never another branch, never a pull request unless the
    owner asks for one.
-2. `npm test` (76 tests, all passing at this checkpoint) and `node scripts/build.js --check`.
+2. `npm test` (77 tests, all passing at this checkpoint) and `node scripts/build.js --check`.
 3. Read what the owner has done since: the page's three collections with the `ArtifactData` tool
    (`notes`, `rolls`, `ratings` on the published page, see `CLAUDE.md`). `rolls` is the record of
    what was actually typed into Suno; it explained the last complaint in one read.
@@ -27,7 +28,7 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
   (straight about 15%, twitchy, waltz), `form` (one loop about a quarter since 2026-12-25, sections, beat switch),
   `splice` (a strand from outside hip hop), anthem, model. One seed is the same Styles in loop and
   sections form.
-- **Page**: the published page is at the same build as the branch head (page version 42). The beat
+- **Page**: the published page is at the same build as the branch head (page version 43). The beat
   first, the top-of-form settings, a copy bar that walks Lyrics, Styles, Exclude, then the sliders
   as the last step. Dials under it: Sound, Space, Rhythm, Changes, Splice, Anthem. Every copied beat
   logs itself to `rolls`; verdicts go to `ratings`, free-text notes to `notes`.
@@ -46,6 +47,16 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
 | "Emptiness speaks volumes sometimes" | Anthem was on (always full) and hidden in the More sheet | Anthem is a dial on the main screen and was reset to "Now and then" |
 
 ## Next, in order
+
+00000000. **The stitched hook: verses and length are unproven** (2026-12-25). The hook itself worked by
+   hand three times. Those takes were "just 4 loops of the hook ... 50 second tracks" with no
+   verses, and some had a build-up of the last word hammered. Built in with three changes: every
+   verse is two eight-bar tags, "punched in" became "placed by hand", and one phrase says the words
+   lurch off the beat and snap back. None of the hand prompts said to set Suno's **Duration**; the
+   page's blocks ask for Custom, about 3:00, and whether the owner sets it is not known: ask. If
+   takes are still short with Duration set, the next lever is Suno's own Extend from the last
+   hook, not more tags. If the build-up survives, take out the lurch phrase first (it is the
+   newest), then the parentheses. The page also reset Changes and Space to Any once (dialsV 3).
 
 0000000. **The page's dials were stuck** (2026-12-25). All eight logged beats asked for One loop, and all
    but one for Bare, with Splice on and Vocal chops off: the owner's dials, kept by the browser. That
@@ -157,3 +168,4 @@ warning, and whatever is only in the working tree is lost with the container.
 | 2026-12-22 to 23 | Hand-written prompts for two of the owner's songs, each pass logged (no generator change) | 40 |
 | 2026-12-24 | Rebel: the ninth sound, a guitar or old-soul strand over twitchy hip hop drums; 76 tests | 41 |
 | 2026-12-25 | Loop is one roll in four; Rebel rolls sections, loses its funk-leaning strands and its sample hooks, gains a hum, a whistle and a grunt | 42 |
+| 2026-12-25 | The stitched hook: the owner's phrase chopped in one word at a time, a box on the page; Changes and Space reset to Any once; 77 tests | 43 |

@@ -506,6 +506,34 @@ const SPLICES = [
 ];
 
 /**
+ * The stitched hook (2026-12-25). The owner asked for "a hook already injected that is like a
+ * phrase that's made up of chopped up vocal samples making each word, like somebody on an MPC just
+ * stitching a hip hop sentence together like a ... Ransom note made out of magazine letters". Tried
+ * by hand first (research/12): "it worked beautifully three times in a row". The Style wording
+ * below is that prompt's, with two changes for what the owner heard on those takes:
+ *   - "punched in one word at a time on an MPC" became "each word placed by hand on an MPC": the
+ *     last word came back retriggered into a build-up ("the now button just getting tapped a
+ *     hundred times").
+ *   - one phrase added for "that psycho twitch exorcism flashy shit that's seizure off the beat then
+ *     back on the beat". It says where the words land and names no stutter or retrigger.
+ * The owner's phrase goes under every Hook tag one word to a line, every second word in
+ * parentheses, which is what made a second voice take it. Such a roll is not instrumental: it has
+ * no [Instrumental] line, and its Exclude bans rapping and ad-libs, not vocals.
+ */
+const STITCH = {
+  maxWords: 12,
+  style: [
+    'the hook is one sentence stitched together from chopped vocal samples',
+    'every word cut from a different old record',
+    'a different voice and pitch on each word',
+    'each word placed by hand on an MPC',
+    'the words lurch off the beat then snap back on it',
+  ],
+  hookTag: '[Hook | chopped vocal samples, one word at a time, each word a different voice]',
+  exclude: ['rapping', 'ad-libs'],
+};
+
+/**
  * Exclude Styles (version 4): at most six bare nouns. The voice terms, the two devices the owner
  * hears on nearly every take, and one or two of a sound's own (`exclude` in src/data/sounds.js).
  * Version 3 sent 17 or 18 terms on every prompt; every source says three to six, that a long list
@@ -521,4 +549,4 @@ const EXCLUDE_MAX = 6;
 const TITLE_A = ['Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Bare', 'Slow', 'High', 'Low', 'Late', 'Last', 'Loud', 'Wide', 'Clean', 'Tall', 'Plain', 'Half', 'Odd', 'Open', 'Still'];
 const TITLE_B = ['Crown', 'Ledger', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Oath', 'Marble', 'Rival', 'Vault', 'Throne', 'Proof', 'Signal', 'Corner', 'Harbor', 'Window', 'Ladder', 'Mirror', 'Engine', 'Meridian'];
 
-module.exports = { TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, DRUMS, DENSITIES, FEELS, NODS, ANTHEMS, TIMINGS, RHYTHMS, WALTZ_BIAS, FORMS, SPLICES, SPLICE_SHARE, SPLICE_FAMILIES, EXCLUDE_MAX, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
+module.exports = { STITCH, TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, DRUMS, DENSITIES, FEELS, NODS, ANTHEMS, TIMINGS, RHYTHMS, WALTZ_BIAS, FORMS, SPLICES, SPLICE_SHARE, SPLICE_FAMILIES, EXCLUDE_MAX, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };

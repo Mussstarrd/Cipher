@@ -698,3 +698,43 @@ test('Rebel: a strand from outside hip hop on nearly every roll, drums that are 
   }
 });
 
+test('a stitched hook: the phrase under every Hook tag one word to a line, sections whatever was asked, and the roll is not called instrumental', () => {
+  const shared = require('../src/data/shared');
+  const phrase = 'Who gon stop [me] now';
+  const under = 'Who\n(gon)\nstop\n(me)\nnow';
+  for (const sound of SOUND_IDS) for (let seed = 0; seed < 60; seed += 1) {
+    const plain = generate({ sound, seed });
+    const b = generate({ sound, seed, hookWords: phrase, changes: seed % 3 ? undefined : 'loop' });
+    assert.ok(b.qa.ok, `${sound}/${seed}: ${b.qa.errors.join(' | ')}`);
+    assert.deepEqual(b.stitched, ['Who', 'gon', 'stop', 'me', 'now']);
+    assert.notEqual(b.form, 'loop');
+    assert.equal(b.settings.instrumental, false);
+    assert.match(b.id, /-stitched/);
+    // The wording that worked by hand, minus the phrase that staged a build-up, plus where the words land.
+    for (const line of shared.STITCH.style) assert.ok(b.style.includes(line), b.style);
+    assert.doesNotMatch(b.style, /\binstrumental\b|punched in|stutter(s|ed|ing)? (words|sentence)| as the hook/, b.style);
+    assert.match(b.style, / as the lead/);
+    assert.match(b.exclude, /^rapping, ad-libs, DJ scratches, drum fills/);
+    assert.doesNotMatch(b.exclude, /vocals|humming/);
+    const sections = b.lyrics.split('\n\n');
+    assert.equal(sections[sections.length - 1], '[End]');
+    assert.doesNotMatch(b.lyrics, /\[Instrumental\]/);
+    const hooks = sections.filter((x) => x.startsWith('[Hook'));
+    assert.ok(hooks.length >= 2, b.lyrics);
+    for (const hook of hooks) assert.equal(hook, `${shared.STITCH.hookTag}\n${under}`);
+    // Words sit under a Hook tag and nowhere else; every verse is said twice, eight bars each.
+    for (const section of sections.filter((x) => !x.startsWith('[Hook'))) assert.match(section, /^\[[^\]\n]+\]$/, section);
+    const verses = sections.filter((x) => x.startsWith('[Verse'));
+    assert.ok(verses.length >= 2 && verses.length % 2 === 0 && verses.every((v) => /instrumental, .+, 8 bars\]$/.test(v)), b.lyrics);
+    // Everything else about the beat is the same roll.
+    if (plain.form !== 'loop' && !(seed % 3 === 0)) assert.equal(b.title, plain.title);
+    assert.equal(b.picks.hook, plain.picks.hook);
+    assert.equal(plain.stitched, null);
+    assert.doesNotMatch(plain.style + plain.lyrics, /stitched|MPC/);
+  }
+  // One word is no sentence; more than twelve are cut; a word in the owner's phrase is never guarded.
+  assert.equal(generate({ seed: 3, hookWords: 'Yo' }).stitched, null);
+  assert.equal(generate({ seed: 3, hookWords: 'a b c d e f g h i j k l m n o' }).stitched.length, 12);
+  assert.ok(generate({ seed: 3, hookWords: 'pop that jazz guitar' }).qa.ok);
+});
+

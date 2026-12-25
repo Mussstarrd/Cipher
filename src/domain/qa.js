@@ -5,7 +5,7 @@
  */
 const { findDrift } = require('./guard');
 const { SUNO } = require('../data/suno');
-const { SPLICE_FAMILIES, EXCLUDE_MAX } = require('../data/shared');
+const { SPLICE_FAMILIES, EXCLUDE_MAX, STITCH } = require('../data/shared');
 
 const CUE_MAX_WORDS = 6;
 
@@ -23,22 +23,48 @@ function check(block) {
     return { ok: errors.length === 0, errors, warnings };
   };
 
+  // A stitched roll has words: the phrase under every Hook tag and nowhere else, one word to a line.
+  const finishStitched = () => {
+    if (/\binstrumental\b/.test(style)) errors.push('A stitched roll has a hook with words; its Style does not say "instrumental".');
+    if (!/\b\d{2,3} BPM\b/.test(style)) errors.push('Style must state the tempo.');
+    if (!/^rapping, ad-libs/.test(exclude) || /\bvocals\b/.test(exclude)) errors.push('A stitched roll excludes rapping and ad-libs, never vocals.');
+    if (exclude.split(', ').length > EXCLUDE_MAX) errors.push(`Exclude names more than ${EXCLUDE_MAX} things; a long list thins the take out.`);
+    if (block.settings.instrumental) errors.push('A stitched roll has Lyrics: the Instrumental switch is off.');
+    const sections = lyrics.split('\n\n');
+    if (sections[sections.length - 1] !== '[End]') errors.push('Lyrics must end with [End].');
+    const phrase = stitched.map((word, i) => (i % 2 ? `(${word})` : word)).join('\n');
+    let hooks = 0;
+    for (const section of sections) {
+      const [tag, ...under] = section.split('\n');
+      if (!/^\[[^\]]+\]$/.test(tag)) errors.push('Every Lyrics section must start with a bracket tag.');
+      if (tag === STITCH.hookTag) { hooks += 1; if (under.join('\n') !== phrase) errors.push('The phrase must sit whole under every Hook tag.'); }
+      else if (under.length) errors.push('Words sit under a Hook tag and nowhere else; bare text gets sung.');
+    }
+    if (hooks < 2) errors.push('A stitched roll says its hook at least twice.');
+    return finish();
+  };
+
   if (style.length > limits.style) errors.push(`Style is ${style.length} characters; the limit is ${limits.style}.`);
   if (lyrics.length > limits.lyrics) errors.push(`Lyrics is ${lyrics.length} characters; the limit is ${limits.lyrics}.`);
   if (exclude.length > limits.exclude) errors.push(`Exclude is ${exclude.length} characters; the limit is ${limits.exclude}.`);
   if (title.length > limits.title) errors.push(`Title is ${title.length} characters; the limit is ${limits.title}.`);
 
   // A section name (Intro, Bridge, Outro) is a label; what is guarded is how the section is described.
-  const described = lyrics.split('\n').map((line) => line.replace(/^\[[^|\]]*\|?/, '')).join('\n');
+  // (The words of a stitched hook are the owner's own and are not guarded; the tags still are.)
+  const stitched = block.stitched || null;
+  const described = lyrics.split('\n').filter((line) => !stitched || /^\[/.test(line)).map((line) => line.replace(/^\[[^|\]]*\|?/, '')).join('\n');
   // A splice is the one phrase that may name a sound from outside hip hop; the rest of the Style may not.
   const splice = block.splice ? block.splice.text : '';
-  const styleProper = splice ? style.replace(splice, '') : style;
+  const withoutSplice = splice ? style.replace(splice, '') : style;
+  // The stitched-hook wording is fixed text of its own (STITCH in src/data/shared.js).
+  const styleProper = stitched ? STITCH.style.reduce((text, phrase) => text.replace(phrase, ''), withoutSplice) : withoutSplice;
   for (const [field, text] of [['Style', styleProper], ['Lyrics', described], ['Title', title]]) {
     for (const hit of findDrift(text)) errors.push(`${field} carries "${hit.word}" (${hit.family}).`);
   }
   for (const hit of findDrift(splice, { skip: SPLICE_FAMILIES })) errors.push(`The splice carries "${hit.word}" (${hit.family}).`);
   if (/\b(no|without)\s+[a-z]/i.test(style)) errors.push('Style contains a negation; naming a thing to forbid it plants it.');
 
+  if (stitched) return finishStitched();
   if (!/\binstrumental\b/.test(style)) errors.push('Style must say "instrumental".');
   if (!/\b\d{2,3} BPM\b/.test(style)) errors.push('Style must state the tempo.');
   if (!/\bvocals\b/.test(exclude)) errors.push('Exclude must ban vocals (or lead vocals when the hook is a sampled voice).');

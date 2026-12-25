@@ -1100,3 +1100,22 @@ The ransom-note hook was tried by hand, as a one-off, before anything is built:
 "New York" is hip hop in 25 of 33 published texts, "MPC" in 45 of 64, "chopped vocal" in 94 of
 129. Suno cannot pull words off real records; whether it can imitate the cut-up is the test.
 
+## The stitched hook worked, and what was wrong with those takes (2026-12-25)
+
+Verbatim:
+
+> Stich it in, it worked beautifully three times in a row. Would be cool if it could inject that
+> psycho twitch exorcism flashy shit that's seizure off the beat then back on the beat. Also, they
+> are just 4 loops of the hook provided transitioning from one to another. They were always like 50
+> second tracks there's no actual verses or beat drop leading into a hook or anything like that .
+> There's also been a few times that there was like EDM or DJ techno like fourth bar build up the
+> now button just getting tapped a hundred times
+
+The first thing in this project to be heard working three times running. Built in the same day:
+`hookWords` in the generator, a Stitched hook box on the page (docs/DESIGN.md has the table of what
+was heard, the cause and the change). "Now" was the last word of the placeholder phrase, so the
+build-up was that word retriggered.
+
+Not known: whether Suno's Duration was set on those takes. No hand-written prompt in this log ever
+said to set it; the page's blocks do. Asked.
+
