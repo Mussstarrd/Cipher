@@ -43,6 +43,10 @@ test('the published page is a fragment and the standalone page is a document', (
   // The page follows Suno's form as it is on the owner's phone (research/12, 2026-12-25): the title is
   // the last thing pasted, and nothing names a setting that form does not have.
   assert.match(source, /\['lyrics', 'style', 'exclude', 'title'\]/);
+  // The vibe is a drop-down at the very top, above the views, and every beat says whether it was drawn or chosen.
+  assert.ok(source.indexOf('<select id="vibe">') > 0 && source.indexOf('<select id="vibe">') < source.indexOf('id="tabs"'), 'the vibe picker comes first');
+  for (const needle of ['Random pick: ', "'Vibe: '"]) assert.ok(source.includes(needle), needle);
+  for (const sound of forge.SOUNDS) assert.match(source, new RegExp(`\\b${sound.id}: '`), `${sound.id} has words in the vibe list`);
   assert.doesNotMatch(source, /Max Mode|Duration|Custom mode|Exclude Styles/);
   assert.deepEqual(Object.keys(forge.SUNO.settings), ['mode', 'instrumental', 'variety']);
   assert.equal(forge.SUNO.settings.mode, 'Advanced Song');

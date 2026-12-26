@@ -91,6 +91,7 @@ The owner works with Suno in one half of a folding phone and the page in the oth
 | Orange on the dials and on the button | Orange is the thing to tap next, nothing else. A chosen dial is dark |
 | "Nothing to change" over a hidden list that named Duration and Max Mode | Suno's phone form has neither. They are out of `src/data/suno.js`; the first row names the model and the pill and says only what differs from the last beat |
 | Dials out of sight once scrolled | New beat carries a small line (the sound and how many dials are pinned); Next beat opens with a sentence of everything pinned and a way to clear it |
+| The page opened on a beat with nothing saying what kind it was or that it was drawn at random (2026-12-26) | A Vibe drop-down is the first thing on the page. "Any" reads "a random one each time"; choosing a vibe rolls a beat of it at once; every beat is headed "Random pick: <sound>" or "Vibe: <sound>" |
 | A placeholder that read as a typed hook | The example is gone; the empty box says "type your hook here" in faint italics |
 
 The model and sampled-voices dials moved out of More and into Next beat (no dial that shapes a beat hides in More). Still owed: a layout for the whole unfolded screen, which the owner asked for "later".

@@ -61,6 +61,16 @@
   .tabs .seg { margin-top: 0; }
   .tabs .seg button { min-height: 44px; font-size: 0.92rem; }
   .tabs .btn { min-height: 44px; padding: 6px 10px; font-size: 0.92rem; }
+  /* The vibe: the one choice that decides what kind of beat comes out, so it is the first thing on the page. */
+  .vibe { padding-top: 12px; }
+  .vibe select {
+    width: 100%; min-height: 50px; margin-top: 2px; padding: 8px 40px 8px 12px; border: 2px solid var(--ink); border-radius: 8px;
+    background-color: var(--well); color: var(--ink); font-family: var(--body); font-size: 1rem; font-weight: 600; appearance: none; -webkit-appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+    background-position: calc(100% - 21px) 54%, calc(100% - 14px) 54%; background-size: 7px 7px; background-repeat: no-repeat;
+    text-overflow: ellipsis;
+  }
+  .vibe select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .view { display: flex; flex-direction: column; gap: 8px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   h1, h2, h3, .label, .seg button, .chip, .btn { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; }
@@ -87,7 +97,7 @@
   .count { font-family: var(--mono); font-weight: 500; letter-spacing: 0; }
 
   /* ---- the beat on the screen ---- */
-  .lcd { background: var(--lcd); color: var(--lcd-ink); border-radius: 8px; padding: 10px 12px; }
+  .lcd { background: var(--lcd); color: var(--lcd-ink); border-radius: 8px; padding: 10px 12px; scroll-margin-top: 66px; }
   .lcd .label { color: var(--lcd-dim); }
   #title { font-size: 1.6rem; line-height: 1; text-wrap: balance; overflow-wrap: anywhere; }
   #meta { font-family: var(--mono); font-size: 0.76rem; color: var(--lcd-ink); margin-top: 6px; }
@@ -203,10 +213,15 @@
 
 <div class="wrap">
   <h1 class="sr">Suno Forge</h1>
+  <div class="vibe">
+    <label class="label" for="vibe">Vibe: what kind of beat</label>
+    <select id="vibe"></select>
+    <p class="dial-note" id="vibe-note"></p>
+  </div>
   <nav class="tabs" aria-label="Views">
     <div class="seg three" id="tabs" role="group" aria-label="What to show">
       <button type="button" data-view="beat" aria-pressed="true">This beat</button>
-      <button type="button" data-view="next" aria-pressed="false">Next beat</button>
+      <button type="button" data-view="next" aria-pressed="false">Dials</button>
       <button type="button" data-view="made" aria-pressed="false">Made <span class="count" id="made-count">0</span></button>
     </div>
     <button type="button" class="btn" id="open-more" aria-haspopup="dialog">More</button>
@@ -215,6 +230,7 @@
   <!-- This beat: Suno's own form, top to bottom, as it is on the owner's phone (research/12, 2026-12-25). -->
   <section class="view" id="view-beat" aria-label="This beat">
     <div class="lcd" id="lcd">
+      <p class="label" id="pick"></p>
       <h2 id="title"></h2>
       <p id="meta"></p>
       <p id="splice-line" hidden></p>
@@ -240,15 +256,11 @@
   </section>
 
   <section class="view" id="view-next" hidden aria-labelledby="next-h">
-    <h2 id="next-h">Next beat</h2>
+    <h2 id="next-h">Dials</h2>
+    <p class="small muted">Finer choices inside the vibe. They take hold when you tap New beat.</p>
     <p class="info" id="next-summary"></p>
     <button type="button" class="linkish" id="reset-dials" hidden>Set every dial back to Any</button>
-    <div class="dial" style="margin-top:0">
-      <p class="label" id="l-sound">Sound</p>
-      <div class="chips" id="sounds" role="group" aria-labelledby="l-sound"></div>
-      <p class="dial-note" id="sound-note"></p>
-    </div>
-    <div class="dial"><p class="label" id="l-space">Space</p><div class="seg" id="d-space" role="group" aria-labelledby="l-space"></div><p class="dial-note" id="n-space"></p></div>
+    <div class="dial" style="margin-top:0"><p class="label" id="l-space">Space</p><div class="seg" id="d-space" role="group" aria-labelledby="l-space"></div><p class="dial-note" id="n-space"></p></div>
     <div class="dial"><p class="label" id="l-rhythm">Rhythm</p><div class="seg" id="d-rhythm" role="group" aria-labelledby="l-rhythm"></div><p class="dial-note" id="n-rhythm"></p></div>
     <div class="dial"><p class="label" id="l-changes">Changes</p><div class="seg" id="d-changes" role="group" aria-labelledby="l-changes"></div><p class="dial-note" id="n-changes"></p></div>
     <div class="dial"><label class="label" for="hook-words">Stitched hook: your phrase, chopped in one word at a time</label><input type="text" id="hook-words" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="type your hook here"><p class="dial-note" id="n-hook"></p></div>
@@ -2676,6 +2688,12 @@ window.SunoForge = load('src/index.js');
   const FIELD_NAME = { lyrics: 'Lyrics', style: 'Styles', exclude: 'Exclude', title: 'Song Title' };
   const FIELD_WHERE = { lyrics: 'the Lyrics box', style: 'the Styles box', exclude: 'More Options: the box with the crossed-out note', title: 'Song Title, the last box' };
   const VIEWS = ['beat', 'next', 'made'];
+  /** The vibe list: a name and a few plain words, short enough to read in the closed box. */
+  const VIBE_WORDS = {
+    any: 'Any: a random one each time', boss: 'Boss: big southern hits, 808', triumph: 'Triumph: soul chops, victory', dark: 'Dark technical: strange samples',
+    moody: 'Moody 808: sparse and quiet', odd: 'Odd: found noises as the hook', radio: 'Radio: sweet melody, hard edits', twitch: 'Twitch: water and hollow pipes',
+    slab: 'Slab: slow Houston knock, sub', rebel: 'Rebel: twitch drums, fuzz guitar',
+  };
   const FORM_WORD = { loop: 'one loop', sections: 'sections', switch: 'beat switch' };
   const DIALS = {
     space: [['any', 'Any'], ['full', 'Full'], ['sparse', 'Sparse'], ['bare', 'Bare']],
@@ -3018,8 +3036,8 @@ window.SunoForge = load('src/index.js');
     const others = live('rolls').filter((r) => r.id !== state.block.id).sort((a, b) => (a.at < b.at ? 1 : -1));
     return others.length ? others[0].block : null;
   }
-  function describe(block) {
-    return [block.sound.name + (block.anthem ? ' anthem' : ''), block.bpm ? block.bpm + ' BPM' + (block.halfTime ? ' half-time' : '') : '', block.density, block.rhythm, FORM_WORD[block.form], block.splice ? 'splice' : '', block.stitched ? 'stitched hook' : '']
+  function describe(block, withoutSound) {
+    return [withoutSound ? '' : block.sound.name + (block.anthem ? ' anthem' : ''), block.bpm ? block.bpm + ' BPM' + (block.halfTime ? ' half-time' : '') : '', block.density, block.rhythm, FORM_WORD[block.form], block.splice ? 'splice' : '', block.stitched ? 'stitched hook' : '']
       .filter(Boolean).join(' / ');
   }
 
@@ -3067,8 +3085,12 @@ window.SunoForge = load('src/index.js');
 
   function renderTake() {
     const b = state.block;
+    // Say which vibe this beat is and whether it was chosen or drawn: a beat that loads without saying
+    // so reads as "I'm not even sure what genre it's picking ... or if it's randomized" (the owner, 2026-12-26).
+    const drawn = !!state.asked && state.asked.sound === 'any';
+    $('pick').textContent = (drawn ? 'Random pick: ' : 'Vibe: ') + b.sound.name + (b.anthem ? ' anthem' : '');
     $('title').textContent = b.title;
-    $('meta').textContent = describe(b);
+    $('meta').textContent = describe(b, true);
     $('splice-line').hidden = !b.splice;
     $('splice-line').textContent = b.splice ? 'Splice: ' + b.splice.text : '';
     $('qa').hidden = b.qa.ok;
@@ -3131,12 +3153,15 @@ window.SunoForge = load('src/index.js');
     flashScreen();
     say(message);
   }
-  function newBeat() {
+  /** @param {boolean} [opening] true when the page itself rolls its first beat: the page then stays at its top, on the vibe. */
+  function newBeat(opening) {
     const asked = optionsFrom(state.dials);
     const block = Forge.generate(Object.assign({}, asked, { ratings: live('ratings') }));
-    show(block, asked, now(), block.title + '. Start at the top of Suno and work down.');
+    show(block, asked, now(), (asked.sound === 'any' ? 'Random pick: ' : '') + block.sound.name + '. Start at the top of Suno and work down.');
     $('prompt').open = false;
-    setView('beat');
+    setView('beat', !opening);
+    // A beat that was asked for comes up with the list in reach: the vibe box is one flick above it.
+    if (!opening) $('lcd').scrollIntoView({ block: 'start' });
   }
   /** The same seed and the same asks with one thing changed: the only fair way to hear what that thing does. */
   function variant(change, what) {
@@ -3199,12 +3224,11 @@ window.SunoForge = load('src/index.js');
     const d = state.dials;
     const pins = pinned(d);
     const picked = Forge.SOUNDS.find((s) => s.id === d.sound);
-    $('next-summary').textContent = 'New beat will roll ' + (picked ? picked.name : 'any sound') + (pins.length ? ': ' + pins.join(', ') + '.' : ', with nothing else pinned.');
-    $('reset-dials').hidden = !picked && !pins.length;
-    $('new-sub').textContent = (picked ? picked.name : 'Any sound') + (pins.length ? ' +' + pins.length : '');
-    for (const chip of $('sounds').children) chip.setAttribute('aria-pressed', String(chip.dataset.value === d.sound));
-    const sound = Forge.SOUNDS.find((s) => s.id === d.sound);
-    $('sound-note').textContent = sound ? sound.tagline : 'Any of the ' + Forge.SOUNDS.length + '.';
+    $('vibe').value = d.sound;
+    $('vibe-note').textContent = picked ? picked.tagline : 'Every New beat draws one of the ' + Forge.SOUNDS.length + ' vibes at random. Pick one here to stay on it.';
+    $('next-summary').textContent = 'New beat will roll ' + (picked ? picked.name : 'a random vibe') + (pins.length ? ': ' + pins.join(', ') + '.' : ', with no dial pinned.');
+    $('reset-dials').hidden = !pins.length;
+    $('new-sub').textContent = (picked ? picked.name : 'Random vibe') + (pins.length ? ' +' + pins.length : '');
     const anthemOn = d.anthem === 'on';
     for (const [dial, key] of [['space', 'space'], ['rhythm', 'rhythm'], ['changes', 'changes'], ['splice', 'splice'], ['anthem', 'anthem'], ['model', 'model']]) {
       for (const button of $('d-' + dial).children) {
@@ -3359,7 +3383,7 @@ window.SunoForge = load('src/index.js');
   /* ---------- wiring ---------- */
 
   function wire() {
-    $('new-beat').addEventListener('click', newBeat);
+    $('new-beat').addEventListener('click', () => newBeat());
     $('copy-next').addEventListener('click', () => {
       if (state.view !== 'beat') setView('beat');
       if (!nextField()) { state.done = []; saveSession(); renderTake(); }
@@ -3374,7 +3398,7 @@ window.SunoForge = load('src/index.js');
       if (tab) setView(tab.dataset.view);
     });
     $('reset-dials').addEventListener('click', () => {
-      Object.assign(state.dials, { sound: 'any', space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: 'any', model: 'auto', vocalChops: true, hookWords: '' });
+      Object.assign(state.dials, { space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: 'any', model: 'auto', vocalChops: true, hookWords: '' });
       saveSession();
       renderDials();
       say('Every dial is back to Any, and the hook box is empty.');
@@ -3385,10 +3409,8 @@ window.SunoForge = load('src/index.js');
       variant({ model: toWild ? 'wild' : 'default' }, 'now on ' + (toWild ? Forge.SUNO.models.wild : Forge.SUNO.models.default));
     });
 
-    $('sounds').addEventListener('click', (event) => {
-      const chip = event.target.closest('.chip');
-      if (chip) setDial('sound', chip.dataset.value);
-    });
+    // Choosing a vibe is asking for a beat of it: the beat comes at once.
+    $('vibe').addEventListener('change', (event) => { setDial('sound', event.target.value); newBeat(); });
     for (const dial of ['space', 'rhythm', 'changes', 'splice', 'anthem', 'model']) {
       $('d-' + dial).addEventListener('click', (event) => {
         const button = event.target.closest('button');
@@ -3459,8 +3481,8 @@ window.SunoForge = load('src/index.js');
 
   /* ---------- start ---------- */
 
-  $('sounds').replaceChildren(...[['any', 'Any']].concat(Forge.SOUNDS.map((s) => [s.id, s.name]))
-    .map(([id, name]) => el('button', { type: 'button', class: 'chip', 'data-value': id, 'aria-pressed': 'false', text: name })));
+  $('vibe').replaceChildren(...[['any', 'Any']].concat(Forge.SOUNDS.map((s) => [s.id, s.name]))
+    .map(([id, name]) => el('option', { value: id, text: VIBE_WORDS[id] || name })));
   for (const [dial, choices] of Object.entries(DIALS)) {
     $('d-' + dial).replaceChildren(...choices.map(([id, name]) => el('button', { type: 'button', 'data-value': id, 'aria-pressed': 'false', text: name })));
   }
@@ -3506,7 +3528,7 @@ window.SunoForge = load('src/index.js');
     renderTake();
     say(state.done.length && nextField() ? 'Back where you were: ' + FIELD_NAME[nextField()] + ' is next.' : kept.title + ' is still here.');
   } else {
-    newBeat();
+    newBeat(true);
   }
   renderMade();
   connectStore();

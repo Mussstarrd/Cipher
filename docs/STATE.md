@@ -4,8 +4,9 @@ The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever change
 updates this file in the same commit, so the last commit on the branch is always a place to pick
 up from.
 
-**Last updated:** 2026-12-25, after the page was rebuilt against the owner's screenshots of Suno's
-phone form (three views, the form's own order, Duration and Max Mode gone; page version 44). Earlier
+**Last updated:** 2026-12-26, after the Vibe drop-down went to the top of the page (page version 45).
+The day before: the page was rebuilt against the owner's screenshots of Suno's phone form (three
+views, the form's own order, Duration and Max Mode gone). Earlier
 the same day: the stitched hook was built in (a box for the owner's phrase), and the owner's first words on Rebel and on one-loop
 takes (the form weights, Rebel's strands and Rebel's leads changed). The day before: the Rebel pad was added (the ninth sound: twitchy hip hop drums
 under a guitar or old-soul strand, a new lead every roll). Between 2026-12-21 and then: hand-written
@@ -29,10 +30,10 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
   (straight about 15%, twitchy, waltz), `form` (one loop about a quarter since 2026-12-25, sections, beat switch),
   `splice` (a strand from outside hip hop), anthem, model. One seed is the same Styles in loop and
   sections form.
-- **Page**: the published page is at the same build as the branch head (page version 44). Three
-  views. **This beat**: one numbered list in the order of Suno's phone form (model and the
-  Instrumental pill, Lyrics, Styles, Exclude in More Options, the sliders, Song Title last). **Next
-  beat**: Sound, Space, Rhythm, Changes, Stitched hook, Splice, Anthem, model, sampled voices.
+- **Page**: the published page is at the same build as the branch head (page version 45). A
+  **Vibe** drop-down first (the sound; choosing one rolls a beat of it), then three views. **This beat**: one numbered list in the order of Suno's phone form (model and the
+  Instrumental pill, Lyrics, Styles, Exclude in More Options, the sliders, Song Title last). **Dials**:
+  Space, Rhythm, Changes, Stitched hook, Splice, Anthem, model, sampled voices.
   **Made**. A bar with two buttons, New beat and Copy; only the one to tap next is orange. Every copied beat
   logs itself to `rolls`; verdicts go to `ratings`, free-text notes to `notes`.
 - **Evidence so far**: eleven ratings, all from version 3 (seven Bangers: five Triumph, one Dark,
@@ -54,7 +55,10 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
 000000000. **The page was rebuilt; the owner has not used it yet** (2026-12-25). They called the old
    one "pretty trash ... not intuitive and I'm skipping all over the place" and sent screenshots of
    it, of Suno's phone form, and of the two side by side on their folding phone (all read in
-   `research/12-owner-takes.md`). Wait for their word on the new one before touching it again.
+   `research/12-owner-takes.md`). Their first word on it (2026-12-26): "There should be like a
+   drop-down for me to select the main Vibe or DNA ... I'm not even sure what genre is picking out
+   the gate or if it's randomized". Done: the drop-down is the first thing on the page. Wait for
+   their word on that before touching it again.
    **Owed, "later" in the owner's words:** a layout for the whole unfolded screen, "something one of
    a kind and absolutely beautiful specifically created for this wonderful screen". That screen is
    near square, about 690 CSS px wide; the page today is one 640 px column on it. Do not start it
@@ -182,3 +186,4 @@ warning, and whatever is only in the working tree is lost with the container.
 | 2026-12-25 | Loop is one roll in four; Rebel rolls sections, loses its funk-leaning strands and its sample hooks, gains a hum, a whistle and a grunt | 42 |
 | 2026-12-25 | The stitched hook: the owner's phrase chopped in one word at a time, a box on the page; Changes and Space reset to Any once; 77 tests | 43 |
 | 2026-12-25 | The page rebuilt against Suno's phone form: three views, the form's order, title pasted last, one lit button; Duration and Max Mode taken out of the Suno facts | 44 |
+| 2026-12-26 | A Vibe drop-down at the top of the page; every beat says whether it was a random pick or the chosen vibe; a one-off "get up" prompt logged | 45 |

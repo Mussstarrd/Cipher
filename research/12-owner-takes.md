@@ -1231,3 +1231,17 @@ sounds pleading, three-count kick, gritty and triumphant). Changed by hand, and 
 The stop is written only as "a cappella" in that one tag: tags named Break, Drop or "dead stop"
 each brought a roll, an echo or a build on the love-song takes. Not heard yet.
 
+## The rebuilt page: first word (2026-12-26)
+
+Verbatim (the voice typing repeated a clause; given once):
+
+> Provide our most update to link and then I want you to figure out how to restructure the UI so
+> that it is more intuitive. There should be like a drop-down for me to select the main Vibe or DNA
+> or whatever., right now the page just loads into I'm not even sure what genre is picking out the
+> gate or if it's randomized or what
+
+The sound was a row of chips on the second view, and a first visit rolled a beat from any of the
+nine with only its name in a line of small type. Now: a Vibe drop-down is the first thing on the
+page, "Any" says it is random, choosing a vibe rolls a beat of it at once, and every beat is headed
+"Random pick: <sound>" or "Vibe: <sound>".
+
