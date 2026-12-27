@@ -54,17 +54,21 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
 
 ## Next, in order
 
-0000000000. **Length is not understood** (2026-12-27). Twelve section tags with bar counts gave 50
-   seconds on the come-out one-off. Extend and a v6 test were offered; the owner answered that
-   other songs on the same model ran 2:00 to 2:20 and asked for another take from scratch. So the
-   model is not the cap. Given: the same prompt with `[Outro]` and `[End]` taken off the Lyrics
-   (the one change; the guess is that empty tags are run through fast and the end marker stops the
-   song: our lengths fall as the tag count rises). Wait for both takes' lengths and for a link to a
-   two-minute song (`node scripts/take.js <link>` shows what was typed). If the take is long, test
-   it on the generator with a same-seed pair before changing rule 2. Still open from the 50-second
-   take: whether the owner heard "a quick snare buzz dropped in at random" (in no pool), and
-   whether "the tiny tweaks that I told you" meant anything beyond length. A hand-written Styles
-   goes through `findDrift` before the owner sees it.
+0000000000. **Length is not understood, and section tags have failed four times** (2026-12-27). On
+   the come-out one-off: twelve tags with bar counts, then the same without `[Outro]` and `[End]`,
+   both 50 seconds, the second "still full of fillers and DJ scratches on the fourth beat ...
+   transitioning every four bars ... too hardcore". The owner has two-minute songs on the same
+   model; which ones is not known (asked: are they the ones with hook words in them? The page's
+   log shows eleven stitched hooks since 2026-12-25). Given now: the fifth pass, Instrumental on
+   with no Lyrics, bare, "sparse minimal trap", a sliding 808 that bends down as it dies (the
+   owner's ask, in no pool yet), `drum fills` back in Exclude, `cowbell` added, Weirdness 45.
+   Wait for: its length, whether the fillers are gone, whether the sliding sub is what they meant.
+   If the sub is liked, add it to `BASS` with a new id. If length is still 50 seconds with the
+   switch on, the only levers left are Extend and words; say so plainly and stop sending prompts
+   at it. A hand-written Styles goes through `findDrift` before the owner sees it.
+   **The page's log was read 2026-12-27**: 37 rolls, no new ratings or notes. The owner's last
+   seven beats were all beat switch, bare, waltz; they also typed stage directions into the
+   Stitched hook box. Nothing was changed for either.
 
 000000000. **The page was rebuilt; the owner has not used it yet** (2026-12-25). They called the old
    one "pretty trash ... not intuitive and I'm skipping all over the place" and sent screenshots of

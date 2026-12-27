@@ -1377,3 +1377,42 @@ last" on purpose, for one hand-made test; the generator is unchanged.
 Asked for: both takes' lengths from each Create, and a link to one of the two-minute songs, so
 what was typed for it can be read.
 
+### The fourth pass came back, and the fifth (2026-12-27)
+
+The owner, verbatim:
+
+> Still only 50 seconds and it's still full of fillers and DJ scratches on the fourth beat and it's
+> still transitioning every four bars and it's a bit too hardcore hip hop it's like the cowbells
+> slamming and the new school run DMC type MPC underground type vibe and not the bear strip down
+> bounce I'm hoping for it. I'd like there to be like a sliding tuba except subwoofer type of main
+> base hit like one of those sub hits that's like a laser running out of energy
+
+- **Length.** Taking `[Outro]` and `[End]` off did nothing: 50 seconds again. That guess is dead.
+  Every v6.1 take here with section tags and no sung words has been about 50 seconds.
+- **Fills and scratches.** Partly self-inflicted: passes three and four took `drum fills` out of
+  Exclude, dropped the steady-loop line, and asked for "a quick snare buzz dropped in at random"
+  and a kick that "skips a beat then doubles up". The hook line "skips and repeats a split second
+  at a time" is of the family research/14 section 2 names as scratch company. `DJ scratches` was
+  in Exclude and scratches came anyway.
+- **"Too hardcore ... Run DMC ... underground", cowbells.** The scene was "hard syncopated hip hop"
+  with a military snare, a dry kick and "a hard head-nod beat". No cowbell was written.
+- **The page's log, read the same hour** (37 rolls, no new verdicts or notes): since 2026-12-25 the
+  owner has copied 29 beats, eleven of them stitched hooks with their own phrases (some long),
+  the last seven all beat switch, bare, waltz. Which takes ran two minutes is not known; the
+  stitched ones carry words, and words are the one thing known to lengthen a take. Asked.
+
+Fifth pass (not heard yet), a change of form and not of wording: **Instrumental on, nothing in
+Lyrics**, in the generator's bare one-loop shape. The 2:21 file of 2026-12-19 was most likely a
+bare one-loop v6.1 take; the owner has also had 50-second takes in this form (2026-12-25).
+
+- Styles (guard-clean): "sparse minimal trap, 92 BPM, the snare drags late then jumps back on the
+  beat, a kick and snare knock you nod to, cocky and grinning, instrumental, long sliding 808 hits
+  that bend down in pitch as they die away, a phone dial tone bent into a simple four-note tune as
+  the hook, short dry kick with its tail cut, tight snare with a quiet second tap right beside
+  each hit, only drums and bass and one sound, heavy low end and a crisp top".
+- The one phrase not from the pools is the bass, the owner's "laser running out of energy":
+  "sliding 808" is hip hop in 79 of 82 published texts, "pitch bend" in 21 of 36. If it is heard
+  and liked it becomes a bass entry.
+- Exclude: `vocals, humming, DJ scratches, drum fills, cowbell, piano`. Weirdness 45 (it was 60;
+  research/07 section 9 puts structure drift above about 60), Style influence 75, Variety Off.
+
