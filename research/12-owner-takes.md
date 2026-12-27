@@ -1298,3 +1298,36 @@ a misreading: the owner is the voice, as on every pad. Second pass (not heard ye
   over rule 6's ten: the ask is a full-length song and section count is the only length lever on
   the owner's form.
 
+### What came back, and the third pass (2026-12-27)
+
+The owner on the instrumental above, verbatim:
+
+> It goes past hip hop entirely and lands in toddler dance realm. That s*** was smooth garbage . No
+> syncopation no signature twitch no bounce no random seizure snare that just buzzes in or snare
+> kick back or snare kick back glitch or any of that. It's just a very generic whistle I didn't
+> care for it
+
+The cause is in this repo's own guard. That Styles text, written by hand, said "playful", "sunny"
+and "cheerful": all three are in the pop family of `src/data/banned.js`, and `findDrift` flags all
+three. A hand-written prompt was never run through the guard. From now on it is: run
+`findDrift` on any Styles text before it goes to the owner.
+
+The whistle was heard once, under those three words, so the Rebel pad's whistle lead has not had a
+fair take; it stays as it is until one comes back from the generator.
+
+Third pass (not heard yet), built from the generator's own phrases, and guard-clean:
+
+- v6.1, Instrumental off, Weirdness 60, Style influence 75, Variety Off.
+- Styles: "hard syncopated hip hop, 92 BPM, the snare drags late then jumps back on the beat, a
+  hard head-nod beat, restless D minor key, cocky and grinning, instrumental, a phone dial tone
+  bent into a simple four-note tune as the hook, the hook skips and repeats a split second at a
+  time, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military
+  snare with a ghost tap beside each hit, a quick snare buzz dropped in at random, the kick skips a
+  beat then doubles up, sparse ticking hi-hats, lots of empty space, drums on top".
+- The one phrase not from the generator: "a quick snare buzz dropped in at random" (the owner's
+  "random seizure snare that just buzzes in"). The steady-loop line is left out to make room for
+  it, and `drum fills` is out of Exclude for the same reason.
+- Exclude: `vocals, humming, piano, whistling, risers, DJ scratches`.
+- Lyrics: the same twelve sections with bar counts; the lead is called "the dial tone".
+- Not known: how long the second-pass take ran. Asked.
+
