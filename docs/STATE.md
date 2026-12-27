@@ -66,6 +66,12 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
    If the sub is liked, add it to `BASS` with a new id. If length is still 50 seconds with the
    switch on, the only levers left are Extend and words; say so plainly and stop sending prompts
    at it. A hand-written Styles goes through `findDrift` before the owner sees it.
+   **Fifth pass heard** (same day): "Sub bass came but it's like a gangster track, not a" (three
+   producers of stripped club hip hop around 2000 to 2005, named in `research/12-owner-takes.md`).
+   Sixth pass given: same form, scene "percussive hip hop where every sound is a drum", a
+   bone-dry clap, the syncopated-kick nod, "mischievous and quick", dry punchy mix; "trap",
+   "knock" and "heavy low end" are out. Length and fillers with the switch on were not said;
+   asked. If this target lands on a few takes it is a candidate tenth pad; do not build it on one.
    **The page's log was read 2026-12-27**: 37 rolls, no new ratings or notes. The owner's last
    seven beats were all beat switch, bare, waltz; they also typed stage directions into the
    Stitched hook box. Nothing was changed for either.

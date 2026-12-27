@@ -1416,3 +1416,33 @@ bare one-loop v6.1 take; the owner has also had 50-second takes in this form (20
 - Exclude: `vocals, humming, DJ scratches, drum fills, cowbell, piano`. Weirdness 45 (it was 60;
   research/07 section 9 puts structure drift above about 60), Style influence 75, Variety Off.
 
+### The fifth pass came back: the sub is there, the feel is wrong (2026-12-27)
+
+The owner, verbatim:
+
+> Sub bass came but it's like a gangster track, not a Pharrell or Swizz or Timbaland or whatever
+
+- **The sliding sub was heard** ("long sliding 808 hits that bend down in pitch as they die
+  away"). One take; whether it is the laser sound they meant was not said.
+- **"Gangster".** The scene was "sparse minimal trap", with "a kick and snare knock you nod to" and
+  "heavy low end". The third pass, on "hard syncopated hip hop", was "like Swizz Beats almost".
+- Length and fillers with the Instrumental switch on: not said. Asked.
+- **The target, named for the first time:** three producers of stripped club hip hop around 2000
+  to 2005. What they share that can be written without a name: dry drum-machine drums, a clap
+  where the snare would be, kicks that dodge the beat, one odd small sound, a lot of air, nothing
+  dark. The words the corpus uses for it ("club", "futuristic", "synth stabs", "glossy") are all
+  in the guard's EDM and pop families, and "early 2000s" keeps nu-metal company there, so none is
+  used.
+
+Sixth pass (not heard yet), same form (Instrumental on, no Lyrics, bare), guard-clean, every
+phrase but the bass from the pools:
+
+- Styles: "percussive hip hop where every sound is a drum, 92 BPM, the drum loop leans late then
+  catches up every bar, the kick syncopated around a steady backbeat, mischievous and quick,
+  instrumental, long sliding 808 hits that bend down in pitch as they die away, a phone dial tone
+  bent into a simple four-note tune as the hook, short dry kick with its tail cut, one loud
+  bone-dry clap, only drums and bass and one sound, dry punchy mix".
+- The timing, nod, kick and mix are the ones on the owner's Radio Banger of 2026-12-15
+  (`lean-catch`, `kick-around`, `dry-short`, `dry-punch`).
+- Exclude and sliders as the fifth pass.
+
