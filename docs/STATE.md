@@ -54,17 +54,17 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
 
 ## Next, in order
 
-0000000000. **Length is not a wording problem** (2026-12-27). Twelve section tags with bar counts gave
-   50 seconds, like every v6.1 take with no sung words before it (one loop, Odd's ten sections, the
-   stitched hook's two-part verses). Stop writing words at it. The owner was given two levers:
-   Suno's Extend on the take they like (three extensions, one verse and one hook each), and the
-   same prompt once on v6 (our only takes over 1:30 were v6). Wait for: whether Extend is on their
-   screen and holds the beat, and how long the v6 take ran. If v6 runs long, the model is a lever
-   for the page (one same-seed pair first). If Extend works, the page should say so on a sections
-   roll, once its screen has been seen. Also open from the same take: whether the owner heard "a
-   quick snare buzz dropped in at random" (the one phrase not from the pools; it is in no pool),
-   and whether the dial-tone lead with the twitch wording is a keeper. And a rule learned the hard
-   way the same day: a hand-written Styles goes through `findDrift` before the owner sees it.
+0000000000. **Length is not understood** (2026-12-27). Twelve section tags with bar counts gave 50
+   seconds on the come-out one-off. Extend and a v6 test were offered; the owner answered that
+   other songs on the same model ran 2:00 to 2:20 and asked for another take from scratch. So the
+   model is not the cap. Given: the same prompt with `[Outro]` and `[End]` taken off the Lyrics
+   (the one change; the guess is that empty tags are run through fast and the end marker stops the
+   song: our lengths fall as the tag count rises). Wait for both takes' lengths and for a link to a
+   two-minute song (`node scripts/take.js <link>` shows what was typed). If the take is long, test
+   it on the generator with a same-seed pair before changing rule 2. Still open from the 50-second
+   take: whether the owner heard "a quick snare buzz dropped in at random" (in no pool), and
+   whether "the tiny tweaks that I told you" meant anything beyond length. A hand-written Styles
+   goes through `findDrift` before the owner sees it.
 
 000000000. **The page was rebuilt; the owner has not used it yet** (2026-12-25). They called the old
    one "pretty trash ... not intuitive and I'm skipping all over the place" and sent screenshots of

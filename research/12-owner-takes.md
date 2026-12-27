@@ -1356,3 +1356,24 @@ Read as approval of the sound (to be confirmed) and a failure on length.
 - Suno's help pages could not be read from here (the host is outside this environment's network);
   the Extend steps above are from a search summary of the official page.
 
+### The owner's answer on length, and the fourth pass (2026-12-27)
+
+> I have other songs with the same model that ended up being much longer like 2 minutes 2 minutes
+> and 20 seconds even. Just give it another go with the tiny tweaks that I told you we'll see if we
+> can strike gold from scratch
+
+So the model is not the cap, and the entry above overreached: this log itself has a 2:21 file from
+2026-12-19, measured, most likely a one-loop v6.1 take. What is known is only that length on v6.1
+runs from 0:40 to about 2:20 and that cue wording has not moved it. Extend and the v6 test were
+not wanted; the owner asked for a fresh take.
+
+Fourth pass (not heard yet): the third pass again, Styles and Exclude and sliders untouched, with
+one change in the Lyrics: the last two tags, `[Outro ...]` and `[End]`, are gone. The guess being
+tested: with nothing under them, the tags are run through in a few bars each, and the song stops
+when it reaches the end marker. Sorted by tag count our lengths read 2:43 (one tag), 1:11 (three),
+about 0:50 (ten and twelve), and 1:55 and 2:21 with no tags at all. This breaks rule 2's "`[End]`
+last" on purpose, for one hand-made test; the generator is unchanged.
+
+Asked for: both takes' lengths from each Create, and a link to one of the two-minute songs, so
+what was typed for it can be read.
+
