@@ -1331,3 +1331,28 @@ Third pass (not heard yet), built from the generator's own phrases, and guard-cl
 - Lyrics: the same twelve sections with bar counts; the lead is called "the dial tone".
 - Not known: how long the second-pass take ran. Asked.
 
+### The third pass came back: the beat is right, and it is 50 seconds (2026-12-27)
+
+The owner, verbatim:
+
+> The new one is very hip-hop it's very energetic and bouncy like Swizz Beats almost period it's
+> only 50 seconds.
+
+Read as approval of the sound (to be confirmed) and a failure on length.
+
+- **Sound.** The first hand prompt built only from the pools' twitch wording, on "hard syncopated
+  hip hop" with a dial-tone lead, came back bouncy. One take; whether the random snare buzz was
+  heard is not known yet, so that phrase stays out of the pools.
+- **Length.** Twelve section tags that each stated a bar count gave 50 seconds, the same as one
+  loop, as Odd's ten-section form, and as the stitched hook's two-part verses. That is four
+  wordings of the Lyrics box and no change. By rule 8 it is no longer a wording problem: on v6.1,
+  with no sung words, nothing written in the Lyrics box has set the length. The only takes of ours
+  over a minute and a half were on v6 (2:43, 1:55, 1:28).
+- **What the owner was given.** Two levers that are not words. (a) Suno's own Extend on the take
+  they like (Suno's help: the three-dot menu on the song, then Extend, the next part written in the
+  Lyrics field), three times, one verse and one hook each, same Styles and Exclude. (b) The same
+  prompt once on v6, to learn whether the cap is the model. Extend's screen on the owner's phone
+  has not been seen; asked for a screenshot if it differs.
+- Suno's help pages could not be read from here (the host is outside this environment's network);
+  the Extend steps above are from a search summary of the official page.
+

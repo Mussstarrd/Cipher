@@ -4,7 +4,9 @@ The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever change
 updates this file in the same commit, so the last commit on the branch is always a place to pick
 up from.
 
-**Last updated:** 2026-12-26, after the Vibe drop-down went to the top of the page (page version 45).
+**Last updated:** 2026-12-27, after a hand-written one-off for the owner's come-out track (three
+passes, in `research/12-owner-takes.md`): the third came back "very hip-hop ... energetic and bouncy"
+and 50 seconds long. No code changed. The day before: the Vibe drop-down went to the top of the page (page version 45).
 The day before: the page was rebuilt against the owner's screenshots of Suno's phone form (three
 views, the form's own order, Duration and Max Mode gone). Earlier
 the same day: the stitched hook was built in (a box for the owner's phrase), and the owner's first words on Rebel and on one-loop
@@ -51,6 +53,18 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
 | "Emptiness speaks volumes sometimes" | Anthem was on (always full) and hidden in the More sheet | Anthem is a dial on the main screen and was reset to "Now and then" |
 
 ## Next, in order
+
+0000000000. **Length is not a wording problem** (2026-12-27). Twelve section tags with bar counts gave
+   50 seconds, like every v6.1 take with no sung words before it (one loop, Odd's ten sections, the
+   stitched hook's two-part verses). Stop writing words at it. The owner was given two levers:
+   Suno's Extend on the take they like (three extensions, one verse and one hook each), and the
+   same prompt once on v6 (our only takes over 1:30 were v6). Wait for: whether Extend is on their
+   screen and holds the beat, and how long the v6 take ran. If v6 runs long, the model is a lever
+   for the page (one same-seed pair first). If Extend works, the page should say so on a sections
+   roll, once its screen has been seen. Also open from the same take: whether the owner heard "a
+   quick snare buzz dropped in at random" (the one phrase not from the pools; it is in no pool),
+   and whether the dial-tone lead with the twitch wording is a keeper. And a rule learned the hard
+   way the same day: a hand-written Styles goes through `findDrift` before the owner sees it.
 
 000000000. **The page was rebuilt; the owner has not used it yet** (2026-12-25). They called the old
    one "pretty trash ... not intuitive and I'm skipping all over the place" and sent screenshots of
