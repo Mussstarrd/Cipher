@@ -1245,3 +1245,37 @@ nine with only its name in a line of small type. Now: a Vibe drop-down is the fi
 page, "Any" says it is random, choosing a vibe rolls a beat of it at once, and every beat is headed
 "Random pick: <sound>" or "Vibe: <sound>".
 
+## A one-off: the come-out track, a happy beat under end-of-the-world bars (2026-12-27)
+
+The owner brought the first seven lines of a verse (their own; not copied here) and asked for one
+hand-made set of prompts, with Suno rapping the words. The musical ask, verbatim:
+
+> think of [two rappers named] like beginning days we're talking apocalypse on some super happy
+> s*** with some balance usually very minimalistic and has bounce . This needs to be the come out .
+> Like a public service announcement . [...] I need it to be prompted so that it's a full song and
+> not just like three transitions for 50 seconds. Also if this is the signature one that should
+> have wild used instead of the regular model let me know that . We may need to be a bit more
+> specific on the lyrics field structuring to get the cadences [...] and we may need to add on to
+> the exclusions field. Please don't let me down and just end up giving me some b******* generic
+> ass keys and some b******* boom bap chipmunk gibberish vocal
+
+What was given (not heard yet):
+
+- Model v6.1, not wild: Suno's own menu says v6.1 has the better vocals, and this is the first
+  take here where the words are the point. Instrumental off. Vocal Gender (in More Options) Male.
+- Styles: "satirical midwest hip hop, 96 BPM, sunny F major key, playful and sarcastic, a cheerful
+  whistled tune of five notes as the hook, a short staccato pizzicato string figure answering it,
+  a round sub bass on a simple two-note figure, hard dry kick, dry snapping snare, a hard head-nod
+  beat, lots of empty space, the drum loop never varies, one nasal animated male rapper, sarcastic
+  and clear, every word enunciated, dry vocal up front". Word counts in the corpus: playful
+  151/248, sarcastic 27/38, satir- 23/27, midwest 26/37, nasal 34/53, staccato 83/133, pizzicato
+  12/18, whistl- 29/55 hip hop.
+- Exclude: `vocal chops, pitched-up vocals, autotune, piano, DJ scratches, drum fills`.
+- Sliders 50 / 75 / Off.
+- Lyrics: a spoken a cappella announcer line, the owner's verse with each line ending on its
+  rhyme (two long lines split at the inner rhyme, the number spelled out, no word changed), a
+  crowd chant hook made from the first three words of the verse with the answer in parentheses, a
+  four-bar instrumental bridge, the announcer again, `[End]`.
+- Length: Suno's phone form has no length control, so the song is as long as its words. Until
+  verses two and three exist, the first verse sits in their places.
+
