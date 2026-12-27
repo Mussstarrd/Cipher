@@ -1279,3 +1279,22 @@ What was given (not heard yet):
 - Length: Suno's phone form has no length control, so the song is as long as its words. Until
   verses two and three exist, the first verse sits in their places.
 
+### Correction the same day: an instrumental, the bars are only the brief
+
+The owner: "I don't want you to put those lyrics in it like wrapped by a computer I want you to
+build an instrumental and just use those lyrics As like creative inspiration." The entry above was
+a misreading: the owner is the voice, as on every pad. Second pass (not heard yet):
+
+- v6.1, Instrumental off, sliders 50 / 75 / Off.
+- Styles: "playful minimal midwest hip hop, 94 BPM, the kick jumps in early then lands dead on the
+  one, a hard head-nod beat, sunny F major key, cocky and grinning, instrumental, a cheerful
+  whistled tune of five notes as the hook, a short staccato pizzicato string figure answering it,
+  a deep detuned sub bass on a simple two-note figure, hard dry kick, dry snapping snare, lots of
+  empty space, the same drum pattern in every bar, drums on top".
+- Exclude: `vocals, humming, piano, vocal chops, DJ scratches, drum fills`.
+- Lyrics: `[Instrumental]`, then twelve tags that each state a bar count (an intro and outro of
+  four bars with the whistle alone, three verses of two eight-bar tags with the whistle out, three
+  eight-bar hooks with the whistle up front, a four-bar bridge of drums alone), `[End]`. Twelve is
+  over rule 6's ten: the ask is a full-length song and section count is the only length lever on
+  the owner's form.
+
