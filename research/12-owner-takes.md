@@ -1496,3 +1496,28 @@ Seventh pass (not heard yet), Instrumental on, sparse instead of bare, guard-cle
 - If this is gangster too, it is not a wording problem either (rule 8): the next lever is the
   key (none has been written since the third pass) or the tempo, one at a time.
 
+### "Start from scratch" and a brainstorm of three (2026-12-28)
+
+The seventh pass was not run. The owner read its first words and stopped, verbatim:
+
+> Dude I don't want every sound to be a drum what are you doing start from scratch man f******
+> obviously you need to pull in a second or even a third resource that you guys can brainstorm how
+> to structure this because we're going f****** nowhere and you're wasting my time and it's
+> starting to piss me off I need the Twitchy I need to f****** bounce I need the crispness I need
+> the empty space that's also filling I need no f****** fillers I need a f****** knob on a tube
+> Twisted in a way that's never been Twisted before so that it makes some sort of f****** new
+> Peter Frampton vocoded story of OB thrice f****** song from heaven
+
+- **The scene phrase was read as an instruction.** "percussive hip hop where every sound is a
+  drum" is a pool entry (Odd and Twitch). The owner reads the Styles text; a phrase that says
+  something they do not want is wrong for them whatever Suno does with it.
+- **A new lead, named:** a talk box (the tube; the 1970s rock guitarist they named), bent in a way
+  not heard before, carrying a melody with lift. "story of OB thrice" is read here as two
+  early-2000s melodic post-hardcore bands; that reading is a guess and was told to the owner.
+- **The list restated:** twitchy, bounce, crisp, empty space that is also filling, no fillers.
+- **What was done:** three independent agents were briefed from one shared file (the owner's
+  words, all seven passes and verdicts, the rated Bangers, the outside prompt the owner loved,
+  the constraints): a producer's musical spec, a corpus reading of how published prompts carry
+  "gangster", the target and a talk box, and a forensic review of this log for what separates
+  praise from trash in structure. Their findings and the eighth pass follow.
+

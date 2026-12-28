@@ -87,6 +87,14 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
    has the right feel: write two Extend passes for it (more of the bounce; then drums out, sub
    and air, for the verse's turn). Still wanted: a share link to one of the owner's two-minute
    songs.
+   **Then (2026-12-28) the owner stopped the seventh pass at its first words** ("I don't want
+   every sound to be a drum ... start from scratch ... pull in a second or even a third resource
+   that you guys can brainstorm how to structure this"). New ask: a talk-box lead bent in a new
+   way, with the standing list (twitchy, bounce, crisp, empty space that is also filling, no
+   fillers). Three agents were briefed from the scratchpad file `brief/context.md` (producer,
+   corpus, forensic review); the eighth pass is to be written from what they return and logged in
+   `research/12-owner-takes.md`. If a session ends before that, re-run the three angles: the brief
+   is short and the facts are all in the last entries of that log.
    **The page's log was read 2026-12-27**: 37 rolls, no new ratings or notes. The owner's last
    seven beats were all beat switch, bare, waltz; they also typed stage directions into the
    Stitched hook box. Nothing was changed for either.
