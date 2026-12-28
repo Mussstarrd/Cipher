@@ -78,6 +78,15 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
    whether the fillers went. Offered: the verse's second movement as an Extend of the right take
    with the drums out (sub and dead air). The verse is 63 to 73 seconds at 92 BPM, so a 50-second
    take cannot hold it.
+   **Sixth pass heard (2026-12-28): "Still gangster and still 50 seconds".** Length is closed as
+   a prompt problem: six prompts, both forms, 50 seconds each. Suno's own pages say a short take
+   is made longer with Extend, under Remix (research/13, addendum). Do not send another prompt
+   aimed at length. Seventh pass given: sparse instead of bare, the drums busy again (the Radio
+   Banger's drum engine), the sliding sub as one hit and a short 808 as the bass. If it is
+   gangster again, change the key or the tempo, one at a time, not the adjectives. When a take
+   has the right feel: write two Extend passes for it (more of the bounce; then drums out, sub
+   and air, for the verse's turn). Still wanted: a share link to one of the owner's two-minute
+   songs.
    **The page's log was read 2026-12-27**: 37 rolls, no new ratings or notes. The owner's last
    seven beats were all beat switch, bare, waltz; they also typed stage directions into the
    Stitched hook box. Nothing was changed for either.

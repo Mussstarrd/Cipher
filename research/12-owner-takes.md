@@ -1467,3 +1467,32 @@ Nothing new was sent to Suno. Told the owner: the sixth pass stands until it is 
 first movement's sound is right, the second movement can be an Extend of that take with the drums
 taken out, which would also make the take long enough. Offered, not built.
 
+### The sixth pass came back (2026-12-28)
+
+The owner, verbatim: "Still gangster and still 50 seconds".
+
+- **Length, closed as a prompt problem.** Six hand prompts on this track, section tags and no
+  Lyrics at all, 50 seconds every time. Suno's own pages (research/13, addendum) name no length
+  control and say a short take is made longer with Extend, under Remix. The owner was told so
+  plainly. Why their other songs ran two minutes is still not known; a share link to one was
+  asked for again.
+- **"Gangster" twice.** Both gangster takes were bare, with the long sliding sub as the only bass
+  and no key written. The one take heard as "like Swizz Beats almost" (third pass) had busy
+  twitching drums, hats, a short punchy 808 and a written key. The same Styles gave "too hardcore"
+  on the next Create, so take-to-take spread is wide.
+
+Seventh pass (not heard yet), Instrumental on, sparse instead of bare, guard-clean:
+
+- Styles: "percussive hip hop where every sound is a drum, 92 BPM, the drum loop leans late then
+  catches up every bar, the kick syncopated around a steady backbeat, mischievous and quick,
+  instrumental, a phone dial tone bent into a simple four-note tune as the hook, short punchy 808
+  locked to the kick, one long sliding sub hit that bends down in pitch as it dies away, short
+  dry kick with its tail cut, tight snare with a quiet second tap right beside each hit,
+  syncopated percussion accents in the gaps, sparse ticking hi-hats, the same drum pattern in
+  every bar, the hook rests for half of every bar, dry punchy mix".
+- The change: the drums carry it again (percussion in the gaps, hats, the twitch snare, a short
+  808 on the kick: the drum engine of the owner's Radio Banger of 2026-12-15), and the sliding
+  sub is one hit and no longer the bass line. Exclude and sliders unchanged.
+- If this is gangster too, it is not a wording problem either (rule 8): the next lever is the
+  key (none has been written since the third pass) or the tempo, one at a time.
+
