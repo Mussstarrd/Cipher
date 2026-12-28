@@ -1521,3 +1521,10 @@ The seventh pass was not run. The owner read its first words and stopped, verbat
   "gangster", the target and a talk box, and a forensic review of this log for what separates
   praise from trash in structure. Their findings and the eighth pass follow.
 
+The owner corrected the reference the same hour: "The song ballad of obie trice". Not two bands:
+one track from a 2006 Detroit rap album. Its credits (Discogs, via a search summary) list the
+label's rapper-producer as producer, a keyboardist on "Synthesizer [Vocoder]" and a session player
+on guitar and bass; a magazine review called the album's production "gloomy". So the lead asked
+for is a wordless vocoder or talk-box line that carries the melody, new and lifted, and the mood
+of that track is not what is wanted. The three agents were sent the correction.
+
