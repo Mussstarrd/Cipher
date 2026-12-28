@@ -1550,3 +1550,51 @@ Exclude: `rapping, funk, EDM, jazz, piano, cowbell` (no fill or scratch word, on
 - The test asked of the owner: two Creates, four takes, unchanged; for each take, is the vocoder
   lead there, is it bounce or gangster, are there fills at the ends of bars.
 
+### The eighth pass came back: the worst yet (2026-12-28)
+
+The owner, verbatim:
+
+> It's 20 times wrong it sounds like shaft bought a toddler's funk dJ mixing station and his
+> toddler just use the presets to put together the gayest Loop structure ever thank you for
+> nothing. There's no emptiness that fills the space there's no syncopation disregard vocoded all
+> together you took it way too literally I just meant it in a sense of ground breaking. In this
+> instance using words that never otherwise would have been put together to create something new
+> that otherwise never would have been created that maybe normally wouldn't fit in an instrumental
+> but if it's glitchy and syncopated enough that fits in just as right as wrong as it is
+
+What this take proves, against research/15:
+
+- **"Bouncy" stays banned.** The corpus reader found it clean on gangster, dark and fill company
+  and it was lifted for this one prompt. Heard: "toddler", "funk". Its 24% funk and 24% pop or
+  kids company is what came back. Company in published prompts called this one wrong.
+- **"Vocoder" brought funk too**, with a major-leaning mode ("in D Mixolydian") beside it: "Shaft".
+  The mode goes; a plain minor key was on the one praised take.
+- **The labelled long form did not help** on its one outing: "presets", "Loop structure", "no
+  syncopation", "no emptiness". A 986-character prompt that spells out every drum is not empty.
+- **The vocoder was never the ask.** "Peter Frampton vocoded" was a figure of speech for
+  groundbreaking: a sound that does not belong in a beat, made to fit by how glitchy and
+  syncopated it is. That is this project's Odd pad, said again.
+- **The method failed as well as the words.** Eight passes, and after the one praised take (the
+  third) every pass changed many things at once. The reviewer in research/15 said so; the eighth
+  pass then did it again.
+
+Ninth pass (not heard yet): back to the third pass's Styles, the only praised one, with the lead
+changed and the phrases that have a record of bringing fills taken out. Instrumental on, v6.1,
+Weirdness 60, Style influence 75, Variety Off. Guard-clean, every phrase from the pools.
+
+> syncopated hip hop, 92 BPM, the snare drags late then jumps back on the beat, restless D minor key, cocky and grinning, instrumental, a typewriter clatter sample as the hook, flipping between two warped versions of itself mid-hit, a phone dial tone answering it in the gaps, two odd noises trade hits across the bar, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, syncopated kick pattern, lots of empty space, drums on top
+
+Exclude: `vocals, DJ scratches, drum fills, piano, bells, cowbell`.
+
+- Kept from the third pass: the tempo, the timing, the key, the mood, the short 808, the dry
+  kick, the military snare with its ghost tap, the space and mix lines, Weirdness 60.
+- Out: "hard" and "a hard head-nod beat" (the fourth take was "too hardcore ... Run DMC";
+  head-nod keeps old-school and scratch company, research/15); "the kick skips a beat then
+  doubles up" (the phrase switched off on Twitch on 2026-12-18 for a kick run on the fourth
+  beat, and the fourth take had "fillers ... on the fourth beat"); the random snare buzz; the
+  ticking hats; the section tags.
+- The lead: two Odd-pad noises that do not belong in a beat, a typewriter clatter (the verse
+  opens on a news reporter) and the dial tone answering it, with the Odd signatures "two odd
+  noises trade hits across the bar" and "every sound short and dry with air between": that is
+  the emptiness that fills, written as call and answer.
+

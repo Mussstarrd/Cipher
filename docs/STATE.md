@@ -106,6 +106,17 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
    "every third bar" clause, then try Style influence 90; the vocoder sings gibberish -> put
    `vocals` in Exclude and drop "a mouth shaping it into open vowels"; funk -> drop "bouncy".
    The generator is unchanged; research/15 ends with the candidates for it.
+   **Eighth pass heard (2026-12-28): the worst yet**, "shaft bought a toddler's funk dJ mixing
+   station ... no emptiness ... no syncopation disregard vocoded all together you took it way too
+   literally". "Bouncy" (lifted from the guard on corpus counts), "vocoder" and a Mixolydian mode
+   came back as toddler funk: bouncy stays banned, and corpus company is not proof. The vocoder
+   was a figure of speech for groundbreaking: an out-of-place sound made to fit by glitch and
+   syncopation, which is the Odd pad. Ninth pass given: the third pass's Styles (the only praised
+   one) with a typewriter and a dial tone trading hits as the lead, and the fill-record phrases
+   out (kick-skips, the random buzz, head-nod, "hard"), Instrumental on. **From here: change one
+   thing a pass from whatever take the owner praises, and nothing else.** If the ninth is wrong
+   too, stop hand-writing for this track and give the owner three Odd or Twitch rolls from the
+   generator, which is what their ear has already shaped.
    **The page's log was read 2026-12-27**: 37 rolls, no new ratings or notes. The owner's last
    seven beats were all beat switch, bare, waltz; they also typed stage directions into the
    Stitched hook box. Nothing was changed for either.
