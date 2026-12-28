@@ -1528,3 +1528,25 @@ on guitar and bass; a magazine review called the album's production "gloomy". So
 for is a wordless vocoder or talk-box line that carries the melody, new and lifted, and the mood
 of that track is not what is wanted. The three agents were sent the correction.
 
+### The eighth pass, from the brainstorm (2026-12-28)
+
+The three reports are condensed in `research/15-brainstorm-2026-12-28.md`. The eighth pass (not
+heard yet) is built on them: Instrumental on, no Lyrics, v6.1, Weirdness 60, Style influence 75,
+Variety Off.
+
+Styles (986 characters; the guard flags "bouncy" and nothing else, lifted on purpose for this one
+prompt on the counts in research/15):
+
+> a vocoder synth lead carrying the tune over a steady dry drum machine beat, 95 BPM, in D Mixolydian, bouncy off-kilter hip hop, instrumental, cocky and grinning, wrong on purpose, the lead starts a beat early, three-beat kick cycle, the lead lands between the kicks, empty space between the hits, the drum loop never varies, crisp clean mix, the snare on top. lead: one thin synth note pushed through a vocoder tube, a mouth shaping it into open vowels, the filter knob twisted open and shut inside every note, three clipped notes climbing to one long note that bends upward, then it rests for half of every bar. bass: short punchy 808 notes sitting a hair behind the kick. drums: a small dry drum machine kick with its tail cut, a tight dry snare cracking on 2 and 4, a three-beat kick figure repeating over four-beat bars so it lands somewhere new each bar, a quick double-tap snare between the beats every third bar, quiet steady hi-hats, the drum loop runs flat all the way through.
+
+Exclude: `rapping, funk, EDM, jazz, piano, cowbell` (no fill or scratch word, on purpose).
+
+- New against every earlier pass: the labelled long form of the outside prompt the owner loved,
+  the lead named first, a written mode, a vocoder lead described by what is done to it (the
+  owner's "knob on a tube twisted"), the owner's own double-tap snare every third bar, hats back.
+- Left out on purpose: the sliding sub (in both gangster takes; it returns when the feel is
+  right, or in the Extend for the verse's turn), "talk box", and every word research/15 lists as
+  a gangster carrier (knock, hard, heavy, head-nod, stripped, drags).
+- The test asked of the owner: two Creates, four takes, unchanged; for each take, is the vocoder
+  lead there, is it bounce or gangster, are there fills at the ends of bars.
+

@@ -95,6 +95,17 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
    corpus, forensic review); the eighth pass is to be written from what they return and logged in
    `research/12-owner-takes.md`. If a session ends before that, re-run the three angles: the brief
    is short and the facts are all in the last entries of that log.
+   **The brainstorm is in and the eighth pass is given** (2026-12-28): see
+   `research/15-brainstorm-2026-12-28.md` (what carries "gangster" and fills in published
+   prompts, what the log says separates praise from trash, where the three disagreed) and the
+   last entry of `research/12-owner-takes.md` (the prompt). It is the labelled long form, lead
+   first, D Mixolydian, a vocoder lead, "bouncy" lifted from the guard for this prompt only, no
+   sliding sub, no fill word in Exclude. Asked of the owner: two Creates, four takes, three yes/no
+   answers each. Act only on three of four. First moves by verdict: gangster again -> nothing
+   left to delete but the key, so change the mode to a plain major key; fillers -> cut the
+   "every third bar" clause, then try Style influence 90; the vocoder sings gibberish -> put
+   `vocals` in Exclude and drop "a mouth shaping it into open vowels"; funk -> drop "bouncy".
+   The generator is unchanged; research/15 ends with the candidates for it.
    **The page's log was read 2026-12-27**: 37 rolls, no new ratings or notes. The owner's last
    seven beats were all beat switch, bare, waltz; they also typed stage directions into the
    Stitched hook box. Nothing was changed for either.
