@@ -4,7 +4,7 @@ The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever change
 updates this file in the same commit, so the last commit on the branch is always a place to pick
 up from.
 
-**Last updated:** 2026-12-27, after a hand-written one-off for the owner's come-out track (three
+**Last updated:** 2026-12-28, during a hand-written one-off for the owner's come-out track (three
 passes, in `research/12-owner-takes.md`): the third came back "very hip-hop ... energetic and bouncy"
 and 50 seconds long. No code changed. The day before: the Vibe drop-down went to the top of the page (page version 45).
 The day before: the page was rebuilt against the owner's screenshots of Suno's phone form (three
@@ -72,6 +72,12 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
    bone-dry clap, the syncopated-kick nod, "mischievous and quick", dry punchy mix; "trap",
    "knock" and "heavy low end" are out. Length and fillers with the switch on were not said;
    asked. If this target lands on a few takes it is a candidate tenth pad; do not build it on one.
+   **2026-12-28:** the owner sent the full verse (24 lines: sixteen on one rhyme chain, then an
+   eight-line turn about a blast and an empty room) and nothing else. No new prompt was sent.
+   The sixth pass is still unheard-of here; the open questions are its sound, its length and
+   whether the fillers went. Offered: the verse's second movement as an Extend of the right take
+   with the drums out (sub and dead air). The verse is 63 to 73 seconds at 92 BPM, so a 50-second
+   take cannot hold it.
    **The page's log was read 2026-12-27**: 37 rolls, no new ratings or notes. The owner's last
    seven beats were all beat switch, bare, waltz; they also typed stage directions into the
    Stitched hook box. Nothing was changed for either.

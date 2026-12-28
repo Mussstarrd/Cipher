@@ -1446,3 +1446,24 @@ phrase but the bass from the pools:
   (`lean-catch`, `kick-around`, `dry-short`, `dry-punch`).
 - Exclude and sliders as the fifth pass.
 
+### The full verse arrived (2026-12-28)
+
+The owner sent the come-out verse again, now 24 lines, with no other word. The lines are theirs
+and are not copied here. No verdict on the sixth pass came with it, and the two open questions
+(length with the Instrumental switch on, whether the fillers went) are still open.
+
+What the verse says about the beat, read as a brief:
+
+- **Two movements.** Sixteen lines on one rhyme chain, fast and sneering (the newsreader). Then
+  eight lines that turn: the rhyme changes, the lines go long and then very short, and the subject
+  is a blast you feel in your clothes and an empty room afterwards.
+- **The second movement is the sliding sub's.** The owner asked for a sub hit "like a laser
+  running out of energy" before sending these lines; the lines describe that hit. The beat for
+  them is the sub and dead air, drums out.
+- **Length is now a number.** Twenty-four lines are 24 to 28 bars, 63 to 73 seconds at 92 BPM,
+  before any hook. A 50-second take cannot hold one verse.
+
+Nothing new was sent to Suno. Told the owner: the sixth pass stands until it is heard; when the
+first movement's sound is right, the second movement can be an Extend of that take with the drums
+taken out, which would also make the take long enough. Offered, not built.
+
