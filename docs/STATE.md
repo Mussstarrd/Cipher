@@ -246,8 +246,9 @@ git add -A && git commit           # say what the owner said and what changed
 git push -u origin claude/suno-forge-toolkit-rmhoj7
 ```
 
-Then update the page: publish `app/artifact.html` to the artifact URL in `CLAUDE.md` with the
-`Artifact` tool, passing `url` and leaving `capabilities` out so the stored `db` declaration carries
+Then update the page: send `app/artifact.html` as `index.html` to the artifact in `CLAUDE.md` with
+`publish_files` (the claude-artifacts tools: `get_artifact` for the live version id, `list_files`,
+then `publish_files` with the slug and that id as `base_version`). The stored `db` declaration carries
 over. Then update the table and the "Next" list above, and add a line to the log below.
 
 Commit and push after every finished step, not at the end of the work: a session can stop without
