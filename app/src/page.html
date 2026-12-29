@@ -1,5 +1,5 @@
 <title>Suno Forge</title>
-<meta name="claude:search" content="A prompt generator for hip hop instrumentals made in an AI music app. Pick one of nine sounds and a few dials, tap New beat, then copy the Lyrics, Styles, Exclude text and title in the order the music app has its boxes, and set the sliders it shows. Made for half of a folding phone screen beside the music app: three views (this beat, next beat, made), two buttons fixed to the bottom, and a log of every beat copied with verdicts and notes. Also called a beat prompt builder or style prompt roller.">
+<meta name="claude:search" content="A prompt generator for hip hop instrumentals made in an AI music app. Pick one of ten sounds and a few dials, tap New beat, then copy the Lyrics, Styles, Exclude text and title in the order the music app has its boxes, and set the sliders it shows. Made for half of a folding phone screen beside the music app: three views (this beat, next beat, made), two buttons fixed to the bottom, and a log of every beat copied with verdicts and notes. Also called a beat prompt builder or style prompt roller.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -142,6 +142,7 @@
   .dial { margin-top: 14px; }
   .seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-top: 4px; background: var(--panel); }
   .seg.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .seg.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .seg button { min-height: 46px; padding: 4px 2px; border: 0; border-right: 1px solid var(--line); background: transparent; font-size: 0.95rem; font-weight: 700; }
   .seg button:last-child { border-right: 0; }
   .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
@@ -263,6 +264,7 @@
     <div class="dial" style="margin-top:0"><p class="label" id="l-space">Space</p><div class="seg" id="d-space" role="group" aria-labelledby="l-space"></div><p class="dial-note" id="n-space"></p></div>
     <div class="dial"><p class="label" id="l-rhythm">Rhythm</p><div class="seg" id="d-rhythm" role="group" aria-labelledby="l-rhythm"></div><p class="dial-note" id="n-rhythm"></p></div>
     <div class="dial"><p class="label" id="l-changes">Changes</p><div class="seg" id="d-changes" role="group" aria-labelledby="l-changes"></div><p class="dial-note" id="n-changes"></p></div>
+    <div class="dial"><p class="label" id="l-dna">Anomaly DNA: an odd noise answers the hook over dry twitching drums</p><div class="seg two" id="d-dna" role="group" aria-labelledby="l-dna"></div><p class="dial-note" id="n-dna"></p></div>
     <div class="dial"><label class="label" for="hook-words">Stitched hook: your phrase, chopped in one word at a time</label><input type="text" id="hook-words" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="type your hook here"><p class="dial-note" id="n-hook"></p></div>
     <div class="dial"><p class="label" id="l-splice">Splice: a strand from outside hip hop</p><div class="seg three" id="d-splice" role="group" aria-labelledby="l-splice"></div><p class="dial-note" id="n-splice"></p></div>
     <div class="dial"><p class="label" id="l-anthem">Anthem: full and huge from the first bar</p><div class="seg three" id="d-anthem" role="group" aria-labelledby="l-anthem"></div><p class="dial-note" id="n-anthem"></p></div>
@@ -355,7 +357,7 @@
   const VIBE_WORDS = {
     any: 'Any: a random one each time', boss: 'Boss: big southern hits, 808', triumph: 'Triumph: soul chops, victory', dark: 'Dark technical: strange samples',
     moody: 'Moody 808: sparse and quiet', odd: 'Odd: found noises as the hook', radio: 'Radio: sweet melody, hard edits', twitch: 'Twitch: water and hollow pipes',
-    slab: 'Slab: slow Houston knock, sub', rebel: 'Rebel: twitch drums, fuzz guitar',
+    slab: 'Slab: slow Houston knock, sub', rebel: 'Rebel: twitch drums, fuzz guitar', anomaly: 'Anomaly: two odd noises trade hits',
   };
   const FORM_WORD = { loop: 'one loop', sections: 'sections', switch: 'beat switch' };
   const DIALS = {
@@ -363,6 +365,7 @@
     rhythm: [['any', 'Any'], ['straight', 'Straight'], ['twitchy', 'Twitchy'], ['waltz', 'Waltz']],
     changes: [['any', 'Any'], ['loop', 'One loop'], ['sections', 'Sections'], ['switch', 'Switch']],
     splice: [['any', 'Any'], ['off', 'None'], ['on', 'Always']],
+    dna: [['any', 'Anomaly only'], ['on', 'Every vibe']],
     anthem: [['any', 'Now and then'], ['off', 'Never'], ['on', 'Always']],
     model: [['auto', 'Auto'], ['default', Forge.SUNO.models.default], ['wild', Forge.SUNO.models.wild]],
   };
@@ -371,6 +374,7 @@
     rhythm: { any: 'Any of the three.', straight: 'Plain drums that sit on the beat.', twitchy: 'Off the beat and back on.', waltz: 'A three-count against the four.' },
     changes: { any: 'Mostly sections. One in four is one loop.', loop: 'No Lyrics. Suno picks the length: these came back about 50 seconds long.', sections: 'A song form: intro, verses, hooks.', switch: 'A second, slower beat halfway.' },
     splice: { any: 'About one beat in four.', off: 'Hip hop only.', on: 'Every beat gets one: guitar stabs, a punk kit, big strings.' },
+    dna: { any: 'Only the Anomaly vibe is made of it.', on: 'Every beat keeps its own lead and gets an odd noise answering it, a dry kick, a short 808 and a snare with a second tap. Sparse, and never an anthem.' },
     anthem: { any: 'A few beats in ten on the pads that carry one.', off: 'No anthems.', on: 'Every beat is full and big. Space and emptiness are off while this is on.' },
   };
   /** The reasons worth a tap, in the owner's words; the ids are the generator's. */
@@ -382,7 +386,7 @@
     asked: null,        // the options it was rolled with: lets the same beat be rolled again in another form
     rolledAt: '',
     done: [],           // fields of this beat already copied
-    dials: { sound: 'any', space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: 'any', vocalChops: true, model: 'auto', hookWords: '' },
+    dials: { sound: 'any', space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: 'any', dna: 'any', vocalChops: true, model: 'auto', hookWords: '' },
     draft: '',
     madeShown: MADE_PAGE,
     openWhy: '',
@@ -462,7 +466,7 @@
     return {
       id: text(raw.id, 80), seed: num(raw.seed), sound: { id: text(sound.id, 40), name: text(sound.name, 40) }, bpm: num(raw.bpm), halfTime: !!raw.halfTime,
       tonic: text(raw.tonic, 8), density: oneOf(raw.density, ['full', 'sparse', 'bare'], 'full'), rhythm: oneOf(raw.rhythm, ['straight', 'twitchy', 'waltz'], ''),
-      form: oneOf(raw.form, ['loop', 'sections', 'switch'], 'sections'), anthem: !!raw.anthem, drums: text(raw.drums, 12), splice,
+      form: oneOf(raw.form, ['loop', 'sections', 'switch'], 'sections'), anthem: !!raw.anthem, dna: !!raw.dna, drums: text(raw.drums, 12), splice,
       hook: { id: text(hook.id, 60), name: text(hook.name, 80), vocal: !!hook.vocal }, picks: cleanPicks(raw.picks),
       stitched: Array.isArray(raw.stitched) && raw.stitched.length ? raw.stitched.slice(0, 12).map((word) => text(word, 24)).filter(Boolean) : null,
       style: text(raw.style, 1000), lyrics: text(raw.lyrics, 5000), exclude: text(raw.exclude, 1000), title: text(raw.title, 80),
@@ -482,6 +486,7 @@
     if (['loop', 'sections', 'switch'].includes(raw.changes)) asked.changes = raw.changes;
     if (typeof raw.splice === 'boolean') asked.splice = raw.splice;
     if (typeof raw.anthem === 'boolean') asked.anthem = raw.anthem;
+    if (raw.dna === true) asked.dna = true;
     if (['default', 'wild'].includes(raw.model)) asked.model = raw.model;
     if (typeof raw.hookWords === 'string' && raw.hookWords.trim()) asked.hookWords = text(raw.hookWords.trim(), 120);
     return asked;
@@ -700,7 +705,7 @@
     return others.length ? others[0].block : null;
   }
   function describe(block, withoutSound) {
-    return [withoutSound ? '' : block.sound.name + (block.anthem ? ' anthem' : ''), block.bpm ? block.bpm + ' BPM' + (block.halfTime ? ' half-time' : '') : '', block.density, block.rhythm, FORM_WORD[block.form], block.splice ? 'splice' : '', block.stitched ? 'stitched hook' : '']
+    return [withoutSound ? '' : block.sound.name + (block.anthem ? ' anthem' : ''), block.bpm ? block.bpm + ' BPM' + (block.halfTime ? ' half-time' : '') : '', block.density, block.rhythm, FORM_WORD[block.form], block.splice ? 'splice' : '', block.dna && block.sound.id !== 'anomaly' ? 'Anomaly DNA' : '', block.stitched ? 'stitched hook' : '']
       .filter(Boolean).join(' / ');
   }
 
@@ -801,6 +806,7 @@
     if (dials.rhythm !== 'any') asked.rhythm = dials.rhythm;
     if (dials.changes !== 'any') asked.changes = dials.changes;
     if (dials.splice !== 'any') asked.splice = dials.splice === 'on';
+    if (dials.dna === 'on') asked.dna = true;
     if (dials.anthem !== 'any') asked.anthem = dials.anthem === 'on';
     if (dials.model !== 'auto') asked.model = dials.model;
     if (hookWordCount(dials.hookWords) >= 2) asked.hookWords = dials.hookWords.trim();
@@ -877,6 +883,7 @@
     return [
       ...['space', 'rhythm', 'changes'].filter((dial) => d[dial] !== 'any').map(label),
       ...(d.splice === 'on' ? ['a splice every time'] : d.splice === 'off' ? ['no splice'] : []),
+      ...(d.dna === 'on' ? ['Anomaly DNA on every vibe'] : []),
       ...(d.anthem === 'on' ? ['an anthem every time'] : d.anthem === 'off' ? ['no anthems'] : []),
       ...(hookWordCount(d.hookWords) >= 2 ? ['your stitched hook'] : []),
       ...(d.model !== 'auto' ? [label('model')] : []),
@@ -885,15 +892,20 @@
   }
   function renderDials() {
     const d = state.dials;
+    const label = (dial) => DIALS[dial].find(([id]) => id === d[dial])[1].toLowerCase();
     const pins = pinned(d);
     const picked = Forge.SOUNDS.find((s) => s.id === d.sound);
     $('vibe').value = d.sound;
-    $('vibe-note').textContent = picked ? picked.tagline : 'Every New beat draws one of the ' + Forge.SOUNDS.length + ' vibes at random. Pick one here to stay on it.';
+    // Anomaly is one praised take with its noises changed. A dial left pinned from another day makes it
+    // something else, so the line under the vibe says so, where it cannot be missed.
+    const offTake = d.sound === 'anomaly' ? ['space', 'rhythm', 'changes'].filter((dial) => d[dial] !== 'any' && d[dial] !== { space: 'sparse', rhythm: 'twitchy', changes: 'loop' }[dial]).map(label) : [];
+    $('vibe-note').textContent = offTake.length ? 'Dials are pinned to ' + offTake.join(', ') + ', which is not the take this vibe comes from. Dials: set them back to Any.'
+      : picked ? picked.tagline : 'Every New beat draws one of the ' + Forge.SOUNDS.length + ' vibes at random. Pick one here to stay on it.';
     $('next-summary').textContent = 'New beat will roll ' + (picked ? picked.name : 'a random vibe') + (pins.length ? ': ' + pins.join(', ') + '.' : ', with no dial pinned.');
     $('reset-dials').hidden = !pins.length;
     $('new-sub').textContent = (picked ? picked.name : 'Random vibe') + (pins.length ? ' +' + pins.length : '');
     const anthemOn = d.anthem === 'on';
-    for (const [dial, key] of [['space', 'space'], ['rhythm', 'rhythm'], ['changes', 'changes'], ['splice', 'splice'], ['anthem', 'anthem'], ['model', 'model']]) {
+    for (const [dial, key] of [['space', 'space'], ['rhythm', 'rhythm'], ['changes', 'changes'], ['splice', 'splice'], ['dna', 'dna'], ['anthem', 'anthem'], ['model', 'model']]) {
       for (const button of $('d-' + dial).children) {
         const blocked = anthemOn && ((dial === 'space' && button.dataset.value !== 'any' && button.dataset.value !== 'full') || (dial === 'changes' && button.dataset.value === 'switch'));
         button.disabled = blocked;
@@ -907,6 +919,20 @@
       if (d.splice !== 'off') $('n-splice').textContent = 'An anthem takes no guitar or punk splice: strings or a choir only.';
     }
     if (d.sound === 'twitch' && d.rhythm === 'any') $('n-rhythm').textContent = 'Twitch is never straight unless you ask.';
+    // What the Anomaly DNA decides by itself, said on the dials it decides.
+    const dnaOn = d.sound === 'anomaly' || d.dna === 'on';
+    if (dnaOn && !anthemOn) {
+      if (d.space === 'any') $('n-space').textContent = 'Sparse: the Anomaly DNA leaves air around every hit.';
+      if (d.space === 'bare') $('n-space').textContent = 'Bare is one sound: the second noise is left out.';
+      if (d.rhythm === 'any') $('n-rhythm').textContent = 'Twitchy nearly every time, never straight.';
+      if (d.splice === 'any') $('n-splice').textContent = 'None: the second noise takes its place. Always adds one anyway.';
+      if (d.anthem !== 'off') $('n-anthem').textContent = 'No anthems while the Anomaly DNA is in the beat.';
+    }
+    if (d.sound === 'anomaly') {
+      $('n-dna').textContent = 'Anomaly is made of it: every beat of this vibe has it.';
+      if (d.changes === 'any') $('n-changes').textContent = 'One loop, like the take this vibe comes from. Use Extend in Suno to make a take longer.';
+    }
+    if (anthemOn && d.dna === 'on') $('n-anthem').textContent = 'Anomaly DNA is set to Every vibe: those beats are sparse, so no beat is an anthem.';
     $('vocal-chops').checked = d.vocalChops;
     // Never rewrite the box while it is being typed in.
     if ($('hook-words').value !== d.hookWords) $('hook-words').value = d.hookWords;
@@ -1061,7 +1087,7 @@
       if (tab) setView(tab.dataset.view);
     });
     $('reset-dials').addEventListener('click', () => {
-      Object.assign(state.dials, { space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: 'any', model: 'auto', vocalChops: true, hookWords: '' });
+      Object.assign(state.dials, { space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: 'any', dna: 'any', model: 'auto', vocalChops: true, hookWords: '' });
       saveSession();
       renderDials();
       say('Every dial is back to Any, and the hook box is empty.');
@@ -1074,7 +1100,7 @@
 
     // Choosing a vibe is asking for a beat of it: the beat comes at once.
     $('vibe').addEventListener('change', (event) => { setDial('sound', event.target.value); newBeat(); });
-    for (const dial of ['space', 'rhythm', 'changes', 'splice', 'anthem', 'model']) {
+    for (const dial of ['space', 'rhythm', 'changes', 'splice', 'dna', 'anthem', 'model']) {
       $('d-' + dial).addEventListener('click', (event) => {
         const button = event.target.closest('button');
         if (button && !button.disabled) setDial(dial, button.dataset.value);
@@ -1171,7 +1197,7 @@
     const d = state.dials;
     const ids = ['any'].concat(Forge.SOUNDS.map((s) => s.id));
     d.sound = oneOf(savedDials.sound, ids, 'any');
-    for (const key of ['space', 'rhythm', 'changes', 'splice', 'model']) d[key] = oneOf(savedDials[key], DIALS[key].map(([id]) => id), d[key]);
+    for (const key of ['space', 'rhythm', 'changes', 'splice', 'dna', 'model']) d[key] = oneOf(savedDials[key], DIALS[key].map(([id]) => id), d[key]);
     d.anthem = anthemKept ? oneOf(savedDials.anthem, ['any', 'off', 'on'], 'any') : 'any';
     d.vocalChops = savedDials.vocalChops !== false;
     d.hookWords = typeof savedDials.hookWords === 'string' ? savedDials.hookWords.slice(0, 120) : '';

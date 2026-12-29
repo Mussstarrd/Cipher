@@ -37,13 +37,13 @@ const TREATMENTS = [
   // One blunt figure hammered over and over: the owner's two reference records of 2026-12-19
   // (research/12). "Hits", never "notes": that word brought keys and bells to the Odd pad.
   { id: 'blunt-figure', text: 'hammered out as one blunt four-hit figure over and over', fits: ['noise'] },
-  { id: 'echo', text: 'slapped with a short echo that answers every hit', fits: ['noise'] },
+  { id: 'echo', text: 'slapped with a short echo that answers every hit', fits: ['noise'], avoidWith: ['answer'] },
   // The owner (2026-12-19): "a possessed soul having an exorcism performed on it ... snap
   // glitching as the soul and the demon having internal fight". Said as what happens to the sound.
   // "Possessed", "demonic" and "haunting" are voice and film-score words in every published use
   // (research/14 section 3), so the fight is written as two versions of one sound.
   { id: 'two-versions', text: 'flipping between two warped versions of itself mid-hit', fits: ['noise'] },
-  { id: 'detuned-answer', text: 'a dissonant detuned copy of it answering every hit', fits: ['noise'] },
+  { id: 'detuned-answer', text: 'a dissonant detuned copy of it answering every hit', fits: ['noise'], avoidWith: ['answer'] },
 ];
 
 /**
@@ -350,6 +350,8 @@ const MIXES = [
   { id: 'clean-low', text: 'huge clean low end' },
   { id: 'low-crisp', text: 'heavy low end and a crisp top' },
   { id: 'dry-drums-far-hook', text: 'bone-dry drums and a distant hook', avoidWith: ['anthem'] },
+  // The mix line of the take the Anomaly DNA is cut from (below); said on such rolls only.
+  { id: 'on-top', text: 'drums on top', needs: 'dna' },
 ];
 
 /**
@@ -506,6 +508,72 @@ const SPLICES = [
 ];
 
 /**
+ * The Anomaly DNA (2026-12-28). One hand-written prompt the owner praised ("The last one was good
+ * I liked it ... the uniqueness of the leads and the cadences ... cluttered Twitchy seizure drums
+ * and snares and it's lovely", research/12), after eight that failed. The owner then asked for "a
+ * big Bank so we can create a bunch of these" and whether "we could inject this DNA into like some
+ * boom bap Chicago shit, or with the radio hits". That prompt, as data:
+ *
+ *   syncopated hip hop, 92 BPM, the snare drags late then jumps back on the beat, restless D minor
+ *   key, cocky and grinning, instrumental, a typewriter clatter sample as the hook, flipping
+ *   between two warped versions of itself mid-hit, a phone dial tone answering it in the gaps, two
+ *   odd noises trade hits across the bar, every sound short and dry with air between, short punchy
+ *   808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost
+ *   tap beside each hit, syncopated kick pattern, lots of empty space, drums on top
+ *
+ * A roll that carries the DNA (`recipe.dna`: every roll of the Anomaly pad, and any roll that asks
+ * with `dna: true`) is that prompt with other sounds in it:
+ *   - an `answer`: a second sound that does not belong in a beat, replying to the hook in the gaps
+ *     (ANSWERS; `not` keeps a noise from answering itself), then the two fixed lines that followed
+ *     it (`trade`, `air`). A bare roll is drums, bass and one sound, so it has no answer.
+ *   - the drums of that take: `bias` leans the shared pools hard toward what it said and switches
+ *     off what it did not (a long or gliding bass, a hard kick, the phrases with a record of
+ *     bringing fills). On another pad the DNA's bias is laid over the pad's own.
+ *   - nothing that take did not say (`omit`): no head nod line, no steady-loop line, no snare
+ *     tuning, no odd percussion, no signature, and a splice only when asked. Each of those was in
+ *     one of the eight failures and none was in the take that worked; put one back one at a time.
+ * It is sparse unless a space is asked for, and it is never an anthem.
+ */
+const off = (pool) => Object.fromEntries(pool.map((item) => [item.id, 0]));
+const ANSWERS = [
+  { id: 'ans-dial-tone', text: 'a phone dial tone answering it in the gaps', weight: 2 },
+  { id: 'ans-busy-signal', text: 'a phone busy signal answering it in the gaps' },
+  { id: 'ans-door-buzzer', text: 'a door buzzer answering it in the gaps' },
+  { id: 'ans-truck-beep', text: 'a reversing truck beep answering it in the gaps' },
+  { id: 'ans-morse', text: 'morse code beeps answering it in the gaps' },
+  { id: 'ans-sonar', text: 'a sonar ping answering it in the gaps' },
+  { id: 'ans-game-buzzer', text: 'a game show buzzer answering it in the gaps' },
+  { id: 'ans-microwave', text: 'a microwave beep answering it in the gaps' },
+  { id: 'ans-smoke-alarm', text: 'a smoke alarm chirp answering it in the gaps' },
+  { id: 'ans-foghorn', text: 'a foghorn answering it in the gaps', not: 'foghorn' },
+  { id: 'ans-car-horn', text: 'a car horn answering it in the gaps', not: 'car-horn' },
+  { id: 'ans-modem', text: 'a dial-up modem screech answering it in the gaps', not: 'modem-screech' },
+  { id: 'ans-shutter', text: 'a camera shutter click answering it in the gaps', not: 'camera-shutter' },
+  { id: 'ans-typewriter', text: 'a typewriter clatter answering it in the gaps', not: 'typewriter' },
+  { id: 'ans-crow', text: 'a crow caw answering it in the gaps', not: 'crow-caw' },
+  { id: 'ans-dog', text: 'a big dog bark answering it in the gaps', not: 'dog-bark' },
+];
+const DNA = {
+  trade: {
+    noise: { id: 'noises-trade', text: 'two odd noises trade hits across the bar' },
+    other: { id: 'two-trade', text: 'the two sounds trade hits across the bar' },
+  },
+  air: { id: 'all-short', text: 'every sound short and dry with air between' },
+  omit: ['nod', 'steady', 'snarePitch', 'perc', 'signature', 'splice'],
+  bias: {
+    rhythm: { straight: 0, waltz: 0.4 },
+    timing: { 'drag-snap': 6, 'lean-catch': 2, 'off-grid': 0.5, 'kick-early': 0, 'twitch-kick': 0 },
+    feel: { 'syncopated-kick': 6, 'kick-pairs': 0, 'stutter-step': 0, 'kick-skips': 0, 'late-808': 0 },
+    kick: { ...off(KICKS), 'dry-short': 1 },
+    bass: { ...off(BASS), 'punch-808': 6, 'two-note-808': 1 },
+    snare: { ...off(SNARES), 'military-twitch': 6, twitch: 3 },
+    mix: { ...off(MIXES), 'on-top': 6, 'dry-punch': 1, 'drums-top': 1 },
+    space: { empty: 4, pockets: 0, 'three-elements': 0 },
+    treatment: { 'two-versions': 4, crushed: 0.5, gated: 0.5, vocoded: 0, 'vocoder-synth': 0, 'stutter-pattern': 0, 'five-pitches': 0 },
+  },
+};
+
+/**
  * The stitched hook (2026-12-25). The owner asked for "a hook already injected that is like a
  * phrase that's made up of chopped up vocal samples making each word, like somebody on an MPC just
  * stitching a hip hop sentence together like a ... Ransom note made out of magazine letters". Tried
@@ -549,4 +617,4 @@ const EXCLUDE_MAX = 6;
 const TITLE_A = ['Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Bare', 'Slow', 'High', 'Low', 'Late', 'Last', 'Loud', 'Wide', 'Clean', 'Tall', 'Plain', 'Half', 'Odd', 'Open', 'Still'];
 const TITLE_B = ['Crown', 'Ledger', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Oath', 'Marble', 'Rival', 'Vault', 'Throne', 'Proof', 'Signal', 'Corner', 'Harbor', 'Window', 'Ladder', 'Mirror', 'Engine', 'Meridian'];
 
-module.exports = { STITCH, TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, DRUMS, DENSITIES, FEELS, NODS, ANTHEMS, TIMINGS, RHYTHMS, WALTZ_BIAS, FORMS, SPLICES, SPLICE_SHARE, SPLICE_FAMILIES, EXCLUDE_MAX, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
+module.exports = { ANSWERS, DNA, STITCH, TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, DRUMS, DENSITIES, FEELS, NODS, ANTHEMS, TIMINGS, RHYTHMS, WALTZ_BIAS, FORMS, SPLICES, SPLICE_SHARE, SPLICE_FAMILIES, EXCLUDE_MAX, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };

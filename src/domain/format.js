@@ -25,7 +25,7 @@ const FORM_WORD = { loop: 'one loop', sections: 'sections', switch: 'beat switch
 
 /** What kind of roll it is, in the words of the page's dials. */
 function describeRoll(block) {
-  return [`${block.sound.name}${block.anthem ? ' anthem' : ''}`, `${block.bpm} BPM${block.halfTime ? ' half-time' : ''}`, DENSITY_WORD[block.density], block.rhythm, FORM_WORD[block.form], ...(block.splice ? ['splice'] : [])].join(' | ');
+  return [`${block.sound.name}${block.anthem ? ' anthem' : ''}`, `${block.bpm} BPM${block.halfTime ? ' half-time' : ''}`, DENSITY_WORD[block.density], block.rhythm, FORM_WORD[block.form], ...(block.splice ? ['splice'] : []), ...(block.dna && block.sound.id !== 'anomaly' ? ['Anomaly DNA'] : [])].join(' | ');
 }
 
 /**

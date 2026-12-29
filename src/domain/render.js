@@ -7,7 +7,7 @@
  *   scene, tempo and feel, the head nod, the off-grid timing (most rolls), key colour with its
  *   tonic, mood, the anthem line (anthem rolls),
  *   "instrumental", the hook with its register, who and what the sample is (sample hooks), its treatment, the
- *   edit (how the hook sound is twisted, on a sound that has edits), the splice (a strand from outside hip hop), the signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd percussion
+ *   edit (how the hook sound is twisted, on a sound that has edits), the answer and its two lines (a roll with the Anomaly DNA), the splice (a strand from outside hip hop), the signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd percussion
  *   sound (some rolls), hats, space, mix.
  */
 const { createRng } = require('../core/rng');
@@ -34,7 +34,7 @@ function renderStyle(recipe) {
     // the most weight, and syncopation is the first thing the owner listens for.
     p.timing && p.timing.text,
     p.tempo.text,
-    p.nod.text,
+    p.nod && p.nod.text,
     p.colour && withTonic(p.colour.text, recipe.tonic),
     p.mood.text,
     p.anthem && p.anthem.text,
@@ -45,6 +45,10 @@ function renderStyle(recipe) {
     sampleCharacter(p),
     p.treatment && p.treatment.text,
     p.edit && p.edit.text,
+    // The Anomaly DNA: a second sound answering the hook, and the two lines that followed it.
+    p.answer && p.answer.text,
+    p.trade && p.trade.text,
+    p.air && p.air.text,
     p.splice && p.splice.text,
     p.signature && p.signature.text,
     p.structure && p.structure.styleNote,
@@ -98,7 +102,9 @@ const stitchedSection = (words) => (line) => {
 function renderExclude(recipe) {
   const { hook, splice } = recipe.parts;
   const sampled = hook.vocal || (splice && splice.vocal) ? shared.EXCLUDE_VOCALS.vocalHook : shared.EXCLUDE_VOCALS.instrumental;
-  const vocals = recipe.stitched ? shared.STITCH.exclude : sampled;
+  // A sound may name its own voice terms (Anomaly: the Exclude of the take it is cut from).
+  const ownVoice = !hook.vocal && !(splice && splice.vocal) && recipe.sound.excludeVoices;
+  const vocals = recipe.stitched ? shared.STITCH.exclude : ownVoice || sampled;
   const own = (recipe.sound.exclude || []).filter((term) => !(splice && splice.text.includes(term)));
   return [...vocals, ...shared.EXCLUDE_BASE, ...own].slice(0, shared.EXCLUDE_MAX).join(', ');
 }

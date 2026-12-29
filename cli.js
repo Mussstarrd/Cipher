@@ -10,6 +10,7 @@
  *   node cli.js --rhythm waltz --count 4     four rolls with a count of three against the four
  *   node cli.js --space bare --changes loop  a bare roll with Instrumental on and no Lyrics
  *   node cli.js --sound radio --splice       a Radio roll with a strand from outside hip hop
+ *   node cli.js --sound triumph --dna        a Triumph roll with the Anomaly DNA: an odd noise answers the hook
  *   node cli.js --ratings ratings.json       lean toward what the owner rated a banger
  *   node cli.js sounds                       list the sounds
  *   node cli.js report ratings.json          what the ratings have taught the generator
@@ -31,6 +32,7 @@ const OPTIONS = {
   changes: { type: 'string' },
   splice: { type: 'boolean', default: false },
   hook: { type: 'string' },
+  dna: { type: 'boolean', default: false },
   'no-splice': { type: 'boolean', default: false },
   model: { type: 'string' },
   ratings: { type: 'string' },
@@ -52,6 +54,7 @@ Options
       --rhythm <r>       straight, twitchy or waltz (rolled when omitted)
       --changes <c>      loop (Instrumental on, no Lyrics), sections or switch (rolled when omitted)
       --splice           every roll carries one strand from outside hip hop; --no-splice: none does
+      --dna              lay the Anomaly DNA over any sound: an odd noise answers the hook over dry twitching drums
       --hook "words"     stitch this phrase in as the hook, out of chopped vocal samples one word at a time
       --model <m>        regular or wild, whatever the sound's own is
       --no-vocal-chops   leave out chopped-vocal and choir hooks
@@ -109,7 +112,7 @@ function main(argv) {
     else if (seed !== undefined && count > 1) seed = `${seed}#${i}`;
     blocks.push(generate({
       sound: values.sound, seed, density, rhythm: values.rhythm, changes: values.changes, drums: values.drums, vocalChops: !values['no-vocal-chops'], hookWords: values.hook,
-      anthem: values.anthem || undefined, splice: values.splice ? true : values['no-splice'] ? false : undefined,
+      anthem: values.anthem || undefined, dna: values.dna || undefined, splice: values.splice ? true : values['no-splice'] ? false : undefined,
       model: values.model && (values.model === 'wild' ? 'wild' : 'default'), ratings,
     }));
   }

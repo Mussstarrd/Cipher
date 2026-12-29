@@ -4,21 +4,20 @@ The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever change
 updates this file in the same commit, so the last commit on the branch is always a place to pick
 up from.
 
-**Last updated:** 2026-12-28, during a hand-written one-off for the owner's come-out track (three
-passes, in `research/12-owner-takes.md`): the third came back "very hip-hop ... energetic and bouncy"
-and 50 seconds long. No code changed. The day before: the Vibe drop-down went to the top of the page (page version 45).
-The day before: the page was rebuilt against the owner's screenshots of Suno's phone form (three
-views, the form's own order, Duration and Max Mode gone). Earlier
-the same day: the stitched hook was built in (a box for the owner's phrase), and the owner's first words on Rebel and on one-loop
-takes (the form weights, Rebel's strands and Rebel's leads changed). The day before: the Rebel pad was added (the ninth sound: twitchy hip hop drums
-under a guitar or old-soul strand, a new lead every roll). Between 2026-12-21 and then: hand-written
-prompts for two of the owner's own songs, all logged in `research/12-owner-takes.md`.
+**Last updated:** 2026-12-28. The ninth hand-written pass for the owner's come-out track was
+praised ("The last one was good I liked it"), and the owner asked for "a big Bank so we can create a
+bunch of these" and for its DNA in the soul-chop and radio pads. Built the same day: **Anomaly**,
+the tenth pad (that prompt with its two noises changed on every roll), and the **Anomaly DNA**
+lever (`dna: true`, a dial on the page, `--dna`), which lays the answer noise and that take's drums
+over any pad. Page version 46. Before that, the same day: eight failed passes and a three-agent
+brainstorm (`research/15-brainstorm-2026-12-28.md`). Earlier: the Vibe drop-down (page version
+45), the page rebuilt against Suno's phone form, the stitched hook, Rebel.
 
 ## Pick up in five minutes
 
 1. Branch `claude/suno-forge-toolkit-rmhoj7`. Never another branch, never a pull request unless the
    owner asks for one.
-2. `npm test` (77 tests, all passing at this checkpoint) and `node scripts/build.js --check`.
+2. `npm test` (79 tests, all passing at this checkpoint) and `node scripts/build.js --check`.
 3. Read what the owner has done since: the page's three collections with the `ArtifactData` tool
    (`notes`, `rolls`, `ratings` on the published page, see `CLAUDE.md`). `rolls` is the record of
    what was actually typed into Suno; it explained the last complaint in one read.
@@ -28,14 +27,14 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
 
 ## The state of the thing
 
-- **Generator**: version 4. Nine sounds (Slab added 2026-12-20, for the owner's feature; Rebel added 2026-12-24); levers `density` (full, sparse, bare), `rhythm`
+- **Generator**: version 4. Ten sounds (Slab added 2026-12-20, for the owner's feature; Rebel added 2026-12-24; Anomaly added 2026-12-28, from the one praised hand prompt); levers `density` (full, sparse, bare), `rhythm`
   (straight about 15%, twitchy, waltz), `form` (one loop about a quarter since 2026-12-25, sections, beat switch),
-  `splice` (a strand from outside hip hop), anthem, model. One seed is the same Styles in loop and
+  `splice` (a strand from outside hip hop), `dna` (the Anomaly DNA over any pad, only when asked), anthem, model. One seed is the same Styles in loop and
   sections form.
-- **Page**: the published page is at the same build as the branch head (page version 45). A
+- **Page**: the published page is at the same build as the branch head (page version 46). A
   **Vibe** drop-down first (the sound; choosing one rolls a beat of it), then three views. **This beat**: one numbered list in the order of Suno's phone form (model and the
   Instrumental pill, Lyrics, Styles, Exclude in More Options, the sliders, Song Title last). **Dials**:
-  Space, Rhythm, Changes, Stitched hook, Splice, Anthem, model, sampled voices.
+  Space, Rhythm, Changes, Anomaly DNA, Stitched hook, Splice, Anthem, model, sampled voices.
   **Made**. A bar with two buttons, New beat and Copy; only the one to tap next is orange. Every copied beat
   logs itself to `rolls`; verdicts go to `ratings`, free-text notes to `notes`.
 - **Evidence so far**: eleven ratings, all from version 3 (seven Bangers: five Triumph, one Dark,
@@ -53,6 +52,23 @@ prompts for two of the owner's own songs, all logged in `research/12-owner-takes
 | "Emptiness speaks volumes sometimes" | Anthem was on (always full) and hidden in the More sheet | Anthem is a dial on the main screen and was reset to "Now and then" |
 
 ## Next, in order
+
+00000000000. **The bank is built and unheard** (2026-12-28). Wait for the owner's words on Anomaly
+   beats and on the DNA over Triumph or Radio; read `rolls` first to see what was actually copied
+   (their dials were last pinned to bare, waltz and beat switch; the page now warns under the Vibe
+   box when Anomaly is pinned away from the praised take). Then, **one change at a time**:
+   - Praise for most Anomaly beats: nothing changes. Look at which leads, answers and drum
+     neighbours were on the praised ones before leaning anything.
+   - A complaint about one noise: an `avoidWith`, a `not`, or the entry goes. A new entry gets a new id.
+   - "All the same": widen one lean in `DNA.bias` (the timing first), not three.
+   - The DNA on a soul or radio pad is wrong: it is a guess; ask what was wrong before rewording.
+     The tempo phrases of those pads ("slow heavy knock") carry words `research/15` lists as
+     gangster carriers; that is the first suspect.
+   - Length: every take of this form has run about 50 seconds. Suno's own answer is Extend (under
+     Remix). When the owner has a take they want long, write the Extend text for it.
+   - Candidates held back on purpose: the hook's register and the snare tuning on Anomaly (the
+     owner's standing taste, absent from the praised take); a `dnaShare` above zero on Triumph or
+     Radio; the sliding sub as an Extend part.
 
 0000000000. **Length is not understood, and section tags have failed four times** (2026-12-27). On
    the come-out one-off: twelve tags with bar counts, then the same without `[Outro]` and `[End]`,
@@ -256,3 +272,5 @@ warning, and whatever is only in the working tree is lost with the container.
 | 2026-12-25 | The stitched hook: the owner's phrase chopped in one word at a time, a box on the page; Changes and Space reset to Any once; 77 tests | 43 |
 | 2026-12-25 | The page rebuilt against Suno's phone form: three views, the form's order, title pasted last, one lit button; Duration and Max Mode taken out of the Suno facts | 44 |
 | 2026-12-26 | A Vibe drop-down at the top of the page; every beat says whether it was a random pick or the chosen vibe; a one-off "get up" prompt logged | 45 |
+| 2026-12-27 to 28 | Nine hand-written passes for the come-out track, each logged; a three-agent brainstorm (research/15); the ninth praised (no generator change) | 45 |
+| 2026-12-28 | Anomaly: the tenth sound, the praised prompt as a bank of leads and answers; the Anomaly DNA as a lever over any pad, with a dial; 79 tests | 46 |

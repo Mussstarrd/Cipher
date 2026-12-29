@@ -64,7 +64,8 @@ test('a sparse roll is few sounds and says its space; a bare roll is a short pro
       full += generate({ sound, seed, density: 'full' }).style.length;
     }
     assert.ok(chars < full - 90 * SEEDS.length, `${sound}: bare ${Math.round(chars / SEEDS.length)} against full ${Math.round(full / SEEDS.length)}`);
-    const [low, high] = ['odd', 'twitch'].includes(sound) ? [0.22, 0.38] : [0.05, 0.16];
+    // (Anomaly is the praised take's density on every roll: bare only when asked.)
+    const [low, high] = ['odd', 'twitch'].includes(sound) ? [0.22, 0.38] : sound === 'anomaly' ? [0, 0] : [0.05, 0.16];
     assert.ok(n >= SEEDS.length * low && n <= SEEDS.length * high, `${sound}: ${n}/${SEEDS.length} bare`);
     assert.ok(chars / SEEDS.length < 490, `${sound}: a bare Style averages ${Math.round(chars / SEEDS.length)} characters`);
   }
@@ -75,7 +76,8 @@ test('a sampled voice keeps its place in the Exclude list, and can be switched o
   for (const seed of SEEDS) {
     const b = generate({ sound: 'any', seed });
     if (b.hook.vocal || (b.splice && b.splice.vocal)) { vocal++; assert.match(b.exclude, /^lead vocals, rapping, DJ scratches, drum fills/); assert.ok(!/(^|, )vocals(,|$)/.test(b.exclude)); }
-    else assert.match(b.exclude, /^vocals, humming, DJ scratches, drum fills/);
+    // (Anomaly keeps the Exclude of the take it is cut from, which had no "humming".)
+    else assert.match(b.exclude, b.sound.id === 'anomaly' ? /^vocals, DJ scratches, drum fills, piano, bells, cowbell$/ : /^vocals, humming, DJ scratches, drum fills/);
     const off = generate({ sound: 'any', seed, vocalChops: false, splice: true });
     assert.equal(off.hook.vocal, false);
     assert.ok(!off.splice.vocal, off.picks.splice);
@@ -94,7 +96,7 @@ test('a treatment always fits its hook: nothing sped-up is slowed, no pad is dry
 test('"any" reaches every sound; the wording varies', () => {
   const sounds = {}, styles = new Set(), hooks = new Set();
   for (const seed of SEEDS) { const b = generate({ seed }); sounds[b.sound.id] = (sounds[b.sound.id] || 0) + 1; styles.add(b.style); hooks.add(b.picks.hook); }
-  for (const id of SOUND_IDS) assert.ok(sounds[id] > SEEDS.length * 0.08, `${id}: ${sounds[id]}`);
+  for (const id of SOUND_IDS) assert.ok(sounds[id] > SEEDS.length * 0.06, `${id}: ${sounds[id]}`);
   assert.ok(styles.size > SEEDS.length * 0.99, `${styles.size} distinct prompts`);
   assert.ok(hooks.size >= 24, `${hooks.size} distinct hooks`);
 });
@@ -135,7 +137,9 @@ test('tempo: the owner\'s baseline (85-95, or 170-190 written half-time) on most
       if ((!b.halfTime && b.bpm <= 95) || b.bpm >= 170) baseline += 1;
       assert.match(b.style, new RegExp(`, ${b.bpm} BPM${b.halfTime ? ' half-time' : ''}, `));
     }
-    assert.ok(baseline > N * 0.58 && baseline < N * 0.78, `${sound}: ${baseline}/${N} on the baseline`);
+    // (Anomaly has one tempo zone: the praised take's.)
+    if (sound === 'anomaly') assert.equal(baseline, N);
+    else assert.ok(baseline > N * 0.58 && baseline < N * 0.78, `${sound}: ${baseline}/${N} on the baseline`);
   }
 });
 
@@ -169,6 +173,8 @@ test('the hook and the snare do not sit in the same place every time', () => {
     const b = generate({ seed });
     const hook = SOUNDS.find((s) => s.id === b.sound.id).hooks.find((h) => h.id === b.picks.hook);
     const fixed = !!hook.voice || shared.STATES_REGISTER.test(hook.text);
+    // (The Anomaly pad says nothing about where its hook sits, like the take it is cut from.)
+    if (b.sound.id === 'anomaly') { assert.ok(!b.picks.register && !b.picks.snarePitch, b.style); continue; }
     // (The register is given up only in the very rare roll whose fixed parts alone run long.)
     if (b.style.length > 560) assert.ok(!fixed || !b.picks.register, b.style);
     else assert.equal(!!b.picks.register, !fixed, b.style);
@@ -186,7 +192,8 @@ test('the hook and the snare do not sit in the same place every time', () => {
   }
   assert.ok(high > N * 0.15, `${high}/${N} hooks pitched up`);
   assert.ok(low > N * 0.1 && low + stated < N * 0.55, `${low} pitched down, ${stated} with a register of their own`);
-  assert.ok(snareHigh > N * 0.2 && snareLow > N * 0.2 && snareHigh + snareLow < N * 0.82, `${snareHigh} high, ${snareLow} low`);
+  // (One pad in ten, Anomaly, names no snare tuning.)
+  assert.ok(snareHigh > N * 0.17 && snareLow > N * 0.17 && snareHigh + snareLow < N * 0.82, `${snareHigh} high, ${snareLow} low`);
 });
 
 test('every roll names a tonic, and the twelve keys all come up', () => {
@@ -206,6 +213,8 @@ test('every roll says what the head nods to, straight after the tempo, and nothi
   let pinned = 0;
   for (const sound of SOUND_IDS) for (let seed = 0; seed < 500; seed += 1) {
     const b = generate({ sound, seed });
+    // (A roll with the Anomaly DNA has no nod line: the praised take had none.)
+    if (b.dna) { assert.equal(b.picks.nod, undefined, b.style); continue; }
     const nod = shared.NODS.find((n) => n.id === b.picks.nod);
     assert.ok(nod, b.style);
     // (An off-grid roll says its timing first, straight after the BPM.)
@@ -336,7 +345,7 @@ test('every roll moves one of three ways: straight says no timing, twitchy and w
   for (const sound of SOUND_IDS) for (const rhythm of ['straight', 'twitchy', 'waltz']) for (let seed = 0; seed < 60; seed += 1) {
     const b = generate({ sound, seed, rhythm });
     assert.ok(b.qa.ok, b.qa.errors.join(' | '));
-    if (['twitch', 'rebel'].includes(sound) && rhythm === 'straight') assert.notEqual(b.rhythm, 'straight'); else assert.equal(b.rhythm, rhythm);
+    if (['twitch', 'rebel', 'anomaly'].includes(sound) && rhythm === 'straight') assert.notEqual(b.rhythm, 'straight'); else assert.equal(b.rhythm, rhythm);
   }
   assert.doesNotMatch(generate({ seed: 1 }).style + JSON.stringify(shared.FEELS), /dead on the grid/);
 });
@@ -352,7 +361,7 @@ test('the form: a loop roll has the Instrumental switch on and no Lyrics; a roll
     assert.match(b.exclude, /(^|, )(lead )?vocals(,|$)/);
     // The drums are stated as one loop unless the roll is a beat switch or bare (or already long).
     if (b.form === 'switch' || b.density === 'bare') assert.equal(b.picks.steady, undefined, b.style);
-    else assert.ok(b.picks.steady || b.style.length > 560, b.style);
+    else assert.ok(b.picks.steady || b.dna || b.style.length > 560, b.style);
     assert.equal(/switches halfway/.test(b.style), b.form === 'switch', b.style);
     if (b.form === 'loop') {
       // Suno hides the Lyrics box when Instrumental is on: nothing to paste, and no live voice.
@@ -420,7 +429,7 @@ const GRIM_MOODS = new Set(SOUNDS.flatMap((s) => s.moods.filter((m) => (m.tags |
 
 test('a roll is dark-worded only when its mood is: most rolls of every pad say something else', () => {
   const N = 1500;
-  const expected = { boss: [0.03, 0.15], triumph: [0, 0], dark: [0.22, 0.42], moody: [0.14, 0.32], odd: [0.09, 0.25], radio: [0, 0], twitch: [0, 0], slab: [0, 0], rebel: [0, 0] };
+  const expected = { boss: [0.03, 0.15], triumph: [0, 0], dark: [0.22, 0.42], moody: [0.14, 0.32], odd: [0.09, 0.25], radio: [0, 0], twitch: [0, 0], slab: [0, 0], rebel: [0, 0], anomaly: [0, 0] };
   for (const sound of SOUND_IDS) {
     let grim = 0;
     for (let seed = 0; seed < N; seed += 1) {
@@ -454,7 +463,7 @@ test('straight rolls have plain drums: one hit per drum, no bursts or stumbles, 
     const b = generate({ seed });
     assert.ok(['plain', 'busy'].includes(b.drums) && b.picks.drums === b.drums);
     if (b.drums === 'plain') plain += 1;
-    for (const sound of SOUND_IDS.filter((id) => !['twitch', 'rebel'].includes(id))) {
+    for (const sound of SOUND_IDS.filter((id) => !['twitch', 'rebel', 'anomaly'].includes(id))) {
       const p = generate({ sound, seed, drums: 'plain' });
       assert.deepEqual([p.drums, p.rhythm], ['plain', 'straight']);
       assert.ok(!EXTRA_HITS.test(p.style), `${sound}/${seed}\n${p.style}`);
@@ -551,6 +560,8 @@ test('the found-sound pads carry the reference records\' DNA on about a third of
       if (b.picks.edit === 'blunt-figure' || b.picks.treatment === 'blunt-figure') { figure += 1; assert.match(b.style, / as the hook, hammered out as one blunt four-hit figure over and over, /); }
     }
     if (['twitch', 'odd'].includes(sound)) assert.ok(n > N * 0.2 && n < N * 0.45 && bassline > N * 0.1 && figure > N * 0.06, `${sound}: ${n} ${bassline} ${figure}`);
+    // (Anomaly is a found-sound pad too: it may hammer its noise into the blunt figure, and nothing else.)
+    else if (sound === 'anomaly') assert.ok(bassline === 0 && n === figure, `${sound}: ${n} ${bassline} ${figure}`);
     else assert.equal(n, 0, sound);
   }
   // One of the two records sits near 106 BPM: Twitch walks at that pace now and then.
@@ -594,7 +605,7 @@ test('a splice is one strand from outside hip hop: on about a quarter of rolls, 
     assert.ok(on.qa.ok && on.splice, `${sound}/${seed}: ${on.qa.errors.join(' | ')}`);
     assert.equal(generate({ sound, seed, splice: false }).splice, null);
     // The found-sound pads never take the piano strand: keys and bells are what those pads are not.
-    if (['odd', 'twitch'].includes(sound)) assert.notEqual(on.picks.splice, 'cabaret-keys');
+    if (['odd', 'twitch', 'anomaly'].includes(sound)) assert.notEqual(on.picks.splice, 'cabaret-keys');
   }
   // "A drake paste sing rap song that also had an injection of" a pop punk band: the Radio pad can carry guitar stabs.
   let guitars = 0;
@@ -738,3 +749,101 @@ test('a stitched hook: the phrase under every Hook tag one word to a line, secti
   assert.ok(generate({ seed: 3, hookWords: 'pop that jazz guitar' }).qa.ok);
 });
 
+
+// The owner (2026-12-28), of the ninth hand-written prompt for one track: "The last one was good I liked it ... we should
+// make like a big Bank so we can create a bunch of these. I wonder if we could inject this DNA into like some boom bap
+// Chicago shit, or with the radio hits".
+const PRAISED = 'syncopated hip hop, 92 BPM, the snare drags late then jumps back on the beat, restless D minor key, cocky and grinning, instrumental, a typewriter clatter sample as the hook, flipping between two warped versions of itself mid-hit, a phone dial tone answering it in the gaps, two odd noises trade hits across the bar, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, syncopated kick pattern, lots of empty space, drums on top';
+
+test('Anomaly: the praised take with its two noises changed, and nothing that take did not say', () => {
+  const N = 1500;
+  const said = new Set(), hooks = new Set(), answers = new Set(), pairs = new Set();
+  const top = {};
+  for (let seed = 0; seed < N; seed += 1) {
+    const b = generate({ sound: 'anomaly', seed });
+    assert.ok(b.qa.ok && !b.qa.warnings.length, `${b.qa.errors.join(' | ')} ${b.qa.warnings.join(' | ')}\n${b.style}`);
+    assert.ok(b.dna && b.answer && b.density === 'sparse' && b.rhythm !== 'straight' && !b.anthem && !b.splice, b.style);
+    // Its form and settings: one loop with the Instrumental switch on, the regular model, its sliders and its Exclude.
+    assert.deepEqual([b.form, b.settings.instrumental, b.lyrics, b.settings.model], ['loop', true, '', SUNO.models.default]);
+    assert.deepEqual(b.sliders, { weirdness: 60, styleInfluence: 75 });
+    assert.equal(b.exclude, 'vocals, DJ scratches, drum fills, piano, bells, cowbell');
+    const d = b.style.split(', ');
+    // The head of the field is the take's: the scene, the tempo, how the drums leave the grid, a minor key, the mood.
+    assert.equal(d[0], 'syncopated hip hop');
+    assert.ok(b.bpm >= 85 && b.bpm <= 95 && !b.halfTime && d[1] === `${b.bpm} BPM`, b.style);
+    assert.equal(b.picks.timing && d[2].length > 10, true, b.style);
+    assert.match(d[3], /^[a-z]+ [A-G][#b]? minor key$/, b.style);
+    assert.equal(d[5], 'instrumental');
+    // The lead and its answer, then the two lines that followed them.
+    const at = d.findIndex((x) => / as the hook$/.test(x));
+    assert.ok(/ answering it in the gaps$/.test(d[at + 2]) && d[at + 3] === 'two odd noises trade hits across the bar' && d[at + 4] === 'every sound short and dry with air between', b.style);
+    assert.notEqual(d[at + 2].replace(' answering it in the gaps', ''), d[at].replace(/ sample| as the hook/g, ''), 'a noise does not answer itself');
+    // The drums of that take: a dry kick, a short bass, a snare with its second tap.
+    assert.equal(b.picks.kick, 'dry-short');
+    assert.ok(['punch-808', 'two-note-808'].includes(b.picks.bass) && ['military-twitch', 'twitch'].includes(b.picks.snare), b.style);
+    // Nothing the take did not say, and none of the wording with a record of bringing fills, funk or a voice.
+    for (const slot of ['nod', 'steady', 'snarePitch', 'register', 'perc', 'signature', 'hats', 'splice', 'tempoText']) assert.equal(b.picks[slot], undefined, `${slot}\n${b.style}`);
+    assert.doesNotMatch(b.style, /skips a beat|doubles up|stutter|jumps in early|stumbles|vocod|head-nod|knock|glides|every sound is a drum|answers every hit|answering every hit/, b.style);
+    assert.ok(b.style.length <= 620 && d.length <= 18, `${b.style.length} characters, ${d.length} decisions`);
+    for (const x of d) said.add(x.replace(/^\d+ BPM$/, 'N BPM').replace(/ [A-G][#b]? minor key$/, ' minor key'));
+    hooks.add(b.picks.hook); answers.add(b.picks.answer); pairs.add(`${b.picks.hook}+${b.picks.answer}`);
+    for (const slot of ['timing', 'mood', 'colour', 'treatment', 'feel', 'snare', 'bass', 'space', 'mix']) { top[slot] = top[slot] || {}; top[slot][b.picks[slot]] = (top[slot][b.picks[slot]] || 0) + 1; }
+  }
+  // Every phrase of the praised take can come up, and each of its own choices is the most common one in its slot.
+  for (const x of PRAISED.split(', ')) assert.ok(said.has(x.replace(/^\d+ BPM$/, 'N BPM').replace(/ [A-G][#b]? minor key$/, ' minor key')), x);
+  const most = (slot) => Object.entries(top[slot]).sort((a, b) => b[1] - a[1])[0];
+  for (const [slot, id] of [['timing', 'drag-snap'], ['mood', 'cocky-grinning'], ['colour', 'minor-restless'], ['treatment', 'two-versions'], ['feel', 'syncopated-kick'], ['snare', 'military-twitch'], ['bass', 'punch-808'], ['space', 'empty'], ['mix', 'on-top']]) {
+    assert.equal(most(slot)[0], id, `${slot}: ${JSON.stringify(top[slot])}`);
+    assert.ok(most(slot)[1] > N * 0.35, `${slot}: ${JSON.stringify(top[slot])}`);
+  }
+  // A big bank: every lead, every answer, hundreds of pairs.
+  const anomaly = SOUNDS.find((s) => s.id === 'anomaly');
+  assert.ok(anomaly.hooks.length >= 28 && anomaly.hooks.every((h) => h.kind === 'noise' && !h.vocal));
+  assert.equal(hooks.size, anomaly.hooks.length);
+  assert.equal(answers.size, require('../src/data/shared').ANSWERS.length);
+  assert.ok(pairs.size > 350, `${pairs.size} pairs of noises`);
+  // Asked for, it takes sections, a bare space (one sound: no answer) or a waltz, and stays clean.
+  for (let seed = 0; seed < 100; seed += 1) {
+    const sections = generate({ sound: 'anomaly', seed, changes: 'sections' });
+    assert.ok(sections.qa.ok && sections.form === 'sections' && sections.answer, sections.qa.errors.join(' | '));
+    const bare = generate({ sound: 'anomaly', seed, density: 'bare' });
+    assert.ok(bare.qa.ok && !bare.answer && bare.picks.kick === 'dry-short' && !/trade hits/.test(bare.style), bare.style);
+    assert.equal(generate({ sound: 'anomaly', seed, rhythm: 'waltz' }).rhythm, 'waltz');
+    assert.ok(generate({ sound: 'anomaly', seed, hookWords: 'who gon stop me now' }).qa.ok);
+  }
+});
+
+test('the Anomaly DNA can be laid over any pad when asked: an odd noise answers the hook over that take\'s drums, and no pad carries it unasked', () => {
+  for (const sound of SOUND_IDS.filter((id) => id !== 'anomaly')) {
+    for (let seed = 0; seed < 250; seed += 1) {
+      const plain = generate({ sound, seed });
+      assert.ok(!plain.dna && !plain.answer && !plain.picks.answer && !/answering it in the gaps/.test(plain.style), plain.style);
+      const b = generate({ sound, seed, dna: true });
+      assert.ok(b.qa.ok, `${sound}/${seed}: ${b.qa.errors.join(' | ')}\n${b.style}`);
+      assert.ok(b.dna && !b.anthem && b.rhythm !== 'straight' && b.density === 'sparse', b.style);
+      // The pad keeps its own lead, scene and mood: the same seed with and without the DNA is the same hook.
+      // (An anthem draws from the big hooks only, and a DNA roll is never an anthem.)
+      if (!plain.anthem) assert.deepEqual([b.picks.hook, b.picks.mood, b.picks.scene], [plain.picks.hook, plain.picks.mood, plain.picks.scene]);
+      assert.notEqual(b.id, plain.id);
+      assert.match(b.id, /-dna(-|$)/);
+      const d = b.style.split(', ');
+      const at = d.findIndex((x) => / answering it in the gaps$/.test(x));
+      assert.ok(at > 0 && d.indexOf(d.find((x) => / as the hook$/.test(x))) < at, b.style);
+      const hook = SOUNDS.find((s) => s.id === sound).hooks.find((h) => h.id === b.picks.hook);
+      assert.equal(d[at + 1], hook.kind === 'noise' ? 'two odd noises trade hits across the bar' : 'the two sounds trade hits across the bar', b.style);
+      assert.equal(d[at + 2], 'every sound short and dry with air between');
+      assert.equal(b.picks.kick, 'dry-short');
+      assert.ok(['punch-808', 'two-note-808'].includes(b.picks.bass) && ['military-twitch', 'twitch'].includes(b.picks.snare), b.style);
+      for (const slot of ['nod', 'steady', 'snarePitch', 'perc', 'signature', 'splice']) assert.equal(b.picks[slot], undefined, `${slot}\n${b.style}`);
+      // The pad's own Exclude and sliders stay.
+      for (const term of SOUNDS.find((x) => x.id === sound).exclude) assert.ok(b.exclude.split(', ').includes(term), `${b.exclude} lacks ${term}`);
+      assert.match(b.exclude, /^(vocals, humming|lead vocals, rapping), DJ scratches, drum fills, /);
+      assert.deepEqual(b.sliders, plain.sliders);
+    }
+    // Radio is sweet: the DNA's military snare stays off it.
+    if (sound === 'radio') for (let seed = 0; seed < 100; seed += 1) assert.equal(generate({ sound, seed, dna: true }).picks.snare, 'twitch');
+  }
+  // An anthem is full and huge; the DNA is sparse and dry. Asked for both, the roll is the DNA.
+  const both = generate({ sound: 'boss', seed: 3, dna: true, anthem: true });
+  assert.ok(both.dna && !both.anthem && both.qa.ok);
+});

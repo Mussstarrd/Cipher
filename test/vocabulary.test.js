@@ -8,9 +8,14 @@ const shared = require('../src/data/shared');
 /** Every `{ id, text }` entry in the vocabulary, with where it lives. */
 function* entries() {
   for (const sound of SOUNDS) {
-    for (const slot of ['scenes', 'tempos', 'colours', 'moods', 'hooks', 'edits', 'signatures']) for (const item of sound[slot] || []) yield { where: `${sound.id}.${slot}`, item };
+    for (const slot of ['scenes', 'tempos', 'colours', 'moods', 'hooks', 'edits', 'signatures']) for (const item of sound[slot] || []) {
+      // (A tempo may say nothing but its number: Anomaly's, like the take it is cut from.)
+      if (slot === 'tempos' && item.text === undefined) continue;
+      yield { where: `${sound.id}.${slot}`, item };
+    }
   }
-  for (const slot of ['TREATMENTS', 'VOICES', 'EMOTIONS', 'REGISTERS', 'SNARE_PITCHES', 'KICKS', 'SNARES', 'FEELS', 'NODS', 'ANTHEMS', 'TIMINGS', 'PERCS', 'STEADY', 'HATS', 'BASS', 'MIXES']) for (const item of shared[slot]) yield { where: slot, item };
+  for (const slot of ['TREATMENTS', 'VOICES', 'EMOTIONS', 'REGISTERS', 'SNARE_PITCHES', 'KICKS', 'SNARES', 'FEELS', 'NODS', 'ANTHEMS', 'TIMINGS', 'PERCS', 'STEADY', 'HATS', 'BASS', 'MIXES', 'ANSWERS']) for (const item of shared[slot]) yield { where: slot, item };
+  for (const item of [...Object.values(shared.DNA.trade), shared.DNA.air]) yield { where: 'DNA', item };
   for (const [density, items] of Object.entries(shared.SPACES)) for (const item of items) yield { where: `SPACES.${density}`, item };
 }
 
@@ -33,8 +38,10 @@ test('ids are unique inside each pool, and pools are deep enough to vary', () =>
     assert.ok(items.length >= min, `${where}: only ${items.length} entries`);
   };
   for (const sound of SOUNDS) {
-    check(`${sound.id}.scenes`, sound.scenes, 4);
-    check(`${sound.id}.tempos`, sound.tempos, 2);
+    // (A sound made of the Anomaly DNA is one praised take with its lead sounds changed: one scene, one tempo zone.)
+    const cut = sound.dnaShare >= 1;
+    check(`${sound.id}.scenes`, sound.scenes, cut ? 1 : 4);
+    check(`${sound.id}.tempos`, sound.tempos, cut ? 1 : 2);
     check(`${sound.id}.colours`, sound.colours, ['odd', 'twitch'].includes(sound.id) ? 0 : 2); // the found-sound pads write no key: a key brought keys and bells
     check(`${sound.id}.moods`, sound.moods, 4);
     check(`${sound.id}.hooks`, sound.hooks, 6);
@@ -166,7 +173,8 @@ test('the Twitch pad is water and hollow sounds: no sample, no chop, no record, 
 
 test('a sound adds one or two bare nouns to the Exclude list', () => {
   for (const sound of SOUNDS) {
-    assert.ok(Array.isArray(sound.exclude) && sound.exclude.length >= 1 && sound.exclude.length <= 2, sound.id);
+    // (A sound with one voice term of its own has room for a third.)
+    assert.ok(Array.isArray(sound.exclude) && sound.exclude.length >= 1 && sound.exclude.length <= (sound.excludeVoices ? 3 : 2), sound.id);
     for (const term of sound.exclude) assert.match(term, /^[A-Za-z-]+( [A-Za-z-]+)?$/, `${sound.id}: "${term}"`);
   }
 });
@@ -185,7 +193,7 @@ test('a dark word is rolled only beside a grim mood, and every pad has plenty to
       else assert.equal(GRIM_WORDS.test(item.text), item.needs === 'grim', `${sound.id} ${pool}: "${item.text}" needs a grim mood exactly when it is dark-worded`);
     }
     const free = (pool) => sound[pool].filter((item) => !item.needs);
-    assert.ok(free('scenes').length >= 3, `${sound.id}: scenes without a dark word`);
+    assert.ok(free('scenes').length >= (sound.dnaShare >= 1 ? 1 : 3), `${sound.id}: scenes without a dark word`);
     assert.ok(!sound.colours.length || free('colours').length >= 3, `${sound.id}: keys without a dark word`);
     assert.ok(free('hooks').length >= 8, `${sound.id}: hooks without a dark word`);
     assert.ok(free('hooks').filter((h) => !h.vocal).length >= 5, `${sound.id}: non-vocal hooks without a dark word`);
@@ -245,7 +253,7 @@ test('a splice names a sound from outside hip hop: an instrument and what it doe
 test('Exclude is short: two devices, the voice terms, and room for a sound\'s own', () => {
   assert.deepEqual(shared.EXCLUDE_BASE, ['DJ scratches', 'drum fills']);
   assert.equal(shared.EXCLUDE_MAX, 6);
-  for (const sound of SOUNDS) for (const vocals of Object.values(shared.EXCLUDE_VOCALS)) assert.ok(vocals.length + shared.EXCLUDE_BASE.length + sound.exclude.length <= shared.EXCLUDE_MAX, sound.id);
+  for (const sound of SOUNDS) for (const vocals of sound.excludeVoices ? [sound.excludeVoices] : Object.values(shared.EXCLUDE_VOCALS)) assert.ok(vocals.length + shared.EXCLUDE_BASE.length + sound.exclude.length <= shared.EXCLUDE_MAX, sound.id);
 });
 
 test('a title is two neutral words: nothing dark, nothing from a church', () => {

@@ -1,6 +1,6 @@
 'use strict';
 /**
- * The nine sounds: one pad each. A sound is a production recipe distilled from hit records
+ * The ten sounds: one pad each. A sound is a production recipe distilled from hit records
  * (research/10-hit-anatomy.md, twelve archetypes) and written in the words Suno has seen next to
  * trap and hard hip hop (research/11-suno-lexicon.md). The records and artists are named only in
  * research and docs, never in a prompt.
@@ -104,6 +104,50 @@ const SHARED_SIGNATURES = {
   fullStop: { id: 'full-stop', text: 'one full stop of dead silence inside the hook' },
   hookWith808: { id: 'hook-808-together', text: 'the hook and the 808 hit the same blunt pattern together' },
 };
+
+/**
+ * Found sounds: the hooks of the Odd pad and, without the ones a mouth makes, of the Anomaly pad.
+ * Each is `kind: 'noise'`: named in a few words and mangled by a treatment, never tuned or played.
+ */
+const NOISES = [
+  { id: 'peacock-squawk', kind: 'noise', name: 'the peacock squawk', text: 'a peacock squawk sample' },
+  { id: 'crow-caw', kind: 'noise', name: 'the crow caw', text: 'a crow caw sample' },
+  { id: 'dog-bark', kind: 'noise', name: 'the dog bark', text: 'a big dog bark sample' },
+  { id: 'horse-whinny', kind: 'noise', name: 'the horse whinny', text: 'a horse whinny sample' },
+  { id: 'wolf-howl', kind: 'noise', name: 'the wolf howl', text: 'a wolf howl sample' },
+  { id: 'rooster-crow', kind: 'noise', name: 'the rooster crow', text: 'a rooster crow sample' },
+  { id: 'frog-croak', kind: 'noise', name: 'the frog croak', text: 'a bullfrog croak sample' },
+  { id: 'monkey-screech', kind: 'noise', name: 'the monkey screech', text: 'a monkey screech sample' },
+  { id: 'whale-call', kind: 'noise', name: 'the whale call', text: 'a whale call sample' },
+  { id: 'goat-bleat', kind: 'noise', name: 'the goat bleat', text: 'a goat bleat sample' },
+  { id: 'seagull-cry', kind: 'noise', name: 'the seagull cry', text: 'a seagull cry sample' },
+  { id: 'elephant-call', kind: 'noise', name: 'the elephant call', text: 'an elephant call sample' },
+  { id: 'modem-screech', kind: 'noise', name: 'the modem screech', text: 'a dial-up modem screech sample' },
+  { id: 'car-horn', kind: 'noise', name: 'the car horn', text: 'a car horn sample' },
+  { id: 'sneaker-squeak', kind: 'noise', name: 'the sneaker squeak', text: 'a sneaker squeak on a gym floor' },
+  { id: 'hinge-squeak', kind: 'noise', name: 'the hinge squeak', text: 'a squeaking door hinge sample' },
+  { id: 'camera-shutter', kind: 'noise', name: 'the shutter click', text: 'a camera shutter click sample' },
+  { id: 'spray-can', kind: 'noise', name: 'the spray can', text: 'a spray can rattle sample' },
+  { id: 'typewriter', kind: 'noise', name: 'the typewriter', text: 'a typewriter clatter sample' },
+  { id: 'chainsaw-rev', kind: 'noise', name: 'the chainsaw', text: 'a chainsaw rev sample' },
+  { id: 'pipe-hits', kind: 'noise', name: 'the pipe clang', text: 'a steel pipe clang sample' },
+  { id: 'water-drips', kind: 'noise', name: 'the dripping tap', text: 'a dripping tap sample' },
+  { id: 'glass-smash', kind: 'noise', name: 'the glass smash', text: 'a glass smash sample' },
+  { id: 'basketball', kind: 'noise', name: 'the basketball', text: 'a basketball dribble sample' },
+  { id: 'mouth-clicks', kind: 'noise', name: 'the mouth clicks', text: 'tongue clicks and mouth pops', vocal: true },
+  { id: 'baby-coo', kind: 'noise', name: 'the coo', text: 'a baby coo sample', vocal: true },
+  { id: 'cackle', kind: 'noise', name: 'the cackle', text: 'a cackling laugh sample', vocal: true },
+  { id: 'dry-cough', kind: 'noise', name: 'the cough', text: 'a dry cough sample', vocal: true },
+
+  // Added with the Anomaly pad (2026-12-28), for a bigger bank of leads: things that clatter or
+  // knock in a rhythm of their own, like the typewriter of the take that pad is cut from.
+  { id: 'sewing-machine', kind: 'noise', name: 'the sewing machine', text: 'a sewing machine sample' },
+  { id: 'woodpecker', kind: 'noise', name: 'the woodpecker', text: 'a woodpecker tapping sample' },
+  { id: 'film-projector', kind: 'noise', name: 'the projector', text: 'a film projector clatter sample' },
+  { id: 'stapler', kind: 'noise', name: 'the stapler', text: 'a stapler punch sample' },
+  { id: 'ping-pong', kind: 'noise', name: 'the ping pong', text: 'a ping pong rally sample' },
+  { id: 'telegraph', kind: 'noise', name: 'the telegraph', text: 'a telegraph tapping sample' },
+];
 
 const SOUNDS = [
   {
@@ -395,36 +439,7 @@ const SOUNDS = [
       SHARED_MOODS.hypnoticStrange,
       SHARED_MOODS.unhinged,
     ],
-    hooks: [
-      { id: 'peacock-squawk', kind: 'noise', name: 'the peacock squawk', text: 'a peacock squawk sample' },
-      { id: 'crow-caw', kind: 'noise', name: 'the crow caw', text: 'a crow caw sample' },
-      { id: 'dog-bark', kind: 'noise', name: 'the dog bark', text: 'a big dog bark sample' },
-      { id: 'horse-whinny', kind: 'noise', name: 'the horse whinny', text: 'a horse whinny sample' },
-      { id: 'wolf-howl', kind: 'noise', name: 'the wolf howl', text: 'a wolf howl sample' },
-      { id: 'rooster-crow', kind: 'noise', name: 'the rooster crow', text: 'a rooster crow sample' },
-      { id: 'frog-croak', kind: 'noise', name: 'the frog croak', text: 'a bullfrog croak sample' },
-      { id: 'monkey-screech', kind: 'noise', name: 'the monkey screech', text: 'a monkey screech sample' },
-      { id: 'whale-call', kind: 'noise', name: 'the whale call', text: 'a whale call sample' },
-      { id: 'goat-bleat', kind: 'noise', name: 'the goat bleat', text: 'a goat bleat sample' },
-      { id: 'seagull-cry', kind: 'noise', name: 'the seagull cry', text: 'a seagull cry sample' },
-      { id: 'elephant-call', kind: 'noise', name: 'the elephant call', text: 'an elephant call sample' },
-      { id: 'modem-screech', kind: 'noise', name: 'the modem screech', text: 'a dial-up modem screech sample' },
-      { id: 'car-horn', kind: 'noise', name: 'the car horn', text: 'a car horn sample' },
-      { id: 'sneaker-squeak', kind: 'noise', name: 'the sneaker squeak', text: 'a sneaker squeak on a gym floor' },
-      { id: 'hinge-squeak', kind: 'noise', name: 'the hinge squeak', text: 'a squeaking door hinge sample' },
-      { id: 'camera-shutter', kind: 'noise', name: 'the shutter click', text: 'a camera shutter click sample' },
-      { id: 'spray-can', kind: 'noise', name: 'the spray can', text: 'a spray can rattle sample' },
-      { id: 'typewriter', kind: 'noise', name: 'the typewriter', text: 'a typewriter clatter sample' },
-      { id: 'chainsaw-rev', kind: 'noise', name: 'the chainsaw', text: 'a chainsaw rev sample' },
-      { id: 'pipe-hits', kind: 'noise', name: 'the pipe clang', text: 'a steel pipe clang sample' },
-      { id: 'water-drips', kind: 'noise', name: 'the dripping tap', text: 'a dripping tap sample' },
-      { id: 'glass-smash', kind: 'noise', name: 'the glass smash', text: 'a glass smash sample' },
-      { id: 'basketball', kind: 'noise', name: 'the basketball', text: 'a basketball dribble sample' },
-      { id: 'mouth-clicks', kind: 'noise', name: 'the mouth clicks', text: 'tongue clicks and mouth pops', vocal: true },
-      { id: 'baby-coo', kind: 'noise', name: 'the coo', text: 'a baby coo sample', vocal: true },
-      { id: 'cackle', kind: 'noise', name: 'the cackle', text: 'a cackling laugh sample', vocal: true },
-      { id: 'dry-cough', kind: 'noise', name: 'the cough', text: 'a dry cough sample', vocal: true },
-    ],
+    hooks: NOISES,
     signatures: [
       { id: 'noises-trade', text: 'two odd noises trade hits across the bar' },
       { id: 'all-short', text: 'every sound short and dry with air between' },
@@ -446,6 +461,57 @@ const SOUNDS = [
     bias: { splice: { 'guitar-stabs': 5, 'muted-stabs': 4, 'guitar-chops': 4, 'cabaret-keys': 0, 'luxury-strings': 0.5 } },
     exclude: ['piano', 'bells'],
     sliders: { weirdness: 65, styleInfluence: 75 },
+  },
+  {
+    // The bank (2026-12-28). Eight hand-written prompts for one track failed and the ninth was
+    // praised: "The last one was good I liked it ... we should make like a big Bank so we can
+    // create a bunch of these" (research/12). This pad is that prompt with the two noises changed
+    // on every roll: DNA in src/data/shared.js holds it, says what a DNA roll leaves out, and
+    // leans the drums. Everything here that is not a lead or an answer stays close to that take:
+    // its scene, its tempo zone (no tempo phrase: it had none), a minor key, its mood most often,
+    // one loop with the Instrumental switch on, the regular model, Weirdness 60, and its Exclude.
+    // Change one thing at a time from here, and only on the owner's word.
+    id: 'anomaly',
+    name: 'Anomaly',
+    tagline: 'Anomaly: two noises that do not belong in a beat trade hits over dry twitching drums',
+    weight: 1,
+    scenes: [
+      { id: 'anomaly-syncopated', text: 'syncopated hip hop' },
+    ],
+    tempos: [
+      { id: 'anomaly-straight', bpm: BASE, halfTime: false },
+    ],
+    colours: [
+      { id: 'minor-restless', text: 'restless minor key', weight: 3 },
+      HYPNOTIC_MINOR,
+      { id: 'minor-mysterious', text: 'mysterious minor key' },
+    ],
+    moods: [
+      { ...SHARED_MOODS.cockyGrinning, weight: 3 },
+      SHARED_MOODS.slyPrecise,
+      SHARED_MOODS.restlessSharp,
+      SHARED_MOODS.hypnoticStrange,
+      { id: 'strange-confident', text: 'strange and confident' },
+    ],
+    hooks: NOISES.filter((h) => !h.vocal),
+    // Never rolled while every roll carries the DNA, which has two lines of its own in this place.
+    signatures: [
+      { id: 'hook-as-perc', text: 'the hook noise doubles as percussion' },
+      { id: 'noise-is-lead', text: 'the mangled noise is the only lead sound' },
+      SHARED_SIGNATURES.oneLoop,
+    ],
+    dnaShare: 1,
+    // The praised take said nothing about where its hook sat in pitch.
+    omit: ['register'],
+    sparseBias: 1,
+    bareShare: 0,
+    spliceShare: 0,
+    // One loop unless sections are asked for: the take was made with the Instrumental switch on.
+    // Asked for a splice, it never takes the piano or the strings: keys are what a found-sound pad is not.
+    bias: { form: { sections: 0, switch: 0 }, splice: { 'cabaret-keys': 0, 'luxury-strings': 0 } },
+    exclude: ['piano', 'bells', 'cowbell'],
+    excludeVoices: ['vocals'],
+    sliders: { weirdness: 60, styleInfluence: 75 },
   },
   {
     // The owner (2026-12-14): radio bangers "that can be sweet on ladies, rap with a little singy

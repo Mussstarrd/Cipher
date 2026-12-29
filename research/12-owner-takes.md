@@ -1598,3 +1598,36 @@ Exclude: `vocals, DJ scratches, drum fills, piano, bells, cowbell`.
   noises trade hits across the bar" and "every sound short and dry with air between": that is
   the emptiness that fills, written as call and answer.
 
+### The ninth pass landed, and the owner asked for a bank (2026-12-28)
+
+The owner, verbatim:
+
+> The last one was good I liked it . I should have point now that I think we're consistently
+> enough making this that we should make like a big Bank so we can create a bunch of these . I
+> wonder if we could inject this DNA into like some boom bap Chicago shit, or with the radio
+> hits... We're making very good progress with the uniqueness of the leads and the cadences are
+> beginning to be very very unique cluttered Twitchy seizure drums and snares and it's lovely
+
+One praised take of that prompt (how many Creates were heard is not known). What it had that the
+eight failures did not all have together: a scene of two plain words, the timing straight after
+the BPM, a written minor key, two found sounds as lead and answer with the Odd pad's two lines
+after them, a short 808, a dry kick, the military snare with its ghost tap, one rhythm phrase,
+"lots of empty space", "drums on top", the Instrumental switch on, Weirdness 60, and no head nod
+line, no steady-loop line, no snare tuning, no register, no hats, no percussion line.
+
+What was built for it (the generator, not another hand prompt):
+
+- **Anomaly, the tenth pad**: that prompt with its two noises changed on every roll. 30 leads (the
+  Odd pad's found sounds without the ones a mouth makes, plus six new ones that clatter or tap) and
+  16 answers ("<noise> answering it in the gaps"). Everything else leans hard to the praised
+  take's own choice (each is the most common pick in its slot) with one or two neighbours that have
+  a praised record (the plain twitch snare and the two-note 808 of the rated Radio Banger, the
+  late-lean timing). One loop, Instrumental on, v6.1, Weirdness 60, the take's own Exclude.
+- **The Anomaly DNA as a lever** (`dna: true`, the page's "Anomaly DNA: Every vibe" dial, `--dna`):
+  any pad keeps its own lead, scene, key and mood and takes the answer noise, the two lines after
+  it and that take's drums. This is the owner's "inject this DNA into ... Chicago ... or the radio
+  hits": Vibe Triumph or Radio with the dial on. No pad carries it unasked, so nothing rated so
+  far has changed. Untested by ear: a soul chop with a door buzzer answering it is a guess.
+- Not changed: the hand prompt's one-thing-at-a-time debt. The bank varies the two noises, and
+  now and then one drum phrase; a verdict on an Anomaly beat is the first evidence about which
+  of those matter.

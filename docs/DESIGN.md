@@ -48,6 +48,33 @@ And the rating loop was not running: eleven ratings, none on Odd or Twitch, beca
 
 **What this does not claim.** Nothing was rendered or heard by us. Suno may stage fills whatever the text says; if the one-loop form with the switch on still comes back with them, the remedy is after the fact (Replace Section, crop, Split from Mix on the Pro plan), not another sentence. Guitar stabs may pull a take to rock: the "Went rock" reason blames the splice alone, so four takes will say.
 
+## Anomaly (2026-12-28): one praised prompt as a pad, and its DNA as a lever
+
+**Where it came from.** A hand-written one-off for one of the owner's tracks failed eight times
+(`research/12-owner-takes.md`, `research/15-brainstorm-2026-12-28.md`) and the ninth was praised:
+"The last one was good I liked it ... the uniqueness of the leads and the cadences ... cluttered
+Twitchy seizure drums and snares and it's lovely". The owner asked for "a big Bank so we can
+create a bunch of these" and whether the DNA could go into the soul-chop and radio pads.
+
+**What the pad is.** That prompt, as data, with two things changed on every roll: the found sound
+that leads and the found sound that answers it in the gaps. 30 leads by 16 answers, a handful of
+treatments, twelve tonics. Everything else is that take's own choice on most rolls, with one or two
+neighbours that have a praised record of their own, so a verdict can say which drum phrase
+mattered. The pad breaks four rules the other pads keep, because the take did: it has one scene,
+no tempo phrase, no head nod line and no steady-loop line. Each of those lines was in at least one
+of the eight failures; none is proven harmful. They come back one at a time or not at all.
+
+**Why a lever as well.** The DNA is three things that can travel: a second sound that does not
+belong (the answer and its two lines), the drums (dry kick, short 808, a snare with a second tap,
+the snare dragging late and jumping back), and what is left unsaid. Laid over Triumph or Radio,
+the pad keeps its lead, scene, key and mood. No pad takes it unasked: eleven ratings and the
+owner's saved beats were made without it, and one praised take is not a reason to change nine
+pads (rule 8).
+
+**What is not known.** Whether the praise belongs to the two noises, to the drums, to the short
+plain head of the field, or to the dice: the third and fourth passes were one prompt with
+opposite verdicts. The bank is how that gets found out.
+
 ## Rebel (2026-12-24): the splice as the point
 
 The owner asked for "a syncopated twitchy technical hip Hop undertone masked with the infectious music coming up on my feed", a "seattle Rebel grunge vibe" that blends five artists and bands (named in `research/12-owner-takes.md`), a pop singer on the hook "sometimes", and a new lead sound on every generation that still "instantly click[s] with the masses". This is the founding idea of the splice ("mix DNA's even if just a little bit") turned up until the strand is on every roll.

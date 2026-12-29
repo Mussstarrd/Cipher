@@ -1,5 +1,5 @@
 <title>Suno Forge</title>
-<meta name="claude:search" content="A prompt generator for hip hop instrumentals made in an AI music app. Pick one of nine sounds and a few dials, tap New beat, then copy the Lyrics, Styles, Exclude text and title in the order the music app has its boxes, and set the sliders it shows. Made for half of a folding phone screen beside the music app: three views (this beat, next beat, made), two buttons fixed to the bottom, and a log of every beat copied with verdicts and notes. Also called a beat prompt builder or style prompt roller.">
+<meta name="claude:search" content="A prompt generator for hip hop instrumentals made in an AI music app. Pick one of ten sounds and a few dials, tap New beat, then copy the Lyrics, Styles, Exclude text and title in the order the music app has its boxes, and set the sliders it shows. Made for half of a folding phone screen beside the music app: three views (this beat, next beat, made), two buttons fixed to the bottom, and a log of every beat copied with verdicts and notes. Also called a beat prompt builder or style prompt roller.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -142,6 +142,7 @@
   .dial { margin-top: 14px; }
   .seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-top: 4px; background: var(--panel); }
   .seg.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .seg.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .seg button { min-height: 46px; padding: 4px 2px; border: 0; border-right: 1px solid var(--line); background: transparent; font-size: 0.95rem; font-weight: 700; }
   .seg button:last-child { border-right: 0; }
   .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
@@ -263,6 +264,7 @@
     <div class="dial" style="margin-top:0"><p class="label" id="l-space">Space</p><div class="seg" id="d-space" role="group" aria-labelledby="l-space"></div><p class="dial-note" id="n-space"></p></div>
     <div class="dial"><p class="label" id="l-rhythm">Rhythm</p><div class="seg" id="d-rhythm" role="group" aria-labelledby="l-rhythm"></div><p class="dial-note" id="n-rhythm"></p></div>
     <div class="dial"><p class="label" id="l-changes">Changes</p><div class="seg" id="d-changes" role="group" aria-labelledby="l-changes"></div><p class="dial-note" id="n-changes"></p></div>
+    <div class="dial"><p class="label" id="l-dna">Anomaly DNA: an odd noise answers the hook over dry twitching drums</p><div class="seg two" id="d-dna" role="group" aria-labelledby="l-dna"></div><p class="dial-note" id="n-dna"></p></div>
     <div class="dial"><label class="label" for="hook-words">Stitched hook: your phrase, chopped in one word at a time</label><input type="text" id="hook-words" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="type your hook here"><p class="dial-note" id="n-hook"></p></div>
     <div class="dial"><p class="label" id="l-splice">Splice: a strand from outside hip hop</p><div class="seg three" id="d-splice" role="group" aria-labelledby="l-splice"></div><p class="dial-note" id="n-splice"></p></div>
     <div class="dial"><p class="label" id="l-anthem">Anthem: full and huge from the first bar</p><div class="seg three" id="d-anthem" role="group" aria-labelledby="l-anthem"></div><p class="dial-note" id="n-anthem"></p></div>
@@ -352,6 +354,7 @@ const { SUNO } = require('src/data/suno.js');
 /**
  * @param {import('./domain/roll').RollOptions & {ratings?: object[], model?: 'default'|'wild'}} [options]
  *   ratings: the owner's past verdicts; the roll leans toward what they called a banger.
+ *   dna: true lays the Anomaly DNA over any sound
  *   model: set the block to Suno's regular or wild model whatever the sound's own is
  */
 function generate(options = {}) {
@@ -362,7 +365,7 @@ function generate(options = {}) {
   const modelKey = SUNO.models[options.model] ? options.model : ownModel;
   const block = {
     // One id per thing that can be heard: the same seed in another form or on another model is another take.
-    id: [recipe.sound.id, recipe.seed.toString(36), recipe.form, ...(recipe.stitched ? ['stitched'] : []), ...(modelKey === ownModel ? [] : [modelKey])].join('-'),
+    id: [recipe.sound.id, recipe.seed.toString(36), recipe.form, ...(recipe.stitched ? ['stitched'] : []), ...(recipe.dna && !recipe.sound.dnaShare ? ['dna'] : []), ...(modelKey === ownModel ? [] : [modelKey])].join('-'),
     seed: recipe.seed,
     sound: { id: recipe.sound.id, name: recipe.sound.name },
     bpm: recipe.bpm,
@@ -372,6 +375,9 @@ function generate(options = {}) {
     rhythm: recipe.rhythm,
     form: recipe.form,
     anthem: recipe.anthem,
+    // The Anomaly DNA: an odd noise answering the hook over that take's drums (DNA in src/data/shared.js).
+    dna: recipe.dna,
+    answer: recipe.parts.answer ? { id: recipe.parts.answer.id, text: recipe.parts.answer.text } : null,
     drums: recipe.drums,
     splice: recipe.parts.splice ? { id: recipe.parts.splice.id, text: recipe.parts.splice.text, vocal: !!recipe.parts.splice.vocal } : null,
     // The owner's hook phrase as words, when the roll stitches one in; otherwise null.
@@ -406,6 +412,8 @@ const DEFAULT_SPARSE_SHARE = 0.4;
 const DEFAULT_BARE_SHARE = 0.1;
 /** The form has a random stream of its own, so one seed gives the same Styles in every form. */
 const FORM_STREAM = 0x5f3759df;
+/** So has the Anomaly DNA (DNA in src/data/shared.js): asking for it leaves the other draws where they were. */
+const DNA_STREAM = 0x9e3779b9;
 
 /** A hook that is a sample of a record: it has a source, so it can have a voice and a feeling of its own. */
 const isSample = (hook) => hook.kind === 'sample' || hook.kind === 'sped' || !!hook.voice;
@@ -422,6 +430,8 @@ const isSample = (hook) => hook.kind === 'sample' || hook.kind === 'sped' || !!h
  *   tags, or sections with a beat switch; rolled when omitted
  * @property {boolean} [splice] true: every roll carries a strand from outside hip hop; false: none does;
  *   omitted: a sound's own share
+ * @property {boolean} [dna] true: every roll carries the Anomaly DNA (an odd noise answering the hook in the
+ *   gaps over that take's dry twitching drums); omitted or false: only a sound made of it does (Anomaly)
  * @property {boolean} [anthem] true: every roll is an anthem; false: none is; omitted: a sound's own share
  * @property {'plain'|'busy'} [drums] the older name for rhythm: plain is straight, busy is one of the other two
  * @property {string} [hookWords] the owner's hook phrase: the roll gets sections, and the phrase is stitched
@@ -431,7 +441,7 @@ const isSample = (hook) => hook.kind === 'sample' || hook.kind === 'sped' || !!h
 
 /**
  * @param {RollOptions} [options]
- * @returns {{seed: number, sound: object, bpm: number, halfTime: boolean, tonic: string, density: 'full'|'sparse'|'bare', anthem: boolean,
+ * @returns {{seed: number, sound: object, bpm: number, halfTime: boolean, tonic: string, density: 'full'|'sparse'|'bare', anthem: boolean, dna: boolean,
  *   drums: 'plain'|'busy', rhythm: 'straight'|'twitchy'|'waltz', form: 'loop'|'sections'|'switch',
  *   parts: Record<string, {id: string, text: string}>, picks: Record<string, string>}}
  */
@@ -450,12 +460,21 @@ function roll(options = {}) {
   const sound = pickSound(options.sound, choose, options.anthem === true);
   // A sound can lean a shared pool toward some of its entries, or switch one off with a zero
   // (`bias` in src/data/sounds.js).
-  const lean = (slot) => (sound.bias && sound.bias[slot]) || {};
+  // The Anomaly DNA: asked for, or the sound is made of it. Its bias is laid over the sound's own,
+  // and the slots the praised take did not have are drawn (so the other draws stay put) and dropped.
+  const chooseDna = chooseFrom(createRng((seed ^ DNA_STREAM) >>> 0));
+  const dna = options.dna === true || (sound.dnaShare || 0) >= 1;
+  const lean = (slot) => {
+    const own = (sound.bias && sound.bias[slot]) || {};
+    return dna && shared.DNA.bias[slot] ? { ...own, ...shared.DNA.bias[slot] } : own;
+  };
+  const kept = (slot) => !(dna && shared.DNA.omit.includes(slot)) && !(sound.omit || []).includes(slot);
   const on = (slot) => (item) => (lean(slot)[item.id] ?? 1) > 0;
   // An anthem is asked for, or comes up now and then by itself in the sounds that can carry one
   // (never against an explicit request for a sparse or bare roll). It is always a full roll.
-  const anthem = options.anthem === true
+  const anthemCame = options.anthem === true
     || (options.anthem !== false && !['sparse', 'bare'].includes(options.density) && rng.chance(sound.anthemShare || 0));
+  const anthem = anthemCame && !dna;
 
   // How the drums move (RHYTHMS in src/data/shared.js). Each lever is drawn whether or not it was
   // asked for, so asking for one changes as little else of the roll as it can.
@@ -471,7 +490,7 @@ function roll(options = {}) {
   // The mood comes first: a grim one lets the dark-worded scenes, keys, hooks and sample feelings
   // in, and any other mood keeps them out.
   const mood = choose('mood', sound.moods);
-  const rollTags = [...(sound.tags || []), ...(mood.tags || []), ...(anthem ? ['anthem'] : []), ...(drums === 'plain' ? ['plain'] : [])];
+  const rollTags = [...(sound.tags || []), ...(mood.tags || []), ...(anthem ? ['anthem'] : []), ...(drums === 'plain' ? ['plain'] : []), ...(dna ? ['dna'] : [])];
   const fitting = (tags) => (pool) => pool.filter((item) => !(item.avoidWith || []).some((tag) => tags.includes(tag)) && (!item.needs || tags.includes(item.needs)));
   const allowed = fitting(rollTags)(sound.hooks).filter((h) => vocalChops || !h.vocal);
   const bigHooks = allowed.filter((h) => h.big);
@@ -484,6 +503,7 @@ function roll(options = {}) {
   let density = choose('density', [
     { id: 'bare', weight: bareShare }, { id: 'sparse', weight: sparseShare * (1 - bareShare) }, { id: 'full', weight: (1 - sparseShare) * (1 - bareShare) },
   ]).id;
+  if (dna) density = 'sparse';
   if (options.density) density = options.density;
   if (anthem) density = 'full';
   const bare = density === 'bare';
@@ -503,21 +523,25 @@ function roll(options = {}) {
   // Then the hook: everything else is chosen to leave it alone.
   const hook = choose('hook', hooks);
   // Where the hook sits in pitch, unless its text already says or it is a voice that gets described.
-  const register = !hook.voice && !shared.STATES_REGISTER.test(hook.text) ? choose('register', shared.REGISTERS, lean('register')) : null;
+  const registerDrawn = !hook.voice && !shared.STATES_REGISTER.test(hook.text) ? choose('register', shared.REGISTERS, lean('register')) : null;
+  const register = kept('register') ? registerDrawn : null;
   // The head nod: what stays fixed in the drums. Its tags keep away anything that would move it.
-  const nod = choose('nod', shared.NODS, lean('nod'));
-  const besideHook = fitting([...rollTags, ...(hook.tags || []), ...((register && register.tags) || []), ...(nod.tags || [])]);
+  const nodDrawn = choose('nod', shared.NODS, lean('nod'));
+  const nod = kept('nod') ? nodDrawn : null;
+  // The DNA's second sound, answering the hook in the gaps; a bare roll is one sound and has none.
+  const answer = dna && !bare ? chooseDna('answer', shared.ANSWERS.filter((a) => a.not !== hook.id)) : null;
+  const besideHook = fitting([...rollTags, ...(hook.tags || []), ...((register && register.tags) || []), ...((nod && nod.tags) || []), ...(answer ? ['answer'] : [])]);
   const tempo = choose('tempo', besideHook(sound.tempos));
   const parts = {
     scene: choose('scene', besideHook(sound.scenes)),
     tempo,
-    nod,
+    ...(nod ? { nod } : {}),
     mood,
     hook,
     bass: choose('bass', besideHook(shared.BASS), lean('bass')),
     kick: choose('kick', besideHook(shared.KICKS), lean('kick')),
     snare: choose('snare', besideHook(shared.SNARES), lean('snare')),
-    space: choose('space', shared.SPACES[density]),
+    space: choose('space', shared.SPACES[density], lean('space')),
     mix: choose('mix', besideHook(shared.MIXES), lean('mix')),
   };
   if (form !== 'loop') parts.structure = chooseForm('structure', structuresFor(form));
@@ -534,29 +558,30 @@ function roll(options = {}) {
   if (register) parts.register = register;
   if (!hook.treated && !sound.edits) parts.treatment = choose('treatment', besideHook(shared.TREATMENTS).filter((t) => t.fits.includes(hook.kind)), lean('treatment'));
   if (sound.edits) parts.edit = choose('edit', besideHook(sound.edits));
+  if (answer) Object.assign(parts, { answer, trade: shared.DNA.trade[hook.kind === 'noise' ? 'noise' : 'other'], air: shared.DNA.air });
   // A splice: one strand from outside hip hop. Asked for, or on a share of rolls; a bare roll
   // takes one only when asked.
   const splices = besideHook(shared.SPLICES).filter((x) => (vocalChops || !x.vocal) && on('splice')(x));
   // (A beat switch is an event of its own: such a roll takes a splice only when asked, too.)
   const spliceCame = rng.chance(bare || form === 'switch' ? 0 : (sound.spliceShare === undefined ? shared.SPLICE_SHARE : sound.spliceShare));
   const splice = splices.length ? choose('splice', splices, lean('splice')) : null;
-  if (splice && (options.splice === true || (options.splice !== false && spliceCame))) parts.splice = splice;
+  if (splice && (options.splice === true || (options.splice !== false && spliceCame && kept('splice')))) parts.splice = splice;
   // Most rolls say where the snare is tuned, so it is not the same note every time. A sample gets
   // a feeling of its own, and a sampled voice a person or a group behind it. A bare roll says
   // neither, and a crowded sound (Twitch) lets both wait their turn among the extras below.
   const crowded = !!sound.crowded;
-  const snarePitch = () => !bare && rng.chance(shared.SNARE_PITCH_SHARE) && choose('snarePitch', shared.SNARE_PITCHES);
+  const snarePitch = () => { const pitch = !bare && rng.chance(shared.SNARE_PITCH_SHARE) && choose('snarePitch', shared.SNARE_PITCHES); return kept('snarePitch') && pitch; };
   const emotion = () => !bare && isSample(hook) && choose('emotion', besideHook(shared.EMOTIONS));
   if (!crowded) { const pitch = snarePitch(); if (pitch) parts.snarePitch = pitch; }
   if (hook.voice && !bare) parts.voice = choose('voice', shared.VOICES.filter((v) => v.fits.includes(hook.voice)));
   if (!crowded) { const feeling = emotion(); if (feeling) parts.emotion = feeling; }
   // A beat switch describes its own drums; every other roll but a bare one says its drums are one loop.
-  if (form !== 'switch' && !bare) parts.steady = choose('steady', shared.STEADY, lean('steady'));
+  if (form !== 'switch' && !bare) { const steady = choose('steady', shared.STEADY, lean('steady')); if (kept('steady')) parts.steady = steady; }
   // Only a full roll carries hats.
   if (density === 'full') parts.hats = choose('hats', besideHook(shared.HATS), lean('hats'));
 
   const recipe = {
-    seed, sound, bpm: rng.int(tempo.bpm[0], tempo.bpm[1]), halfTime: tempo.halfTime, tonic: rng.pick(shared.TONICS), density, anthem, drums, rhythm, form, parts,
+    seed, sound, bpm: rng.int(tempo.bpm[0], tempo.bpm[1]), halfTime: tempo.halfTime, tonic: rng.pick(shared.TONICS), density, anthem, dna, drums, rhythm, form, parts,
     titleSeed: rng.int(0, 1e9),
   };
   if (stitched) recipe.stitched = stitched;
@@ -564,9 +589,9 @@ function roll(options = {}) {
   // roll that is not straight may carry one odd percussion sound with a cadence of its own. A
   // splice is the second voice of its roll and takes the place of both, and a bare roll has none.
   const ownPercShare = sound.percShare === undefined ? (rhythm === 'straight' ? 0 : shared.PERC_SHARE) : sound.percShare;
-  const percShare = bare || parts.splice ? 0 : ownPercShare;
+  const percShare = bare || parts.splice || !kept('perc') ? 0 : ownPercShare;
   const extras = [
-    ['signature', () => density === 'full' && !parts.splice && choose('signature', sound.signatures)],
+    ['signature', () => density === 'full' && !parts.splice && kept('signature') && choose('signature', sound.signatures)],
     ['perc', () => rng.chance(percShare) && choose('perc', shared.PERCS, leanFor('perc'))],
   ];
   // The second noise of a sound built on one is a fixed part; a waltz adds its percussion first.
@@ -685,7 +710,7 @@ module.exports = { createRng, toSeed, randomSeed };
 'src/data/sounds.js': function (module, exports, require) {
 'use strict';
 /**
- * The nine sounds: one pad each. A sound is a production recipe distilled from hit records
+ * The ten sounds: one pad each. A sound is a production recipe distilled from hit records
  * (research/10-hit-anatomy.md, twelve archetypes) and written in the words Suno has seen next to
  * trap and hard hip hop (research/11-suno-lexicon.md). The records and artists are named only in
  * research and docs, never in a prompt.
@@ -789,6 +814,50 @@ const SHARED_SIGNATURES = {
   fullStop: { id: 'full-stop', text: 'one full stop of dead silence inside the hook' },
   hookWith808: { id: 'hook-808-together', text: 'the hook and the 808 hit the same blunt pattern together' },
 };
+
+/**
+ * Found sounds: the hooks of the Odd pad and, without the ones a mouth makes, of the Anomaly pad.
+ * Each is `kind: 'noise'`: named in a few words and mangled by a treatment, never tuned or played.
+ */
+const NOISES = [
+  { id: 'peacock-squawk', kind: 'noise', name: 'the peacock squawk', text: 'a peacock squawk sample' },
+  { id: 'crow-caw', kind: 'noise', name: 'the crow caw', text: 'a crow caw sample' },
+  { id: 'dog-bark', kind: 'noise', name: 'the dog bark', text: 'a big dog bark sample' },
+  { id: 'horse-whinny', kind: 'noise', name: 'the horse whinny', text: 'a horse whinny sample' },
+  { id: 'wolf-howl', kind: 'noise', name: 'the wolf howl', text: 'a wolf howl sample' },
+  { id: 'rooster-crow', kind: 'noise', name: 'the rooster crow', text: 'a rooster crow sample' },
+  { id: 'frog-croak', kind: 'noise', name: 'the frog croak', text: 'a bullfrog croak sample' },
+  { id: 'monkey-screech', kind: 'noise', name: 'the monkey screech', text: 'a monkey screech sample' },
+  { id: 'whale-call', kind: 'noise', name: 'the whale call', text: 'a whale call sample' },
+  { id: 'goat-bleat', kind: 'noise', name: 'the goat bleat', text: 'a goat bleat sample' },
+  { id: 'seagull-cry', kind: 'noise', name: 'the seagull cry', text: 'a seagull cry sample' },
+  { id: 'elephant-call', kind: 'noise', name: 'the elephant call', text: 'an elephant call sample' },
+  { id: 'modem-screech', kind: 'noise', name: 'the modem screech', text: 'a dial-up modem screech sample' },
+  { id: 'car-horn', kind: 'noise', name: 'the car horn', text: 'a car horn sample' },
+  { id: 'sneaker-squeak', kind: 'noise', name: 'the sneaker squeak', text: 'a sneaker squeak on a gym floor' },
+  { id: 'hinge-squeak', kind: 'noise', name: 'the hinge squeak', text: 'a squeaking door hinge sample' },
+  { id: 'camera-shutter', kind: 'noise', name: 'the shutter click', text: 'a camera shutter click sample' },
+  { id: 'spray-can', kind: 'noise', name: 'the spray can', text: 'a spray can rattle sample' },
+  { id: 'typewriter', kind: 'noise', name: 'the typewriter', text: 'a typewriter clatter sample' },
+  { id: 'chainsaw-rev', kind: 'noise', name: 'the chainsaw', text: 'a chainsaw rev sample' },
+  { id: 'pipe-hits', kind: 'noise', name: 'the pipe clang', text: 'a steel pipe clang sample' },
+  { id: 'water-drips', kind: 'noise', name: 'the dripping tap', text: 'a dripping tap sample' },
+  { id: 'glass-smash', kind: 'noise', name: 'the glass smash', text: 'a glass smash sample' },
+  { id: 'basketball', kind: 'noise', name: 'the basketball', text: 'a basketball dribble sample' },
+  { id: 'mouth-clicks', kind: 'noise', name: 'the mouth clicks', text: 'tongue clicks and mouth pops', vocal: true },
+  { id: 'baby-coo', kind: 'noise', name: 'the coo', text: 'a baby coo sample', vocal: true },
+  { id: 'cackle', kind: 'noise', name: 'the cackle', text: 'a cackling laugh sample', vocal: true },
+  { id: 'dry-cough', kind: 'noise', name: 'the cough', text: 'a dry cough sample', vocal: true },
+
+  // Added with the Anomaly pad (2026-12-28), for a bigger bank of leads: things that clatter or
+  // knock in a rhythm of their own, like the typewriter of the take that pad is cut from.
+  { id: 'sewing-machine', kind: 'noise', name: 'the sewing machine', text: 'a sewing machine sample' },
+  { id: 'woodpecker', kind: 'noise', name: 'the woodpecker', text: 'a woodpecker tapping sample' },
+  { id: 'film-projector', kind: 'noise', name: 'the projector', text: 'a film projector clatter sample' },
+  { id: 'stapler', kind: 'noise', name: 'the stapler', text: 'a stapler punch sample' },
+  { id: 'ping-pong', kind: 'noise', name: 'the ping pong', text: 'a ping pong rally sample' },
+  { id: 'telegraph', kind: 'noise', name: 'the telegraph', text: 'a telegraph tapping sample' },
+];
 
 const SOUNDS = [
   {
@@ -1080,36 +1149,7 @@ const SOUNDS = [
       SHARED_MOODS.hypnoticStrange,
       SHARED_MOODS.unhinged,
     ],
-    hooks: [
-      { id: 'peacock-squawk', kind: 'noise', name: 'the peacock squawk', text: 'a peacock squawk sample' },
-      { id: 'crow-caw', kind: 'noise', name: 'the crow caw', text: 'a crow caw sample' },
-      { id: 'dog-bark', kind: 'noise', name: 'the dog bark', text: 'a big dog bark sample' },
-      { id: 'horse-whinny', kind: 'noise', name: 'the horse whinny', text: 'a horse whinny sample' },
-      { id: 'wolf-howl', kind: 'noise', name: 'the wolf howl', text: 'a wolf howl sample' },
-      { id: 'rooster-crow', kind: 'noise', name: 'the rooster crow', text: 'a rooster crow sample' },
-      { id: 'frog-croak', kind: 'noise', name: 'the frog croak', text: 'a bullfrog croak sample' },
-      { id: 'monkey-screech', kind: 'noise', name: 'the monkey screech', text: 'a monkey screech sample' },
-      { id: 'whale-call', kind: 'noise', name: 'the whale call', text: 'a whale call sample' },
-      { id: 'goat-bleat', kind: 'noise', name: 'the goat bleat', text: 'a goat bleat sample' },
-      { id: 'seagull-cry', kind: 'noise', name: 'the seagull cry', text: 'a seagull cry sample' },
-      { id: 'elephant-call', kind: 'noise', name: 'the elephant call', text: 'an elephant call sample' },
-      { id: 'modem-screech', kind: 'noise', name: 'the modem screech', text: 'a dial-up modem screech sample' },
-      { id: 'car-horn', kind: 'noise', name: 'the car horn', text: 'a car horn sample' },
-      { id: 'sneaker-squeak', kind: 'noise', name: 'the sneaker squeak', text: 'a sneaker squeak on a gym floor' },
-      { id: 'hinge-squeak', kind: 'noise', name: 'the hinge squeak', text: 'a squeaking door hinge sample' },
-      { id: 'camera-shutter', kind: 'noise', name: 'the shutter click', text: 'a camera shutter click sample' },
-      { id: 'spray-can', kind: 'noise', name: 'the spray can', text: 'a spray can rattle sample' },
-      { id: 'typewriter', kind: 'noise', name: 'the typewriter', text: 'a typewriter clatter sample' },
-      { id: 'chainsaw-rev', kind: 'noise', name: 'the chainsaw', text: 'a chainsaw rev sample' },
-      { id: 'pipe-hits', kind: 'noise', name: 'the pipe clang', text: 'a steel pipe clang sample' },
-      { id: 'water-drips', kind: 'noise', name: 'the dripping tap', text: 'a dripping tap sample' },
-      { id: 'glass-smash', kind: 'noise', name: 'the glass smash', text: 'a glass smash sample' },
-      { id: 'basketball', kind: 'noise', name: 'the basketball', text: 'a basketball dribble sample' },
-      { id: 'mouth-clicks', kind: 'noise', name: 'the mouth clicks', text: 'tongue clicks and mouth pops', vocal: true },
-      { id: 'baby-coo', kind: 'noise', name: 'the coo', text: 'a baby coo sample', vocal: true },
-      { id: 'cackle', kind: 'noise', name: 'the cackle', text: 'a cackling laugh sample', vocal: true },
-      { id: 'dry-cough', kind: 'noise', name: 'the cough', text: 'a dry cough sample', vocal: true },
-    ],
+    hooks: NOISES,
     signatures: [
       { id: 'noises-trade', text: 'two odd noises trade hits across the bar' },
       { id: 'all-short', text: 'every sound short and dry with air between' },
@@ -1131,6 +1171,57 @@ const SOUNDS = [
     bias: { splice: { 'guitar-stabs': 5, 'muted-stabs': 4, 'guitar-chops': 4, 'cabaret-keys': 0, 'luxury-strings': 0.5 } },
     exclude: ['piano', 'bells'],
     sliders: { weirdness: 65, styleInfluence: 75 },
+  },
+  {
+    // The bank (2026-12-28). Eight hand-written prompts for one track failed and the ninth was
+    // praised: "The last one was good I liked it ... we should make like a big Bank so we can
+    // create a bunch of these" (research/12). This pad is that prompt with the two noises changed
+    // on every roll: DNA in src/data/shared.js holds it, says what a DNA roll leaves out, and
+    // leans the drums. Everything here that is not a lead or an answer stays close to that take:
+    // its scene, its tempo zone (no tempo phrase: it had none), a minor key, its mood most often,
+    // one loop with the Instrumental switch on, the regular model, Weirdness 60, and its Exclude.
+    // Change one thing at a time from here, and only on the owner's word.
+    id: 'anomaly',
+    name: 'Anomaly',
+    tagline: 'Anomaly: two noises that do not belong in a beat trade hits over dry twitching drums',
+    weight: 1,
+    scenes: [
+      { id: 'anomaly-syncopated', text: 'syncopated hip hop' },
+    ],
+    tempos: [
+      { id: 'anomaly-straight', bpm: BASE, halfTime: false },
+    ],
+    colours: [
+      { id: 'minor-restless', text: 'restless minor key', weight: 3 },
+      HYPNOTIC_MINOR,
+      { id: 'minor-mysterious', text: 'mysterious minor key' },
+    ],
+    moods: [
+      { ...SHARED_MOODS.cockyGrinning, weight: 3 },
+      SHARED_MOODS.slyPrecise,
+      SHARED_MOODS.restlessSharp,
+      SHARED_MOODS.hypnoticStrange,
+      { id: 'strange-confident', text: 'strange and confident' },
+    ],
+    hooks: NOISES.filter((h) => !h.vocal),
+    // Never rolled while every roll carries the DNA, which has two lines of its own in this place.
+    signatures: [
+      { id: 'hook-as-perc', text: 'the hook noise doubles as percussion' },
+      { id: 'noise-is-lead', text: 'the mangled noise is the only lead sound' },
+      SHARED_SIGNATURES.oneLoop,
+    ],
+    dnaShare: 1,
+    // The praised take said nothing about where its hook sat in pitch.
+    omit: ['register'],
+    sparseBias: 1,
+    bareShare: 0,
+    spliceShare: 0,
+    // One loop unless sections are asked for: the take was made with the Instrumental switch on.
+    // Asked for a splice, it never takes the piano or the strings: keys are what a found-sound pad is not.
+    bias: { form: { sections: 0, switch: 0 }, splice: { 'cabaret-keys': 0, 'luxury-strings': 0 } },
+    exclude: ['piano', 'bells', 'cowbell'],
+    excludeVoices: ['vocals'],
+    sliders: { weirdness: 60, styleInfluence: 75 },
   },
   {
     // The owner (2026-12-14): radio bangers "that can be sweet on ladies, rap with a little singy
@@ -1554,13 +1645,13 @@ const TREATMENTS = [
   // One blunt figure hammered over and over: the owner's two reference records of 2026-12-19
   // (research/12). "Hits", never "notes": that word brought keys and bells to the Odd pad.
   { id: 'blunt-figure', text: 'hammered out as one blunt four-hit figure over and over', fits: ['noise'] },
-  { id: 'echo', text: 'slapped with a short echo that answers every hit', fits: ['noise'] },
+  { id: 'echo', text: 'slapped with a short echo that answers every hit', fits: ['noise'], avoidWith: ['answer'] },
   // The owner (2026-12-19): "a possessed soul having an exorcism performed on it ... snap
   // glitching as the soul and the demon having internal fight". Said as what happens to the sound.
   // "Possessed", "demonic" and "haunting" are voice and film-score words in every published use
   // (research/14 section 3), so the fight is written as two versions of one sound.
   { id: 'two-versions', text: 'flipping between two warped versions of itself mid-hit', fits: ['noise'] },
-  { id: 'detuned-answer', text: 'a dissonant detuned copy of it answering every hit', fits: ['noise'] },
+  { id: 'detuned-answer', text: 'a dissonant detuned copy of it answering every hit', fits: ['noise'], avoidWith: ['answer'] },
 ];
 
 /**
@@ -1867,6 +1958,8 @@ const MIXES = [
   { id: 'clean-low', text: 'huge clean low end' },
   { id: 'low-crisp', text: 'heavy low end and a crisp top' },
   { id: 'dry-drums-far-hook', text: 'bone-dry drums and a distant hook', avoidWith: ['anthem'] },
+  // The mix line of the take the Anomaly DNA is cut from (below); said on such rolls only.
+  { id: 'on-top', text: 'drums on top', needs: 'dna' },
 ];
 
 /**
@@ -2023,6 +2116,72 @@ const SPLICES = [
 ];
 
 /**
+ * The Anomaly DNA (2026-12-28). One hand-written prompt the owner praised ("The last one was good
+ * I liked it ... the uniqueness of the leads and the cadences ... cluttered Twitchy seizure drums
+ * and snares and it's lovely", research/12), after eight that failed. The owner then asked for "a
+ * big Bank so we can create a bunch of these" and whether "we could inject this DNA into like some
+ * boom bap Chicago shit, or with the radio hits". That prompt, as data:
+ *
+ *   syncopated hip hop, 92 BPM, the snare drags late then jumps back on the beat, restless D minor
+ *   key, cocky and grinning, instrumental, a typewriter clatter sample as the hook, flipping
+ *   between two warped versions of itself mid-hit, a phone dial tone answering it in the gaps, two
+ *   odd noises trade hits across the bar, every sound short and dry with air between, short punchy
+ *   808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost
+ *   tap beside each hit, syncopated kick pattern, lots of empty space, drums on top
+ *
+ * A roll that carries the DNA (`recipe.dna`: every roll of the Anomaly pad, and any roll that asks
+ * with `dna: true`) is that prompt with other sounds in it:
+ *   - an `answer`: a second sound that does not belong in a beat, replying to the hook in the gaps
+ *     (ANSWERS; `not` keeps a noise from answering itself), then the two fixed lines that followed
+ *     it (`trade`, `air`). A bare roll is drums, bass and one sound, so it has no answer.
+ *   - the drums of that take: `bias` leans the shared pools hard toward what it said and switches
+ *     off what it did not (a long or gliding bass, a hard kick, the phrases with a record of
+ *     bringing fills). On another pad the DNA's bias is laid over the pad's own.
+ *   - nothing that take did not say (`omit`): no head nod line, no steady-loop line, no snare
+ *     tuning, no odd percussion, no signature, and a splice only when asked. Each of those was in
+ *     one of the eight failures and none was in the take that worked; put one back one at a time.
+ * It is sparse unless a space is asked for, and it is never an anthem.
+ */
+const off = (pool) => Object.fromEntries(pool.map((item) => [item.id, 0]));
+const ANSWERS = [
+  { id: 'ans-dial-tone', text: 'a phone dial tone answering it in the gaps', weight: 2 },
+  { id: 'ans-busy-signal', text: 'a phone busy signal answering it in the gaps' },
+  { id: 'ans-door-buzzer', text: 'a door buzzer answering it in the gaps' },
+  { id: 'ans-truck-beep', text: 'a reversing truck beep answering it in the gaps' },
+  { id: 'ans-morse', text: 'morse code beeps answering it in the gaps' },
+  { id: 'ans-sonar', text: 'a sonar ping answering it in the gaps' },
+  { id: 'ans-game-buzzer', text: 'a game show buzzer answering it in the gaps' },
+  { id: 'ans-microwave', text: 'a microwave beep answering it in the gaps' },
+  { id: 'ans-smoke-alarm', text: 'a smoke alarm chirp answering it in the gaps' },
+  { id: 'ans-foghorn', text: 'a foghorn answering it in the gaps', not: 'foghorn' },
+  { id: 'ans-car-horn', text: 'a car horn answering it in the gaps', not: 'car-horn' },
+  { id: 'ans-modem', text: 'a dial-up modem screech answering it in the gaps', not: 'modem-screech' },
+  { id: 'ans-shutter', text: 'a camera shutter click answering it in the gaps', not: 'camera-shutter' },
+  { id: 'ans-typewriter', text: 'a typewriter clatter answering it in the gaps', not: 'typewriter' },
+  { id: 'ans-crow', text: 'a crow caw answering it in the gaps', not: 'crow-caw' },
+  { id: 'ans-dog', text: 'a big dog bark answering it in the gaps', not: 'dog-bark' },
+];
+const DNA = {
+  trade: {
+    noise: { id: 'noises-trade', text: 'two odd noises trade hits across the bar' },
+    other: { id: 'two-trade', text: 'the two sounds trade hits across the bar' },
+  },
+  air: { id: 'all-short', text: 'every sound short and dry with air between' },
+  omit: ['nod', 'steady', 'snarePitch', 'perc', 'signature', 'splice'],
+  bias: {
+    rhythm: { straight: 0, waltz: 0.4 },
+    timing: { 'drag-snap': 6, 'lean-catch': 2, 'off-grid': 0.5, 'kick-early': 0, 'twitch-kick': 0 },
+    feel: { 'syncopated-kick': 6, 'kick-pairs': 0, 'stutter-step': 0, 'kick-skips': 0, 'late-808': 0 },
+    kick: { ...off(KICKS), 'dry-short': 1 },
+    bass: { ...off(BASS), 'punch-808': 6, 'two-note-808': 1 },
+    snare: { ...off(SNARES), 'military-twitch': 6, twitch: 3 },
+    mix: { ...off(MIXES), 'on-top': 6, 'dry-punch': 1, 'drums-top': 1 },
+    space: { empty: 4, pockets: 0, 'three-elements': 0 },
+    treatment: { 'two-versions': 4, crushed: 0.5, gated: 0.5, vocoded: 0, 'vocoder-synth': 0, 'stutter-pattern': 0, 'five-pitches': 0 },
+  },
+};
+
+/**
  * The stitched hook (2026-12-25). The owner asked for "a hook already injected that is like a
  * phrase that's made up of chopped up vocal samples making each word, like somebody on an MPC just
  * stitching a hip hop sentence together like a ... Ransom note made out of magazine letters". Tried
@@ -2066,7 +2225,7 @@ const EXCLUDE_MAX = 6;
 const TITLE_A = ['Gold', 'Quiet', 'Stone', 'Ninth', 'Long', 'Bare', 'Slow', 'High', 'Low', 'Late', 'Last', 'Loud', 'Wide', 'Clean', 'Tall', 'Plain', 'Half', 'Odd', 'Open', 'Still'];
 const TITLE_B = ['Crown', 'Ledger', 'Receipt', 'Interstate', 'Concrete', 'Trophy', 'Oath', 'Marble', 'Rival', 'Vault', 'Throne', 'Proof', 'Signal', 'Corner', 'Harbor', 'Window', 'Ladder', 'Mirror', 'Engine', 'Meridian'];
 
-module.exports = { STITCH, TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, DRUMS, DENSITIES, FEELS, NODS, ANTHEMS, TIMINGS, RHYTHMS, WALTZ_BIAS, FORMS, SPLICES, SPLICE_SHARE, SPLICE_FAMILIES, EXCLUDE_MAX, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
+module.exports = { ANSWERS, DNA, STITCH, TREATMENTS, VOICES, EMOTIONS, TONICS, REGISTERS, STATES_REGISTER, SNARE_PITCHES, SNARE_PITCH_SHARE, KICKS, SNARES, DRUMS, DENSITIES, FEELS, NODS, ANTHEMS, TIMINGS, RHYTHMS, WALTZ_BIAS, FORMS, SPLICES, SPLICE_SHARE, SPLICE_FAMILIES, EXCLUDE_MAX, PERCS, PERC_SHARE, STEADY, HATS, BASS, SPACES, MIXES, STRUCTURES, EXCLUDE_BASE, EXCLUDE_VOCALS, TITLE_A, TITLE_B };
 
 },
 'src/data/suno.js': function (module, exports, require) {
@@ -2134,7 +2293,7 @@ module.exports = { SUNO };
  *   scene, tempo and feel, the head nod, the off-grid timing (most rolls), key colour with its
  *   tonic, mood, the anthem line (anthem rolls),
  *   "instrumental", the hook with its register, who and what the sample is (sample hooks), its treatment, the
- *   edit (how the hook sound is twisted, on a sound that has edits), the splice (a strand from outside hip hop), the signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd percussion
+ *   edit (how the hook sound is twisted, on a sound that has edits), the answer and its two lines (a roll with the Anomaly DNA), the splice (a strand from outside hip hop), the signature, the bass, kick, snare, rhythmic feel, the steady-loop statement, an odd percussion
  *   sound (some rolls), hats, space, mix.
  */
 const { createRng } = require('src/core/rng.js');
@@ -2161,7 +2320,7 @@ function renderStyle(recipe) {
     // the most weight, and syncopation is the first thing the owner listens for.
     p.timing && p.timing.text,
     p.tempo.text,
-    p.nod.text,
+    p.nod && p.nod.text,
     p.colour && withTonic(p.colour.text, recipe.tonic),
     p.mood.text,
     p.anthem && p.anthem.text,
@@ -2172,6 +2331,10 @@ function renderStyle(recipe) {
     sampleCharacter(p),
     p.treatment && p.treatment.text,
     p.edit && p.edit.text,
+    // The Anomaly DNA: a second sound answering the hook, and the two lines that followed it.
+    p.answer && p.answer.text,
+    p.trade && p.trade.text,
+    p.air && p.air.text,
     p.splice && p.splice.text,
     p.signature && p.signature.text,
     p.structure && p.structure.styleNote,
@@ -2225,7 +2388,9 @@ const stitchedSection = (words) => (line) => {
 function renderExclude(recipe) {
   const { hook, splice } = recipe.parts;
   const sampled = hook.vocal || (splice && splice.vocal) ? shared.EXCLUDE_VOCALS.vocalHook : shared.EXCLUDE_VOCALS.instrumental;
-  const vocals = recipe.stitched ? shared.STITCH.exclude : sampled;
+  // A sound may name its own voice terms (Anomaly: the Exclude of the take it is cut from).
+  const ownVoice = !hook.vocal && !(splice && splice.vocal) && recipe.sound.excludeVoices;
+  const vocals = recipe.stitched ? shared.STITCH.exclude : ownVoice || sampled;
   const own = (recipe.sound.exclude || []).filter((term) => !(splice && splice.text.includes(term)));
   return [...vocals, ...shared.EXCLUDE_BASE, ...own].slice(0, shared.EXCLUDE_MAX).join(', ');
 }
@@ -2545,7 +2710,7 @@ const shared = require('src/data/shared.js');
 
 const SLOT_LABELS = {
   sound: 'Sound', density: 'Space', drums: 'Drums', rhythm: 'Rhythm', form: 'Form', splice: 'Splice', scene: 'Scene', tempo: 'Tempo', colour: 'Key colour', mood: 'Mood',
-  nod: 'Head nod', anthem: 'Anthem', hook: 'Hook', register: 'Hook register', snarePitch: 'Snare tuning', voice: 'Sampled voice', emotion: 'Sample feeling', treatment: 'Treatment', edit: 'Edit', timing: 'Timing', signature: 'Signature', structure: 'Structure', bass: 'Bass',
+  nod: 'Head nod', anthem: 'Anthem', hook: 'Hook', register: 'Hook register', snarePitch: 'Snare tuning', voice: 'Sampled voice', emotion: 'Sample feeling', treatment: 'Treatment', edit: 'Edit', answer: 'Answer', trade: 'Trade line', air: 'Air line', timing: 'Timing', signature: 'Signature', structure: 'Structure', bass: 'Bass',
   kick: 'Kick', snare: 'Snare', feel: 'Rhythm', steady: 'Drum loop', perc: 'Percussion', hats: 'Hi-hats', space: 'Space', mix: 'Mix',
 };
 
@@ -2553,7 +2718,7 @@ const SLOT_LABELS = {
 const SOUND_POOLS = { scene: 'scenes', tempo: 'tempos', colour: 'colours', mood: 'moods', hook: 'hooks', edit: 'edits', signature: 'signatures' };
 /** Slots every sound shares. */
 const SHARED_POOLS = {
-  drums: shared.DRUMS, rhythm: shared.RHYTHMS, form: shared.FORMS, splice: shared.SPLICES, density: shared.DENSITIES, nod: shared.NODS, anthem: shared.ANTHEMS, treatment: shared.TREATMENTS, register: shared.REGISTERS, snarePitch: shared.SNARE_PITCHES, voice: shared.VOICES, emotion: shared.EMOTIONS, timing: shared.TIMINGS, bass: shared.BASS, kick: shared.KICKS, snare: shared.SNARES, feel: shared.FEELS,
+  answer: shared.ANSWERS, trade: Object.values(shared.DNA.trade), air: [shared.DNA.air], drums: shared.DRUMS, rhythm: shared.RHYTHMS, form: shared.FORMS, splice: shared.SPLICES, density: shared.DENSITIES, nod: shared.NODS, anthem: shared.ANTHEMS, treatment: shared.TREATMENTS, register: shared.REGISTERS, snarePitch: shared.SNARE_PITCHES, voice: shared.VOICES, emotion: shared.EMOTIONS, timing: shared.TIMINGS, bass: shared.BASS, kick: shared.KICKS, snare: shared.SNARES, feel: shared.FEELS,
   hats: shared.HATS, mix: shared.MIXES, steady: shared.STEADY, perc: shared.PERCS, space: [...new Map([...shared.SPACES.sparse, ...shared.SPACES.bare, ...shared.SPACES.full].map((x) => [x.id, x])).values()],
   structure: shared.STRUCTURES.map((s) => ({ id: s.id, text: s.name })),
 };
@@ -2563,7 +2728,7 @@ function entries() {
   const rows = SOUNDS.map((s) => ({ slot: 'sound', id: s.id, text: s.name }));
   for (const sound of SOUNDS) {
     for (const [slot, pool] of Object.entries(SOUND_POOLS)) {
-      for (const item of sound[pool] || []) rows.push({ slot, id: item.id, text: item.text, sound: sound.id });
+      for (const item of sound[pool] || []) rows.push({ slot, id: item.id, text: item.text || item.id, sound: sound.id });
     }
   }
   for (const [slot, pool] of Object.entries(SHARED_POOLS)) for (const item of pool) rows.push({ slot, id: item.id, text: item.text });
@@ -2616,7 +2781,7 @@ const FORM_WORD = { loop: 'one loop', sections: 'sections', switch: 'beat switch
 
 /** What kind of roll it is, in the words of the page's dials. */
 function describeRoll(block) {
-  return [`${block.sound.name}${block.anthem ? ' anthem' : ''}`, `${block.bpm} BPM${block.halfTime ? ' half-time' : ''}`, DENSITY_WORD[block.density], block.rhythm, FORM_WORD[block.form], ...(block.splice ? ['splice'] : [])].join(' | ');
+  return [`${block.sound.name}${block.anthem ? ' anthem' : ''}`, `${block.bpm} BPM${block.halfTime ? ' half-time' : ''}`, DENSITY_WORD[block.density], block.rhythm, FORM_WORD[block.form], ...(block.splice ? ['splice'] : []), ...(block.dna && block.sound.id !== 'anomaly' ? ['Anomaly DNA'] : [])].join(' | ');
 }
 
 /**
@@ -2692,7 +2857,7 @@ window.SunoForge = load('src/index.js');
   const VIBE_WORDS = {
     any: 'Any: a random one each time', boss: 'Boss: big southern hits, 808', triumph: 'Triumph: soul chops, victory', dark: 'Dark technical: strange samples',
     moody: 'Moody 808: sparse and quiet', odd: 'Odd: found noises as the hook', radio: 'Radio: sweet melody, hard edits', twitch: 'Twitch: water and hollow pipes',
-    slab: 'Slab: slow Houston knock, sub', rebel: 'Rebel: twitch drums, fuzz guitar',
+    slab: 'Slab: slow Houston knock, sub', rebel: 'Rebel: twitch drums, fuzz guitar', anomaly: 'Anomaly: two odd noises trade hits',
   };
   const FORM_WORD = { loop: 'one loop', sections: 'sections', switch: 'beat switch' };
   const DIALS = {
@@ -2700,6 +2865,7 @@ window.SunoForge = load('src/index.js');
     rhythm: [['any', 'Any'], ['straight', 'Straight'], ['twitchy', 'Twitchy'], ['waltz', 'Waltz']],
     changes: [['any', 'Any'], ['loop', 'One loop'], ['sections', 'Sections'], ['switch', 'Switch']],
     splice: [['any', 'Any'], ['off', 'None'], ['on', 'Always']],
+    dna: [['any', 'Anomaly only'], ['on', 'Every vibe']],
     anthem: [['any', 'Now and then'], ['off', 'Never'], ['on', 'Always']],
     model: [['auto', 'Auto'], ['default', Forge.SUNO.models.default], ['wild', Forge.SUNO.models.wild]],
   };
@@ -2708,6 +2874,7 @@ window.SunoForge = load('src/index.js');
     rhythm: { any: 'Any of the three.', straight: 'Plain drums that sit on the beat.', twitchy: 'Off the beat and back on.', waltz: 'A three-count against the four.' },
     changes: { any: 'Mostly sections. One in four is one loop.', loop: 'No Lyrics. Suno picks the length: these came back about 50 seconds long.', sections: 'A song form: intro, verses, hooks.', switch: 'A second, slower beat halfway.' },
     splice: { any: 'About one beat in four.', off: 'Hip hop only.', on: 'Every beat gets one: guitar stabs, a punk kit, big strings.' },
+    dna: { any: 'Only the Anomaly vibe is made of it.', on: 'Every beat keeps its own lead and gets an odd noise answering it, a dry kick, a short 808 and a snare with a second tap. Sparse, and never an anthem.' },
     anthem: { any: 'A few beats in ten on the pads that carry one.', off: 'No anthems.', on: 'Every beat is full and big. Space and emptiness are off while this is on.' },
   };
   /** The reasons worth a tap, in the owner's words; the ids are the generator's. */
@@ -2719,7 +2886,7 @@ window.SunoForge = load('src/index.js');
     asked: null,        // the options it was rolled with: lets the same beat be rolled again in another form
     rolledAt: '',
     done: [],           // fields of this beat already copied
-    dials: { sound: 'any', space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: 'any', vocalChops: true, model: 'auto', hookWords: '' },
+    dials: { sound: 'any', space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: 'any', dna: 'any', vocalChops: true, model: 'auto', hookWords: '' },
     draft: '',
     madeShown: MADE_PAGE,
     openWhy: '',
@@ -2799,7 +2966,7 @@ window.SunoForge = load('src/index.js');
     return {
       id: text(raw.id, 80), seed: num(raw.seed), sound: { id: text(sound.id, 40), name: text(sound.name, 40) }, bpm: num(raw.bpm), halfTime: !!raw.halfTime,
       tonic: text(raw.tonic, 8), density: oneOf(raw.density, ['full', 'sparse', 'bare'], 'full'), rhythm: oneOf(raw.rhythm, ['straight', 'twitchy', 'waltz'], ''),
-      form: oneOf(raw.form, ['loop', 'sections', 'switch'], 'sections'), anthem: !!raw.anthem, drums: text(raw.drums, 12), splice,
+      form: oneOf(raw.form, ['loop', 'sections', 'switch'], 'sections'), anthem: !!raw.anthem, dna: !!raw.dna, drums: text(raw.drums, 12), splice,
       hook: { id: text(hook.id, 60), name: text(hook.name, 80), vocal: !!hook.vocal }, picks: cleanPicks(raw.picks),
       stitched: Array.isArray(raw.stitched) && raw.stitched.length ? raw.stitched.slice(0, 12).map((word) => text(word, 24)).filter(Boolean) : null,
       style: text(raw.style, 1000), lyrics: text(raw.lyrics, 5000), exclude: text(raw.exclude, 1000), title: text(raw.title, 80),
@@ -2819,6 +2986,7 @@ window.SunoForge = load('src/index.js');
     if (['loop', 'sections', 'switch'].includes(raw.changes)) asked.changes = raw.changes;
     if (typeof raw.splice === 'boolean') asked.splice = raw.splice;
     if (typeof raw.anthem === 'boolean') asked.anthem = raw.anthem;
+    if (raw.dna === true) asked.dna = true;
     if (['default', 'wild'].includes(raw.model)) asked.model = raw.model;
     if (typeof raw.hookWords === 'string' && raw.hookWords.trim()) asked.hookWords = text(raw.hookWords.trim(), 120);
     return asked;
@@ -3037,7 +3205,7 @@ window.SunoForge = load('src/index.js');
     return others.length ? others[0].block : null;
   }
   function describe(block, withoutSound) {
-    return [withoutSound ? '' : block.sound.name + (block.anthem ? ' anthem' : ''), block.bpm ? block.bpm + ' BPM' + (block.halfTime ? ' half-time' : '') : '', block.density, block.rhythm, FORM_WORD[block.form], block.splice ? 'splice' : '', block.stitched ? 'stitched hook' : '']
+    return [withoutSound ? '' : block.sound.name + (block.anthem ? ' anthem' : ''), block.bpm ? block.bpm + ' BPM' + (block.halfTime ? ' half-time' : '') : '', block.density, block.rhythm, FORM_WORD[block.form], block.splice ? 'splice' : '', block.dna && block.sound.id !== 'anomaly' ? 'Anomaly DNA' : '', block.stitched ? 'stitched hook' : '']
       .filter(Boolean).join(' / ');
   }
 
@@ -3138,6 +3306,7 @@ window.SunoForge = load('src/index.js');
     if (dials.rhythm !== 'any') asked.rhythm = dials.rhythm;
     if (dials.changes !== 'any') asked.changes = dials.changes;
     if (dials.splice !== 'any') asked.splice = dials.splice === 'on';
+    if (dials.dna === 'on') asked.dna = true;
     if (dials.anthem !== 'any') asked.anthem = dials.anthem === 'on';
     if (dials.model !== 'auto') asked.model = dials.model;
     if (hookWordCount(dials.hookWords) >= 2) asked.hookWords = dials.hookWords.trim();
@@ -3214,6 +3383,7 @@ window.SunoForge = load('src/index.js');
     return [
       ...['space', 'rhythm', 'changes'].filter((dial) => d[dial] !== 'any').map(label),
       ...(d.splice === 'on' ? ['a splice every time'] : d.splice === 'off' ? ['no splice'] : []),
+      ...(d.dna === 'on' ? ['Anomaly DNA on every vibe'] : []),
       ...(d.anthem === 'on' ? ['an anthem every time'] : d.anthem === 'off' ? ['no anthems'] : []),
       ...(hookWordCount(d.hookWords) >= 2 ? ['your stitched hook'] : []),
       ...(d.model !== 'auto' ? [label('model')] : []),
@@ -3222,15 +3392,20 @@ window.SunoForge = load('src/index.js');
   }
   function renderDials() {
     const d = state.dials;
+    const label = (dial) => DIALS[dial].find(([id]) => id === d[dial])[1].toLowerCase();
     const pins = pinned(d);
     const picked = Forge.SOUNDS.find((s) => s.id === d.sound);
     $('vibe').value = d.sound;
-    $('vibe-note').textContent = picked ? picked.tagline : 'Every New beat draws one of the ' + Forge.SOUNDS.length + ' vibes at random. Pick one here to stay on it.';
+    // Anomaly is one praised take with its noises changed. A dial left pinned from another day makes it
+    // something else, so the line under the vibe says so, where it cannot be missed.
+    const offTake = d.sound === 'anomaly' ? ['space', 'rhythm', 'changes'].filter((dial) => d[dial] !== 'any' && d[dial] !== { space: 'sparse', rhythm: 'twitchy', changes: 'loop' }[dial]).map(label) : [];
+    $('vibe-note').textContent = offTake.length ? 'Dials are pinned to ' + offTake.join(', ') + ', which is not the take this vibe comes from. Dials: set them back to Any.'
+      : picked ? picked.tagline : 'Every New beat draws one of the ' + Forge.SOUNDS.length + ' vibes at random. Pick one here to stay on it.';
     $('next-summary').textContent = 'New beat will roll ' + (picked ? picked.name : 'a random vibe') + (pins.length ? ': ' + pins.join(', ') + '.' : ', with no dial pinned.');
     $('reset-dials').hidden = !pins.length;
     $('new-sub').textContent = (picked ? picked.name : 'Random vibe') + (pins.length ? ' +' + pins.length : '');
     const anthemOn = d.anthem === 'on';
-    for (const [dial, key] of [['space', 'space'], ['rhythm', 'rhythm'], ['changes', 'changes'], ['splice', 'splice'], ['anthem', 'anthem'], ['model', 'model']]) {
+    for (const [dial, key] of [['space', 'space'], ['rhythm', 'rhythm'], ['changes', 'changes'], ['splice', 'splice'], ['dna', 'dna'], ['anthem', 'anthem'], ['model', 'model']]) {
       for (const button of $('d-' + dial).children) {
         const blocked = anthemOn && ((dial === 'space' && button.dataset.value !== 'any' && button.dataset.value !== 'full') || (dial === 'changes' && button.dataset.value === 'switch'));
         button.disabled = blocked;
@@ -3244,6 +3419,20 @@ window.SunoForge = load('src/index.js');
       if (d.splice !== 'off') $('n-splice').textContent = 'An anthem takes no guitar or punk splice: strings or a choir only.';
     }
     if (d.sound === 'twitch' && d.rhythm === 'any') $('n-rhythm').textContent = 'Twitch is never straight unless you ask.';
+    // What the Anomaly DNA decides by itself, said on the dials it decides.
+    const dnaOn = d.sound === 'anomaly' || d.dna === 'on';
+    if (dnaOn && !anthemOn) {
+      if (d.space === 'any') $('n-space').textContent = 'Sparse: the Anomaly DNA leaves air around every hit.';
+      if (d.space === 'bare') $('n-space').textContent = 'Bare is one sound: the second noise is left out.';
+      if (d.rhythm === 'any') $('n-rhythm').textContent = 'Twitchy nearly every time, never straight.';
+      if (d.splice === 'any') $('n-splice').textContent = 'None: the second noise takes its place. Always adds one anyway.';
+      if (d.anthem !== 'off') $('n-anthem').textContent = 'No anthems while the Anomaly DNA is in the beat.';
+    }
+    if (d.sound === 'anomaly') {
+      $('n-dna').textContent = 'Anomaly is made of it: every beat of this vibe has it.';
+      if (d.changes === 'any') $('n-changes').textContent = 'One loop, like the take this vibe comes from. Use Extend in Suno to make a take longer.';
+    }
+    if (anthemOn && d.dna === 'on') $('n-anthem').textContent = 'Anomaly DNA is set to Every vibe: those beats are sparse, so no beat is an anthem.';
     $('vocal-chops').checked = d.vocalChops;
     // Never rewrite the box while it is being typed in.
     if ($('hook-words').value !== d.hookWords) $('hook-words').value = d.hookWords;
@@ -3398,7 +3587,7 @@ window.SunoForge = load('src/index.js');
       if (tab) setView(tab.dataset.view);
     });
     $('reset-dials').addEventListener('click', () => {
-      Object.assign(state.dials, { space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: 'any', model: 'auto', vocalChops: true, hookWords: '' });
+      Object.assign(state.dials, { space: 'any', rhythm: 'any', changes: 'any', splice: 'any', anthem: 'any', dna: 'any', model: 'auto', vocalChops: true, hookWords: '' });
       saveSession();
       renderDials();
       say('Every dial is back to Any, and the hook box is empty.');
@@ -3411,7 +3600,7 @@ window.SunoForge = load('src/index.js');
 
     // Choosing a vibe is asking for a beat of it: the beat comes at once.
     $('vibe').addEventListener('change', (event) => { setDial('sound', event.target.value); newBeat(); });
-    for (const dial of ['space', 'rhythm', 'changes', 'splice', 'anthem', 'model']) {
+    for (const dial of ['space', 'rhythm', 'changes', 'splice', 'dna', 'anthem', 'model']) {
       $('d-' + dial).addEventListener('click', (event) => {
         const button = event.target.closest('button');
         if (button && !button.disabled) setDial(dial, button.dataset.value);
@@ -3508,7 +3697,7 @@ window.SunoForge = load('src/index.js');
     const d = state.dials;
     const ids = ['any'].concat(Forge.SOUNDS.map((s) => s.id));
     d.sound = oneOf(savedDials.sound, ids, 'any');
-    for (const key of ['space', 'rhythm', 'changes', 'splice', 'model']) d[key] = oneOf(savedDials[key], DIALS[key].map(([id]) => id), d[key]);
+    for (const key of ['space', 'rhythm', 'changes', 'splice', 'dna', 'model']) d[key] = oneOf(savedDials[key], DIALS[key].map(([id]) => id), d[key]);
     d.anthem = anthemKept ? oneOf(savedDials.anthem, ['any', 'off', 'on'], 'any') : 'any';
     d.vocalChops = savedDials.vocalChops !== false;
     d.hookWords = typeof savedDials.hookWords === 'string' ? savedDials.hookWords.slice(0, 120) : '';
