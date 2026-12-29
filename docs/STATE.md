@@ -4,7 +4,7 @@ The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever change
 updates this file in the same commit, so the last commit on the branch is always a place to pick
 up from.
 
-**Last updated:** 2026-12-28. The ninth hand-written pass for the owner's come-out track was
+**Last updated:** 2026-12-29 (a one-off around the owner's own recording, no code changed). Before that, 2026-12-28: The ninth hand-written pass for the owner's come-out track was
 praised ("The last one was good I liked it"), and the owner asked for "a big Bank so we can create a
 bunch of these" and for its DNA in the soul-chop and radio pads. Built the same day: **Anomaly**,
 the tenth pad (that prompt with its two noises changed on every roll), and the **Anomaly DNA**
@@ -52,6 +52,13 @@ brainstorm (`research/15-brainstorm-2026-12-28.md`). Earlier: the Vibe drop-down
 | "Emptiness speaks volumes sometimes" | Anthem was on (always full) and hidden in the More sheet | Anthem is a dial on the main screen and was reset to "Now and then" |
 
 ## Next, in order
+
+000000000000. **A one-off around the owner's own sample is out** (2026-12-29): a 9-second
+   recording of a cart's squeaking beep, measured (102 BPM as eighth notes, two pitches a half
+   step apart near F#7, heavy rumble), a cleaned four-bar copy sent back, and Styles that are the
+   praised Anomaly take with the sample as the lead. Last entry of `research/12-owner-takes.md`.
+   Not known: what Suno's Sample and Extend screens look like on the owner's phone; ask for a
+   screenshot if they get stuck. No generator change.
 
 00000000000. **The bank is built and unheard** (2026-12-28). Wait for the owner's words on Anomaly
    beats and on the DNA over Triumph or Radio; read `rolls` first to see what was actually copied

@@ -1631,3 +1631,42 @@ What was built for it (the generator, not another hand prompt):
 - Not changed: the hand prompt's one-thing-at-a-time debt. The bank varies the two noises, and
   now and then one drum phrase; a verdict on an Anomaly beat is the first evidence about which
   of those matter.
+
+### A one-off around the owner's own recording: a cart's squeaking beep (2026-12-29)
+
+The owner attached a 9-second phone recording and asked, verbatim:
+
+> i have a one off audio sample of beeping on a E-cart that sounds like trillville some cut. it's
+> like a squeweking mattress sounding beep beep eee uuu eee uuu it's awesome. give me a one off
+> set of prompts to accomodate this sample to make a fucking banger that focuses veery heavy on
+> the sample
+
+This is the owner bringing a sound of their own to Suno, by their own choice; rule 4 still governs
+what the generator and the page suggest. The audio is not in the repo. Measured only
+(`librosa`, nothing heard):
+
+- 30 beeps in 8.95 seconds, each about 0.22 s long with 0.07 s between, on a grid of 0.2935 s
+  (fit 0.98): 204 beeps a minute, which is **102 BPM with every beep an eighth note**.
+- The beep moves between two pitches a half step apart, about 2,820 and 2,950 Hz (a slightly
+  sharp F7 and F#7): the "eee uuu". F# minor holds both as its tonic and leading tone.
+- 73% of the file's energy is under 300 Hz: handling or motor rumble, about 5 dB louder than the
+  beep through the first six seconds. The file peaks at 0.34 of full scale.
+- "Bed-squeak" is a Jersey club word in every published use (3 of 3 texts in the corpus), so the
+  prompt says "a squeaking beep sample" and not what it sounds like.
+
+Given to the owner:
+
+- A cleaned copy made from their file: rumble filtered out under 1.5 kHz, 14.6 dB louder, cut on
+  the beat to two bars (16 beeps) and repeated once: four bars, 9.4 seconds, the grid fit 1.00.
+- How Suno's own page says to build from a sound (`suno.com/tools/beat-maker`, read 2026-12-28):
+  "Record it or upload it, and build from there"; under Remix, "Sample builds a track from a slice
+  of audio"; and "Record or upload audio on Create, then use Extend with Instrumental on". The
+  Sample and Extend screens on the owner's phone have not been seen by us.
+- Styles (486 characters, guard-clean): the praised Anomaly take with the lead changed to the
+  sample, the tempo and key moved to fit it, the hook "dry and loud up front", no second noise:
+
+> syncopated hip hop, 102 BPM, the snare drags late then jumps back on the beat, restless F# minor key, cocky and grinning, instrumental, a squeaking beep sample as the hook, dry and loud up front, the squeak seesaws between two pitches in one steady loop, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, syncopated kick pattern, lots of empty space, dry punchy mix
+
+- Exclude `vocals, DJ scratches, drum fills, piano, bells, cowbell`; Weirdness 60, Style
+  influence 75; Instrumental on.
+
