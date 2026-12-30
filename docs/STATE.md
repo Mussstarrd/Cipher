@@ -76,7 +76,13 @@ brainstorm (`research/15-brainstorm-2026-12-28.md`). Earlier: the Vibe drop-down
    Neither choir version was liked (no reason given). Third pass: a light side and a dark side,
    both the praised Anomaly take word for word around the choir loop, three phrases apart, for the
    owner to cut together.
-   Three one-offs are now out unheard: lengths and verdicts on all three are wanted.
+   Those came back with voices leaking in and as film themes ("a theme song for The Joker", "the
+   dawn of a new beginning"). Fourth pass: the praised take word for word, Instrumental on, the
+   loop re-timed to 90 BPM, no voice word and no dark or triumph word. **First evidence on the
+   written-out form: a voice came in** (on a choir one-off with the word "choir" in Styles, not
+   on an Anomaly pad beat; lengths not given). If a pad beat brings a voice too, put the pad
+   back to one loop.
+   Lengths and verdicts on the beep one-off and on Anomaly pad beats are still wanted.
 
 000000000000. **A one-off around the owner's own sample is out** (2026-12-29): a 9-second
    recording of a cart's squeaking beep, measured (102 BPM as eighth notes, two pitches a half

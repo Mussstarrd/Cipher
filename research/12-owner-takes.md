@@ -1840,3 +1840,39 @@ scratches, drum fills, piano, bells`, Weirdness 60, Style influence 75.
 Told the owner: cut where the 15-second loop comes round, and that the loop can be re-timed to
 about 92 BPM if the cadence drags at this tempo.
 
+### The light and dark sides came back: voices, and two film themes (2026-12-30)
+
+The owner, verbatim:
+
+> Let's shoot for it being 90 beat per minute . There were some voices leaking in and it just
+> seemed like it was a bit too cinematic both ways one was like a theme song for The Joker and
+> the other was like theme song for like the dawn of a new beginning. I need to have that crisp
+> distracted seizure syncopated dNA that I love so much
+
+What those two prompts had that the praised take did not, each a likely cause:
+
+- **Voices.** The Instrumental switch was off (the written-out Lyrics), the hook was called "an
+  old choir sample", and Exclude said `lead vocals` instead of `vocals`. This is the first word
+  back on the written-out form and it is a voice; the lengths were not given. It was not an
+  Anomaly pad beat, so the pad is left as it is until one of those is heard.
+- **Film themes.** "the sample sounds majestic and huge" and "like a warning", "hard-won ...
+  raw and victorious", "dark ... sinister and sharp", a choir, and 64 BPM. The dark-worded side
+  came back as a villain's theme and the triumph-worded side as a sunrise.
+
+Fourth pass, back to the praised take word for word (its treatment line and `noises-trade`
+included), Instrumental **on** and no Lyrics as that take was, Exclude `vocals` first:
+
+- The loop re-timed from 64 to 90 BPM with its pitch kept (`rubberband`): 10.667 seconds, 16
+  beats, the chord change at the half, the same partials, measured.
+- The lead is named by what the owner hears in it, in the pad's own idiom, with no voice word:
+  "a heart monitor beep sample". No line says how the sample feels.
+- The sides differ in three phrases: "bittersweet B major key, cocky and grinning" with a phone
+  dial tone answering; "restless G# minor key, tense and hungry" with a door buzzer. No dark
+  key word and no triumph word on either.
+- Exclude `vocals, DJ scratches, drum fills, orchestra, piano, bells`. Weirdness 60, Style
+  influence 75.
+
+> syncopated hip hop, 90 BPM, the snare drags late then jumps back on the beat, bittersweet B major key, cocky and grinning, instrumental, a heart monitor beep sample as the hook, flipping between two warped versions of itself mid-hit, a phone dial tone answering it in the gaps, two odd noises trade hits across the bar, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, syncopated kick pattern, lots of empty space, drums on top
+
+> syncopated hip hop, 90 BPM, the snare drags late then jumps back on the beat, restless G# minor key, tense and hungry, instrumental, a heart monitor beep sample as the hook, flipping between two warped versions of itself mid-hit, a door buzzer answering it in the gaps, two odd noises trade hits across the bar, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, syncopated kick pattern, lots of empty space, drums on top
+
