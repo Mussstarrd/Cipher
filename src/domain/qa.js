@@ -8,6 +8,8 @@ const { SUNO } = require('../data/suno');
 const { SPLICE_FAMILIES, EXCLUDE_MAX, STITCH } = require('../data/shared');
 
 const CUE_MAX_WORDS = 6;
+/** A section label, with or without a cue after a bar. Any other bracket line is itself a cue. */
+const SECTION_TAG = /^\[(Instrumental|End|Intro|Outro|Bridge|Hook|Beat Switch|Verse \d)( part two)?\s*(\|[^\]]*)?\]$/;
 
 function check(block) {
   const errors = [];
@@ -52,7 +54,8 @@ function check(block) {
   // A section name (Intro, Bridge, Outro) is a label; what is guarded is how the section is described.
   // (The words of a stitched hook are the owner's own and are not guarded; the tags still are.)
   const stitched = block.stitched || null;
-  const described = lyrics.split('\n').filter((line) => !stitched || /^\[/.test(line)).map((line) => line.replace(/^\[[^|\]]*\|?/, '')).join('\n');
+  const described = lyrics.split('\n').filter((line) => !stitched || /^\[/.test(line))
+    .map((line) => (stitched || SECTION_TAG.test(line) ? line.replace(/^\[[^|\]]*\|?/, '') : line.slice(1))).join('\n');
   // A splice is the one phrase that may name a sound from outside hip hop; the rest of the Style may not.
   const splice = block.splice ? block.splice.text : '';
   const withoutSplice = splice ? style.replace(splice, '') : style;
@@ -82,7 +85,8 @@ function check(block) {
   if (/[()]/.test(lyrics)) errors.push('Lyrics must not contain parentheses; Suno sings them.');
   if (lines.length < 8) errors.push('Lyrics must carry a full structure of six sections or more.');
   // A cue is a few words: long bracket text is what gets sung or turned to noise.
-  const cues = lines.map((l) => (l.match(/\|\s*([^\]]*)\]/) || [])[1]).filter(Boolean);
+  // In a written-out song a cue is a bracket line of its own under the section tag.
+  const cues = lines.map((l) => (SECTION_TAG.test(l) ? (l.match(/\|\s*([^\]]*)\]/) || [])[1] : l.slice(1, -1))).filter(Boolean);
   if (cues.some((cue) => cue.includes(',') || cue.trim().split(/\s+/).length > CUE_MAX_WORDS)) errors.push(`A Lyrics cue is at most ${CUE_MAX_WORDS} words with no comma.`);
 
   return finish();

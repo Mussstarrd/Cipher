@@ -117,7 +117,14 @@ function roll(options = {}) {
   // A stitched hook needs Hook tags to sit under, so such a roll has sections whatever was asked.
   const stitched = stitchWords(options.hookWords);
   if (stitched && form === 'loop') form = 'sections';
-  const structuresFor = (kind) => fitting(rollTags)(shared.STRUCTURES).filter((s) => !!s.switch === (kind === 'switch') && (!anthem || s.anthem));
+  // A written-out song (`song: true`), where the roll can take one, is the only structure it is given.
+  const structuresFor = (kind) => {
+    const pool = fitting(rollTags)(shared.STRUCTURES).filter((s) => !!s.switch === (kind === 'switch') && (!anthem || s.anthem));
+    // A stitched hook writes its own lines under the tags, so it keeps to the one-line structures.
+    if (stitched) return pool.filter((s) => !s.song);
+    const songs = pool.filter((s) => s.song);
+    return songs.length ? songs : pool;
+  };
   // An anthem opens on its hook; no beat switch does, so an anthem with a switch is given sections.
   // A bare roll is one beat: it switches only when asked.
   if (form === 'switch' && (!structuresFor('switch').length || (bare && !options.changes))) form = 'sections';

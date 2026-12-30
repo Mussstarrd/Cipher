@@ -4,7 +4,7 @@ The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever change
 updates this file in the same commit, so the last commit on the branch is always a place to pick
 up from.
 
-**Last updated:** 2026-12-29 (a one-off around the owner's own recording, no code changed). Before that, 2026-12-28: The ninth hand-written pass for the owner's come-out track was
+**Last updated:** 2026-12-30 (the written-out song form on every Anomaly DNA roll; research/16). Before that, 2026-12-29 (a one-off around the owner's own recording, no code changed) and 2026-12-28: The ninth hand-written pass for the owner's come-out track was
 praised ("The last one was good I liked it"), and the owner asked for "a big Bank so we can create a
 bunch of these" and for its DNA in the soul-chop and radio pads. Built the same day: **Anomaly**,
 the tenth pad (that prompt with its two noises changed on every roll), and the **Anomaly DNA**
@@ -31,7 +31,7 @@ brainstorm (`research/15-brainstorm-2026-12-28.md`). Earlier: the Vibe drop-down
   (straight about 15%, twitchy, waltz), `form` (one loop about a quarter since 2026-12-25, sections, beat switch),
   `splice` (a strand from outside hip hop), `dna` (the Anomaly DNA over any pad, only when asked), anthem, model. One seed is the same Styles in loop and
   sections form.
-- **Page**: the published page is at the same build as the branch head (page version 46). A
+- **Page**: the published page is at the same build as the branch head (page version 47). A
   **Vibe** drop-down first (the sound; choosing one rolls a beat of it), then three views. **This beat**: one numbered list in the order of Suno's phone form (model and the
   Instrumental pill, Lyrics, Styles, Exclude in More Options, the sliders, Song Title last). **Dials**:
   Space, Rhythm, Changes, Anomaly DNA, Stitched hook, Splice, Anthem, model, sampled voices.
@@ -52,6 +52,19 @@ brainstorm (`research/15-brainstorm-2026-12-28.md`). Earlier: the Vibe drop-down
 | "Emptiness speaks volumes sometimes" | Anthem was on (always full) and hidden in the More sheet | Anthem is a dial on the main screen and was reset to "Now and then" |
 
 ## Next, in order
+
+0000000000000. **The written-out song form is out and unheard** (2026-12-30, page version 47). The owner asked
+   for a Lyrics prompt that makes "an entire song" (lead-up, hook, looping verse, hook, verse).
+   `research/16-length-2026-12-30.md` has what published wordless takes say about length. Every
+   Anomaly beat, and every beat with the Anomaly DNA and sections, now has the `full-song`
+   structure: 21 lines, a tag with one or two cue lines under it. The squeak one-off got the same
+   form by hand (last entry of `research/12`). When the owner reports lengths:
+   - **Long (over 1:30):** put the same structure on the other nine pads (give it a second
+     variant first so every song is not the same order), one pad group at a time.
+   - **Still about 50 seconds:** change one thing: take "short" and "dry" out of the Anomaly
+     wording (`DNA.air`, the kick and bass leans), keep the Lyrics. Then "full-length" at the end
+     of Styles. Then Extend with the sections pasted one at a time.
+   - **A voice came in** (the switch is off now): go back to one loop on Anomaly and say so.
 
 000000000000. **A one-off around the owner's own sample is out** (2026-12-29): a 9-second
    recording of a cart's squeaking beep, measured (102 BPM as eighth notes, two pitches a half

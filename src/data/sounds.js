@@ -506,9 +506,11 @@ const SOUNDS = [
     sparseBias: 1,
     bareShare: 0,
     spliceShare: 0,
-    // One loop unless sections are asked for: the take was made with the Instrumental switch on.
+    // A full song unless one loop is asked for (the owner, 2026-12-30: "an entire song and not a
+    // 40 second compilation of four, four bar riffs"). The praised take itself was one loop with the
+    // Instrumental switch on, and `changes: 'loop'` still gives exactly that.
     // Asked for a splice, it never takes the piano or the strings: keys are what a found-sound pad is not.
-    bias: { form: { sections: 0, switch: 0 }, splice: { 'cabaret-keys': 0, 'luxury-strings': 0 } },
+    bias: { form: { loop: 0, switch: 0 }, splice: { 'cabaret-keys': 0, 'luxury-strings': 0 } },
     exclude: ['piano', 'bells', 'cowbell'],
     excludeVoices: ['vocals'],
     sliders: { weirdness: 60, styleInfluence: 75 },

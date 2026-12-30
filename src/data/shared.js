@@ -426,6 +426,22 @@ const STRUCTURES = [
     ],
   },
   {
+    // A song written out the way published wordless takes that ran long were typed (research/16):
+    // a section tag on a line of its own and two short bracket lines under it that say what is
+    // playing, about twenty lines in all. The owner's order (2026-12-30): a lead-up, a full hook, a
+    // looping verse, the hook, a looping verse, the hook. `song: true` makes it the only structure
+    // a roll that can take it is given; so far that is a roll with the Anomaly DNA.
+    id: 'full-song', name: 'a full song written out line by line', song: true, needs: 'dna', lines: [
+      '[Intro]\n[{HOOK} alone]',
+      '[Hook]\n[{HOOK} up front]\n[full beat]',
+      '[Verse 1]\n[{BEAT}]\n[one unchanged drum loop]',
+      '[Hook]\n[{HOOK} up front]\n[full beat]',
+      '[Verse 2]\n[{BEAT}]\n[one unchanged drum loop]',
+      '[Hook]\n[{HOOK} up front]\n[full beat]',
+      '[Outro]\n[{HOOK} alone]',
+    ],
+  },
+  {
     id: 'bass-out', name: 'the 808 leaves for the verses', lines: [
       '[Intro | {HOOK} alone]', '[Hook | full beat]', '[Verse 1 | 808 out]', '[Hook | full beat]', '[Verse 2 | 808 out]', '[Hook | full beat]', '[Outro | {HOOK} alone]',
     ],

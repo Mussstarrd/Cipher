@@ -898,7 +898,8 @@
     $('vibe').value = d.sound;
     // Anomaly is one praised take with its noises changed. A dial left pinned from another day makes it
     // something else, so the line under the vibe says so, where it cannot be missed.
-    const offTake = d.sound === 'anomaly' ? ['space', 'rhythm', 'changes'].filter((dial) => d[dial] !== 'any' && d[dial] !== { space: 'sparse', rhythm: 'twitchy', changes: 'loop' }[dial]).map(label) : [];
+    // (Changes: a full song is this vibe's own form since 2026-12-30 and one loop is the take's; only a beat switch is neither.)
+    const offTake = d.sound === 'anomaly' ? ['space', 'rhythm', 'changes'].filter((dial) => d[dial] !== 'any' && !{ space: ['sparse'], rhythm: ['twitchy'], changes: ['loop', 'sections'] }[dial].includes(d[dial])).map(label) : [];
     $('vibe-note').textContent = offTake.length ? 'Dials are pinned to ' + offTake.join(', ') + ', which is not the take this vibe comes from. Dials: set them back to Any.'
       : picked ? picked.tagline : 'Every New beat draws one of the ' + Forge.SOUNDS.length + ' vibes at random. Pick one here to stay on it.';
     $('next-summary').textContent = 'New beat will roll ' + (picked ? picked.name : 'a random vibe') + (pins.length ? ': ' + pins.join(', ') + '.' : ', with no dial pinned.');
@@ -930,7 +931,12 @@
     }
     if (d.sound === 'anomaly') {
       $('n-dna').textContent = 'Anomaly is made of it: every beat of this vibe has it.';
-      if (d.changes === 'any') $('n-changes').textContent = 'One loop, like the take this vibe comes from. Use Extend in Suno to make a take longer.';
+      if (d.changes === 'loop') $('n-changes').textContent = 'The form of the take this vibe comes from. No Lyrics: these came back about 50 seconds long.';
+    }
+    // A beat with the Anomaly DNA gets its sections written out line by line: the form made to run as a whole song.
+    if (dnaOn && !anthemOn && (d.changes === 'any' || d.changes === 'sections')) {
+      $('n-changes').textContent = (d.sound === 'anomaly' || d.changes === 'sections' ? 'A full song' : 'Mostly a full song')
+        + ' written out in Lyrics: lead-up, hook, looping verse, hook, verse, hook. Not heard yet: tell me how long it runs.';
     }
     if (anthemOn && d.dna === 'on') $('n-anthem').textContent = 'Anomaly DNA is set to Every vibe: those beats are sparse, so no beat is an anthem.';
     $('vocal-chops').checked = d.vocalChops;

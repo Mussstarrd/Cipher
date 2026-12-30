@@ -378,9 +378,13 @@ test('the form: a loop roll has the Instrumental switch on and no Lyrics; a roll
     assert.equal(sections[0], '[Instrumental]');
     assert.equal(sections[sections.length - 1], '[End]');
     // A cue is a few words with no comma: long bracket text is what gets sung. None names a voice.
+    // A written-out song says the same thing on lines of their own under the section tag.
     for (const section of sections.slice(1, -1)) {
       const tag = section.match(/^\[(Intro|Verse [123]|Hook|Bridge|Beat Switch|Outro) \| ([^,\]]+)\]$/);
-      assert.ok(tag && tag[2].split(' ').length <= 6, section);
+      const written = section.match(/^\[(Intro|Verse [123]|Hook|Outro)\]((?:\n\[[^,\]|]+\]){1,3})$/);
+      assert.equal(!!written, b.picks.structure === 'full-song', section);
+      const cues = tag ? [tag[2]] : written ? written[2].trim().split('\n').map((l) => l.slice(1, -1)) : null;
+      assert.ok(cues && cues.every((cue) => cue.split(' ').length <= 6), section);
     }
     assert.doesNotMatch(b.lyrics, /choir|chant|vocal|voice|shout|opera|sing|song|hum|instrumental,/i, b.lyrics);
     assert.doesNotMatch(b.lyrics, /\{HOOK\}|\{BEAT\}|[()]/);
@@ -763,8 +767,15 @@ test('Anomaly: the praised take with its two noises changed, and nothing that ta
     const b = generate({ sound: 'anomaly', seed });
     assert.ok(b.qa.ok && !b.qa.warnings.length, `${b.qa.errors.join(' | ')} ${b.qa.warnings.join(' | ')}\n${b.style}`);
     assert.ok(b.dna && b.answer && b.density === 'sparse' && b.rhythm !== 'straight' && !b.anthem && !b.splice, b.style);
-    // Its form and settings: one loop with the Instrumental switch on, the regular model, its sliders and its Exclude.
-    assert.deepEqual([b.form, b.settings.instrumental, b.lyrics, b.settings.model], ['loop', true, '', SUNO.models.default]);
+    // Its form: a full song written out line by line (the owner, 2026-12-30), the regular model, its sliders and its Exclude.
+    // Asked for one loop it is the praised take's own form: the Instrumental switch on and nothing in Lyrics.
+    assert.deepEqual([b.form, b.settings.instrumental, b.picks.structure, b.settings.model], ['sections', false, 'full-song', SUNO.models.default]);
+    const lyricLines = b.lyrics.split('\n').filter(Boolean);
+    assert.equal(lyricLines.length, 21, b.lyrics);
+    assert.deepEqual(lyricLines.filter((l) => /^\[(Instrumental|Intro|Hook|Verse \d|Outro|End)\]$/.test(l)),
+      ['[Instrumental]', '[Intro]', '[Hook]', '[Verse 1]', '[Hook]', '[Verse 2]', '[Hook]', '[Outro]', '[End]']);
+    const asLoop = generate({ sound: 'anomaly', seed, changes: 'loop' });
+    assert.deepEqual([asLoop.form, asLoop.settings.instrumental, asLoop.lyrics, asLoop.style], ['loop', true, '', b.style]);
     assert.deepEqual(b.sliders, { weirdness: 60, styleInfluence: 75 });
     assert.equal(b.exclude, 'vocals, DJ scratches, drum fills, piano, bells, cowbell');
     const d = b.style.split(', ');

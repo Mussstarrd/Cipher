@@ -89,7 +89,21 @@ test('samples come from more than one kind of record, and every key colour can t
 test('a structure is a full song form of six to eight sections, each with a cue of a few words, never a build', () => {
   const longestName = Math.max(...SOUNDS.flatMap((x) => x.hooks.map((h) => h.name.split(' ').length)));
   for (const s of shared.STRUCTURES) {
-    for (const line of s.lines) {
+    // A written-out song (`song: true`) puts its cues on lines of their own under the section tag, one
+    // or two to a section and about twenty lines in all: the shape of the published wordless takes
+    // that ran long (research/16). Every other structure is one line to a section.
+    const sectionLines = s.song ? s.lines.flatMap((entry) => {
+      const [head, ...under] = entry.split('\n');
+      assert.match(head, /^\[(Intro|Verse [123]|Hook|Outro)\]$/, `${s.id}: ${entry}`);
+      assert.ok(under.length >= 1 && under.length <= 3 && under.every((l) => /^\[[^\]|]+\]$/.test(l)), `${s.id}: ${entry}`);
+      return under.map((l) => `${head.slice(0, -1)} | ${l.slice(1)}`);
+    }) : s.lines;
+    if (s.song) {
+      const typed = s.lines.join('\n').split('\n').length + 2;
+      assert.ok(typed >= 15 && typed <= 24, `${s.id}: ${typed} lines`);
+      assert.ok(s.needs, `${s.id}: a written-out song is rolled only where it is asked for by a tag`);
+    } else assert.ok(s.lines.every((l) => !l.includes('\n')), `${s.id}: one line to a section`);
+    for (const line of sectionLines) {
       const tag = line.match(/^\[(Intro|Verse [123]|Hook|Bridge|Beat Switch|Outro) \| ([^\],]+)\]$/);
       assert.ok(tag, `${s.id}: ${line}`);
       // The section name is a label; what the section is said to contain is guarded like any prompt text.
@@ -102,8 +116,8 @@ test('a structure is a full song form of six to eight sections, each with a cue 
     // The long form (for a sound whose takes come back short) states ten sections of eight bars.
     if (s.needs === 'long') assert.ok(s.lines.length === 10 && s.lines.every((l) => / \| 8 bars/.test(l)), `${s.id}: ${s.lines.length} sections`);
     else assert.ok(s.lines.length >= 6 && s.lines.length <= 8, `${s.id}: ${s.lines.length} sections`);
-    assert.ok(s.lines.filter((l) => /^\[Hook /.test(l)).length >= 2, `${s.id}: the hook must come round at least twice`);
-    assert.ok(s.lines.filter((l) => /^\[(Intro|Outro) /.test(l)).length <= 2 && s.lines.filter((l) => /^\[Outro /.test(l)).length <= 1, `${s.id}: one outro at most`);
+    assert.ok(s.lines.filter((l) => /^\[Hook\b/.test(l)).length >= 2, `${s.id}: the hook must come round at least twice`);
+    assert.ok(s.lines.filter((l) => /^\[(Intro|Outro)\b/.test(l)).length <= 2 && s.lines.filter((l) => /^\[Outro\b/.test(l)).length <= 1, `${s.id}: one outro at most`);
     assert.ok(s.lines.some((l) => /\{HOOK\}|\{BEAT\}/.test(l)), `${s.id}: names neither the hook nor the beat`);
     assert.equal(!!s.switch, !!s.styleNote, `${s.id}: a beat switch says so in Styles, and nothing else does`);
     if (s.styleNote) assert.deepEqual(findDrift(s.styleNote), []);

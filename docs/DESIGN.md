@@ -289,3 +289,16 @@ The page keeps three lists, in the browser and mirrored to the page's store wher
 - A rewrite of an old Banger prompt (2026-12-13) with a choir pitched down an octave, a soft kick, "slow" and an empty beat came back as "funeral music" with no head nod (research/12). Low plus sad plus slow is a funeral; the nod and the anthem rules come from that.
 - The first four ratings (2026-12-05) were all Bangers and all Triumph: three on the low-mids soul sample, three at 86 to 89 BPM. Good news, thin evidence.
 - MIDI in Create exists (2026-11-04) but takes no Styles, Lyrics or Exclude text and counts as a reference, so it is not used.
+
+## The written-out song (2026-12-30)
+
+Every v6.1 take with our one-line sections (`[Verse 1 | cue]`) or with no Lyrics ran 40 to 50
+seconds. Published wordless takes are not short (median 2:59), and the ones typed as a section tag
+with two or three bracket lines under it, 15 to 24 lines in all, ran longest (median 4:08, 13
+takes; `research/16-length-2026-12-30.md`). So a structure can now be `song: true`: each entry of
+`lines` is a tag and its cue lines joined by a newline, the renderer puts a blank line between
+entries, and `roll.js` gives a roll that fits one (a `needs` tag) nothing else. `full-song` is
+the first, for rolls with the Anomaly DNA, in the order the owner asked for. The cue lines are
+states in our own six-word vocabulary; the published examples say "enters" and "drops out", which
+here bring fills. A stitched hook keeps the one-line structures: it writes its own lines.
+

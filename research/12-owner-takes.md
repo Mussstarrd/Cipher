@@ -1670,3 +1670,50 @@ Given to the owner:
 - Exclude `vocals, DJ scratches, drum fills, piano, bells, cowbell`; Weirdness 60, Style
   influence 75; Instrumental on.
 
+### "An entire song", and the written-out form (2026-12-30)
+
+The owner's words are at the top of `research/16-length-2026-12-30.md`. Which takes they were
+hearing (the squeak one-off or the Anomaly bank) was not said; both are one loop with the
+Instrumental switch on.
+
+Done: `research/16` (what published wordless takes that ran long had typed in Lyrics); the
+`full-song` structure for every roll with the Anomaly DNA and sections; the Anomaly pad rolls it
+unless one loop is asked for. Page version 47. For the squeak beat, by hand, the same form with
+the squeak kept under the verses (the owner wanted that take "very heavy on the sample"); its
+Styles, Exclude and sliders unchanged, Instrumental off:
+
+```
+[Instrumental]
+
+[Intro]
+[the squeak alone]
+
+[Hook]
+[the squeak up front]
+[full beat]
+
+[Verse 1]
+[minimal off-kilter drums]
+[the squeak looping under them]
+
+[Hook]
+[the squeak up front]
+[full beat]
+
+[Verse 2]
+[minimal off-kilter drums]
+[the squeak looping under them]
+
+[Hook]
+[the squeak up front]
+[full beat]
+
+[Outro]
+[the squeak alone]
+
+[End]
+```
+
+Not heard. Asked for: the length of each take, and whether a voice came in now that the switch
+is off.
+
