@@ -65,6 +65,9 @@ brainstorm (`research/15-brainstorm-2026-12-28.md`). Earlier: the Vibe drop-down
      wording (`DNA.air`, the kick and bass leans), keep the Lyrics. Then "full-length" at the end
      of Styles. Then Extend with the sections pasted one at a time.
    - **A voice came in** (the switch is off now): go back to one loop on Anomaly and say so.
+   Also out the same day: three lower versions of the owner's squeak sample (an octave down, two
+   octaves down with a wobble, tape-style half speed) and a correction: the beep is on A, not F#,
+   so that one-off's Styles now say A minor (last entry of `research/12`).
 
 000000000000. **A one-off around the owner's own sample is out** (2026-12-29): a 9-second
    recording of a cart's squeaking beep, measured (102 BPM as eighth notes, two pitches a half

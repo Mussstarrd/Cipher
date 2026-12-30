@@ -1717,3 +1717,36 @@ Styles, Exclude and sliders unchanged, Instrumental off:
 Not heard. Asked for: the length of each take, and whether a voice came in now that the switch
 is off.
 
+### The squeak is too high, and its key was read wrong (2026-12-30)
+
+The owner, verbatim:
+
+> My wife says the beeping is too high pitched and it's more like nails on a chalkboard but I
+> can't get suno to screw it at all. Anyway you can down pitch the sample or make it less alarm
+> and more like warble waved possibly
+
+**Correction to the entry of 2026-12-29.** That entry gave the beep's pitch as F and F# near
+2,820 to 2,950 Hz and the key as F# minor, from a pitch tracker. Reading the partials of each
+beep says otherwise: every beep is the same buzzer tone, a harmonic series on about 879 Hz with
+the fundamental all but missing (partials near 1,780, 2,630, 3,515 and 5,280 Hz: the 2nd, 3rd,
+4th and 6th), so it is heard as **A**, with E the loudest partial. The "eee uuu" is a change of
+timbre and not of pitch: side partials come and go in a four-beep cycle (about 2,780; 3,290;
+2,357 with 3,120; 2,780 Hz, close to F, G#, D with G, F). Those all sit in A minor. The loudest
+energy is at 2.6 to 3.5 kHz, where the ear is most sensitive: the "nails on a chalkboard".
+Lesson: on a buzzer or any found sound, read the spectrum of single hits before naming a key.
+
+Sent back, made from the cleaned two-bar cut (`ffmpeg`, the `rubberband` filter; measured, not
+heard; the audio is not in the repo). All are four bars at 102 BPM, 9.4 seconds:
+
+| File | What was done | Measured |
+|---|---|---|
+| low | one octave down, same rhythm, top rolled off at 5 kHz | heard pitch A4, loudest at 1.3 kHz, 10% of energy above 2 kHz (it was 97%) |
+| warble | two octaves down, a 5.5 Hz pitch wobble, light doubling, top rolled off at 3.2 kHz | A3 moving about 40 cents either way, loudest at 660 Hz, nothing above 2 kHz |
+| screwed | tape-style half speed: one octave down and half as fast | 16 beeps where there were 32: each beep a quarter note at 102 BPM |
+
+Styles for these: the 2026-12-29 text with the key changed to "restless A minor key", "a
+squeaking beep sample" changed to "a low beep sample" and "the squeak seesaws between two
+pitches" to "the beep seesaws between two tones" (guard-clean, 471 characters). "Warbling" was
+left out of the text: 8 of its 26 published uses are jazz or lo-fi. In the Lyrics, "the squeak"
+becomes "the beep".
+
