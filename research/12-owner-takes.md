@@ -1750,3 +1750,43 @@ pitches" to "the beep seesaws between two tones" (guard-clean, 471 characters). 
 left out of the text: 8 of its 26 published uses are jazz or lo-fi. In the Lyrics, "the squeak"
 becomes "the beep".
 
+### A second recording of the owner's: a choir loop with a pulse in it (2026-12-30)
+
+The owner attached a 15-second file and asked, verbatim:
+
+> ingest or interpret or wahtever you do with this sample. and then make me the prompts i need
+> for a one off to make this an infectious banger. It almost sounds like a pulse monitor in a
+> hospital room in a soul god heaven recovery room where something impossible has just happened
+> and been born. it has bounce and need to have confidence and infectious love bounce
+
+Measured (`librosa`; partials read beat by beat, not a pitch tracker; nothing heard; the audio is
+not in the repo):
+
+- Exactly 15.000 seconds with sound from the first sample to the last: a loop. Its level repeats
+  every 0.9375, 1.875 and 3.75 seconds, so it is **16 beats at 64 BPM, or 32 at 128**.
+- **Two chords, half the loop each.** The first 7.5 seconds sit on B (B1 and B2 under D#5 and
+  F#4, with A#5 passing), the second on G# (G#1 and G#2 under D#, G#4 and B): B major to G#
+  minor. The key is B major (or its relative, G# minor).
+- **The pulse.** A C#5 blip and a D#5 blip come round once every beat of 64, about half and
+  eight tenths of the way through it, and a high B6 (1,975 Hz) lands on or just before beats
+  1, 2, 4, 6 and 8 of the first half. That is the "pulse monitor": about 64 a minute.
+- No hits: the swells make weak onsets. 4.5% of the energy is under 80 Hz (the B1 and G#1
+  under the chords), where an 808 would sit. The file peaks at 0.46 of full scale.
+
+Given to the owner:
+
+- A copy with everything under 85 Hz filtered out (0.2% left there) and 5.8 dB louder; the same
+  length.
+- Styles (503 characters, guard-clean), from the pools' own phrases. "Soulful" and "reversed"
+  are banned here (jazz and reverse-cymbal company) and were left out; so were "short" and "dry"
+  (`research/16`); "knock", "hard" and "heavy" (`research/15`); and "bounce" (rule 5), which is
+  asked of the drums instead: half-time under the loop, a late snare, the drums ducking the
+  sample, an 808 that moves between the loop's two notes.
+
+> mid-2000s soul sample hip hop, 128 BPM half-time, the snare drags late then jumps back on the beat, bittersweet B major key, tender and confident, instrumental, a soul choir sample as the hook, the sample sounds majestic and huge, the drums cut the sample down each time they hit, tuned 808 moving between two notes, booming 808 kick, tight snare with a quiet second tap right beside each hit, tight 16th hi-hats, syncopated kick pattern, one drum loop unchanged from start to finish, huge clean low end
+
+- Exclude `lead vocals, rapping, DJ scratches, drum fills, gospel, ambient` ("choir sample" is
+  gospel in 8 of its 11 published uses, and church feel is on the never-list). Weirdness 45,
+  Style influence 75. Instrumental off, with the written-out song form and the hook called "the
+  sample".
+

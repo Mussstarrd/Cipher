@@ -68,6 +68,10 @@ brainstorm (`research/15-brainstorm-2026-12-28.md`). Earlier: the Vibe drop-down
    Also out the same day: three lower versions of the owner's squeak sample (an octave down, two
    octaves down with a wobble, tape-style half speed) and a correction: the beep is on A, not F#,
    so that one-off's Styles now say A minor (last entry of `research/12`).
+   And a second recording of the owner's, a 15-second choir loop (64 or 128 BPM, B major to G#
+   minor, a pulse of about 64 a minute in it): measured, a louder copy with the sub filtered out
+   sent back, and a one-off prompt in the written-out song form (last entry of `research/12`).
+   Three one-offs are now out unheard: lengths and verdicts on all three are wanted.
 
 000000000000. **A one-off around the owner's own sample is out** (2026-12-29): a 9-second
    recording of a cart's squeaking beep, measured (102 BPM as eighth notes, two pitches a half
