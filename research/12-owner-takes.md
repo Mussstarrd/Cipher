@@ -1790,3 +1790,22 @@ Given to the owner:
   Style influence 75. Instrumental off, with the written-out song form and the hook called "the
   sample".
 
+### The choir one-off, second pass: street, not soul (2026-12-30)
+
+The owner, verbatim: "i nned it to be like street dreams styles p gangster not boom bap soul".
+Whether a take was heard or the wording was read was not said. Read as: late-1990s and
+early-2000s New York street rap, menace with money on it (the title and the rapper stay out of
+every prompt, rule 1). "New York" and "east coast" were not written: their company is boom bap,
+which is what the owner does not want.
+
+This time "gangster" is the ask, so the pass is built from the words that carried it
+(`research/15`: knock, hard, heavy, head-nod, stripped, "drags") and from what both takes the
+owner called gangster had in common (2026-12-28): a long 808, a stripped beat, no key written.
+Soul wording is gone (the scene, "a soul choir sample", "tender", the major key, the drums
+ducking the sample). Lyrics, sliders and the audio are unchanged.
+
+> gritty street hip hop, 128 BPM half-time, slow heavy knock, the snare drags late then jumps back on the beat, a hard head-nod beat, menacing and confident, instrumental, an old choir sample as the hook, the sample sounds like a warning, booming long 808, hard knocking kick, tight hard snare crack, quiet steady hi-hats, one drum loop unchanged from start to finish, minimal and stripped back, gritty raw mix
+
+Exclude `lead vocals, rapping, DJ scratches, drum fills, boom bap, soul`. Guard-clean, 411
+characters.
+
