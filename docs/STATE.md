@@ -73,6 +73,9 @@ brainstorm (`research/15-brainstorm-2026-12-28.md`). Earlier: the Vibe drop-down
    sent back, and a one-off prompt in the written-out song form (last entry of `research/12`).
    The choir one-off then got a second pass on the owner's word ("gangster not boom bap soul"):
    built from the gangster carriers of `research/15` on purpose, no key written.
+   Neither choir version was liked (no reason given). Third pass: a light side and a dark side,
+   both the praised Anomaly take word for word around the choir loop, three phrases apart, for the
+   owner to cut together.
    Three one-offs are now out unheard: lengths and verdicts on all three are wanted.
 
 000000000000. **A one-off around the owner's own sample is out** (2026-12-29): a 9-second

@@ -1809,3 +1809,34 @@ ducking the sample). Lyrics, sliders and the audio are unchanged.
 Exclude `lead vocals, rapping, DJ scratches, drum fills, boom bap, soul`. Guard-clean, 411
 characters.
 
+### The choir one-off, third pass: a light side and a dark side with the Anomaly DNA (2026-12-30)
+
+The owner, verbatim:
+
+> I didn't care for either version. I want this to be a yin and yang or light and dark but both
+> with the anomaly dna cadence and what not. I want that sample constant and then I want to
+> generate a light side and then a dark side so that I can chop them at a certain point to make
+> anomaly vers of dreams and nightmares meek mill but my flavor with the jid dreamville seizure
+> twitch empty fills space etc
+
+Why the two earlier versions missed was not said, nor how long they ran. The reference is a
+record in two halves, a reflective first half and a hard second one with a cut between them;
+the owner will make the cut themselves from two takes.
+
+Two prompts that differ in three phrases only, so the takes can be cut together: the key colour
+and mood (B major, raw and victorious; G# minor, sinister and sharp: the loop's own two chords,
+so the same notes), what the sample sounds like (majestic and huge; like a warning) and the
+answering noise (a sonar ping; a crow caw). Everything else is the praised Anomaly take word for
+word with `DNA.trade.other`: the scene, the late snare, the two lines, the 808, kick, snare,
+feel, space and mix. No treatment on the hook: the owner wants the sample left as it is. Tempo
+"128 BPM half-time" (the loop's own; the praised take was 92). Same Lyrics on both sides (the
+written-out song form, the hook called "the sample"), Exclude `lead vocals, rapping, DJ
+scratches, drum fills, piano, bells`, Weirdness 60, Style influence 75.
+
+> syncopated hip hop, 128 BPM half-time, the snare drags late then jumps back on the beat, hard-won B major key, raw and victorious, instrumental, an old choir sample as the hook, the sample sounds majestic and huge, a sonar ping answering it in the gaps, the two sounds trade hits across the bar, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, syncopated kick pattern, lots of empty space, drums on top
+
+> syncopated hip hop, 128 BPM half-time, the snare drags late then jumps back on the beat, dark G# minor key, sinister and sharp, instrumental, an old choir sample as the hook, the sample sounds like a warning, a crow caw answering it in the gaps, the two sounds trade hits across the bar, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, syncopated kick pattern, lots of empty space, drums on top
+
+Told the owner: cut where the 15-second loop comes round, and that the loop can be re-timed to
+about 92 BPM if the cadence drags at this tempo.
+
