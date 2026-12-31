@@ -2,7 +2,7 @@
 
 A Suno prompt generator for label-quality hip hop **instrumentals**, rebuilt from scratch on 2026-11-30 (version 3) and reworked on 2026-12-19 (version 4). Ten sounds; four levers on every roll (space, rhythm, form, splice); a short prompt in Suno's own dialect; and a log of every copied beat with verdicts and notes, so the generator learns from the owner's ear. Read `docs/DESIGN.md` before changing vocabulary: its "Version 4" section says what nineteen days of version 3 taught.
 
-**Start here:** `docs/STATE.md` is the checkpoint: where things stand, what the owner said last, what to do next, how to ship. Read it first and update it in the same commit as any change. Commit and push after every finished step: a session can stop without warning.
+**Start here:** a new project reads `docs/HANDOFF.md` first (2026-12-31: everything in one file). `docs/STATE.md` is the checkpoint: where things stand, what the owner said last, what to do next, how to ship. Read it first and update it in the same commit as any change. Commit and push after every finished step: a session can stop without warning.
 
 ## What the owner wants (their words)
 
@@ -41,6 +41,7 @@ Never: jazz, funk, EDM, techno, Disney or party pop, reggae, elevator music, chu
 | `src/index.js` | `generate(options)`: the public API |
 | `cli.js` | Terminal shell over `generate` |
 | `app/src/page.html` | The page source (the Vibe drop-down, then three views: This beat in the order of Suno's form, Dials, Made with verdicts and notes; two buttons in a bar); `scripts/build.js` bundles `src/` into `app/artifact.html` (published) and `app/index.html` (opens from disk) |
+| `docs/HANDOFF.md` | The handoff of 2026-12-31: the owner, the open threads with their prompts, what worked and failed, the rules, the tools, a starting message for a new project |
 | `docs/STATE.md` | The checkpoint: current state, the owner's last words and what was done, the next steps, the checkpoint log |
 | `docs/DESIGN.md` | Why each thing is the way it is; the translation table; the rating math |
 | `scripts/audit.js` | How varied the rolls are |

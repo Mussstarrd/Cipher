@@ -1,10 +1,12 @@
 # Where things stand
 
+**Handing over?** `docs/HANDOFF.md` (2026-12-31) is the whole project in one file: the owner, the open threads with their prompts verbatim, what worked, what failed, the rules, the tools, and a message to start a new project with. Read it before this file.
+
 The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever changes the project
 updates this file in the same commit, so the last commit on the branch is always a place to pick
 up from.
 
-**Last updated:** 2026-12-30 (the written-out song form on every Anomaly DNA roll; research/16). Before that, 2026-12-29 (a one-off around the owner's own recording, no code changed) and 2026-12-28: The ninth hand-written pass for the owner's come-out track was
+**Last updated:** 2026-12-31 (`docs/HANDOFF.md` written for a new project; the choir one-off's fourth pass, a light and a dark side at 90 BPM, is out and unheard). Before that, 2026-12-30 (the written-out song form on every Anomaly DNA roll; research/16). Before that, 2026-12-29 (a one-off around the owner's own recording, no code changed) and 2026-12-28: The ninth hand-written pass for the owner's come-out track was
 praised ("The last one was good I liked it"), and the owner asked for "a big Bank so we can create a
 bunch of these" and for its DNA in the soul-chop and radio pads. Built the same day: **Anomaly**,
 the tenth pad (that prompt with its two noises changed on every roll), and the **Anomaly DNA**
