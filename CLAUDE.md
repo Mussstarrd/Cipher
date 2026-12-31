@@ -2,7 +2,7 @@
 
 A Suno prompt generator for label-quality hip hop **instrumentals**, rebuilt from scratch on 2026-11-30 (version 3) and reworked on 2026-12-19 (version 4). Ten sounds; four levers on every roll (space, rhythm, form, splice); a short prompt in Suno's own dialect; and a log of every copied beat with verdicts and notes, so the generator learns from the owner's ear. Read `docs/DESIGN.md` before changing vocabulary: its "Version 4" section says what nineteen days of version 3 taught.
 
-**Start here:** a new project reads `docs/HANDOFF.md` first (2026-12-31: everything in one file). `docs/STATE.md` is the checkpoint: where things stand, what the owner said last, what to do next, how to ship. Read it first and update it in the same commit as any change. Commit and push after every finished step: a session can stop without warning.
+**Start here:** `docs/STATE.md` is the checkpoint: where things stand, what the owner said last, what to do next, how to ship. Read it first and update it in the same commit as any change. Commit and push after every finished step: a session can stop without warning. A new project, or anyone coming to this cold, reads `docs/HANDOFF.md` before it (2026-12-31: the whole project in one file).
 
 ## What the owner wants (their words)
 

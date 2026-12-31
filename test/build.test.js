@@ -78,4 +78,8 @@ test('the checkpoint file exists and names what a new session needs', () => {
   // No share link, song id or account name in it.
   assert.doesNotMatch(state, /suno\.com\/(s|song|@)|@gmail/i);
   assert.match(fs.readFileSync(path.join(ROOT, 'CLAUDE.md'), 'utf8'), /Start here:\*\* `docs\/STATE\.md`/);
+  // The handoff stands alone: the open threads, the praised prompt, the rules, a starting message; nothing private.
+  const handoff = fs.readFileSync(path.join(ROOT, 'docs/HANDOFF.md'), 'utf8');
+  for (const needle of ['## 4. Where things stand right now', '## 5. What has worked, verbatim', '## 7. The rules of the craft', '## 13. Lines not to cross', '## 14. A message the owner can paste', 'a typewriter clatter sample as the hook', 'claude/suno-forge-toolkit-rmhoj7']) assert.ok(handoff.includes(needle), needle);
+  assert.doesNotMatch(handoff, /suno\.com\/(s|song|@)|@gmail/i);
 });
