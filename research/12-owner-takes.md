@@ -1876,3 +1876,21 @@ included), Instrumental **on** and no Lyrics as that take was, Exclude `vocals` 
 
 > syncopated hip hop, 90 BPM, the snare drags late then jumps back on the beat, restless G# minor key, tense and hungry, instrumental, a heart monitor beep sample as the hook, flipping between two warped versions of itself mid-hit, a door buzzer answering it in the gaps, two odd noises trade hits across the bar, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, syncopated kick pattern, lots of empty space, drums on top
 
+
+### A take on the choir loop came back at 1:26, and a video prompt was asked for (2027-01-01)
+
+The owner sent a Suno take named as a remix of the 90 BPM choir loop, a selfie and a photo of
+their desk, and asked, verbatim:
+
+> Need ya to give me prompt to give suno video to have claymation of me mixing this beat at my
+> station and like going super saiyon as the beat drops
+
+Measured, not heard: the take is **86 seconds**, the longest wordless v6.1 take on record here.
+The low end is in from the first second, leaves from about 0:43 to 0:57, comes back at 0:57,
+leaves again at about 1:13 and returns at 1:19. Which side it is (light or dark), what was typed
+for it and whether a voice came in were not said; asked.
+
+Given: one video prompt (a stop-motion clay figure of the owner at the desk, lit blue and
+purple, who bursts into a gold glow with hair standing up when the drums come back), written
+from the two photos, with no show or character named. We have not seen Suno's video screen.
+No generator change.
