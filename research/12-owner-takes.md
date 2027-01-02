@@ -1948,3 +1948,28 @@ picked string". The lexicon has no counts for the new voice words: a guess, said
 > sparse minimal trap, 90 BPM, the kick circles in threes against a four-beat snare, restless E minor key, tense and hungry, a low detuned acoustic string picked once and choked dead as the lead, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, minimal and stripped back, drums on top, on the hook the drums cut out and a tired old man half-speaks low and gravelly over one slow hand-picked acoustic like an old field recording
 
 "Plucked" was caught by the guard (pop family) after the first draft and is "picked" above.
+
+### The bare western pass was liked; vintage and clips asked for (2027-01-02)
+
+The owner, verbatim (their verse draft came with it, about 40 lines, and is not kept here):
+
+> I like it but it's very quantized and polished. The vocals and singular strumming or picking
+> or whatever should have like a Gladys knight vintage to it and then the beat itself should be
+> more assembled jargan of clips from this vintage apocalypse anthem to create like a Kanye
+> Power type ballad beautiful twisted dark fantasy.
+
+The first liked take of this one-off. Three asks, so three phrases changed and the rest kept
+word for word (said to the owner as three):
+
+- **Quantized:** the timing is `three-count` ("a limping three-count cadence over the four-beat
+  bar") in place of `three-against`.
+- **Vintage:** the hook is "the old recording plays whole ... crackling and worn", in the idiom
+  of the juke joint phrase that made the owner's favorite remix (2026-12-21).
+- **Clips:** the lead is "clips of a lost old juke joint recording chopped into short stabs"
+  in place of the one picked string. Chopped voices in the verses are wanted here.
+
+No name, no "vinyl" (banned), no fantasy or apocalypse word. Guard-clean. Exclude and sliders
+unchanged. The verse is about 40 bars, 1:47 at 90 BPM: said to the owner, with Extend as the
+way there if the take is short.
+
+> sparse minimal trap, 90 BPM, a limping three-count cadence over the four-beat bar, restless E minor key, tense and hungry, clips of a lost old juke joint recording chopped into short stabs as the lead, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, minimal and stripped back, drums on top, on the hook the drums cut out and the old recording plays whole, a tired old man half-speaks low and gravelly over one slow hand-picked acoustic, crackling and worn
