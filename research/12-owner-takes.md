@@ -1925,3 +1925,24 @@ Hook (the three lines, drums out), Verse 1, Hook, Verse 2, Hook, End; verses are
 drums and the chopped ballad. Risks named to the owner: an acoustic has come back "corny
 funky" before (hence `funk` in Exclude); "sample" and "chopped" can bring voices into the
 verses. No generator change.
+
+### The western hook came back as country rock (2027-01-02)
+
+The owner, verbatim:
+
+> It's going country rock like kid rock, not rusty ass cowboy folk with trap back bone.
+> Minimalistic, no fillers, no dj crashes, needs to be a backwoods sermon from a dude with
+> half a can of dip in his lip and no fuckin time for insults or racism because we're too far
+> gone. Let JID demon out. Minimalist
+
+Likely carriers: "hard", "western ballad", "acoustic guitar", "sings". Length and voices in
+the verses were not said. Second pass, bare: scene "sparse minimal trap" (the trap backbone,
+asked for), the lead one low plucked string with no "guitar", "western", "ballad", "sample" or
+"chopped", "flipping between two warped versions" out, "lots of empty space" swapped for the
+bare pool's "minimal and stripped back", and the hook voice half-spoken like a field recording.
+No "sermon", "preacher", "country", "folk" or "demon" written (church, rock and voice company).
+Exclude `rapping, DJ scratches, drum fills, electric guitar, rock, cymbal crashes`. Lyrics
+unchanged but the Intro cue, now "one plucked string alone", and the verse cue "one low
+plucked string". The lexicon has no counts for the new voice words: a guess, said as one.
+
+> sparse minimal trap, 90 BPM, the kick circles in threes against a four-beat snare, restless E minor key, tense and hungry, a low detuned acoustic string plucked once and choked dead as the lead, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, minimal and stripped back, drums on top, on the hook the drums cut out and a tired old man half-speaks low and gravelly over one slow plucked acoustic like an old field recording
