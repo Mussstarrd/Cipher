@@ -1876,3 +1876,33 @@ included), Instrumental **on** and no Lyrics as that take was, Exclude `vocals` 
 
 > syncopated hip hop, 90 BPM, the snare drags late then jumps back on the beat, restless G# minor key, tense and hungry, instrumental, a heart monitor beep sample as the hook, flipping between two warped versions of itself mid-hit, a door buzzer answering it in the gaps, two odd noises trade hits across the bar, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, syncopated kick pattern, lots of empty space, drums on top
 
+### A new one-off from scratch: an old record dropped into a Chicago alley at midnight (2027-01-02)
+
+The owner, verbatim:
+
+> Try Again from scratch just using my initial guidance because we were close last night but I
+> think we muddy the waters a bit too much. Ultimately I want like Dusty staticky found style
+> sample recording, no dj, no fillers, I want Johnny cash vibes drop into back alley reporting in
+> Chicago at new year's midnight when it's mayhem. Hip hop mayhem infectious
+
+No verdict was given on the 90 BPM light and dark sides beyond "we were close", and no lengths.
+Read as: a worn, static-covered old record with that singer's low guitar playing alone, then the
+beat comes in under it; no upload. One prompt, kept to the praised take's skeleton with three
+things changed: the lead, its treatment, the answering noise.
+
+- The lead is "a low twangy guitar lick off a worn old record", the one place a guitar is
+  written (as on a splice; the guard flags "guitar" and nothing else). No voice: the singer's
+  side is the guitar only. "Country" is not written.
+- "Dusty", "vinyl crackle" and "tape hiss" are lo-fi and jazz words in published prompts
+  (`research/11`), so the wear is said as "a worn old record" and "heavy static over it".
+  "Twangy", "worn" and "static" are new here and unchecked: the corpus is gone.
+- The answering noise is a car horn, from the pool. Fireworks were left out: a string of them
+  is a snare run, and the owner said no fillers.
+- 90 BPM, E minor, the praised mood, Exclude `vocals, DJ scratches, drum fills, lo-fi, live
+  drums, piano`, Weirdness 60, Style influence 75, Instrumental off with the written-out song
+  form so the record plays alone before the beat (cues: the old record alone / heavy static /
+  the old record up front / full beat / minimal off-kilter drums / one unchanged drum loop).
+  Told the owner: if a voice comes in, Instrumental on and no Lyrics.
+
+> syncopated hip hop, 90 BPM, the snare drags late then jumps back on the beat, restless E minor key, cocky and grinning, instrumental, a low twangy guitar lick off a worn old record as the hook, heavy static over it, a car horn answering it in the gaps, the two sounds trade hits across the bar, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, syncopated kick pattern, lots of empty space, drums on top
+
