@@ -6,7 +6,7 @@ The checkpoint. A new session reads this first, then `CLAUDE.md`. Whoever change
 updates this file in the same commit, so the last commit on the branch is always a place to pick
 up from.
 
-**Last updated:** 2027-01-02 (a new one-off from scratch, unheard). Before that, 2026-12-31 (`docs/HANDOFF.md` written for a new project; the choir one-off's fourth pass, a light and a dark side at 90 BPM, is out and unheard). Before that, 2026-12-30 (the written-out song form on every Anomaly DNA roll; research/16). Before that, 2026-12-29 (a one-off around the owner's own recording, no code changed) and 2026-12-28: The ninth hand-written pass for the owner's come-out track was
+**Last updated:** 2027-01-02 (the western one-off rebuilt from scratch, unheard; a second session's log merged). Before that, 2026-12-31 (`docs/HANDOFF.md` written for a new project; the choir one-off's fourth pass, a light and a dark side at 90 BPM, is out and unheard). Before that, 2026-12-30 (the written-out song form on every Anomaly DNA roll; research/16). Before that, 2026-12-29 (a one-off around the owner's own recording, no code changed) and 2026-12-28: The ninth hand-written pass for the owner's come-out track was
 praised ("The last one was good I liked it"), and the owner asked for "a big Bank so we can create a
 bunch of these" and for its DNA in the soul-chop and radio pads. Built the same day: **Anomaly**,
 the tenth pad (that prompt with its two noises changed on every roll), and the **Anomaly DNA**
@@ -84,9 +84,12 @@ brainstorm (`research/15-brainstorm-2026-12-28.md`). Earlier: the Vibe drop-down
    written-out form: a voice came in** (on a choir one-off with the word "choir" in Styles, not
    on an Anomaly pad beat; lengths not given). If a pad beat brings a voice too, put the pad
    back to one loop.
-   2027-01-02: the owner called the last pass "close" and asked to start again from scratch: a
-   worn static-covered old record (a low twangy guitar) dropped into a Chicago alley at midnight.
-   One prompt on the praised skeleton, three things changed; out and unheard (`research/12`).
+   2027-01-01 and 02 (a second session, merged): a take on the choir loop ran **1:26**, the
+   longest wordless v6.1 take on record; then a western one-off with a sung hook, four passes
+   (`research/12`): the old man's voice and the three-count timing were praised, the take was
+   "a sons of Anarchy loop". Fifth pass, from scratch on the owner's word: the old recording on
+   the hook only, the praised Anomaly take with a car horn and a firework bang in the verses.
+   Out and unheard. **Fetch and merge before working: two sessions push to this branch.**
    Lengths and verdicts on the beep one-off and on Anomaly pad beats are still wanted.
 
 000000000000. **A one-off around the owner's own sample is out** (2026-12-29): a 9-second

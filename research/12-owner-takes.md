@@ -1876,33 +1876,157 @@ included), Instrumental **on** and no Lyrics as that take was, Exclude `vocals` 
 
 > syncopated hip hop, 90 BPM, the snare drags late then jumps back on the beat, restless G# minor key, tense and hungry, instrumental, a heart monitor beep sample as the hook, flipping between two warped versions of itself mid-hit, a door buzzer answering it in the gaps, two odd noises trade hits across the bar, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, syncopated kick pattern, lots of empty space, drums on top
 
-### A new one-off from scratch: an old record dropped into a Chicago alley at midnight (2027-01-02)
+
+### A take on the choir loop came back at 1:26, and a video prompt was asked for (2027-01-01)
+
+The owner sent a Suno take named as a remix of the 90 BPM choir loop, a selfie and a photo of
+their desk, and asked, verbatim:
+
+> Need ya to give me prompt to give suno video to have claymation of me mixing this beat at my
+> station and like going super saiyon as the beat drops
+
+Measured, not heard: the take is **86 seconds**, the longest wordless v6.1 take on record here.
+The low end is in from the first second, leaves from about 0:43 to 0:57, comes back at 0:57,
+leaves again at about 1:13 and returns at 1:19. Which side it is (light or dark), what was typed
+for it and whether a voice came in were not said; asked.
+
+Given: one video prompt (a stop-motion clay figure of the owner at the desk, lit blue and
+purple, who bursts into a gold glow with hair standing up when the drums come back), written
+from the two photos, with no show or character named. We have not seen Suno's video screen.
+No generator change.
+
+### A one-off: a western hook over a twitching waltz (2027-01-02)
+
+Before it, on the video prompt: "It's blocking it for impersonation", then "I took the selfie
+out and it still locked it". Told: the desk photo has real people in it, and the gold hair and
+aura are a known character's look; given a version with neither. No word back.
 
 The owner, verbatim:
+
+> Id like a one off set of prompts to build instrumental track around this "even enemies turn
+> to old friends, be at ease then as we hold hands, and we walk our way right down into the sun"
+> but I want it like John Wayne on some Ring of Fire type of vibe but with a syncopated twitchy
+> Waltz on beat off beat empty space fills the space . I wanted to be like a New York back
+> alley trap anthem chopped together and when the hook comes it's literally just like an old
+> soulful simple acoustic being played with like that John Wayne swag singing the chorus to the
+> apocalypse. Then it drops I to loop of chopped fragments of the hardest shit Jid would ever
+> wanna be on
+
+Given, by hand (the sung-hook method of 2026-12-20 and 24: a voice phrase last in Styles, the
+words under the Hook tags, the voice terms out of Exclude, sections, Instrumental off). v6.1,
+Vocal Gender male, Weirdness 60, Style influence 75, Variety Off. Exclude
+`rapping, ad-libs, DJ scratches, drum fills, funk, orchestra`.
+
+> hard syncopated hip hop, 90 BPM, the kick circles in threes against a four-beat snare, restless E minor key, confident and unbothered, an old western ballad sample chopped into short stabs as the lead, flipping between two warped versions of itself mid-hit, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, lots of empty space, drums on top, on the hook the drums cut out and a lone deep weathered man sings slow over one plain acoustic guitar
+
+The guard flags only "guitar" and "sings", both the ask. No name, no "country", "trap",
+"anthem", "soulful" or apocalypse word (film-theme risk). Lyrics: Intro (the acoustic alone),
+Hook (the three lines, drums out), Verse 1, Hook, Verse 2, Hook, End; verses are three-count
+drums and the chopped ballad. Risks named to the owner: an acoustic has come back "corny
+funky" before (hence `funk` in Exclude); "sample" and "chopped" can bring voices into the
+verses. No generator change.
+
+### The western hook came back as country rock (2027-01-02)
+
+The owner, verbatim:
+
+> It's going country rock like kid rock, not rusty ass cowboy folk with trap back bone.
+> Minimalistic, no fillers, no dj crashes, needs to be a backwoods sermon from a dude with
+> half a can of dip in his lip and no fuckin time for insults or racism because we're too far
+> gone. Let JID demon out. Minimalist
+
+Likely carriers: "hard", "western ballad", "acoustic guitar", "sings". Length and voices in
+the verses were not said. Second pass, bare: scene "sparse minimal trap" (the trap backbone,
+asked for), the lead one low picked string with no "guitar", "western", "ballad", "sample" or
+"chopped", "flipping between two warped versions" out, "lots of empty space" swapped for the
+bare pool's "minimal and stripped back", and the hook voice half-spoken like a field recording.
+No "sermon", "preacher", "country", "folk" or "demon" written (church, rock and voice company).
+Exclude `rapping, DJ scratches, drum fills, electric guitar, rock, cymbal crashes`. Lyrics
+unchanged but the Intro cue, now "one picked string alone", and the verse cue "one low
+picked string". The lexicon has no counts for the new voice words: a guess, said as one.
+
+> sparse minimal trap, 90 BPM, the kick circles in threes against a four-beat snare, restless E minor key, tense and hungry, a low detuned acoustic string picked once and choked dead as the lead, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, minimal and stripped back, drums on top, on the hook the drums cut out and a tired old man half-speaks low and gravelly over one slow hand-picked acoustic like an old field recording
+
+"Plucked" was caught by the guard (pop family) after the first draft and is "picked" above.
+
+### The bare western pass was liked; vintage and clips asked for (2027-01-02)
+
+The owner, verbatim (their verse draft came with it, about 40 lines, and is not kept here):
+
+> I like it but it's very quantized and polished. The vocals and singular strumming or picking
+> or whatever should have like a Gladys knight vintage to it and then the beat itself should be
+> more assembled jargan of clips from this vintage apocalypse anthem to create like a Kanye
+> Power type ballad beautiful twisted dark fantasy.
+
+The first liked take of this one-off. Three asks, so three phrases changed and the rest kept
+word for word (said to the owner as three):
+
+- **Quantized:** the timing is `three-count` ("a limping three-count cadence over the four-beat
+  bar") in place of `three-against`.
+- **Vintage:** the hook is "the old recording plays whole ... crackling and worn", in the idiom
+  of the juke joint phrase that made the owner's favorite remix (2026-12-21).
+- **Clips:** the lead is "clips of a lost old juke joint recording chopped into short stabs"
+  in place of the one picked string. Chopped voices in the verses are wanted here.
+
+No name, no "vinyl" (banned), no fantasy or apocalypse word. Guard-clean. Exclude and sliders
+unchanged. The verse is about 40 bars, 1:47 at 90 BPM: said to the owner, with Extend as the
+way there if the take is short.
+
+> sparse minimal trap, 90 BPM, a limping three-count cadence over the four-beat bar, restless E minor key, tense and hungry, clips of a lost old juke joint recording chopped into short stabs as the lead, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, minimal and stripped back, drums on top, on the hook the drums cut out and the old recording plays whole, a tired old man half-speaks low and gravelly over one slow hand-picked acoustic, crackling and worn
+
+### The third western pass: the voice and the loose timing stuck, the drop echoes (2027-01-02)
+
+The owner, verbatim:
+
+> Change the lyric to walk right into the Sun and make that be said fourth beat of second bar
+> as opposed to Rolling it off first beat third bar. Redneck in it is there . When the Beat
+> Drops its echoing . When the Beat Drops its echoing gives it an EDM feel . Be helpful if I'm
+> going to be able to easily stem this so I can chop it into an actual beat is right now it's
+> just a sons of Anarchy loop on suno. Non-quantization stuck so that's good but the seizure
+> with the snare being quite there and it'd be cool if it could like waltz or third beat
+> Cadence jitter on and off beat . Minimalistic empty space fill space please
+
+Kept: the voice phrase and `three-count` (both praised). Changed, each for one ask:
+
+- **The lyric:** the hook is two lines, the new last phrase on the end of the second line so it
+  lands inside that bar. Said plainly: a line break is the only lever; Suno takes no beat number.
+- **Echo at the drop:** `echo` and `reverb` into Exclude (in place of `electric guitar` and
+  `cymbal crashes`), and the mix is the pool's "loud dry mix with the drums on top".
+- **The snare's seizure:** the praised take's "the snare drags late then jumps back on the
+  beat" added after the three-count.
+- **Space:** "lots of empty space" added beside "minimal and stripped back".
+
+Stems: we have not seen a stems control on the owner's phone; asked for a screenshot of the
+take's menu. Read "the seizure with the snare being quite there" as "not quite there".
+
+> sparse minimal trap, 90 BPM, a limping three-count cadence over the four-beat bar, the snare drags late then jumps back on the beat, restless E minor key, tense and hungry, clips of a lost old juke joint recording chopped into short stabs as the lead, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, minimal and stripped back, lots of empty space, loud dry mix with the drums on top, on the hook the drums cut out and the old recording plays whole, a tired old man half-speaks low and gravelly over one slow hand-picked acoustic, crackling and worn
+
+### The western one-off from scratch: the old recording on the hook, the alley in the verses (2027-01-02)
+
+The owner, verbatim (sent to the first session, which had not seen the four western passes
+above; they were merged in before this was answered):
 
 > Try Again from scratch just using my initial guidance because we were close last night but I
 > think we muddy the waters a bit too much. Ultimately I want like Dusty staticky found style
 > sample recording, no dj, no fillers, I want Johnny cash vibes drop into back alley reporting in
 > Chicago at new year's midnight when it's mayhem. Hip hop mayhem infectious
 
-No verdict was given on the 90 BPM light and dark sides beyond "we were close", and no lengths.
-Read as: a worn, static-covered old record with that singer's low guitar playing alone, then the
-beat comes in under it; no upload. One prompt, kept to the praised take's skeleton with three
-things changed: the lead, its treatment, the answering noise.
+No verdict on the fourth pass beyond this. Read with the third verdict ("just a sons of Anarchy
+loop", "Redneck in it is there", "Non-quantization stuck"): the old man and the acoustic were
+in the verses too, because the verse lead was clips of that same old recording. So the two
+worlds are split: the old recording is the hook only, and the verses are the praised Anomaly
+take with two noises from a city street at midnight (a car horn as the lead, a firework bang
+answering). "Reporting" read as "recording".
 
-- The lead is "a low twangy guitar lick off a worn old record", the one place a guitar is
-  written (as on a splice; the guard flags "guitar" and nothing else). No voice: the singer's
-  side is the guitar only. "Country" is not written.
-- "Dusty", "vinyl crackle" and "tape hiss" are lo-fi and jazz words in published prompts
-  (`research/11`), so the wear is said as "a worn old record" and "heavy static over it".
-  "Twangy", "worn" and "static" are new here and unchecked: the corpus is gone.
-- The answering noise is a car horn, from the pool. Fireworks were left out: a string of them
-  is a snare run, and the owner said no fillers.
-- 90 BPM, E minor, the praised mood, Exclude `vocals, DJ scratches, drum fills, lo-fi, live
-  drums, piano`, Weirdness 60, Style influence 75, Instrumental off with the written-out song
-  form so the record plays alone before the beat (cues: the old record alone / heavy static /
-  the old record up front / full beat / minimal off-kilter drums / one unchanged drum loop).
-  Told the owner: if a voice comes in, Instrumental on and no Lyrics.
+Kept word for word: the voice phrase (praised), `three-count` (praised), the snare's drag, the
+Anomaly drums, the Exclude `rapping, DJ scratches, drum fills, rock, echo, reverb`, the sliders,
+Vocal Gender male. Changed: the scene is "syncopated hip hop" and the mood "cocky and grinning"
+(the praised take's, for "hip hop mayhem infectious"; "sparse minimal trap" and "tense and
+hungry" are out); the lead and the answer; "minimal and stripped back" and the mix line are out
+for length; the hook recording is "worn staticky" (the owner's word; "dusty" and "vinyl" are
+banned, and "crackling and worn" is folded into it). "A firework bang" is one bang on purpose: a
+string of them is a snare run. "Staticky" and "firework" are unchecked: the corpus is gone.
+Lyrics: Intro (static and one slow acoustic), Hook (the owner's two lines, drums out), Verse 1
+(three-count drums and the car horn), Hook, Verse 2, Hook, End. 637 characters, guard-clean.
 
-> syncopated hip hop, 90 BPM, the snare drags late then jumps back on the beat, restless E minor key, cocky and grinning, instrumental, a low twangy guitar lick off a worn old record as the hook, heavy static over it, a car horn answering it in the gaps, the two sounds trade hits across the bar, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, syncopated kick pattern, lots of empty space, drums on top
-
+> syncopated hip hop, 90 BPM, a limping three-count cadence over the four-beat bar, the snare drags late then jumps back on the beat, restless E minor key, cocky and grinning, a car horn sample as the lead, a firework bang answering it in the gaps, two odd noises trade hits across the bar, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, lots of empty space, on the hook the drums cut out and a worn staticky old recording plays whole, a tired old man half-speaks low and gravelly over one slow hand-picked acoustic
