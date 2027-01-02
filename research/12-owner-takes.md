@@ -1937,12 +1937,14 @@ The owner, verbatim:
 
 Likely carriers: "hard", "western ballad", "acoustic guitar", "sings". Length and voices in
 the verses were not said. Second pass, bare: scene "sparse minimal trap" (the trap backbone,
-asked for), the lead one low plucked string with no "guitar", "western", "ballad", "sample" or
+asked for), the lead one low picked string with no "guitar", "western", "ballad", "sample" or
 "chopped", "flipping between two warped versions" out, "lots of empty space" swapped for the
 bare pool's "minimal and stripped back", and the hook voice half-spoken like a field recording.
 No "sermon", "preacher", "country", "folk" or "demon" written (church, rock and voice company).
 Exclude `rapping, DJ scratches, drum fills, electric guitar, rock, cymbal crashes`. Lyrics
-unchanged but the Intro cue, now "one plucked string alone", and the verse cue "one low
-plucked string". The lexicon has no counts for the new voice words: a guess, said as one.
+unchanged but the Intro cue, now "one picked string alone", and the verse cue "one low
+picked string". The lexicon has no counts for the new voice words: a guess, said as one.
 
-> sparse minimal trap, 90 BPM, the kick circles in threes against a four-beat snare, restless E minor key, tense and hungry, a low detuned acoustic string plucked once and choked dead as the lead, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, minimal and stripped back, drums on top, on the hook the drums cut out and a tired old man half-speaks low and gravelly over one slow plucked acoustic like an old field recording
+> sparse minimal trap, 90 BPM, the kick circles in threes against a four-beat snare, restless E minor key, tense and hungry, a low detuned acoustic string picked once and choked dead as the lead, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, minimal and stripped back, drums on top, on the hook the drums cut out and a tired old man half-speaks low and gravelly over one slow hand-picked acoustic like an old field recording
+
+"Plucked" was caught by the guard (pop family) after the first draft and is "picked" above.
