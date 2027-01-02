@@ -1973,3 +1973,30 @@ unchanged. The verse is about 40 bars, 1:47 at 90 BPM: said to the owner, with E
 way there if the take is short.
 
 > sparse minimal trap, 90 BPM, a limping three-count cadence over the four-beat bar, restless E minor key, tense and hungry, clips of a lost old juke joint recording chopped into short stabs as the lead, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, minimal and stripped back, drums on top, on the hook the drums cut out and the old recording plays whole, a tired old man half-speaks low and gravelly over one slow hand-picked acoustic, crackling and worn
+
+### The third western pass: the voice and the loose timing stuck, the drop echoes (2027-01-02)
+
+The owner, verbatim:
+
+> Change the lyric to walk right into the Sun and make that be said fourth beat of second bar
+> as opposed to Rolling it off first beat third bar. Redneck in it is there . When the Beat
+> Drops its echoing . When the Beat Drops its echoing gives it an EDM feel . Be helpful if I'm
+> going to be able to easily stem this so I can chop it into an actual beat is right now it's
+> just a sons of Anarchy loop on suno. Non-quantization stuck so that's good but the seizure
+> with the snare being quite there and it'd be cool if it could like waltz or third beat
+> Cadence jitter on and off beat . Minimalistic empty space fill space please
+
+Kept: the voice phrase and `three-count` (both praised). Changed, each for one ask:
+
+- **The lyric:** the hook is two lines, the new last phrase on the end of the second line so it
+  lands inside that bar. Said plainly: a line break is the only lever; Suno takes no beat number.
+- **Echo at the drop:** `echo` and `reverb` into Exclude (in place of `electric guitar` and
+  `cymbal crashes`), and the mix is the pool's "loud dry mix with the drums on top".
+- **The snare's seizure:** the praised take's "the snare drags late then jumps back on the
+  beat" added after the three-count.
+- **Space:** "lots of empty space" added beside "minimal and stripped back".
+
+Stems: we have not seen a stems control on the owner's phone; asked for a screenshot of the
+take's menu. Read "the seizure with the snare being quite there" as "not quite there".
+
+> sparse minimal trap, 90 BPM, a limping three-count cadence over the four-beat bar, the snare drags late then jumps back on the beat, restless E minor key, tense and hungry, clips of a lost old juke joint recording chopped into short stabs as the lead, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, minimal and stripped back, lots of empty space, loud dry mix with the drums on top, on the hook the drums cut out and the old recording plays whole, a tired old man half-speaks low and gravelly over one slow hand-picked acoustic, crackling and worn
