@@ -1894,3 +1894,34 @@ Given: one video prompt (a stop-motion clay figure of the owner at the desk, lit
 purple, who bursts into a gold glow with hair standing up when the drums come back), written
 from the two photos, with no show or character named. We have not seen Suno's video screen.
 No generator change.
+
+### A one-off: a western hook over a twitching waltz (2027-01-02)
+
+Before it, on the video prompt: "It's blocking it for impersonation", then "I took the selfie
+out and it still locked it". Told: the desk photo has real people in it, and the gold hair and
+aura are a known character's look; given a version with neither. No word back.
+
+The owner, verbatim:
+
+> Id like a one off set of prompts to build instrumental track around this "even enemies turn
+> to old friends, be at ease then as we hold hands, and we walk our way right down into the sun"
+> but I want it like John Wayne on some Ring of Fire type of vibe but with a syncopated twitchy
+> Waltz on beat off beat empty space fills the space . I wanted to be like a New York back
+> alley trap anthem chopped together and when the hook comes it's literally just like an old
+> soulful simple acoustic being played with like that John Wayne swag singing the chorus to the
+> apocalypse. Then it drops I to loop of chopped fragments of the hardest shit Jid would ever
+> wanna be on
+
+Given, by hand (the sung-hook method of 2026-12-20 and 24: a voice phrase last in Styles, the
+words under the Hook tags, the voice terms out of Exclude, sections, Instrumental off). v6.1,
+Vocal Gender male, Weirdness 60, Style influence 75, Variety Off. Exclude
+`rapping, ad-libs, DJ scratches, drum fills, funk, orchestra`.
+
+> hard syncopated hip hop, 90 BPM, the kick circles in threes against a four-beat snare, restless E minor key, confident and unbothered, an old western ballad sample chopped into short stabs as the lead, flipping between two warped versions of itself mid-hit, every sound short and dry with air between, short punchy 808 locked to the kick, short dry kick with its tail cut, snappy military snare with a ghost tap beside each hit, lots of empty space, drums on top, on the hook the drums cut out and a lone deep weathered man sings slow over one plain acoustic guitar
+
+The guard flags only "guitar" and "sings", both the ask. No name, no "country", "trap",
+"anthem", "soulful" or apocalypse word (film-theme risk). Lyrics: Intro (the acoustic alone),
+Hook (the three lines, drums out), Verse 1, Hook, Verse 2, Hook, End; verses are three-count
+drums and the chopped ballad. Risks named to the owner: an acoustic has come back "corny
+funky" before (hence `funk` in Exclude); "sample" and "chopped" can bring voices into the
+verses. No generator change.
